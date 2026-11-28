@@ -520,6 +520,10 @@ def cmd_sync(
     """Sincronizar dados brutos do DATASUS."""
     setup_rich_logging(verbose, console=console)
 
+    # Datasets cuja descoberta falhou (diretório do FTP inexistente/recusado):
+    # entram nos erros do sync, nunca viram "0 arquivos".
+    listing_errors: list[tuple[str, str]] = []
+
     if from_plan is not None:
         try:
             plan = CheckPlan.from_json(from_plan.read_text(encoding="utf-8"))
@@ -551,7 +555,13 @@ def cmd_sync(
 
             entries = []
             for dataset in sorted(targets):
-                for e in fetcher_app.list_datasets(dataset):
+                try:
+                    dataset_entries = fetcher_app.list_datasets(dataset)
+                except fetcher.ListingError as exc:
+                    # Já registrado em ERROR por fetcher._list_dir_for.
+                    listing_errors.append((dataset, str(exc)))
+                    continue
+                for e in dataset_entries:
                     if e["type"] == "data":
                         if slicer is not None and not slicer(e["remote_file"]):
                             continue
@@ -590,6 +600,13 @@ def cmd_sync(
                 f"\n[bold]Total:[/bold] {len(entries)} arquivos, "
                 f"{total_size / 2**30:.2f} GB"
             )
+            if listing_errors:
+                console.print(
+                    f"[red]{len(listing_errors)} dataset(s) sem listagem:[/red]"
+                )
+                for eid, emsg in listing_errors:
+                    console.print(f"  {eid}: {emsg}")
+                raise typer.Exit(1)
             return
 
         if force:
@@ -603,6 +620,7 @@ def cmd_sync(
         console.print(
             f"\n[green]Concluído:[/green] {downloaded}/{total} arquivo(s) baixado(s)."
         )
+        errors = [*listing_errors, *errors]
         if errors:
             console.print(f"[red]{len(errors)} erro(s):[/red]")
             for eid, emsg in errors:

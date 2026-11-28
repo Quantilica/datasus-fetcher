@@ -78,6 +78,15 @@ class TestSnapshotLoading(SnapshotTestCase):
         self.write("data", "sih-rd", "{not json")
         self.assertIsNone(snapshot.snapshot_data_files("sih-rd", base_dir=self.base))
 
+    def test_fresh_empty_snapshot_is_not_truth(self):
+        # lista vazia recente: o coletor pode ter falhado; cai no FTP
+        self.write("data", "sih-rd", [])
+        self.assertIsNone(snapshot.snapshot_data_files("sih-rd", base_dir=self.base))
+        self.write("documentation", "sih-rd", [])
+        self.assertIsNone(
+            snapshot.snapshot_support_files("doc", "sih-rd", base_dir=self.base)
+        )
+
     def test_malformed_records_return_none(self):
         self.write("data", "sih-rd", [{"filename": "x"}])
         self.assertIsNone(snapshot.snapshot_data_files("sih-rd", base_dir=self.base))
@@ -132,6 +141,18 @@ class TestListDatasetsMetadataFirst(SnapshotTestCase):
         data = [e for e in entries if e["type"] == "data"]
         self.assertEqual([e["id"] for e in data], ["RDAC2401.dbc"])
         self.assertEqual(data[0]["size"], 123)
+
+    def test_empty_snapshot_falls_back_to_ftp(self):
+        self.write("data", "sih-rd", [])
+        with (
+            self._env(),
+            mock.patch.object(self.plugin, "_get_ftp"),
+            mock.patch.object(
+                self.plugin.fetcher, "list_dataset_files", return_value=[]
+            ) as ftp_list,
+        ):
+            self.plugin.datasus_list_datasets("sih-rd")
+        ftp_list.assert_called_once()
 
     def test_stale_snapshot_falls_back_to_ftp(self):
         self.write("data", "sih-rd", [RECORD], age_h=40)

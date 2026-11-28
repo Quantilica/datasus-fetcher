@@ -42,6 +42,27 @@ _RETRYABLE_DOWNLOAD_ERRORS: tuple[type[BaseException], ...] = (
 )
 
 
+class ListingError(FetchError):
+    """A remote directory could not be listed (missing, renamed or refused).
+
+    Distinct from an existing, empty directory (which lists as ``[]``): a
+    failure to discover files must never look like "nothing to download".
+
+    Attributes:
+        directory (str): The remote directory that failed.
+        dataset (str | None): The dataset (or documentation/auxiliary group)
+            that needed it, when known.
+        reason (str): The server's reply.
+    """
+
+    def __init__(self, directory: str, reason: str, dataset: str | None = None):
+        self.directory = directory
+        self.reason = reason
+        self.dataset = dataset
+        who = f"dataset {dataset}: " if dataset else ""
+        super().__init__(f"{who}cannot list FTP directory {directory}: {reason}")
+
+
 class _Aborted(Exception):
     """Raised when an in-flight download is interrupted by the user."""
 
@@ -116,7 +137,12 @@ def list_files(
             listing. Defaults to 3.
 
     Returns:
-        list[dict]: A list of dictionaries containing file metadata.
+        list[dict]: A list of dictionaries containing file metadata. An
+        existing, empty directory returns ``[]``.
+
+    Raises:
+        ListingError: If the directory (or a subdirectory) cannot be listed
+            because the server refuses it (e.g. ``550`` for a missing one).
     """
     files: list[str] = []
     max_retries = retries
@@ -128,9 +154,11 @@ def list_files(
             ftp.cwd(directory)
             ftp.retrlines("LIST", files.append)
             break
-        except ftplib.error_perm:
-            logger.exception("Directory not found: %s", directory)
-            return []
+        except ftplib.error_perm as exc:
+            # 550 on CWD/LIST: the directory is gone, renamed or refused. Raise
+            # (lru_cache never stores exceptions) instead of returning [], which
+            # would be indistinguishable from an existing, empty directory.
+            raise ListingError(directory, str(exc)) from exc
         except FTP_TRANSIENT_ERRORS:
             logger.exception(
                 "Transient error listing files (attempt %d/%d).",
@@ -187,6 +215,22 @@ def list_files(
     return parsed_files
 
 
+def _list_dir_for(
+    ftp: ftplib.FTP, directory: str, dataset: str | None, **kwargs
+) -> list[dict]:
+    """``list_files`` that names the dataset in the log and in the error."""
+    try:
+        return list_files(ftp, directory=directory, **kwargs)
+    except ListingError as exc:
+        logger.error(
+            "dataset %s: FTP directory %s could not be listed (%s)",
+            dataset,
+            exc.directory,
+            exc.reason,
+        )
+        raise ListingError(exc.directory, exc.reason, dataset=dataset) from exc
+
+
 def list_dataset_files(ftp: ftplib.FTP, dataset: str) -> list[RemoteFile]:
     """Lists all remote files associated with a specific dataset.
 
@@ -196,6 +240,9 @@ def list_dataset_files(ftp: ftplib.FTP, dataset: str) -> list[RemoteFile]:
 
     Returns:
         list[RemoteFile]: A list of RemoteFile objects for the dataset.
+
+    Raises:
+        ListingError: If any of the dataset's directories cannot be listed.
     """
     dataset_files = []
     for period in meta.datasets[dataset]["periods"]:
@@ -209,7 +256,7 @@ def list_dataset_files(ftp: ftplib.FTP, dataset: str) -> list[RemoteFile]:
                 dataset=dataset,
                 preliminary=period.get("preliminary", False),
             )
-            for f in list_files(ftp, directory=period["dir"], retries=3)
+            for f in _list_dir_for(ftp, period["dir"], dataset, retries=3)
         ]
         if not period["filename_pattern"]:
             dataset_files.extend(files)
@@ -224,10 +271,12 @@ def list_dataset_files(ftp: ftplib.FTP, dataset: str) -> list[RemoteFile]:
     return dataset_files
 
 
-def _list_support_files(ftp: ftplib.FTP, ftp_dirs: list[str]) -> list[dict]:
+def _list_support_files(
+    ftp: ftplib.FTP, ftp_dirs: list[str], dataset: str | None = None
+) -> list[dict]:
     files = []
     for ftp_dir in ftp_dirs:
-        files.extend(list_files(ftp, directory=ftp_dir))
+        files.extend(_list_dir_for(ftp, ftp_dir, dataset))
     return files
 
 
@@ -241,7 +290,7 @@ def list_documentation_files(ftp: ftplib.FTP, dataset: str) -> list[dict]:
     Returns:
         list[dict]: A list of dictionaries containing file metadata.
     """
-    return _list_support_files(ftp, meta.docs[dataset]["dir"])
+    return _list_support_files(ftp, meta.docs[dataset]["dir"], dataset)
 
 
 def list_auxiliary_tables_files(ftp: ftplib.FTP, dataset: str) -> list[dict]:
@@ -254,7 +303,7 @@ def list_auxiliary_tables_files(ftp: ftplib.FTP, dataset: str) -> list[dict]:
     Returns:
         list[dict]: A list of dictionaries containing file metadata.
     """
-    return _list_support_files(ftp, meta.auxiliary_tables[dataset]["dir"])
+    return _list_support_files(ftp, meta.auxiliary_tables[dataset]["dir"], dataset)
 
 
 def download_data(

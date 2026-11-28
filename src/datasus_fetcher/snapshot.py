@@ -6,8 +6,8 @@
 The ``datasus-metadata`` collector lists the DATASUS FTP once a day and writes
 one JSON per dataset. When that snapshot is fresh (younger than
 ``DATASUS_METADATA_MAX_AGE_HOURS``, default 36 h) the fetcher can skip the
-slow FTP ``LIST`` and use it instead. Any problem (unset directory, missing or
-stale file, malformed JSON) returns ``None`` so callers fall back to the FTP.
+slow FTP ``LIST`` and use it instead. Any problem (unset directory, missing,
+stale or empty file, malformed JSON) returns ``None`` so callers fall back to the FTP.
 
 This module only reads files: it has no dependency on ``datasus-metadata``,
 ``quantilica-cli`` or ``quantilica-catalog``.
@@ -82,6 +82,11 @@ def load_snapshot(
         logger.info("snapshot %s unavailable (%s); using FTP", path, exc)
         return None
     if not isinstance(data, list):
+        return None
+    if not data:
+        # A fresh but empty snapshot is not evidence that the dataset has no
+        # files (the collector may have failed to list it): ask the FTP.
+        logger.warning("snapshot %s is empty; using FTP", path)
         return None
     return data
 
