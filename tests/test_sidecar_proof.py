@@ -194,6 +194,40 @@ def test_data_da_listagem_com_fuso_baixa(tmp_path):
     )
 
 
+def test_listagem_posterior_ao_fetched_at_nao_prova(tmp_path):
+    # fetched_at 04:01:14Z = 01:01:14 no fuso do servidor (UTC-3).
+    kw = {"fetched_at": "2026-10-13T04:01:14Z"}
+    anterior = _remote(when=dt.datetime(2026, 10, 13, 0, 30))
+    igual = _remote(when=dt.datetime(2026, 10, 13, 1, 1, 14))
+    posterior = _remote(when=dt.datetime(2026, 10, 13, 1, 30))
+    # Sem o deslocamento (comparando como UTC) o "posterior" passaria.
+    for rf, esperado in ((anterior, True), (igual, True), (posterior, False)):
+        target = _so_manifesto(tmp_path, rf, **kw)
+        assert (
+            is_cached_download(
+                target, rf.size, remote_datetime=rf.datetime, remote_path=rf.full_path
+            )
+            is esperado
+        ), rf.datetime
+        # Sem a data da listagem não há o que comparar.
+        assert is_cached_download(target, rf.size, remote_path=rf.full_path)
+
+
+@pytest.mark.parametrize("fetched", [None, "ontem", 20261013, "2026-10-13T04:01:14"])
+def test_fetched_at_ausente_ou_ilegivel_baixa(tmp_path, fetched):
+    rf = _remote()
+    target = _so_manifesto(tmp_path, rf)
+    payload = _manifest(rf)
+    if fetched is None:
+        payload.pop("fetched_at")
+    else:
+        payload["fetched_at"] = fetched
+    get_manifest_path(target).write_text(json.dumps(payload), encoding="utf-8")
+    assert not is_cached_download(
+        target, rf.size, remote_datetime=rf.datetime, remote_path=rf.full_path
+    )
+
+
 def test_data_remota_registrada_ilegivel_nao_prova(tmp_path):
     rf = _remote()
     target = _so_manifesto(tmp_path, rf, metadata={"remote_datetime": "ontem"})
@@ -393,6 +427,7 @@ def test_check_documentacao_so_com_manifesto(tmp_path):
             {
                 "sha256": "a" * 64,
                 "size_bytes": 500,
+                "fetched_at": "2026-10-13T04:01:14Z",
                 "url": "ftp://ftp.datasus.gov.br//dissemin/publicos/SIHSUS/doc/manual.pdf",
             }
         ),
@@ -505,3 +540,32 @@ def test_from_plan_antigo_com_item_download_ja_provado_nao_baixa(
     )
     assert resultado.exit_code == 0, resultado.output
     assert [e["id"] for e in sem_download[0][0]] == ["RDAC2002.dbc"]
+
+
+def test_from_plan_nao_descarta_item_decidido_pelo_banco(
+    tmp_path, listagem, sem_download
+):
+    """`reason` ``pg-...`` é decisão do reclassificador: o manifesto não anula."""
+    import dataclasses
+
+    itens = [
+        plugin._datasus_check_entry(e, tmp_path / "vazio")
+        for e in plugin.datasus_list_datasets(DATASET)
+    ]
+    itens[0] = dataclasses.replace(itens[0], reason="pg-nao-ingerido")
+    plano = CheckPlan(
+        fetcher="datasus-fetcher",
+        output_dir=str(tmp_path),
+        generated_at="2026-01-01T00:00:00+00:00",
+        items=itens,
+    )
+    plano_json = tmp_path / "plano.json"
+    plano_json.write_text(plano.to_json(), encoding="utf-8")
+    for rf in listagem:
+        _so_manifesto(tmp_path, rf)
+    resultado = runner.invoke(
+        plugin.app, ["sync", "--from-plan", str(plano_json), "-o", str(tmp_path)]
+    )
+    assert resultado.exit_code == 0, resultado.output
+    # O primeiro (pg-) segue para o host; o segundo (not-present) é descartado.
+    assert [e["id"] for e in sem_download[0][0]] == ["RDAC2001.dbc"]

@@ -164,6 +164,10 @@ def get_manifest_path(target_path: Path) -> Path:
 
 _SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
 
+# Deslocamento do fuso do servidor do FTP em relação ao UTC: o ``LIST`` mostra a
+# hora local (UTC-3, sem fuso explícito) e o ``fetched_at`` do manifesto é UTC.
+SERVER_UTC_OFFSET = dt.timedelta(hours=-3)
+
 
 def sidecar_proves_download(
     target_path: Path,
@@ -184,6 +188,10 @@ def sidecar_proves_download(
       zero is "unknown": the listing parser also yields 0 on failure);
     - when ``remote_path`` is given, the manifest ``url`` points to that same
       remote file (it guards against two remote files sharing a local name);
+    - when ``remote_datetime`` is given, the listing time must not be later
+      than the manifest ``fetched_at`` (UTC) shifted to the server's local
+      time (:data:`SERVER_UTC_OFFSET`, UTC-3): otherwise the file changed after
+      it was downloaded, within the same ``@YYYYMMDD`` day;
     - when the manifest records ``metadata.remote_datetime`` (older
       ``download_data`` runs do), it must be readable and not older than the
       listing's ``remote_datetime``. Both must be naive local times from the
@@ -232,6 +240,25 @@ def sidecar_proves_download(
         if not isinstance(url, str):
             return False
         if urlsplit(url).path.lstrip("/") != remote_path.lstrip("/"):
+            return False
+    if remote_datetime is not None:
+        # Brecha do mesmo dia: o nome só tem a data (dia). Se a listagem é
+        # POSTERIOR ao momento em que o manifesto foi gravado, o arquivo mudou
+        # depois do download. ``fetched_at`` é UTC; a listagem é hora local do
+        # servidor (naive), então ``fetched_at`` vai para essa hora antes.
+        if remote_datetime.tzinfo is not None:
+            return False
+        fetched = payload.get("fetched_at")
+        if not isinstance(fetched, str):
+            return False
+        try:
+            fetched_at = dt.datetime.fromisoformat(fetched.replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        if fetched_at.tzinfo is None:
+            return False
+        fetched_local = (fetched_at + SERVER_UTC_OFFSET).replace(tzinfo=None)
+        if remote_datetime > fetched_local:
             return False
     metadata = payload.get("metadata")
     if isinstance(metadata, dict) and metadata.get("remote_datetime"):

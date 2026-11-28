@@ -431,11 +431,33 @@ def _entry_proved_by_sidecar(entry: dict, output_dir: Path) -> bool:
         return False
 
 
+# Prefixo do ``reason`` dos itens que o reclassificador do banco decidiu.
+_DB_REASON_PREFIX = "pg-"
+
+
 def _drop_entries_proved_by_sidecar(
-    entries: list[dict], output_dir: Path
+    entries: list[dict],
+    output_dir: Path,
+    keep: frozenset[int] = frozenset(),
 ) -> tuple[list[dict], int]:
-    """Splits off the entries already proved by their sidecar manifest."""
-    pending = [e for e in entries if not _entry_proved_by_sidecar(e, output_dir)]
+    """Splits off the entries already proved by their sidecar manifest.
+
+    Args:
+        entries (list[dict]): Entries selected for download.
+        output_dir (Path): Destination directory.
+        keep (frozenset[int]): ``id()`` of entries that must stay in the queue
+            whatever the manifest says (a decision of the database
+            reclassifier in a plan).
+
+    Returns:
+        tuple[list[dict], int]: The entries still to download and how many
+        were dropped.
+    """
+    pending = [
+        e
+        for e in entries
+        if id(e) in keep or not _entry_proved_by_sidecar(e, output_dir)
+    ]
     return pending, len(entries) - len(pending)
 
 
@@ -734,6 +756,7 @@ def cmd_sync(
     # Datasets cuja descoberta falhou (diretório do FTP inexistente/recusado):
     # entram nos erros do sync, nunca viram "0 arquivos".
     listing_errors: list[tuple[str, str]] = []
+    decididas_pelo_banco: set[int] = set()
 
     if from_plan is not None:
         try:
@@ -741,11 +764,16 @@ def cmd_sync(
         except (OSError, ValueError) as exc:
             console.print(f"[red]Plano inválido: {exc}[/red]")
             raise typer.Exit(1) from None
-        entries = [
-            _entry_from_plan_dict(dict(item.entry))
-            for item in plan.items
-            if item.action == "download"
-        ]
+        entries = []
+        # Itens que o reclassificador do banco mandou baixar (``pg-...``): numa
+        # execução manual o manifesto não passa por cima dessa decisão.
+        for item in plan.items:
+            if item.action != "download":
+                continue
+            entry = _entry_from_plan_dict(dict(item.entry))
+            entries.append(entry)
+            if str(item.reason or "").startswith(_DB_REASON_PREFIX):
+                decididas_pelo_banco.add(id(entry))
         # Dataset cuja listagem falhou no ``check``: o plano o carrega como
         # ``skip-unavailable``/``listing-error`` e aqui vira erro do sync.
         for item in plan.items:
@@ -835,7 +863,9 @@ def cmd_sync(
             # O arquivo foi para o acervo remoto e só o manifesto lateral ficou:
             # com o mesmo tamanho da listagem, já está baixado, sem abrir
             # conexão (o host consultaria SIZE/MDTM de cada um).
-            entries, ja_baixadas = _drop_entries_proved_by_sidecar(entries, output)
+            entries, ja_baixadas = _drop_entries_proved_by_sidecar(
+                entries, output, frozenset(decididas_pelo_banco)
+            )
             if ja_baixadas:
                 logger.info(
                     "%d entrada(s) já baixada(s) (manifesto lateral confere com a "
