@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- `list_files`: um diretório do FTP que o servidor recusa (`550`: renomeado, movido ou removido) deixa de virar lista vazia. Passa a levantar `fetcher.ListingError` (subclasse de `FetchError`, com `directory`, `dataset` e `reason`), registrada em ERROR com o dataset e o diretório. Um diretório que existe e está vazio continua listando `[]`. Como é exceção, a falha não entra mais no `lru_cache`: a próxima chamada consulta o servidor de novo. Vale também para a documentação e as tabelas auxiliares.
+- `sync`: o dataset cuja descoberta falhou entra nos erros do resumo ("N erro(s)") e define o código de saída (3 se algo foi baixado, 1 se nada), em vez de terminar em "Concluído 0/0" com saída 0. Os demais datasets seguem normalmente. Com `--dry-run`, a falha de descoberta sai com 1.
+- Snapshot de metadados: um arquivo recente com lista vazia deixa de valer como verdade (o coletor pode ter falhado ao listar o dataset); registra um aviso e cai na listagem do FTP.
+
 ## [0.21.0] - 2026-11-25
 
 ### Alterado
