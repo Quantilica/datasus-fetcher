@@ -90,16 +90,43 @@ LISTING_ERROR_TYPE = "listing-error"
 LISTING_ERROR_REASON = "listing-error"
 
 
-def _listing_error_entry(group: str, kind: str, exc: fetcher.ListingError) -> dict:
+# Falhas de descoberta que o ``check`` registra por dataset em vez de abortar:
+# diretório recusado (550), outra recusa do FTP, conexão que não abre e erros
+# transitórios (EOF, timeout...) já esgotados após as tentativas.
+_LISTING_FAILURES: tuple[type[BaseException], ...] = (
+    fetcher.FetchError,
+    *fetcher.FTP_TRANSIENT_ERRORS,
+)
+
+# Falha de conexão geral vista durante o ``check``: os datasets seguintes a
+# reaproveitam, sem repetir as tentativas de conexão para cada um.
+_CONEXAO_FALHOU: BaseException | None = None
+
+
+def _get_ftp_para_listar():
+    """``_get_ftp`` que, no ``check``, não repete uma conexão que já falhou."""
+    global _CONEXAO_FALHOU
+    if _TOLERANT_LISTING and _CONEXAO_FALHOU is not None:
+        raise _CONEXAO_FALHOU
+    try:
+        return _get_ftp()
+    except _LISTING_FAILURES as exc:
+        if _TOLERANT_LISTING:
+            _CONEXAO_FALHOU = exc
+        raise
+
+
+def _listing_error_entry(group: str, kind: str, exc: BaseException) -> dict:
     """Entrada sentinela de uma listagem que falhou (vai para o plano de check)."""
     return {
         "id": f"{LISTING_ERROR_TYPE}:{group}:{kind}",
-        "url": exc.directory,
+        "url": getattr(exc, "directory", "") or "",
         "group": group,
         "dataset": group,
         "type": LISTING_ERROR_TYPE,
         "kind": kind,
-        "error": str(exc),
+        "error": str(exc) or type(exc).__name__,
+        "error_class": type(exc).__name__,
         "size": None,
     }
 
@@ -133,10 +160,13 @@ def datasus_list_datasets(
         try:
             files = snapshot.snapshot_data_files(group)
             if files is None:
-                files = fetcher.list_dataset_files(_get_ftp(), group)
-        except fetcher.ListingError as exc:
+                files = fetcher.list_dataset_files(_get_ftp_para_listar(), group)
+        except _LISTING_FAILURES as exc:
             if not _TOLERANT_LISTING:
                 raise
+            logger.error(
+                "dataset %s: listagem falhou (%s: %s)", group, type(exc).__name__, exc
+            )
             entries.append(_listing_error_entry(group, "data", exc))
             files = []
         for f in files:
@@ -162,9 +192,9 @@ def datasus_list_datasets(
         try:
             support = snapshot.snapshot_support_files(kind, group)
             if support is None:
-                support = list_fn(_get_ftp(), group)
-        except fetcher.ListingError as exc:
-            if not wanted:
+                support = list_fn(_get_ftp_para_listar(), group)
+        except _LISTING_FAILURES as exc:
+            if not wanted and isinstance(exc, fetcher.ListingError):
                 logger.warning(
                     "%s files of %s not listed (not requested; data unaffected): %s",
                     kind,
@@ -172,6 +202,13 @@ def datasus_list_datasets(
                     exc,
                 )
             elif _TOLERANT_LISTING:
+                logger.error(
+                    "dataset %s: listagem de %s falhou (%s: %s)",
+                    group,
+                    kind,
+                    type(exc).__name__,
+                    exc,
+                )
                 entries.append(_listing_error_entry(group, kind, exc))
             else:
                 raise
@@ -462,12 +499,14 @@ def _tolerar_falha_de_listagem(callback):
 
     @functools.wraps(callback)
     def _wrapper(*args, **kwargs):
-        global _TOLERANT_LISTING
+        global _TOLERANT_LISTING, _CONEXAO_FALHOU
         anterior, _TOLERANT_LISTING = _TOLERANT_LISTING, True
+        _CONEXAO_FALHOU = None
         try:
             return callback(*args, **kwargs)
         finally:
             _TOLERANT_LISTING = anterior
+            _CONEXAO_FALHOU = None
 
     return _wrapper
 
@@ -653,11 +692,10 @@ def cmd_sync(
             if item.action == "skip-unavailable" and item.reason == (
                 LISTING_ERROR_REASON
             ):
+                classe = item.entry.get("error_class")
+                msg = str(item.entry.get("error") or f"listagem de {item.url}")
                 listing_errors.append(
-                    (
-                        item.dataset,
-                        str(item.entry.get("error") or f"listagem de {item.url}"),
-                    )
+                    (item.dataset, f"{classe}: {msg}" if classe else msg)
                 )
         console.print(
             f"[dim]Plano {from_plan}: {len(entries)} entrada(s) "

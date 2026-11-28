@@ -218,3 +218,94 @@ def test_550_vira_listing_error():
     with pytest.raises(fetcher_module.ListingError):
         fetcher_module.list_files(_FtpFalso("550 No such file"), "/d")
     fetcher_module.list_files.cache_clear()
+
+
+# -- outras falhas de descoberta no check: FetchError, transitório, conexão -----
+
+
+def _check(tmp_path, *datasets):
+    plano = tmp_path / "plano.json"
+    r = runner.invoke(
+        plugin.app,
+        ["check", *datasets, "-o", str(tmp_path / "o"), "--out", str(plano)],
+    )
+    itens = (
+        json.loads(plano.read_text(encoding="utf-8"))["items"] if plano.exists() else []
+    )
+    return r, itens, plano
+
+
+def _levanta_em(monkeypatch, dataset, exc):
+    original = fetcher_module.list_dataset_files
+
+    def _lista(ftp, ds):
+        if ds == dataset:
+            raise exc
+        return original(ftp, ds)
+
+    monkeypatch.setattr(fetcher_module, "list_dataset_files", _lista)
+
+
+@pytest.mark.usefixtures("ftp_falso")
+@pytest.mark.parametrize(
+    "exc",
+    [
+        fetcher_module.FetchError("FTP refused listing /x: 500 x"),
+        EOFError(),
+        TimeoutError("timed out"),
+    ],
+    ids=["FetchError", "EOFError", "TimeoutError"],
+)
+def test_check_com_outra_falha_em_um_dataset_sai_zero_e_grava_o_plano(
+    tmp_path, monkeypatch, exc
+):
+    _levanta_em(monkeypatch, OUTRO, exc)
+    r, itens, plano = _check(tmp_path, DATASET, OUTRO)
+    assert r.exit_code == 0, r.output
+    assert len([i for i in itens if i["dataset"] == DATASET]) == 2
+    erro = [i for i in itens if i["dataset"] == OUTRO]
+    assert len(erro) == 1
+    assert erro[0]["action"] == "skip-unavailable"
+    assert erro[0]["reason"] == "listing-error"
+    assert erro[0]["entry"]["error_class"] == type(exc).__name__
+    assert erro[0]["entry"]["error"]
+
+    _download(monkeypatch, 2, 2)
+    r = runner.invoke(
+        plugin.app, ["sync", "--from-plan", str(plano), "--force", "-o", str(tmp_path)]
+    )
+    assert r.exit_code == 3, r.output
+    assert OUTRO in r.output and type(exc).__name__ in r.output
+
+
+@pytest.mark.usefixtures("ftp_falso")
+def test_check_com_conexao_que_nao_abre_vira_itens_de_erro_e_o_sync_sai_um(
+    tmp_path, monkeypatch
+):
+    chamadas = []
+
+    def _sem_conexao():
+        chamadas.append(1)
+        raise fetcher_module.FetchError("Could not connect to ftp after 3 attempts")
+
+    monkeypatch.setattr(plugin, "_get_ftp", _sem_conexao)
+    r, itens, plano = _check(tmp_path, DATASET, OUTRO)
+    assert r.exit_code == 0, r.output
+    assert sorted(i["dataset"] for i in itens) == sorted([DATASET, OUTRO])
+    assert {i["reason"] for i in itens} == {"listing-error"}
+    assert len(chamadas) == 1  # a conexão que falhou não é repetida por dataset
+
+    recebidas = _download(monkeypatch, 0, 0)
+    r = runner.invoke(
+        plugin.app, ["sync", "--from-plan", str(plano), "--force", "-o", str(tmp_path)]
+    )
+    assert r.exit_code == 1, r.output
+    assert recebidas == []
+    assert plugin._CONEXAO_FALHOU is None and plugin._TOLERANT_LISTING is False
+
+
+@pytest.mark.usefixtures("ftp_falso")
+def test_fora_do_check_a_falha_continua_subindo(tmp_path, monkeypatch):
+    _levanta_em(monkeypatch, OUTRO, EOFError())
+    with pytest.raises(EOFError):
+        plugin.datasus_list_datasets(OUTRO)
