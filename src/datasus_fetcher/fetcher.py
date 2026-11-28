@@ -142,7 +142,8 @@ def list_files(
 
     Raises:
         ListingError: If the directory (or a subdirectory) cannot be listed
-            because the server refuses it (e.g. ``550`` for a missing one).
+            because the server answers ``550`` (missing, renamed or refused).
+        FetchError: On any other permanent refusal (``530``, ``500``...).
     """
     files: list[str] = []
     max_retries = retries
@@ -155,6 +156,10 @@ def list_files(
             ftp.retrlines("LIST", files.append)
             break
         except ftplib.error_perm as exc:
+            if not str(exc).lstrip().startswith("550"):
+                # 530, 500, 501...: não é "diretório ausente"; é problema da
+                # sessão/servidor e vale para qualquer listagem.
+                raise FetchError(f"FTP refused listing {directory}: {exc}") from exc
             # 550 on CWD/LIST: the directory is gone, renamed or refused. Raise
             # (lru_cache never stores exceptions) instead of returning [], which
             # would be indistinguishable from an existing, empty directory.

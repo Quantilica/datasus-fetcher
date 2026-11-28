@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import shutil
 from pathlib import Path
 from typing import Annotated, Any
@@ -19,7 +20,7 @@ from quantilica.core.sync import FreshnessPolicy
 from rich.rule import Rule
 from rich.table import Table
 
-from datasus_fetcher import fetcher, meta, snapshot
+from datasus_fetcher import fetcher, logger, meta, snapshot
 from datasus_fetcher.fetcher import FTP_HOST
 from datasus_fetcher.slicer import Slicer
 from datasus_fetcher.storage import DataPartition, RemoteFile, get_files_metadata
@@ -80,7 +81,32 @@ def _get_ftp():
     return _FTP_CONN
 
 
-def datasus_list_datasets(group: str) -> list[dict]:
+# Verdadeiro só dentro do ``check`` (ver ``_tolerar_falha_de_listagem``): lá a
+# falha de listagem de um dataset vira um item de plano em vez de derrubar o
+# comando, para o plano dos demais datasets ser gravado.
+_TOLERANT_LISTING = False
+
+LISTING_ERROR_TYPE = "listing-error"
+LISTING_ERROR_REASON = "listing-error"
+
+
+def _listing_error_entry(group: str, kind: str, exc: fetcher.ListingError) -> dict:
+    """Entrada sentinela de uma listagem que falhou (vai para o plano de check)."""
+    return {
+        "id": f"{LISTING_ERROR_TYPE}:{group}:{kind}",
+        "url": exc.directory,
+        "group": group,
+        "dataset": group,
+        "type": LISTING_ERROR_TYPE,
+        "kind": kind,
+        "error": str(exc),
+        "size": None,
+    }
+
+
+def datasus_list_datasets(
+    group: str, *, docs: bool = True, aux: bool = True
+) -> list[dict]:
     """Lists dataset entries for a specific group (dataset ID).
 
     Metadata-first: when ``DATASUS_METADATA_DIR`` points to a fresh
@@ -89,16 +115,30 @@ def datasus_list_datasets(group: str) -> list[dict]:
 
     Args:
         group (str): The dataset ID (e.g., 'sih-rd').
+        docs (bool): Whether documentation files were asked for. When not, a
+            failure to list them is a WARNING and the data still comes back.
+        aux (bool): Same, for the auxiliary tables.
 
     Returns:
         list[dict]: A list of dataset entries.
+
+    Raises:
+        fetcher.ListingError: A needed FTP directory could not be listed (550).
+            Inside ``check`` (see ``_TOLERANT_LISTING``) it becomes a
+            ``listing-error`` entry instead.
     """
     entries = []
 
     if group in meta.datasets:
-        files = snapshot.snapshot_data_files(group)
-        if files is None:
-            files = fetcher.list_dataset_files(_get_ftp(), group)
+        try:
+            files = snapshot.snapshot_data_files(group)
+            if files is None:
+                files = fetcher.list_dataset_files(_get_ftp(), group)
+        except fetcher.ListingError as exc:
+            if not _TOLERANT_LISTING:
+                raise
+            entries.append(_listing_error_entry(group, "data", exc))
+            files = []
         for f in files:
             entries.append(
                 {
@@ -113,15 +153,29 @@ def datasus_list_datasets(group: str) -> list[dict]:
                 }
             )
 
-    for kind, registry, list_fn in (
-        ("doc", meta.docs, fetcher.list_documentation_files),
-        ("aux", meta.auxiliary_tables, fetcher.list_auxiliary_tables_files),
+    for kind, registry, list_fn, wanted in (
+        ("doc", meta.docs, fetcher.list_documentation_files, docs),
+        ("aux", meta.auxiliary_tables, fetcher.list_auxiliary_tables_files, aux),
     ):
         if group not in registry:
             continue
-        support = snapshot.snapshot_support_files(kind, group)
-        if support is None:
-            support = list_fn(_get_ftp(), group)
+        try:
+            support = snapshot.snapshot_support_files(kind, group)
+            if support is None:
+                support = list_fn(_get_ftp(), group)
+        except fetcher.ListingError as exc:
+            if not wanted:
+                logger.warning(
+                    "%s files of %s not listed (not requested; data unaffected): %s",
+                    kind,
+                    group,
+                    exc,
+                )
+            elif _TOLERANT_LISTING:
+                entries.append(_listing_error_entry(group, kind, exc))
+            else:
+                raise
+            continue
         for item in support:
             entries.append(
                 {
@@ -323,6 +377,23 @@ def _datasus_check_entry(entry: dict, output_dir: Path) -> CheckPlanItem:
         entry.get("group") or entry.get("dataset") or entry.get("id") or "datasets"
     )
     eid = str(entry.get("id", "unknown"))
+    if entry.get("type") == LISTING_ERROR_TYPE:
+        # Sobrevive à reclassificação do plano (``skip-unavailable`` é mantido) e é
+        # lido por ``sync --from-plan``, que o conta nos erros.
+        return CheckPlanItem(
+            dataset=dataset,
+            id=eid,
+            url=str(entry.get("url", "")),
+            partition=None,
+            local_path="",
+            remote_etag=None,
+            remote_last_modified=None,
+            remote_size=None,
+            local_exists=False,
+            action="skip-unavailable",
+            reason=LISTING_ERROR_REASON,
+            entry=dict(entry),
+        )
     partition = entry.get("partition")
     local = datasus_path_builder(output_dir, entry, None)
     exists = local.exists()
@@ -379,6 +450,33 @@ app = fetcher_app.app
 fetcher_app.check_entry = _datasus_check_entry  # type: ignore[method-assign]
 
 
+def _tolerar_falha_de_listagem(callback):
+    """Roda o ``check`` do host com a falha de listagem tolerada.
+
+    O ``check`` é a primeira etapa do plano noturno: se um dataset com 550 o
+    derrubasse, não haveria plano e o fluxo cairia num ``sync`` completo. Com a
+    tolerância, a falha vira um item ``skip-unavailable``/``listing-error`` (e
+    uma linha ERROR no log); o plano dos demais datasets é gravado e o
+    ``sync --from-plan`` conta a falha nos erros (saída 3 ou 1).
+    """
+
+    @functools.wraps(callback)
+    def _wrapper(*args, **kwargs):
+        global _TOLERANT_LISTING
+        anterior, _TOLERANT_LISTING = _TOLERANT_LISTING, True
+        try:
+            return callback(*args, **kwargs)
+        finally:
+            _TOLERANT_LISTING = anterior
+
+    return _wrapper
+
+
+for _info in app.registered_commands:
+    if _info.name == "check":
+        _info.callback = _tolerar_falha_de_listagem(_info.callback)
+
+
 @app.command("list")
 def cmd_list(
     datasets: Annotated[
@@ -413,8 +511,17 @@ def cmd_list(
     t.add_column("Arquivos (Data)", justify="right")
     t.add_column("Tamanho (Data)", justify="right")
 
+    listing_errors: list[tuple[str, str]] = []
     for dataset in sorted(targets):
-        files = [e for e in fetcher_app.list_datasets(dataset) if e["type"] == "data"]
+        try:
+            files = [
+                e
+                for e in datasus_list_datasets(dataset, docs=False, aux=False)
+                if e["type"] == "data"
+            ]
+        except fetcher.ListingError as exc:
+            listing_errors.append((dataset, str(exc)))
+            continue
         if not files:
             continue
         size = sum(f["size"] or 0 for f in files)
@@ -428,6 +535,11 @@ def cmd_list(
     console.print(
         f"[bold]Total:[/bold] {total_files} arquivos, {total_size / 2**30:.1f} GB"
     )
+    if listing_errors:
+        console.print(f"[red]{len(listing_errors)} dataset(s) sem listagem:[/red]")
+        for eid, emsg in listing_errors:
+            console.print(f"  {eid}: {emsg}")
+        raise typer.Exit(1)
 
 
 # Mesmo contrato do ``sync`` do ``FetcherApp`` (quantilica-cli >= 0.19.0,
@@ -535,6 +647,18 @@ def cmd_sync(
             for item in plan.items
             if item.action == "download"
         ]
+        # Dataset cuja listagem falhou no ``check``: o plano o carrega como
+        # ``skip-unavailable``/``listing-error`` e aqui vira erro do sync.
+        for item in plan.items:
+            if item.action == "skip-unavailable" and item.reason == (
+                LISTING_ERROR_REASON
+            ):
+                listing_errors.append(
+                    (
+                        item.dataset,
+                        str(item.entry.get("error") or f"listagem de {item.url}"),
+                    )
+                )
         console.print(
             f"[dim]Plano {from_plan}: {len(entries)} entrada(s) "
             f"com ação 'download' de {len(plan.items)} verificada(s).[/dim]"
@@ -556,7 +680,7 @@ def cmd_sync(
             entries = []
             for dataset in sorted(targets):
                 try:
-                    dataset_entries = fetcher_app.list_datasets(dataset)
+                    dataset_entries = datasus_list_datasets(dataset, docs=docs, aux=aux)
                 except fetcher.ListingError as exc:
                     # Já registrado em ERROR por fetcher._list_dir_for.
                     listing_errors.append((dataset, str(exc)))
