@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+
+- Manifesto lateral como prova de "já baixado": quando os arquivos baixados são enviados para um acervo remoto e a cópia local é apagada, sobra só `<arquivo>.manifest.json`, e o `sync` completo tratava todas as entradas como pendentes (e o core, ao reter só o sidecar, faria uma conexão por arquivo para conferir `SIZE` e `MDTM`). Com o arquivo de dados ausente, o fetcher passa a aceitar o manifesto como prova, comparando-o com o que a listagem do FTP já trouxe, sem conexão extra: manifesto legível, com SHA-256 e `size_bytes` iguais ao tamanho listado, `url` apontando para o mesmo arquivo remoto e, se o manifesto registra `metadata.remote_datetime`, data remota não mais nova que a registrada (o `LIST` do FTP dá a hora local do servidor e o `MDTM`, UTC: só se comparam duas horas sem fuso vindas do `LIST`; valor com fuso, de outra origem, não é comparável e baixa). Na dúvida (manifesto ilegível ou sem campo, tamanho diferente, `url` de outro arquivo, data mais nova, tamanho listado zero), baixa. Nova função `storage.sidecar_proves_download`; `is_cached_download` a usa quando o arquivo não está no disco (aceita `remote_datetime` e `remote_path`, opcionais). Vale para `download_data`, para a documentação e as tabelas auxiliares e para o `sync` do plugin (direto e `--from-plan`, exceto com `--force`), que retira da fila as entradas provadas antes de chamar o host e registra quantas foram, em vez de uma conexão por arquivo. Arquivo presente segue a regra de antes.
+- A data remota do arquivo está no nome gravado (`<nome>@AAAAMMDD.<ext>`, a data da listagem na época do download). Se a data do arquivo no servidor muda, o caminho de destino muda, o manifesto do caminho novo não existe e o arquivo é baixado de qualquer forma. A data tem granularidade de dia, como para o arquivo presente: edição no mesmo dia com o mesmo tamanho não é vista.
+- `check`: a entrada sem o arquivo local mas com manifesto que confere vira `skip-up-to-date` com motivo `manifest-fresh` (o do próprio host para este caso) e `local_exists` verdadeiro, em vez de `download`/`not-present`. O `sync --from-plan` também descarta o item `download` de um plano antigo cujo manifesto passou a conferir.
+
 ## [0.22.0] - 2026-11-28
 
 ### Corrigido

@@ -23,7 +23,12 @@ from rich.table import Table
 from datasus_fetcher import fetcher, logger, meta, snapshot
 from datasus_fetcher.fetcher import FTP_HOST
 from datasus_fetcher.slicer import Slicer
-from datasus_fetcher.storage import DataPartition, RemoteFile, get_files_metadata
+from datasus_fetcher.storage import (
+    DataPartition,
+    RemoteFile,
+    get_files_metadata,
+    sidecar_proves_download,
+)
 from datasus_fetcher.targets import (
     _systems_to_datasets as _base_systems_to_datasets,
 )
@@ -391,15 +396,63 @@ def _entry_last_modified(entry: dict):
     return None
 
 
+def _entry_proved_by_sidecar(entry: dict, output_dir: Path) -> bool:
+    """True when the data file is absent but its sidecar manifest proves it.
+
+    The collection ships the downloaded files to a remote store and keeps only
+    ``<file>.manifest.json``. Such an entry is "already downloaded" when the
+    sidecar at the destination path (whose ``@YYYYMMDD`` is the listing date)
+    has the listing's size and remote path, and a remote date that is not
+    newer (:func:`datasus_fetcher.storage.sidecar_proves_download`). Everything
+    comes from the listing already in hand: no connection. A present data file
+    is left to the host (as before) and any doubt returns False.
+
+    Args:
+        entry (dict): Dataset entry from :func:`datasus_list_datasets`.
+        output_dir (Path): Destination directory used for path computation.
+
+    Returns:
+        bool: True when the entry can be skipped without a download.
+    """
+    if entry.get("type") not in ("data", "doc", "aux"):
+        return False
+    try:
+        local = datasus_path_builder(output_dir, entry, None)
+        if local.exists():
+            return False
+        size = entry.get("size")
+        return sidecar_proves_download(
+            local,
+            size if isinstance(size, int) else 0,
+            remote_datetime=_entry_last_modified(entry),
+            remote_path=str(entry.get("url") or "") or None,
+        )
+    except (KeyError, TypeError, ValueError, AttributeError, OSError):
+        return False
+
+
+def _drop_entries_proved_by_sidecar(
+    entries: list[dict], output_dir: Path
+) -> tuple[list[dict], int]:
+    """Splits off the entries already proved by their sidecar manifest."""
+    pending = [e for e in entries if not _entry_proved_by_sidecar(e, output_dir)]
+    return pending, len(entries) - len(pending)
+
+
 def _datasus_check_entry(entry: dict, output_dir: Path) -> CheckPlanItem:
     """Build a freshness verdict for one DATASUS entry without downloading.
 
     The generic SDK probe uses HTTP ``HEAD``, which ``FtpClient`` does not
     implement, so freshness here is the honest local heuristic: an entry
     whose stamped local file already exists is ``skip-up-to-date``, otherwise
-    ``download``. ``remote_last_modified`` carries the FTP listing timestamp
-    in ISO 8601 (None when the listing omits it); ``remote_size`` carries the
-    remote size. The stored entry is serialized via
+    ``download``. An entry whose data file is absent but whose sidecar manifest
+    proves the download (same size and remote path as the listing; see
+    :func:`_entry_proved_by_sidecar`) is also ``skip-up-to-date``, with reason
+    ``manifest-fresh`` (the host's own reason for this case). The remote date
+    is the ``@YYYYMMDD`` of the stamped path: a changed date is a new path
+    with no sidecar, hence ``download``. ``remote_last_modified`` carries the
+    FTP listing timestamp in ISO 8601 (None when the listing omits it);
+    ``remote_size`` carries the remote size. The stored entry is serialized via
     :func:`_entry_to_plan_dict` so ``check --json`` round-trips through
     ``sync --from-plan``.
 
@@ -434,8 +487,15 @@ def _datasus_check_entry(entry: dict, output_dir: Path) -> CheckPlanItem:
     partition = entry.get("partition")
     local = datasus_path_builder(output_dir, entry, None)
     exists = local.exists()
+    by_sidecar = not exists and _entry_proved_by_sidecar(entry, output_dir)
     size = entry.get("size")
     last_modified = _entry_last_modified(entry)
+    if exists:
+        action, reason = "skip-up-to-date", "local-exists"
+    elif by_sidecar:
+        action, reason = "skip-up-to-date", "manifest-fresh"
+    else:
+        action, reason = "download", "not-present"
     return CheckPlanItem(
         dataset=dataset,
         id=eid,
@@ -447,9 +507,9 @@ def _datasus_check_entry(entry: dict, output_dir: Path) -> CheckPlanItem:
             last_modified.isoformat() if last_modified is not None else None
         ),
         remote_size=size if isinstance(size, int) else None,
-        local_exists=exists,
-        action="skip-up-to-date" if exists else "download",
-        reason="local-exists" if exists else "not-present",
+        local_exists=exists or by_sidecar,
+        action=action,
+        reason=reason,
         entry=_entry_to_plan_dict(entry),
     )
 
@@ -771,6 +831,18 @@ def cmd_sync(
                 raise typer.Exit(1)
             return
 
+        if not force:
+            # O arquivo foi para o acervo remoto e só o manifesto lateral ficou:
+            # com o mesmo tamanho da listagem, já está baixado, sem abrir
+            # conexão (o host consultaria SIZE/MDTM de cada um).
+            entries, ja_baixadas = _drop_entries_proved_by_sidecar(entries, output)
+            if ja_baixadas:
+                logger.info(
+                    "%d entrada(s) já baixada(s) (manifesto lateral confere com a "
+                    "listagem, arquivo fora do disco); %d a baixar",
+                    ja_baixadas,
+                    len(entries),
+                )
         if force:
             downloaded, total, errors = fetcher_app.download_datasets(
                 entries, output, workers=threads, force=True

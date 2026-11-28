@@ -1,8 +1,11 @@
 import datetime as dt
+import json
+import re
 from collections.abc import Generator, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from quantilica.core.dates import year_month_partition
 from quantilica.core.exceptions import ParseError
@@ -29,6 +32,7 @@ __all__ = [
     "get_partition_dir",
     "is_cached_download",
     "is_manifest_valid",
+    "sidecar_proves_download",
 ]
 
 from . import logger
@@ -158,10 +162,102 @@ def get_manifest_path(target_path: Path) -> Path:
     return target_path.with_suffix(target_path.suffix + ".manifest.json")
 
 
+_SHA256_RE = re.compile(r"[0-9a-fA-F]{64}")
+
+
+def sidecar_proves_download(
+    target_path: Path,
+    expected_size: int,
+    *,
+    remote_datetime: dt.datetime | None = None,
+    remote_path: str | None = None,
+) -> bool:
+    """Returns True if the sidecar manifest alone proves the file was downloaded.
+
+    The collection ships downloaded files to a remote store and deletes the
+    local copy, leaving only ``<file>.manifest.json``. When the data file is
+    absent, that sidecar is accepted as proof, compared with what the FTP
+    *listing* already brought (no extra connection):
+
+    - the manifest is a readable JSON object with a SHA-256 (64 hex digits)
+      and an integer ``size_bytes`` equal to ``expected_size`` (a size of
+      zero is "unknown": the listing parser also yields 0 on failure);
+    - when ``remote_path`` is given, the manifest ``url`` points to that same
+      remote file (it guards against two remote files sharing a local name);
+    - when the manifest records ``metadata.remote_datetime`` (older
+      ``download_data`` runs do), it must be readable and not older than the
+      listing's ``remote_datetime``. Both must be naive local times from the
+      FTP ``LIST`` (the server lists in local time, while ``MDTM`` answers in
+      UTC); a value with a timezone comes from another source, the clocks are
+      not comparable and the answer is "download".
+
+    The remote *date* is carried by the target path itself: the stored name is
+    ``<name>@YYYYMMDD.<ext>`` with the date of the listing at download time. If
+    the date of the file on the server changes, the destination path changes
+    too (a new ``@YYYYMMDD``), the sidecar of the new path does not exist and
+    the file is downloaded anyway. The date has day granularity, as for a
+    file that is present: a same-day edit with the same size is not seen.
+
+    Any doubt (unreadable manifest, different size, missing field, newer
+    date) returns False, which means "download".
+
+    Args:
+        target_path (Path): Local path where the data file would be stored.
+        expected_size (int): Size (bytes) reported by the remote listing.
+        remote_datetime (datetime | None): Date and time of the remote file in
+            the listing.
+        remote_path (str | None): Remote path of the file in the listing.
+
+    Returns:
+        bool: True when the download can be skipped without any connection.
+    """
+    if isinstance(expected_size, bool) or not isinstance(expected_size, int):
+        return False
+    if expected_size <= 0:
+        return False
+    try:
+        payload = json.loads(get_manifest_path(target_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    sha256 = payload.get("sha256")
+    size_bytes = payload.get("size_bytes")
+    if not isinstance(sha256, str) or not _SHA256_RE.fullmatch(sha256):
+        return False
+    if isinstance(size_bytes, bool) or size_bytes != expected_size:
+        return False
+    if remote_path:
+        url = payload.get("url")
+        if not isinstance(url, str):
+            return False
+        if urlsplit(url).path.lstrip("/") != remote_path.lstrip("/"):
+            return False
+    metadata = payload.get("metadata")
+    if isinstance(metadata, dict) and metadata.get("remote_datetime"):
+        try:
+            recorded = dt.datetime.fromisoformat(str(metadata["remote_datetime"]))
+        except ValueError:
+            return False
+        if remote_datetime is not None:
+            # O LIST do FTP dá a hora LOCAL do servidor (sem fuso); o MDTM
+            # responde em UTC. Só se compara hora sem fuso com hora sem fuso
+            # (as duas vindas do LIST). Qualquer valor com fuso é de outra
+            # origem e o relógio não é comparável: na dúvida, baixa.
+            if recorded.tzinfo is not None or remote_datetime.tzinfo is not None:
+                return False
+            if remote_datetime > recorded:
+                return False
+    return True
+
+
 def is_cached_download(
     target_path: Path,
     expected_size: int,
     manifest_path: Path | None = None,
+    *,
+    remote_datetime: dt.datetime | None = None,
+    remote_path: str | None = None,
 ) -> bool:
     """Returns True if ``target_path`` is already downloaded and consistent.
 
@@ -175,8 +271,15 @@ def is_cached_download(
       integrity provenance preserved from the original download).
 
     Downloads performed through ``FtpClient.download_with_manifest`` always
-    produce the sidecar manifest, so files without one are freed downloads
-    and will be re-fetched for provenance completeness.
+    produce the sidecar manifest, so files with the data present and no
+    manifest are freed downloads and will be re-fetched for provenance
+    completeness.
+
+    When the data file is *absent* (the collection ships it to a remote store
+    and keeps only the sidecar), the sidecar alone is the proof, see
+    :func:`sidecar_proves_download`: same size as the listing and a readable,
+    consistent manifest means "already downloaded", with no connection. A
+    present file is judged only by the rules above.
 
     Args:
         target_path (Path): Local path where the file would be stored.
@@ -184,12 +287,23 @@ def is_cached_download(
         manifest_path (Path | None): Manifest sidecar path; defaults to
             ``target_path + '.manifest.json'``. Only used when it differs
             from the canonical sidecar path computed by the strategy.
+        remote_datetime (datetime | None): Date and time of the remote file
+            in the listing (used for the sidecar proof).
+        remote_path (str | None): Remote path of the file in the listing
+            (used for the sidecar proof).
 
     Returns:
         bool: True when the download can be skipped (cached and valid).
     """
     if manifest_path is None:
         manifest_path = get_manifest_path(target_path)
+    if not target_path.exists() and manifest_path == get_manifest_path(target_path):
+        return sidecar_proves_download(
+            target_path,
+            expected_size,
+            remote_datetime=remote_datetime,
+            remote_path=remote_path,
+        )
     strategy = IncrementalSyncStrategy(policy="strict_manifest")
     sidecar_path = get_manifest_path(target_path)
     if manifest_path == sidecar_path:

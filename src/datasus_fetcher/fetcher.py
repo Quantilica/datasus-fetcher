@@ -322,7 +322,11 @@ def download_data(
 
     Files already present locally with matching byte size and a valid
     provenance manifest are skipped (logged as ``cached``), so repeated sync
-    runs only transfer new or changed remote files.
+    runs only transfer new or changed remote files. A file whose data is no
+    longer on disk but whose sidecar manifest matches the listing (same size,
+    same remote path, remote date not newer) also counts as downloaded: it is
+    skipped without opening any connection (see
+    :func:`datasus_fetcher.storage.sidecar_proves_download`).
 
     Args:
         datasets: List of dataset IDs to download.
@@ -344,7 +348,12 @@ def download_data(
                 if slicer is not None and not slicer(f):
                     continue
                 target_fp = get_data_filepath(destdir, f)
-                if is_cached_download(target_fp, f.size):
+                if is_cached_download(
+                    target_fp,
+                    f.size,
+                    remote_datetime=f.datetime,
+                    remote_path=f.full_path,
+                ):
                     logger.info(
                         "skip cached %s (%s bytes, consistent manifest)",
                         target_fp,
@@ -403,7 +412,12 @@ def _download_support_files(
             else file["filename"]
         )
         target_path = destdir / dated_name
-        if is_cached_download(target_path, file.get("size", 0)):
+        if is_cached_download(
+            target_path,
+            file.get("size", 0),
+            remote_datetime=file.get("datetime"),
+            remote_path=file.get("full_path"),
+        ):
             logger.info("skip cached %s", target_path)
             continue
         client.download_with_manifest(
