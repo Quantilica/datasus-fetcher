@@ -106,8 +106,8 @@ def test_plano_reclassificado_leva_a_falha_ate_o_sync_from_plan(tmp_path, monkey
         plugin.app,
         ["check", DATASET, OUTRO, "-o", str(tmp_path / "o"), "--out", str(plano)],
     )
-    # reclassificação do ingest: troca ação/motivo dos itens, mas mantém
-    # ``skip-unavailable`` (workers.ingest.plan, regra 0)
+    # reclassificação do plano contra o banco: troca ação/motivo dos itens, mas mantém
+    # ``skip-unavailable`` (regra do reclassificador do plano)
     dados = json.loads(plano.read_text(encoding="utf-8"))
     for item in dados["items"]:
         if item["action"] != "skip-unavailable":
