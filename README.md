@@ -1,6 +1,6 @@
 # datasus-fetcher: Download de microdados do DATASUS
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square) ![Python](https://img.shields.io/badge/python-3.10+-blue.svg?style=flat-square)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square) ![Python](https://img.shields.io/badge/python-3.12+-blue.svg?style=flat-square)
 
 **datasus-fetcher** é um pacote Python e ferramenta de linha de comando de alta performance para baixar em massa microdados do [DATASUS](https://datasus.saude.gov.br) (`ftp.datasus.gov.br`), descompactar arquivos `.dbc` nativamente em Rust e converter microdados para formato colunar Parquet otimizado para análise.
 
@@ -9,14 +9,14 @@ Para a documentação completa, consulte **[https://docs.quantilica.com](https:/
 ## Por que usar datasus-fetcher?
 
 - **Descompactação nativa em Rust** — rotinas de alta performance compiladas in-tree com Maturin e PyO3 (`_datasus_dbc`), liberando a GIL e sem dependência de runtime externo
-- **Tratamento e conversão para Parquet** — extra opcional `analytics` (`polars`, `pyarrow`, `fastdbf`) com saneamento de sentinelas nulos (`\N`, `999999`, etc.), preservação de zeros à esquerda em códigos (município, CID-10, CBO, CNES, procedimento) e parsing de datas
+- **Tratamento e conversão para Parquet** — extra opcional `analysis` (`polars`, `pyarrow`, `fastdbf`, `dbfread`, `quantilica-analytics`) com saneamento de sentinelas nulos (`""`, `"NA"`, `"999999"`, `"00000000"`), preservação de zeros à esquerda em códigos (município, CID-10, CBO, CNES, procedimento) e parsing de datas
 - **113 datasets** cobrindo todos os principais sistemas de informação de saúde do Brasil
 - **320+ GB** de microdados históricos, com séries que remontam a 1979
 - **Downloads multi-thread** — conexões paralelas configuráveis para maior velocidade
 - **Filtros precisos** — recorte por intervalo de datas e/ou UF antes de baixar
 - **Verificação de integridade** — pula arquivos já baixados comparando tamanhos
 - **Retentativas automáticas** — até 3 tentativas em erros de FTP
-- **Versionamento de arquivos** — armazena cada versão baixada com nome datado; arquiva versões antigas automaticamente
+- **Versionamento de arquivos** — preserva cada versão baixada lado a lado com nome datado (`@AAAAMMDD`); versões antigas podem ser movidas para outro diretório com o subcomando `archive`
 - **Documentação e tabelas auxiliares** — baixe dicionários de dados e tabelas de referência junto com os microdados
 
 ## Instalação
@@ -49,7 +49,7 @@ Baixar SIH-RD (Internações Hospitalares) para São Paulo, Rio de Janeiro e Min
 datasus-fetcher sync sih-rd -o /caminho/para/dados \
     --start 2020-01 \
     --end 2023-12 \
-    --regions sp rj mg
+    --regions sp --regions rj --regions mg
 ```
 
 Baixar todos os datasets (atenção: 320+ GB no total):
@@ -60,18 +60,19 @@ datasus-fetcher sync -o /caminho/para/dados
 
 ## CLI
 
-O `datasus-fetcher` expõe seis subcomandos:
+O `datasus-fetcher` expõe sete subcomandos:
 
 ```
 datasus-fetcher <subcommand> [options]
 
 Subcommands:
-  sync        Baixa arquivos de microdados (e opcionalmente converte para Parquet)
+  sync        Baixa arquivos de microdados (e opcionalmente converte com --convert)
+  check       Verifica o estado local contra o FTP e gera plano JSON para o sync
   list        Inspeciona datasets disponíveis no FTP
   archive     Move versões antigas para um diretório de arquivo
-  decompress  Descompacta arquivo .dbc em .dbf nativamente em Rust
-  convert     Converte arquivo ou diretório .dbc/.dbf para Parquet tratado
-  pipeline    Executa download, descompactação e conversão em lote
+  decompress  Descompacta arquivo ou diretório .dbc em .dbf nativamente em Rust
+  convert     Converte arquivos brutos (.dbc/.dbf e bases .zip) para o Lake Hive Parquet
+  pipeline    Executa download e conversão para o Lake Hive Parquet em lote
 ```
 
 ---
@@ -79,22 +80,26 @@ Subcommands:
 ### `sync` — Baixar microdados
 
 ```sh
-datasus-fetcher sync [DATASETS...] -o <DIR> [OPTIONS]
+datasus-fetcher sync [DATASETS...] [OPTIONS]
 ```
 
 | Argumento | Descrição |
 |---|---|
 | `DATASETS` | Um ou mais códigos de dataset (ex: `sih-rd cnes-st`). Omita para baixar todos. |
+| `-s, --system SYSTEM` | Sistema(s) a sincronizar (ex: `sim`, `sih`). Aceita vírgulas e múltiplas ocorrências. |
 | `-o, --output DIR` | Diretório local onde os arquivos serão armazenados (padrão: `/data/datasus`). |
 | `--start PERIOD` | Início do filtro de datas. Formato: `YYYY` ou `YYYY-MM`. |
 | `--end PERIOD` | Fim do filtro de datas. Formato: `YYYY` ou `YYYY-MM`. |
-| `--regions UF ...` | Um ou mais códigos de UF em minúsculas (ex: `sp rj mg ba`). |
-| `-t, --threads N` | Número de threads de download paralelas (padrão: `2`). |
+| `--regions UF` | Código de UF em minúsculas (ex: `sp`, `rj`, `br`). Repita a opção para múltiplas UFs. |
+| `-t, --threads N` | Número de downloads simultâneos (padrão: `2`). |
+| `--from-plan PATH` | Baixa somente entradas com ação `download` de um plano gerado por `check`. |
+| `--force` | Ignora a checagem de frescor local (arquivo/sidecar) e baixa todas as entradas selecionadas. |
 | `--docs` | Também baixa a documentação oficial dos datasets. |
 | `--aux` | Também baixa as tabelas de referência auxiliares. |
 | `--dry-run` | Lista os arquivos que seriam baixados (com tamanhos e totais) sem baixar. |
-| `--convert` | Converte os arquivos baixados automaticamente para Parquet tratado (requer `analytics`). |
-| `--parquet-dir DIR` | Diretório de destino para os arquivos Parquet (usado com `--convert`). |
+| `--convert` | Converte os arquivos baixados para Parquet tratado (requer o extra `analysis`). |
+| `--parquet-dir DIR` | *(Depreciada)* Diretório de destino para os arquivos Parquet com `--convert`; prefira `convert` ou `pipeline` para o Lake. |
+| `--verbose` | Ativa logs detalhados. |
 
 **Exemplos:**
 
@@ -105,7 +110,7 @@ datasus-fetcher sync -o ./data sinan-deng
 # Estabelecimentos CNES para o Nordeste inteiro, a partir de 2015
 datasus-fetcher sync -o ./data cnes-st \
     --start 2015-01 \
-    --regions al ba ce ma pb pe pi rn se
+    --regions al --regions ba --regions ce --regions ma --regions pb --regions pe --regions pi --regions rn --regions se
 
 # Declarações de óbito SIM (CID-10) de 2000 a 2023
 datasus-fetcher sync -o ./data sim-do-cid10 \
@@ -141,7 +146,7 @@ datasus-fetcher sync -o ./data \
 # AIH Reduzida (SIH-RD) para o Sul — últimos 5 anos
 datasus-fetcher sync -o ./data sih-rd \
     --start 2019-01 --end 2023-12 \
-    --regions pr rs sc
+    --regions pr --regions rs --regions sc
 
 # Produção ambulatorial (SIA-PA) para um estado — alto volume, usar mais threads
 datasus-fetcher sync -o ./data sia-pa \
@@ -161,7 +166,7 @@ datasus-fetcher sync -o ./data \
 # Arboviroses: Dengue, Zika e Chikungunya — apenas Nordeste
 datasus-fetcher sync -o ./data \
     sinan-deng sinan-zika sinan-chik \
-    --regions al ba ce ma pb pe pi rn se
+    --regions al --regions ba --regions ce --regions ma --regions pb --regions pe --regions pi --regions rn --regions se
 
 # Nascidos vivos e mortalidade infantil lado a lado — todos os estados
 datasus-fetcher sync -o ./data \
@@ -173,22 +178,38 @@ datasus-fetcher sync -o ./data \
 
 ### `list` — Inspecionar datasets disponíveis
 
-Conecta ao FTP do DATASUS e exibe contagem de arquivos, tamanhos e intervalos de datas de cada dataset:
+Conecta ao FTP do DATASUS e exibe contagem de arquivos e tamanho total de dados por dataset (permite filtrar por nome de dataset ou `-s/--system`):
 
 ```sh
 datasus-fetcher list
 
 # Inspecionar datasets específicos
 datasus-fetcher list sih-rd sia-pa cnes-pf
+
+# Inspecionar todos os datasets de um sistema
+datasus-fetcher list --system sim
 ```
 
 Exemplo de saída:
 
+```text
+  Dataset      Arquivos (Data)   Tamanho (Data)
+ ───────────────────────────────────────────────
+  cnes-pf                 6318       38238.1 MB
+  sia-pa                 10193      163258.4 MB
+  sih-rd                 10673       22639.1 MB
+Total: 27184 arquivos, 218.9 GB
 ```
------------Dataset----------|---Nº files---|--Total size--|------Period range------
-sih-rd                      | 10673 files  |  22639.1 MB  | from 1992-01 to 2024-12
-sia-pa                      | 10193 files  | 163258.4 MB  | from 1994-07 to 2024-12
-sinan-deng                  |    26 files  |   1229.0 MB  | from 2000    to 2025
+
+---
+
+### `check` — Verificar atualizações e gerar plano
+
+Compara os arquivos remotos no FTP com o diretório local (incluindo manifestos laterais) e pode gravar um plano JSON para execução posterior via `sync --from-plan`:
+
+```sh
+datasus-fetcher check sih-rd -o ./data --out plano.json
+datasus-fetcher sync --from-plan plano.json -o ./data
 ```
 
 ---
@@ -223,48 +244,54 @@ datasus-fetcher archive \
 
 ### `decompress` — Descompactar DBC nativamente (Rust)
 
-Descompacta um arquivo `.dbc` para `.dbf` utilizando o motor de descompressão in-tree compilado em Rust, com zero dependências externas em Python:
+Descompacta um arquivo `.dbc` (no pacote base) ou todos os `.dbc` de um diretório (requer o extra `analysis`) para `.dbf` utilizando o motor compilado em Rust:
 
 ```sh
-datasus-fetcher decompress entrada.dbc saida.dbf
+# Descompactar um arquivo único
+datasus-fetcher decompress -i entrada.dbc -o saida.dbf
+
+# Descompactar todos os .dbc de um diretório em paralelo
+datasus-fetcher decompress -i ./dados/dbc -o ./dados/dbf --workers 4
 ```
 
 ---
 
-### `convert` — Converter para Parquet tratado
+### `convert` — Converter para o Lake Hive Parquet
 
-Converte arquivos `.dbc` ou `.dbf` diretamente em Parquet colunar de alta compressão (ZSTD), higienizando sentinelas nulos, preservando zeros à esquerda em identificadores e tipando datas. Requer a instalação com o extra `analysis`:
+Converte arquivos brutos (`.dbc`, `.dbf` e bases auxiliares `.zip`) de um diretório de entrada para o **Lake Hive Parquet** (`<lake>/datasus/<dataset>/...`), em sequência, higienizando sentinelas nulos, preservando zeros à esquerda em identificadores e tipando datas. Requer a instalação com o extra `analysis`:
 
 ```sh
-# Converter um único arquivo DBC para Parquet
-datasus-fetcher convert entrada.dbc saida.parquet
+# Converter arquivos brutos locais para o Lake Hive
+datasus-fetcher convert -i ./dados/brutos --lake ./lake
 
-# Converter todos os arquivos DBC de um diretório em paralelo
-datasus-fetcher convert --dir ./dados/dbc --parquet-dir ./dados/parquet --threads 4
+# Converter apenas um dataset específico
+datasus-fetcher convert -i ./dados/brutos --lake ./lake --dataset sim-do-cid10
 ```
 
-| Argumento | Descrição |
+| Opção | Descrição |
 |---|---|
-| `input_path` | Caminho do arquivo de entrada `.dbc` ou `.dbf`. |
-| `output_path` | Caminho do arquivo de saída `.parquet`. |
-| `--dir DIR` | Diretório de entrada contendo arquivos `.dbc` a converter em lote. |
-| `--parquet-dir DIR` | Diretório de destino para os arquivos `.parquet`. |
-| `-t, --threads N` | Quantidade de threads de conversão paralela (padrão: `4`). |
+| `-i, --input DIR` | Diretório de origem com arquivos brutos (padrão: `/data/datasus`). |
+| `--lake, -o, --output DIR` | Raiz do lake de destino (padrão: `$QUANTILICA_LAKE_DIR` ou `~/.local/share/quantilica/lake`). |
+| `--dataset TEXT` | Filtrar dataset específico a converter. |
+| `--force` | Forçar reconversão mesmo se o `sha256` coincidir no lake. |
+| `--verbose` | Ativar logs detalhados. |
+
+Para converter um único arquivo `.dbc`/`.dbf` ou um diretório diretamente para Parquet avulso (sem layout Hive, com paralelismo via `workers`), utilize a API Python (`datasus_fetcher.wrangling.convert_file` e `convert_directory`).
 
 ---
 
 ### `pipeline` — Pipeline integrado de ponta a ponta
 
-Executa o fluxo completo: sincroniza os arquivos brutos via FTP, descompacta em Rust e converte para Parquet tratado em uma única execução:
+Executa o fluxo completo em lote: baixa os arquivos brutos via FTP e converte para o Lake Hive Parquet em uma única execução (aceita seleção por grupos/datasets):
 
 ```sh
 datasus-fetcher pipeline sih-rd \
     -o ./data/raw \
-    --parquet-dir ./data/parquet \
-    --start 2023-01 \
-    --end 2023-12 \
-    --regions sp rj
+    --lake ./data/lake \
+    --workers 4
 ```
+
+Opções principais: `[GROUPS]...`, `-o/--output` (diretório bruto), `--lake` (ou alias `--parquet-dir`, raiz do lake), `--workers` (downloads paralelos, padrão: `4`), `--dry-run`, `--summary-json` e `--verbose`.
 
 ---
 
@@ -272,69 +299,33 @@ datasus-fetcher pipeline sih-rd \
 
 Os arquivos baixados são organizados em uma árvore de diretórios estruturada:
 
-```
+```text
 data/
 └── sih-rd/
-    ├── 199201/                              ← partição YYYYMM
-    │   └── sih-rd_sp_199201_20250218.dbc   ← dataset_uf_periodo_datadownload.dbc
+    ├── 199201/                                 ← partição YYYYMM
+    │   └── sih-rd_199201-sp@20250218.dbc       ← {dataset}_{YYYYMM}-{uf}@{YYYYMMDD}.{ext}
     ├── 202001/
-    │   ├── sih-rd_sp_202001_20250218.dbc
-    │   └── sih-rd_rj_202001_20250218.dbc
+    │   ├── sih-rd_202001-sp@20250218.dbc
+    │   └── sih-rd_202001-rj@20250218.dbc
     └── 202312/
-        └── sih-rd_mg_202312_20250218.dbc
+        └── sih-rd_202312-mg@20250218.dbc
 ```
 
 Para datasets anuais (ex: SIM, SINASC):
 
-```
+```text
 data/
 └── sim-do-cid10/
     └── 2023/
-        ├── sim-do-cid10_sp_2023_20250218.dbc
-        └── sim-do-cid10_rj_2023_20250218.dbc
+        ├── sim-do-cid10_2023-sp@20250218.dbc   ← {dataset}_{YYYY}-{uf}@{YYYYMMDD}.{ext}
+        └── sim-do-cid10_2023-rj@20250218.dbc
 ```
 
-Cada nome de arquivo codifica: **dataset** + **UF** + **período** + **data do download**.
+Cada nome de arquivo codifica: `{dataset}_{partição}@{YYYYMMDD}.{ext}` (**dataset** + **período** + **UF** quando houver + **data do arquivo/download**).
 
 ## Logging
 
-O datasus-fetcher registra o progresso dos downloads no console por padrão. Para personalizar, coloque um arquivo `logging.ini` no diretório de trabalho:
-
-```ini
-[loggers]
-keys=root,datasus_fetcher
-
-[handlers]
-keys=console,file
-
-[formatters]
-keys=default
-
-[logger_root]
-level=WARNING
-handlers=console
-
-[logger_datasus_fetcher]
-level=INFO
-handlers=console,file
-qualname=datasus_fetcher
-propagate=0
-
-[handler_console]
-class=StreamHandler
-level=INFO
-formatter=default
-args=(sys.stdout,)
-
-[handler_file]
-class=FileHandler
-level=INFO
-formatter=default
-args=('datasus-fetcher.log', 'a')
-
-[formatter_default]
-format=%(asctime)s %(levelname)s %(message)s
-```
+Na CLI, os subcomandos usam logging estruturado no console e aceitam a flag `--verbose` para exibir logs detalhados. Quando utilizado como biblioteca Python, o pacote expõe o logger padrão `logging.getLogger("datasus_fetcher")`, configurável via módulo `logging` do Python.
 
 ## Códigos de UF
 
@@ -359,7 +350,7 @@ Use códigos de duas letras em minúsculas com `--regions`. Use `br` para arquiv
 
 ## Datasets Disponíveis
 
-Para a documentação detalhada de cada dataset — ficha técnica, contexto institucional, variáveis, regras de saneamento e exemplos de uso — consulte o **[índice geral da documentação dos 113 datasets](docs/datasets/README.md)**. Todos os códigos abaixo são links diretos para a respectiva página individual em `docs/datasets/`.
+Para a documentação detalhada de cada dataset — ficha técnica, contexto institucional, variáveis, regras de saneamento e exemplos de uso — consulte o **[índice geral da documentação dos 113 datasets](docs/README.md)**. Todos os códigos abaixo são links diretos para a respectiva página individual em `docs/datasets/`.
 
 Estatísticas geradas em **18 de fevereiro de 2025**.
 
@@ -674,15 +665,15 @@ convert_file("DOSP2023.dbc", "DOSP2023.parquet")
 convert_directory(
     input_dir="./dados/dbc",
     output_dir="./dados/parquet",
-    max_workers=4,
+    workers=4,
 )
 ```
 
 ### Regras de Tratamento e Saneamento dos Dados
 
 Ao utilizar o extra `analysis`, o pipeline aplica regras canônicas de qualidade:
-- **Sentinelas Nulos:** Converte sequências como `"\N"`, `""`, `"999999"`, `"000000"`, `"NA"` em valores nulos reais (`null`).
-- **Preservação de Códigos:** Colunas de códigos estruturados (ex: `CODMUNRES`, `CODMUNNAT`, `CAUSABAS`, `CID10`, `CBO`, `CNES`, procedimentos SUS) e códigos categóricos (`SEXO`, `RACA_COR`, `ESTCIV`...) são preservadas como string, com os zeros à esquerda.
+- **Sentinelas Nulos:** Converte sequências como `""`, `"NA"`, `"999999"`, `"99999999"`, `"00000000"` em valores nulos reais (`null`).
+- **Preservação de Códigos:** Colunas de códigos estruturados (ex: `MUNIC_RES`, `CO_MUN_RES`, `CAUSABAS`, `CID10`, `CBO`, `CNES`, `PROC_REA`) e códigos categóricos (`SEXO`, `RACA_COR`, `ESTCIV`...) são preservadas como string, com os zeros à esquerda.
 - **Tipagem de Datas:** Colunas `AAAAMMDD` (`DT_INTER`, `DT_SAIDA`, `DT_NOTIF`...) viram `pl.Date`. As datas do SIM (`DTOBITO`, `DTNASC`...; `DDMMAAAA`) ficam como texto: de 1996 a 2005 há valores parciais (só o ano, ou mês e ano).
 - **Valores monetários exatos:** campos numéricos do .dbf com casas decimais (`VAL_TOT`, `PA_VALAPR`...) saem como `Decimal` com a escala do cabeçalho, sem erro de ponto flutuante.
 - **Conversão estrita:** valor que não é sentinela e não converte (data, contagem, valor em texto) levanta `ValueError` com a coluna e exemplos, em vez de virar nulo.
