@@ -1,92 +1,30 @@
-# Notas de manutenção deste workflow (mantidas no topo para o `copier update` não
-# conflitar com as particularidades de cada repositório):
-# - Matriz: o template gera 3.12 e 3.13. Um repositório cujas dependências
-#   (polars, quantilica-*) já passam no 3.14 pode incluí-lo na matriz.
-# - pyright: passo informativo (continue-on-error: true), porque os fetchers mais
-#   antigos ainda têm erros de tipo. Vira bloqueante (remover o continue-on-error)
-#   quando o repositório zerar os erros do pyright.
+# Chama o workflow de testes compartilhado (Quantilica/.github). O que é próprio
+# deste repositório fica em `with:`; o resto (matriz reduzida no push/PR e completa
+# na tag e no agendamento, cache do uv, zizmor) vive lá.
 name: Test
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["*.md", "LICENSE"]
   pull_request:
     branches: [main]
+    paths-ignore: ["*.md", "LICENSE"]
+  schedule:
+    - cron: "40 6 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   test:
-    name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.12", "3.13"]
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
-        with:
-          enable-cache: true
-
-      - name: Set up Python ${{ matrix.python-version }}
-        run: uv python install ${{ matrix.python-version }}
-
-      # O índice Quantilica (GitHub Pages) já deu flake de DNS no runner
-      # (2026-08-23: rtn e inmet) e responde 503 intermitente a pacote que não
-      # hospeda (2026-11-15). O pyproject declara o PyPI antes do índice
-      # ([[tool.uv.index]]); com first-index só quantilica-analytics passa por ele.
-      # Por isso não há --index aqui. Três tentativas removem o flake sem
-      # esconder erro real de resolução.
-      - name: Install dependencies
-        run: |
-          for i in 1 2 3; do
-            if uv sync --group dev --extra analysis --python ${{ matrix.python-version }}; then
-              exit 0
-            fi
-            echo "::warning::uv sync falhou (tentativa $i/3); nova tentativa em 10s"
-            sleep 10
-          done
-          exit 1
-
-      # Cada `uv run` sem --no-sync re-resolve o lockfile virtual e REMOVE os
-      # extras instalados no passo de sync acima (polars/openpyxl já caíram
-      # assim: anp 2026-08-29). Todos os passos usam --no-sync.
-      - name: Lint with ruff
-        run: |
-          uv run --no-sync ruff check src/ tests/
-          uv run --no-sync ruff format --check src/ tests/
-
-      - name: Run tests with coverage
-        # Limiar: [tool.coverage.report] fail_under no pyproject (se houver).
-        run: uv run --no-sync pytest --cov --cov-report=term-missing
-
-      - name: Type check with pyright
-        continue-on-error: true
-        run: uv run --no-sync pyright
-
-  zizmor:
-    name: Audit de workflows (zizmor)
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
-        with:
-          enable-cache: false
-
-      - name: Audit workflows with zizmor
-        run: uvx zizmor --no-online-audits --min-severity high .github/workflows
+    uses: Quantilica/.github/.github/workflows/python-tests.yml@abedfb203a67d1cd04d82e78224b745a11b80db9 # python-tests.yml do Quantilica/.github
+    with:
+      python-versions: '["3.12","3.13"]'
+      extras: "analysis"
