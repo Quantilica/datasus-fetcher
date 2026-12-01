@@ -17,6 +17,7 @@ import itertools
 import logging
 import os
 import tempfile
+from contextlib import ExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -272,20 +273,33 @@ class LakeConverter:
                 )
             groups[slot].files.append((path, member))
 
+        # Os grupos de um dataset dividem uma conexão DuckDB (``LakeWriter.session()``),
+        # em vez de abrir uma por período; ela fecha ao fim do dataset, antes de o
+        # próximo começar.
+        by_dataset: dict[str, list[_Group]] = {}
         for item in groups.values():
-            self._write_group(item, result)
+            by_dataset.setdefault(item.dataset_id, []).append(item)
+        for items in by_dataset.values():
+            with items[0].writer.session():
+                for item in items:
+                    self._write_group(item, result)
 
-        def writer_for(dataset_id: str, keys: list[str]) -> LakeWriter:
-            key = f"{dataset_id}:{','.join(keys)}"
-            if key not in writers:
-                writers[key] = LakeWriter(
-                    lake_dir / SOURCE_ID / dataset_id,
-                    lake_bases.descriptor(dataset_id, keys),
-                    force=force,
-                )
-            return writers[key]
+        # As bases auxiliares são poucas e pequenas: uma sessão por writer, fechada
+        # ao fim delas.
+        with ExitStack() as sessions:
 
-        lake_bases.convert_base_zips(base_zips, writer_for, result)
+            def writer_for(dataset_id: str, keys: list[str]) -> LakeWriter:
+                key = f"{dataset_id}:{','.join(keys)}"
+                if key not in writers:
+                    writers[key] = LakeWriter(
+                        lake_dir / SOURCE_ID / dataset_id,
+                        lake_bases.descriptor(dataset_id, keys),
+                        force=force,
+                    )
+                    sessions.enter_context(writers[key].session())
+                return writers[key]
+
+            lake_bases.convert_base_zips(base_zips, writer_for, result)
         return result
 
     @staticmethod

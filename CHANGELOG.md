@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- `lake`: a conversão abre uma só conexão DuckDB por dataset (`LakeWriter.session()`, do `quantilica-analytics` 0.16.0) para todos os períodos dele, em vez de uma conexão por período; as bases auxiliares (população, conversão e base territorial) também dividem uma conexão por dataset. O resultado gravado é o mesmo. A sessão de cada dataset se fecha antes de o próximo começar. O mínimo do `quantilica-analytics` passa a 0.16.0.
+
 ## [0.22.1] - 2026-11-28
 
 ### Corrigido

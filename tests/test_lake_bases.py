@@ -222,3 +222,34 @@ def test_versoes_superadas_contam_em_skipped(tmp_path: Path) -> None:
     # Filtrar por outro dataset não conta as superadas das bases não pedidas.
     res2 = converter.convert(raw, lake, datasets=[CONV_DIR])
     assert (res2.converted, res2.skipped, res2.errors) == (0, 0, [])
+
+
+def test_bases_dividem_uma_conexao_duckdb_por_dataset(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """As bases auxiliares passam por ``LakeWriter.session()``: cada dataset abre
+    uma conexão DuckDB, não uma por ZIP."""
+    import duckdb
+
+    abertas: list[int] = []
+    original = duckdb.connect
+
+    def espiar(*args, **kwargs):
+        abertas.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(duckdb, "connect", espiar)
+    raw = tmp_path / "raw"
+    for uf in ("ac", "al", "am"):
+        nome = f"base-territorial-conversao_{uf}@20261015.zip"
+        _zip(
+            raw / "base-territorial-conversao" / nome,
+            {"AC_regsaud.cnv": CNV_SIMPLES.encode("latin-1")},
+        )
+
+    res = converter.convert(raw, tmp_path / "lake")
+
+    assert res.errors == []
+    assert res.converted == 3
+    # os três ZIPs são do mesmo dataset e dividem o writer e a conexão
+    assert len(abertas) == 1

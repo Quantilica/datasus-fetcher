@@ -510,3 +510,35 @@ def test_dbc_superado_conta_em_skipped_so_dos_datasets_pedidos(
     assert (res.converted, res.skipped, res.errors) == (0, 0, [])
     res = converter.convert(raw, lake, datasets=["sim-do-cid10"])
     assert (res.converted, res.skipped, res.errors) == (1, 1, [])
+
+
+def test_periodos_do_dataset_dividem_uma_conexao_duckdb(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Os grupos de um dataset passam por ``LakeWriter.session()``: uma conexão
+    DuckDB para o dataset, não uma por período."""
+    if not FIXTURE_DBC.exists():
+        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+    import duckdb
+
+    abertas: list[int] = []
+    original = duckdb.connect
+
+    def espiar(*args, **kwargs):
+        abertas.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(duckdb, "connect", espiar)
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    for ano in (1996, 1997, 1998, 1999):
+        (raw_dir / f"DOAC{ano}.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+    lake_dir = tmp_path / "lake"
+
+    res = converter.convert(raw_dir, lake_dir)
+
+    assert not res.errors, res.errors
+    assert res.converted == 4
+    dataset_dir = lake_dir / SOURCE_ID / "sim-do-cid10"
+    assert len(list(dataset_dir.rglob("*.parquet"))) == 4
+    assert len(abertas) == 1
