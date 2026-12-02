@@ -19,7 +19,7 @@ import tempfile
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import polars as pl
 from quantilica.analytics.lake import LakeWriter
@@ -175,7 +175,9 @@ def current_zips(zips: list[tuple[Path, str, Any]]) -> set[Path]:
     recente de todos (:func:`latest_territorial`).
     """
     others = [z[0] for z in zips if z[1] != TERRITORIAL]
-    keep = set(select_current(others))
+    # ``select_current`` devolve o mesmo tipo que recebe; o TypeVar restrito a
+    # ``PurePath`` faz o pyright ler ``PurePath``.
+    keep = set(cast("list[Path]", select_current(others)))
     latest = latest_territorial(zips)
     if latest is not None:
         keep.add(latest)

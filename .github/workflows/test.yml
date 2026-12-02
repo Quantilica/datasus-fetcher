@@ -28,3 +28,4 @@ jobs:
     with:
       python-versions: '["3.12","3.13"]'
       extras: "analysis"
+      pyright: blocking

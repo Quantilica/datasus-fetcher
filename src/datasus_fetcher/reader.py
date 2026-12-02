@@ -9,7 +9,7 @@ import tempfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from .constants import (
     CODE_COLUMNS,
@@ -30,6 +30,10 @@ logger = logging.getLogger(__name__)
 # cerca de 12x o tamanho do .dbf (medido em 2026-10-13: 529 MiB de .dbf -> 6,4 GB).
 # Acima de ``2 * DBF_CHUNK_BYTES`` o arquivo é lido em pedaços desse tamanho.
 DBF_CHUNK_BYTES = 32 * 2**20
+
+# Algoritmos que o ``write_parquet`` do Polars aceita; o parâmetro do
+# ``write_parquet`` daqui segue o mesmo conjunto.
+ParquetCompression = Literal["zstd", "snappy", "lz4", "gzip", "brotli", "uncompressed"]
 
 DBF_FIELD_TERMINATOR = 0x0D
 
@@ -861,7 +865,7 @@ def read_dbc(
 def write_parquet(
     df: pl.DataFrame,
     dest_path: Path | str,
-    compression: str = "zstd",
+    compression: ParquetCompression = "zstd",
     source_path: Path | str | None = None,
 ) -> Path:
     """Save a Polars DataFrame to a Parquet file atomically with metadata.

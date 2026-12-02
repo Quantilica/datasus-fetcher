@@ -6,9 +6,12 @@ import concurrent.futures
 import logging
 import re
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from . import reader
+
+if TYPE_CHECKING:
+    from .reader import ParquetCompression
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +135,7 @@ def convert_file(
     input_file: Path | str,
     output_file: Path | str | None = None,
     target_format: str = "parquet",
-    compression: str = "zstd",
+    compression: ParquetCompression = "zstd",
     clean: bool = True,
     lowercase: bool = True,
     keep_dbf: bool = False,
@@ -220,7 +223,7 @@ def convert_directory(
     input_dir: Path | str,
     output_dir: Path | str,
     target_format: str = "parquet",
-    compression: str = "zstd",
+    compression: ParquetCompression = "zstd",
     clean: bool = True,
     lowercase: bool = True,
     keep_dbf: bool = False,

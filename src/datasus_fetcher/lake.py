@@ -233,8 +233,10 @@ class LakeConverter:
             dataset_id, meta_dict = route_file(path)
             if path.suffix.lower() == ".zip":
                 # Só as bases auxiliares vêm em ZIP; os demais (mapas) ficam fora.
-                if lake_bases.is_base_zip(dataset_id) and (
-                    allowed is None or dataset_id in allowed
+                if (
+                    dataset_id
+                    and lake_bases.is_base_zip(dataset_id)
+                    and (allowed is None or dataset_id in allowed)
                 ):
                     base_zips.append(
                         (path, dataset_id, resolve_partitions(meta_dict)[1])
@@ -509,7 +511,7 @@ class LakeConverter:
                 planned.append(Planned(path, dataset=dataset_id))
             elif suffix == ".zip" and not input_dir.is_file():
                 dataset_id, _ = route_file(path)
-                if lake_bases.is_base_zip(dataset_id):
+                if dataset_id and lake_bases.is_base_zip(dataset_id):
                     base_zips.append((path, dataset_id, None))
                     zip_slots[path] = len(planned)
                     planned.append(None)

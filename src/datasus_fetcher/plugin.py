@@ -21,7 +21,7 @@ from rich.rule import Rule
 from rich.table import Table
 
 from datasus_fetcher import fetcher, logger, meta, snapshot
-from datasus_fetcher.fetcher import FTP_HOST
+from datasus_fetcher.fetcher import FTP_HOST, MonitoredFTP
 from datasus_fetcher.slicer import Slicer
 from datasus_fetcher.storage import (
     DataPartition,
@@ -39,7 +39,7 @@ from datasus_fetcher.targets import (
 _DEFAULT_OUTPUT = Path("/data/datasus")
 console = get_console()
 
-_FTP_CONN = None
+_FTP_CONN: MonitoredFTP | None = None
 
 
 def _systems_to_datasets(systems: list[str] | None) -> list[str] | None:
@@ -277,7 +277,7 @@ def _entry_to_plan_dict(entry: dict) -> dict:
     return _to_jsonable(entry)
 
 
-def _to_jsonable(obj):
+def _to_jsonable(obj: Any) -> Any:
     """Recursively convert rich DATASUS values to JSON-safe structures."""
     if isinstance(obj, RemoteFile):
         return {
@@ -326,7 +326,7 @@ def _entry_from_plan_dict(data: dict) -> dict:
     return _from_jsonable(data)
 
 
-def _from_jsonable(obj):
+def _from_jsonable(obj: Any) -> Any:
     """Recursively restore values serialized by :func:`_to_jsonable`."""
     if isinstance(obj, dict):
         if obj.get("__remote_file__"):
@@ -651,7 +651,8 @@ def cmd_list(
         total_files += n
         t.add_row(dataset, str(n), f"{size / 2**20:.1f} MB")
 
-    _FTP_CONN.close()
+    if _FTP_CONN is not None:
+        _FTP_CONN.close()
     console.print(t)
     console.print(
         f"[bold]Total:[/bold] {total_files} arquivos, {total_size / 2**30:.1f} GB"
@@ -821,7 +822,8 @@ def cmd_sync(
                     elif e["type"] == "aux" and aux:
                         entries.append(e)
 
-            _FTP_CONN.close()
+            if _FTP_CONN is not None:
+                _FTP_CONN.close()
         except KeyboardInterrupt:
             console.print("[yellow]Download cancelado pelo usuário.[/yellow]")
             raise typer.Exit(code=130) from None
