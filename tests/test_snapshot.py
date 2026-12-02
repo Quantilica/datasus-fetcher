@@ -180,5 +180,64 @@ class TestListDatasetsMetadataFirst(SnapshotTestCase):
         ftp_list.assert_called_once()
 
 
+class TestSnapshotNamesMatchLiveListing(SnapshotTestCase):
+    """Local file names from the snapshot equal those from the live FTP listing."""
+
+    # Four zips share one modification date; only the file name tells them apart.
+    LISTING = [
+        {
+            "filename": f"{name}.zip",
+            "full_path": f"/territorio/tabelas/2024/{name}.zip",
+            "datetime": dt.datetime(2024, 7, 2, 13, 7),
+            "extension": "zip",
+            "size": 100 + i,
+        }
+        for i, name in enumerate(
+            [
+                "02-base_territorio_fev24",
+                "03-base_territorio_mar24",
+                "04-base_territorio_abr24",
+                "05-base_territorio_mai24",
+            ]
+        )
+    ]
+
+    def test_base_territorial_names_are_unique_and_equal(self):
+        from datasus_fetcher import fetcher, storage
+
+        with mock.patch.object(
+            fetcher, "_list_dir_for", side_effect=lambda *a, **kw: list(self.LISTING)
+        ):
+            live = fetcher.list_dataset_files(None, "base-territorial")
+        records = [
+            {
+                "filename": f.filename,
+                "full_path": f.full_path,
+                "datetime": f.datetime.isoformat(),
+                "extension": f.extension,
+                "size": f.size,
+                "dataset": f.dataset,
+                # datasus-metadata writes the file-name suffix as ``subpartition``
+                "partition": {
+                    "uf": f.partition.uf,
+                    "year": f.partition.year,
+                    "month": f.partition.month,
+                    "subpartition": f.partition.version,
+                },
+                "preliminary": f.preliminary,
+            }
+            for f in live
+        ]
+        self.write("data", "base-territorial", records)
+        snap = snapshot.snapshot_data_files("base-territorial", base_dir=self.base)
+        live_names = [storage.get_filename(f) for f in live]
+        snap_names = [storage.get_filename(f) for f in snap]
+        self.assertEqual(snap_names, live_names)
+        self.assertEqual(len(set(snap_names)), 4)
+        self.assertIn(
+            "base-territorial_02-base_territorio_fev24@20240702.zip", snap_names
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
