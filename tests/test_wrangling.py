@@ -41,7 +41,7 @@ def test_parse_filename_metadata():
 def test_convert_file(tmp_path: Path):
     """Test converting a single file to Parquet and DBF."""
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
     from datasus_fetcher import _HAS_ANALYTICS
 
     if not _HAS_ANALYTICS:
@@ -71,7 +71,7 @@ def test_convert_file(tmp_path: Path):
 def test_convert_directory(tmp_path: Path):
     """Test converting all files in a directory hierarchy in parallel."""
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
     from datasus_fetcher import _HAS_ANALYTICS
 
     if not _HAS_ANALYTICS:

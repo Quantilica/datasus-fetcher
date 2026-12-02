@@ -19,7 +19,7 @@ FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 def test_decompress_dbc(tmp_path: Path):
     """Test decompress_dbc wrapper."""
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
 
     out_dbf = decompress_dbc(FIXTURE_DBC, tmp_path / "custom.dbf")
     assert out_dbf.exists()
@@ -29,7 +29,7 @@ def test_decompress_dbc(tmp_path: Path):
 def test_read_dbf_and_dbc(tmp_path: Path):
     """Test reading DBF and reading DBC with automatic cleanup."""
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
     from datasus_fetcher import _HAS_ANALYTICS
 
     if not _HAS_ANALYTICS:

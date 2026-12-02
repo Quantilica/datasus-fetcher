@@ -17,7 +17,7 @@ FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 @pytest.fixture
 def dbf(tmp_path: Path) -> Path:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
     return reader.decompress_dbc(FIXTURE_DBC, tmp_path / "doac.dbf")
 
 

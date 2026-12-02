@@ -108,7 +108,7 @@ def test_numeric_fields_with_decimals_are_exact(tmp_path):
 
 def test_fixture_fastdbf_matches_dbfread_on_every_column(tmp_path):
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture não encontrada")
+        pytest.fail("Fixture não encontrada")
     dbf = decompress_dbc(FIXTURE_DBC, tmp_path / "doac1996.dbf")
 
     fast = read_dbf(dbf)

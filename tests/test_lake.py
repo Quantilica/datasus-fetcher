@@ -76,7 +76,7 @@ def test_converter_datasets() -> None:
 
 def test_convert_end_to_end(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
 
     raw_dir = tmp_path / "raw"
     raw_dir.mkdir()
@@ -113,7 +113,7 @@ def test_convert_end_to_end(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
 
 def test_cli_convert_lake(tmp_path: Path) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
 
     raw_dir = tmp_path / "raw"
     raw_dir.mkdir()
@@ -132,7 +132,7 @@ def test_cli_convert_lake(tmp_path: Path) -> None:
 
 def test_ufs_do_mesmo_periodo_dividem_um_parquet(tmp_path: Path) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw_dir = tmp_path / "raw"
     raw_dir.mkdir()
     # O mesmo conteúdo publicado como AC e como RO: um Parquet para 1996, com a UF
@@ -195,7 +195,7 @@ def _metodo_antigo(raw_dir: Path, lake_dir: Path) -> None:
 
 def test_grupo_em_uma_passada_igual_ao_membro_a_membro(tmp_path: Path) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO", "SP"))
     novo, antigo = tmp_path / "novo", tmp_path / "antigo"
@@ -237,7 +237,7 @@ def test_grupo_nao_usa_write_member_nem_segura_dois_arquivos(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO", "SP"))
 
@@ -266,7 +266,7 @@ def test_grupo_so_decodifica_o_membro_novo(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC",))
     assert converter.convert(raw, lake).converted == 1
@@ -295,7 +295,7 @@ def test_grupo_so_decodifica_o_membro_novo(
 
 def test_grupo_arquivo_ruim_nao_derruba_os_outros(tmp_path: Path) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "SP"))
     (raw / "DORO1996.dbc").write_bytes(b"isto nao e um dbc")
@@ -312,7 +312,7 @@ def test_grupo_recusado_cai_para_membro_a_membro(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
 
@@ -338,7 +338,7 @@ def test_grupo_recusa_de_integridade_e_erro_nao_queda(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO"))
 
@@ -358,7 +358,7 @@ def test_duas_versoes_do_mesmo_bruto_valem_a_mais_nova(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("RO",))
     # AC publicado duas vezes: a versão velha está ilegível e não pode ser aberta.
@@ -385,7 +385,7 @@ def test_grupo_cada_bruto_e_decodificado_uma_vez_mesmo_com_um_ruim(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO"))
     (raw / "DOSP1996.dbc").write_bytes(b"isto nao e um dbc")  # o último da ordem
@@ -407,7 +407,7 @@ def test_grupo_temporarios_ficam_no_scratch_e_somem(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO", "SP"))
     scratch = tmp_path / "scratch"
@@ -485,7 +485,7 @@ def test_inventory_marca_versoes_antigas_do_dbc(tmp_path: Path) -> None:
 
 def test_inventory_coincide_com_convert(tmp_path: Path) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw = tmp_path / "raw"
     raw.mkdir()
     (raw / "DOAC1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
@@ -501,7 +501,7 @@ def test_dbc_superado_conta_em_skipped_so_dos_datasets_pedidos(
     tmp_path: Path,
 ) -> None:
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     raw.mkdir()
     (raw / "DOAC1996@20260906.dbc").write_bytes(b"versao velha")
@@ -518,7 +518,7 @@ def test_periodos_do_dataset_dividem_uma_conexao_duckdb(
     """Os grupos de um dataset passam por ``LakeWriter.session()``: uma conexão
     DuckDB para o dataset, não uma por período."""
     if not FIXTURE_DBC.exists():
-        pytest.skip("Fixture DOAC1996.dbc não encontrada")
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
     import duckdb
 
     abertas: list[int] = []

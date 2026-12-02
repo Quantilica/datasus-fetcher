@@ -12,7 +12,7 @@ FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 def test_native_decompress(tmp_path: Path):
     """Test decompressing a real .dbc file with Rust into a .dbf file."""
     if not FIXTURE_DBC.exists():
-        pytest.skip(f"Fixture não encontrada: {FIXTURE_DBC}")
+        pytest.fail(f"Fixture não encontrada: {FIXTURE_DBC}")
 
     out_dbf = tmp_path / "output.dbf"
     bytes_written = _datasus_dbc.decompress(str(FIXTURE_DBC), str(out_dbf))
@@ -29,7 +29,7 @@ def test_native_decompress(tmp_path: Path):
 def test_native_decompress_bytes():
     """Test decompressing .dbc in-memory bytes."""
     if not FIXTURE_DBC.exists():
-        pytest.skip(f"Fixture não encontrada: {FIXTURE_DBC}")
+        pytest.fail(f"Fixture não encontrada: {FIXTURE_DBC}")
 
     raw_bytes = FIXTURE_DBC.read_bytes()
     dbf_bytes = _datasus_dbc.decompress_bytes(raw_bytes)
