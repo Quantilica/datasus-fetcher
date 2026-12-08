@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   test:
-    uses: Quantilica/.github/.github/workflows/python-tests.yml@abedfb203a67d1cd04d82e78224b745a11b80db9 # python-tests.yml do Quantilica/.github
+    uses: Quantilica/.github/.github/workflows/python-tests.yml@b16457e9299b966df380d91c3f1c00da37e536df # python-tests.yml do Quantilica/.github
     with:
       python-versions: '["3.12","3.13","3.14"]'
       python-versions-quick: '["3.12","3.13"]'
