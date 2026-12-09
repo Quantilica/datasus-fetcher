@@ -173,8 +173,14 @@ class LakeConverter:
     source_id = SOURCE_ID
 
     def datasets(self) -> list[str]:
-        """Dataset ids this converter writes to the lake."""
-        return sorted(meta.datasets.keys())
+        """Dataset ids this converter writes to the lake.
+
+        Os ids coletados que não são gravados com o próprio nome ficam de fora:
+        ``base-territorial`` é uma coleção (entra pelas 22 tabelas,
+        ``base-territorial-<tabela>``) e ``base-territorial-mapas`` só existe no bruto.
+        """
+        written = set(meta.datasets) - lake_bases.NOT_WRITTEN
+        return sorted(written | set(lake_bases.TERRITORIAL_DATASETS))
 
     def convert(
         self,
@@ -236,7 +242,7 @@ class LakeConverter:
                 if (
                     dataset_id
                     and lake_bases.is_base_zip(dataset_id)
-                    and (allowed is None or dataset_id in allowed)
+                    and lake_bases.wants_zip(dataset_id, allowed)
                 ):
                     base_zips.append(
                         (path, dataset_id, resolve_partitions(meta_dict)[1])
@@ -301,7 +307,12 @@ class LakeConverter:
                     sessions.enter_context(writers[key].session())
                 return writers[key]
 
-            lake_bases.convert_base_zips(base_zips, writer_for, result)
+            lake_bases.convert_base_zips(
+                base_zips,
+                writer_for,
+                result,
+                territorial_only=lake_bases.territorial_request(allowed),
+            )
         return result
 
     @staticmethod

@@ -10,6 +10,11 @@
   vigente de cada ZIP vale.
 
 Os mapas (``base-territorial-mapas``, ``.MAP``) são polígonos e ficam fora.
+
+A base territorial é uma coleção: o ZIP é um arquivo bruto com várias tabelas, e
+cada tabela é um dataset do lake. As 22 tabelas que o conversor conhece estão em
+``TERRITORIAL_TABLES``; uma tabela fora da lista é erro de conversão (variante do
+ZIP não prevista), e não um dataset novo sem página.
 """
 
 from __future__ import annotations
@@ -35,6 +40,45 @@ SOURCE_ID = "datasus"
 POPULACIONAL = "base-populacional-ibge-"
 TERRITORIAL = "base-territorial"
 CONVERSAO = "base-territorial-conversao"
+MAPAS = "base-territorial-mapas"
+
+#: Tabelas do ZIP da base territorial que o conversor grava (nome do arquivo, sem
+#: extensão). Lista fixa: não vem do disco nem do ZIP. Cada tabela é o dataset
+#: ``base-territorial-<tabela>``, com ``_`` trocado por ``-``.
+TERRITORIAL_TABLES: tuple[str, ...] = (
+    "rl_municip_divadm",
+    "rl_municip_dsei",
+    "rl_municip_macsaud",
+    "rl_municip_micibge",
+    "rl_municip_pndr",
+    "rl_municip_regmetr",
+    "rl_municip_regsaud",
+    "rl_municip_terrcid",
+    "rl_regsaud_macsaud",
+    "tb_divadm",
+    "tb_divadmant",
+    "tb_dsei",
+    "tb_macsaud",
+    "tb_micibge",
+    "tb_mis",
+    "tb_municip",
+    "tb_pndr",
+    "tb_regiao",
+    "tb_regmetr",
+    "tb_regsaud",
+    "tb_terrcid",
+    "tb_uf",
+)
+
+#: Ids declarados no lugar de ``base-territorial`` (que não é gravado): um por tabela.
+TERRITORIAL_DATASETS: tuple[str, ...] = tuple(
+    f"{TERRITORIAL}-{table.replace('_', '-')}" for table in TERRITORIAL_TABLES
+)
+
+#: Coletados e declarados em ``meta.datasets``, mas que o conversor não grava:
+#: ``base-territorial`` (a coleção, cujas tabelas são os ``TERRITORIAL_DATASETS``) e
+#: os mapas (polígonos ``.MAP``, só no bruto).
+NOT_WRITTEN: frozenset[str] = frozenset({TERRITORIAL, MAPAS})
 
 _UF = re.compile(r"_(?P<uf>[a-z]{2})@", re.IGNORECASE)
 _STAMP = re.compile(r"@(?P<stamp>\d{8})(?:T(?P<hora>\d{6}))?")
@@ -184,10 +228,42 @@ def current_zips(zips: list[tuple[Path, str, Any]]) -> set[Path]:
     return keep
 
 
+def territorial_request(datasets: set[str] | None) -> set[str] | None:
+    """Os datasets de tabela pedidos, quando o pedido não inclui a coleção inteira.
+
+    O ZIP da base territorial entra como ``base-territorial`` no roteamento do bruto,
+    mas o lake só conhece os ids das tabelas. Pedir ``base-territorial`` (a pasta do
+    bruto) ou não filtrar converte todas as tabelas; pedir ids de tabela converte só
+    esses.
+
+    Args:
+        datasets: Os ids pedidos a ``convert``, ou None para todos.
+
+    Returns:
+        set[str] | None: Os ids de tabela a gravar, ou None para todas as tabelas.
+    """
+    if datasets is None or TERRITORIAL in datasets:
+        return None
+    return datasets & set(TERRITORIAL_DATASETS)
+
+
+def wants_zip(dataset_id: str, datasets: set[str] | None) -> bool:
+    """Se o pedido de ``convert`` inclui o ZIP de uma base auxiliar.
+
+    Args:
+        dataset_id: O dataset roteado do ZIP (``base-territorial``, ``...-conversao``).
+        datasets: Os ids pedidos a ``convert``, ou None para todos.
+    """
+    if datasets is None or dataset_id in datasets:
+        return True
+    return dataset_id == TERRITORIAL and bool(datasets & set(TERRITORIAL_DATASETS))
+
+
 def convert_base_zips(
     zips: list[tuple[Path, str, dict[str, Any]]],
     writer_for: Callable[[str, list[str]], LakeWriter],
     result: Any,
+    territorial_only: set[str] | None = None,
 ) -> None:
     """Converte os ZIPs das bases auxiliares.
 
@@ -195,6 +271,8 @@ def convert_base_zips(
         zips: ``(caminho, dataset, partições)`` de cada ZIP.
         writer_for: Devolve o ``LakeWriter`` de um dataset com as chaves dadas.
         result: ``ConvertResult`` do conversor (contagens e erros).
+        territorial_only: Ids de tabela da base territorial a gravar (de
+            :func:`territorial_request`); None grava todas.
     """
     converter = f"datasus-fetcher {__version__}"
     vigentes = current_zips(zips)
@@ -210,7 +288,7 @@ def convert_base_zips(
             elif dataset_id == CONVERSAO:
                 _conversao(path, writer_for, result, converter)
             elif dataset_id == TERRITORIAL:
-                _territorial(path, writer_for, result, converter)
+                _territorial(path, writer_for, result, converter, territorial_only)
         except Exception as exc:  # noqa: BLE001 - registra e segue
             message = str(exc).strip()
             first = message.splitlines()[0] if message else repr(exc)
@@ -298,7 +376,7 @@ def _dataset_da_tabela(stem: str) -> str:
     return f"{TERRITORIAL}-{stem.replace('_', '-')}"
 
 
-def _territorial_current(path: Path, writer_for) -> int:
+def _territorial_current(path: Path, writer_for, only: set[str] | None = None) -> int:
     """Quantas tabelas do ZIP já estão no lake com o ``sha256`` atual; 0 se não há pulo.
 
     As tabelas só são conhecidas com o ZIP aberto, e abri-lo custa caro no bruto em
@@ -309,13 +387,16 @@ def _territorial_current(path: Path, writer_for) -> int:
     cada tabela da lista tem o seu Parquet em dia. Uma tabela que falta (conversão
     interrompida ou que falhou), um lake gravado sem a declaração, um ZIP alterado
     ou novo mandam abrir o ZIP.
+
+    Com ``only`` (pedido de algumas tabelas), só elas precisam estar em dia, e a
+    contagem é a delas.
     """
     root = writer_for(TERRITORIAL, []).dataset_dir.parent
     if not root.is_dir():
         return 0
     declaracoes: set[tuple[str, ...]] = set()
     for directory in sorted(root.iterdir()):
-        if not directory.is_dir() or not directory.name.startswith(f"{TERRITORIAL}-"):
+        if not directory.is_dir() or directory.name not in TERRITORIAL_DATASETS:
             continue
         declarada = writer_for(directory.name, []).origin_outputs(path)
         if declarada is not None:
@@ -323,16 +404,17 @@ def _territorial_current(path: Path, writer_for) -> int:
     if len(declaracoes) != 1:
         return 0
     tabelas = next(iter(declaracoes))
-    for stem in tabelas:
+    pedidas = [s for s in tabelas if only is None or _dataset_da_tabela(s) in only]
+    for stem in pedidas:
         writer = writer_for(_dataset_da_tabela(stem), [])
         if not writer.is_current(path, file_key_name=stem, origin_outputs=tabelas):
             return 0
-    return len(tabelas)
+    return len(pedidas)
 
 
-def _territorial(path, writer_for, result, converter):
+def _territorial(path, writer_for, result, converter, only=None):
     # Com tudo em dia o ZIP nem é aberto (``force`` faz o teste dar falso).
-    if (em_dia := _territorial_current(path, writer_for)) > 0:
+    if (em_dia := _territorial_current(path, writer_for, only)) > 0:
         result.skipped += em_dia
         return
     with zipfile.ZipFile(path) as archive, tempfile.TemporaryDirectory() as tmp:
@@ -344,11 +426,21 @@ def _territorial(path, writer_for, result, converter):
             # O DBF tem os tipos declarados; o CSV só quando não há DBF.
             if suffix == ".dbf" or stem not in tables:
                 tables[stem] = name
+        # Tabela fora da lista fixa: variante do ZIP não prevista. Nada é gravado
+        # (nem as tabelas conhecidas), para o lake não ficar com a coleção pela metade.
+        imprevistas = sorted(set(tables) - set(TERRITORIAL_TABLES))
+        if imprevistas:
+            raise ValueError(
+                "ZIP da base territorial com tabela fora das previstas: "
+                + ", ".join(imprevistas)
+            )
         # Todas as tabelas do ZIP, conhecidas antes da primeira gravação: cada
         # Parquet declara a lista inteira, e uma conversão interrompida deixa
         # tabelas citadas que não existem (o ZIP é reaberto na rodada seguinte).
         declaradas = sorted(tables)
         for stem, name in sorted(tables.items()):
+            if only is not None and _dataset_da_tabela(stem) not in only:
+                continue
             writer = writer_for(_dataset_da_tabela(stem), [])
             local = Path(archive.extract(name, tmp))
             if local.suffix.lower() == ".dbf":
