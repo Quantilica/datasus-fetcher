@@ -18,6 +18,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Uma página por tabela da base territorial (22 páginas `base-territorial-<tabela>`, todas `convertido`, com `colecao: base-territorial`), e a seção "Base territorial" no `docs/README.md` no lugar da página única de `base-territorial`, que sai. A página de `base-territorial-mapas` segue `so-bruto`, e o teste de documentação a declara à parte.
 - As páginas registram, com evidência do ZIP de 2026-06, o que o dado tem de inesperado: em `tb_uf` três colunas levam nomes que não correspondem ao conteúdo, em `tb_municip` `co_tipo` repete `co_status` e `macrorregi` é a macrorregião de saúde, os vínculos `rl_municip_micibge` e `rl_municip_regmetr` citam códigos que a tabela de domínio não tem, e os acentos de alguns nomes (`tb_regsaud`, `tb_macsaud`, `tb_micibge`, `tb_mis`) chegam trocados porque o DBF não declara a página de códigos.
 
+## [Não lançado]
+
+### Adicionado
+
+- Teste do catálogo (`meta.datasets`, `SYSTEM_DATASETS`, `get_system_datasets` e `expand_systems`), sem rede.
+
 ## [0.22.2] - 2026-12-01
 
 ### Alterado
