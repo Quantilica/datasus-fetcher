@@ -1,6 +1,6 @@
 # DATASUS — microdados e tabelas de saúde (`datasus`)
 
-O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Ministério da Saúde) os arquivos dos sistemas de informação do SUS — internações, produção ambulatorial, cadastro de estabelecimentos, mortalidade, nascimentos, agravos de notificação e programas — mais as bases auxiliares de população e de território. O conversor declara **113 datasets**, de **16 sistemas**; este diretório tem uma página por dataset (`datasets/<id>.md`), com o esquema de referência do lake (`datasets/<id>.schema.json`).
+O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Ministério da Saúde) os arquivos dos sistemas de informação do SUS — internações, produção ambulatorial, cadastro de estabelecimentos, mortalidade, nascimentos, agravos de notificação e programas — mais as bases auxiliares de população e de território. O conversor declara **133 datasets**, de **16 sistemas** (a base territorial entra com as 22 tabelas do ZIP, não como um dataset só); este diretório tem uma página por dataset (`datasets/<id>.md`), com o esquema de referência do lake (`datasets/<id>.schema.json`), e a página de `base-territorial-mapas`, que só existe no bruto.
 
 ## Datasets por sistema
 
@@ -14,11 +14,34 @@ O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Mini
 
 ### Base territorial (`base-territorial`)
 
+A coleção `base-territorial` (o ZIP mensal de tabelas territoriais) não é um dataset do lake: cada uma de suas 22 tabelas é. Ela está descrita na seção [Base territorial](#base-territorial), mais abaixo.
+
 | Dataset | O que é | Cobertura no FTP | Estado no lake | Página |
 |---|---|---|---|---|
-| `base-territorial` | Base Territorial: uma entidade territorial (tabelas `tb_*`) ou um vínculo município–recorte (tabelas `rl_*`) | versões publicadas | `parcial` | [base-territorial](datasets/base-territorial.md) |
 | `base-territorial-conversao` | Base Territorial - Conversão: um código de uma categoria de conversão do TabWin (arquivo `.cnv`), por UF | versões publicadas | `convertido` | [base-territorial-conversao](datasets/base-territorial-conversao.md) |
 | `base-territorial-mapas` | Base Territorial - Mapas: um mapa digital em formato TabWin (`.MAP`), por UF e ano de referência | 1991 a 2025 | `so-bruto` | [base-territorial-mapas](datasets/base-territorial-mapas.md) |
+| `base-territorial-rl-municip-divadm` | Municípios por Divisão Administrativa Estadual: um vínculo município-divisão administrativa estadual | versões publicadas | `convertido` | [base-territorial-rl-municip-divadm](datasets/base-territorial-rl-municip-divadm.md) |
+| `base-territorial-rl-municip-dsei` | Municípios por Distrito Sanitário Especial Indígena: um vínculo município-DSEI | versões publicadas | `convertido` | [base-territorial-rl-municip-dsei](datasets/base-territorial-rl-municip-dsei.md) |
+| `base-territorial-rl-municip-macsaud` | Municípios por Macrorregião de Saúde: um vínculo município-macrorregião de saúde | versões publicadas | `convertido` | [base-territorial-rl-municip-macsaud](datasets/base-territorial-rl-municip-macsaud.md) |
+| `base-territorial-rl-municip-micibge` | Municípios por Microrregião do IBGE: um vínculo município-microrregião do IBGE | versões publicadas | `convertido` | [base-territorial-rl-municip-micibge](datasets/base-territorial-rl-municip-micibge.md) |
+| `base-territorial-rl-municip-pndr` | Municípios por Recorte da PNDR: um vínculo município-recorte da PNDR | versões publicadas | `convertido` | [base-territorial-rl-municip-pndr](datasets/base-territorial-rl-municip-pndr.md) |
+| `base-territorial-rl-municip-regmetr` | Municípios por Região Metropolitana: um vínculo município-região metropolitana | versões publicadas | `convertido` | [base-territorial-rl-municip-regmetr](datasets/base-territorial-rl-municip-regmetr.md) |
+| `base-territorial-rl-municip-regsaud` | Municípios por Região de Saúde: um vínculo município-região de saúde | versões publicadas | `convertido` | [base-territorial-rl-municip-regsaud](datasets/base-territorial-rl-municip-regsaud.md) |
+| `base-territorial-rl-municip-terrcid` | Municípios por Território da Cidadania: um vínculo município-território da cidadania | versões publicadas | `convertido` | [base-territorial-rl-municip-terrcid](datasets/base-territorial-rl-municip-terrcid.md) |
+| `base-territorial-rl-regsaud-macsaud` | Regiões de Saúde por Macrorregião de Saúde: um vínculo região de saúde-macrorregião de saúde | versões publicadas | `convertido` | [base-territorial-rl-regsaud-macsaud](datasets/base-territorial-rl-regsaud-macsaud.md) |
+| `base-territorial-tb-divadm` | Divisões Administrativas Estaduais: uma divisão administrativa estadual (ou uma linha de apoio: ignorado, sem divisão) | versões publicadas | `convertido` | [base-territorial-tb-divadm](datasets/base-territorial-tb-divadm.md) |
+| `base-territorial-tb-divadmant` | Divisões Administrativas Estaduais (anterior): uma divisão administrativa estadual (ou uma linha de apoio: ignorado, sem divisão) | versões publicadas | `convertido` | [base-territorial-tb-divadmant](datasets/base-territorial-tb-divadmant.md) |
+| `base-territorial-tb-dsei` | Distritos Sanitários Especiais Indígenas: um Distrito Sanitário Especial Indígena (DSEI) | versões publicadas | `convertido` | [base-territorial-tb-dsei](datasets/base-territorial-tb-dsei.md) |
+| `base-territorial-tb-macsaud` | Macrorregiões de Saúde: uma macrorregião de saúde (ou uma linha de apoio: município ignorado, região não definida) | versões publicadas | `convertido` | [base-territorial-tb-macsaud](datasets/base-territorial-tb-macsaud.md) |
+| `base-territorial-tb-micibge` | Microrregiões do IBGE: uma microrregião do IBGE (ou uma linha de apoio `Municipio Ignorado`) | versões publicadas | `convertido` | [base-territorial-tb-micibge](datasets/base-territorial-tb-micibge.md) |
+| `base-territorial-tb-mis` | Macrorregião Interestadual de Saúde: um município que integra a macrorregião interestadual de saúde (MIS-PEBA) | versões publicadas | `convertido` | [base-territorial-tb-mis](datasets/base-territorial-tb-mis.md) |
+| `base-territorial-tb-municip` | Municípios: um município (ou um registro de apoio: município ignorado, região administrativa do DF, município transferido ou extinto) | versões publicadas | `convertido` | [base-territorial-tb-municip](datasets/base-territorial-tb-municip.md) |
+| `base-territorial-tb-pndr` | Recortes da PNDR: um recorte da PNDR (ou uma linha de apoio `Outros municípios`) | versões publicadas | `convertido` | [base-territorial-tb-pndr](datasets/base-territorial-tb-pndr.md) |
+| `base-territorial-tb-regiao` | Regiões do país: uma grande região do país | versões publicadas | `convertido` | [base-territorial-tb-regiao](datasets/base-territorial-tb-regiao.md) |
+| `base-territorial-tb-regmetr` | Regiões Metropolitanas: uma região metropolitana (ou uma linha de apoio: município ignorado, fora da região metropolitana) | versões publicadas | `convertido` | [base-territorial-tb-regmetr](datasets/base-territorial-tb-regmetr.md) |
+| `base-territorial-tb-regsaud` | Regiões de Saúde: uma região de saúde | versões publicadas | `convertido` | [base-territorial-tb-regsaud](datasets/base-territorial-tb-regsaud.md) |
+| `base-territorial-tb-terrcid` | Territórios da Cidadania: um território da cidadania (ou uma linha de apoio `Outros municípios`) | versões publicadas | `convertido` | [base-territorial-tb-terrcid](datasets/base-territorial-tb-terrcid.md) |
+| `base-territorial-tb-uf` | Unidades da Federação: uma unidade da federação (27 ativas, mais a linha de ignorado/exterior e a do extinto Território de Fernando de Noronha) | versões publicadas | `convertido` | [base-territorial-tb-uf](datasets/base-territorial-tb-uf.md) |
 
 ### CIH — Comunicação de Informação Hospitalar (`cih`)
 
@@ -197,6 +220,32 @@ O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Mini
 |---|---|---|---|---|
 | `sisprenatal-pn` | Pré-Natal: um registro de acompanhamento de gestante | 2012-01 a 2014-12 | `convertido` | [sisprenatal-pn](datasets/sisprenatal-pn.md) |
 
+## Base territorial
+
+A Base Territorial é o cadastro da divisão político-administrativa e sanitária do Brasil que o DATASUS mantém para padronizar os códigos de território dos sistemas de saúde: UFs, municípios, regiões, macrorregiões e microrregiões de saúde, regiões metropolitanas, divisões administrativas estaduais, Distritos Sanitários Especiais Indígenas, recortes da PNDR e territórios da cidadania, mais os vínculos entre município e cada recorte. O FTP a publica em `/territorio` em três partes, coletadas como datasets separados:
+
+- `base-territorial`: o ZIP mensal de tabelas (`/territorio/tabelas`). **É a coleção descrita aqui**, convertida em 22 datasets, um por tabela.
+- [`base-territorial-conversao`](datasets/base-territorial-conversao.md): os arquivos `.cnv` do TabWin, por UF (`/territorio/conversoes`).
+- [`base-territorial-mapas`](datasets/base-territorial-mapas.md): os mapas `.MAP` do TabWin, por UF e ano (`/territorio/mapas`); só no bruto.
+
+### O ZIP e a versão convertida
+
+- **Na fonte:** `MM-base_territorial_<mês><AA>.zip`, por ano em `/territorio/tabelas/<ano>/` (por exemplo `06-base_territorial_jun26.zip`). Dentro, cada tabela `tb_*` ou `rl_*` vem em `.dbf`, `.csv`, `.xml` e `.txt`, com um `<tabela>_layout.txt` que descreve os campos (a `tb_mis` e a `tb_divadmant` não têm todos esses arquivos). O padrão do nome mudou ao longo do tempo (`base_territorio_fev24`, `base territorial_nov24`).
+- **No armazenamento local do `datasus-fetcher`:** `data/base-territorial/base-territorial_<versão>@<AAAAMMDD>.zip`, em que `@AAAAMMDD` é a data do arquivo no FTP.
+- **Versão convertida:** só a mais recente. O nome do ZIP muda a cada edição, então o conversor escolhe o de carimbo (data e hora) mais novo e ignora os anteriores. Esta documentação foi conferida em 2026-12-09 contra o ZIP `06-base_territorial_jun26` (versão 2026-06). O lake guarda o cadastro de um mês, não uma série histórica; o `registro_de_alteracoes.pdf` (em `/territorio/doc`) lista as mudanças entre versões.
+- **O que o conversor grava:** cada tabela vira o dataset `base-territorial-<tabela>` (com `_` trocado por `-`), a partir de uma lista fixa de 22 tabelas. Uma tabela que o ZIP traga fora dessa lista é um erro de conversão (variante não prevista): nada da coleção é gravado até a lista ser atualizada. `convert --dataset base-territorial-tb-uf` converte uma tabela; `--dataset base-territorial` (a pasta do bruto) ou nenhum filtro converte as 22.
+- **Tipos:** o conversor lê o `.dbf`, que declara os tipos, e só usaria o `.csv` se a tabela não tivesse `.dbf`. Os códigos ficam como texto.
+- **Documentação oficial:** `/territorio/doc` (`bases_territoriais.pdf`, com a descrição das tabelas e dos relacionamentos, e `registro_de_alteracoes.pdf`).
+
+### As 22 tabelas
+
+- **Domínios (`tb_*`)**, uma linha por entidade territorial: [`base-territorial-tb-divadm`](datasets/base-territorial-tb-divadm.md), [`base-territorial-tb-divadmant`](datasets/base-territorial-tb-divadmant.md), [`base-territorial-tb-dsei`](datasets/base-territorial-tb-dsei.md), [`base-territorial-tb-macsaud`](datasets/base-territorial-tb-macsaud.md), [`base-territorial-tb-micibge`](datasets/base-territorial-tb-micibge.md), [`base-territorial-tb-mis`](datasets/base-territorial-tb-mis.md), [`base-territorial-tb-municip`](datasets/base-territorial-tb-municip.md), [`base-territorial-tb-pndr`](datasets/base-territorial-tb-pndr.md), [`base-territorial-tb-regiao`](datasets/base-territorial-tb-regiao.md), [`base-territorial-tb-regmetr`](datasets/base-territorial-tb-regmetr.md), [`base-territorial-tb-regsaud`](datasets/base-territorial-tb-regsaud.md), [`base-territorial-tb-terrcid`](datasets/base-territorial-tb-terrcid.md), [`base-territorial-tb-uf`](datasets/base-territorial-tb-uf.md).
+- **Vínculos (`rl_*`)**, uma linha por vínculo município-recorte (ou região de saúde-macrorregião): [`base-territorial-rl-municip-divadm`](datasets/base-territorial-rl-municip-divadm.md), [`base-territorial-rl-municip-dsei`](datasets/base-territorial-rl-municip-dsei.md), [`base-territorial-rl-municip-macsaud`](datasets/base-territorial-rl-municip-macsaud.md), [`base-territorial-rl-municip-micibge`](datasets/base-territorial-rl-municip-micibge.md), [`base-territorial-rl-municip-pndr`](datasets/base-territorial-rl-municip-pndr.md), [`base-territorial-rl-municip-regmetr`](datasets/base-territorial-rl-municip-regmetr.md), [`base-territorial-rl-municip-regsaud`](datasets/base-territorial-rl-municip-regsaud.md), [`base-territorial-rl-municip-terrcid`](datasets/base-territorial-rl-municip-terrcid.md), [`base-territorial-rl-regsaud-macsaud`](datasets/base-territorial-rl-regsaud-macsaud.md).
+
+Os códigos de município têm 6 dígitos (sem o dígito verificador); `base-territorial-tb-municip` traz também o de 7 dígitos (`co_municdv`). Os domínios incluem linhas de apoio para o que os sistemas de saúde registram sem território definido (município ignorado, fora da região metropolitana, sem divisão administrativa), marcadas em `co_status`: filtre por ele para ficar só com as entidades reais. Cada página diz qual filtro vale.
+
+Aplicações típicas: padronizar códigos de município e de UF, enriquecer bases de saúde com atributos territoriais (capital, Amazônia Legal, Semiárido, zona de fronteira), mapear municípios para regiões e macrorregiões de saúde e construir agregações regionais para indicadores.
+
 ## Como o DATASUS publica
 
 - Os arquivos ficam sob `/dissemin/publicos/` do FTP, um diretório por sistema (`SIHSUS`, `SIASUS`, `CNES`, `SIM`, `SINASC`, `SINAN`...) e, dentro dele, subpastas por série (`199201_200712` e `200801_` no SIH, `CID9` e `CID10` no SIM), por dado final ou preliminar (`FINAIS` e `PRELIM` no SINAN) e por tipo (`Dados`, `Doc`, `Auxiliar`). As bases de território ficam em `/territorio/`.
@@ -222,10 +271,11 @@ Os esquemas (`datasets/*.schema.json`) foram gerados em 2026-11-16 por conversã
 
 As descrições vêm, nesta ordem, do informe técnico ou dicionário do DATASUS (SIH, SIA, CNES, CIHA, SIM, SINAN, RESP, PCE e Painel de Oncologia), de texto escrito à mão quando o campo não consta do documento (marcado "inferido do nome do campo" quando não há definição oficial) e, no SINAN, de descrições do nível do grupo de campos (ex.: manifestações clínicas) quando o dicionário do agravo não define o campo isoladamente.
 
-## Fora do lake ou parcial
+Os 22 esquemas da base territorial vêm da conversão do ZIP inteiro de 2026-06 (não de amostras), e as colunas de cada página conferem com eles.
 
-- `base-territorial-mapas`: mapas `.MAP` do TabWin (`so-bruto`); o conversor os ignora.
-- `base-territorial`: o lake guarda cada tabela do ZIP mais recente como `datasus/base-territorial-<tabela>`; o id `base-territorial` não existe como dataset do lake (`parcial`).
+## Fora do lake
+
+- `base-territorial-mapas`: mapas `.MAP` do TabWin (`so-bruto`); o conversor os ignora e não declara o id.
 
 ## Página anterior
 

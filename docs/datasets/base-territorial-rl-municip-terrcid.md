@@ -1,0 +1,144 @@
+---
+dataset:
+  id: base-territorial-rl-municip-terrcid
+  fonte: datasus
+  colecao: base-territorial
+  titulo: Base Territorial - Municípios por Território da Cidadania
+  resumo: O vínculo dos municípios aos Territórios da Cidadania na Base Territorial do DATASUS.
+  orgao: Ministério da Saúde — DATASUS
+  pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  periodicidade: por versão publicada (sem periodicidade regular)
+  cobertura:
+    inicio: '2023'
+    fim: em-curso
+  unidade: um vínculo município-território da cidadania
+  granularidade:
+    espacial: município
+    temporal: versão (mês de publicação)
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  lake:
+    estado: convertido
+    particoes: []
+    chave:
+    - co_municip
+    - co_terrcid
+    colunas: 2
+  dados_pessoais: nenhum
+  eras: []
+  revisado_em: '2026-12-09'
+  versao_fetcher: 0.22.2
+---
+
+# Base Territorial - Municípios por Território da Cidadania (`base-territorial-rl-municip-terrcid`)
+
+## Resumo
+
+O `base-territorial-rl-municip-terrcid` guarda a tabela `rl_municip_terrcid` da Base Territorial do DATASUS. Cada linha é um vínculo município-território da cidadania; são 1.851 linhas na versão 2026-06 do ZIP. É uma das 22 tabelas da coleção `base-territorial`; o que vale para todas elas (de onde vêm, como o fetcher as baixa e a versão convertida) está na seção [Base territorial](../README.md#base-territorial) da página da fonte.
+
+## Ficha técnica
+
+<!-- gerado:ficha -->
+
+| Campo | Valor |
+|---|---|
+| Dataset | `datasus/base-territorial-rl-municip-terrcid` |
+| Órgão | Ministério da Saúde — DATASUS |
+| Página oficial | ftp://ftp.datasus.gov.br/territorio/ |
+| Licença | Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm |
+| Periodicidade | por versão publicada (sem periodicidade regular) |
+| Cobertura | 2023 a em-curso |
+| Unidade (uma linha) | um vínculo município-território da cidadania |
+| Granularidade | espacial: município; temporal: versão (mês de publicação) |
+| Formato bruto | ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF |
+| Estado no lake | convertido |
+| Partições | — |
+| Chave | `co_municip`, `co_terrcid` |
+| Colunas | 2 |
+| Unidades de medida | — |
+| Dados pessoais | nenhum |
+| Eras | nenhuma |
+| Revisado em | 2026-12-09 |
+| Versão do fetcher | 0.22.2 |
+
+## Origem e coleta
+
+- **Coleção:** `base-territorial`, o ZIP mensal da Base Territorial que o DATASUS publica em `/territorio/tabelas`. A coleta, os nomes dos arquivos e a escolha da versão são os mesmos das 22 tabelas (ver a seção [Base territorial](../README.md#base-territorial) da página da fonte).
+- **Na fonte:** `rl_municip_terrcid.dbf`, com os equivalentes `rl_municip_terrcid.csv`, `rl_municip_terrcid.xml` e `rl_municip_terrcid.txt` e o layout oficial `rl_municip_terrcid_layout.txt` dentro do ZIP.
+- **No lake:** o conversor lê o `.dbf` (os tipos vêm declarados) e só usaria o `.csv` se a tabela não tivesse `.dbf`.
+
+## Conteúdo
+
+Vincula 1.851 municípios (um por linha) a um dos 120 territórios de `base-territorial-tb-terrcid`. Só os municípios que pertencem a um território aparecem.
+
+- **Unidade de análise:** um vínculo município-território da cidadania.
+- **Cobertura:** a versão 2026-06 do ZIP (`06-base_territorial_jun26`), a mais recente na conferência de 2026-12-09; a fonte publica uma versão por mês desde 2023 e cada versão é um retrato do cadastro, não uma série histórica.
+- **Eras:** nenhuma quebra de layout ou de classificação registrada.
+
+## Variáveis
+
+Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
+
+| Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
+|---|---|---|---|---|---|
+| `co_municip` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito de controle (6 dígitos) | — | todos |
+| `co_terrcid` | `CO_TERRCID` | texto | Código do território da cidadania | — | todos |
+
+## No lake
+
+- **Dataset no lake:** `datasus/base-territorial-rl-municip-terrcid`, sem partições, com um arquivo Parquet (`rl_municip_terrcid.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
+- **Chave:** `co_municip`, `co_terrcid`, única nas 1.851 linhas (conferido em 2026-12-09).
+- **Tipos** (2 colunas): texto: 2. Os códigos ficam como texto, preservando os zeros à esquerda.
+- **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
+- **Esquema de referência:** `base-territorial-rl-municip-terrcid.schema.json`, gerado por conversão local do ZIP de 2026-06.
+
+## Cuidados de uso
+
+- Não é uma cobertura de todos os municípios: 1.851 dos 5.571 ativos. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
+
+## Exemplos
+
+### Consulta sobre o lake (polars)
+
+Quantos municípios há nos cinco maiores territórios da cidadania?
+
+```python
+import polars as pl
+
+(
+    pl.scan_parquet("lake/datasus/base-territorial-rl-municip-terrcid/*.parquet")
+    .join(
+        pl.scan_parquet("lake/datasus/base-territorial-tb-terrcid/*.parquet").filter(
+            pl.col("co_status") == "ATIVO"
+        ),
+        left_on="co_terrcid",
+        right_on="co_terrcid",
+    )
+    .group_by("co_terrcid", "ds_nomepad")
+    .agg(pl.len().alias("municipios"))
+    .sort("municipios", descending=True)
+    .head(5)
+    .collect()
+)
+```
+
+O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada em 2026-12-09 sobre a conversão do ZIP de 2026-06. Devolve 5 linhas.
+
+### Pela linha de comando (`datasus-fetcher`)
+
+```bash
+# baixa o ZIP da coleção `base-territorial` (`--dry-run` só lista)
+datasus-fetcher sync base-territorial -o ./data --docs --aux
+
+# converte para o lake só esta tabela (a coleção inteira: --dataset base-territorial)
+datasus-fetcher convert -i ./data -o ./lake --dataset base-territorial-rl-municip-terrcid
+```
+
+## Referências
+
+- **Servidor FTP do DATASUS**: `ftp://ftp.datasus.gov.br/territorio/tabelas`
+- **Portal de Transferência de Arquivos do DATASUS**: https://datasus.saude.gov.br/transferencia-de-arquivos/
+- **TabNet DATASUS**: https://datasus.saude.gov.br/informacoes-de-saude-tabnet/
+- **Documentação `bases_territoriais.pdf` e `registro_de_alteracoes.pdf`**: `ftp://ftp.datasus.gov.br/territorio/doc`
+- **IBGE — Divisão Político-Administrativa e malha territorial**: https://www.ibge.gov.br/geociencias/organizacao-do-territorio.html

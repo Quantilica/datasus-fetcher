@@ -73,7 +73,7 @@ Não se aplica: o dataset reúne arquivos de mapa em formato TabWin (`.MAP`, pol
 
 ## No lake
 
-O dataset está só no bruto: o conversor ignora os ZIPs de mapas (`nao_tabular` no inventário). Não há `datasus/base-territorial-mapas` no lake.
+O dataset está só no bruto: o conversor ignora os ZIPs de mapas (`nao_tabular` no inventário) e não declara o id em `datasets()`, então não há `datasus/base-territorial-mapas` no lake. A coleta segue como antes (os ZIPs são baixados para a mesma pasta); só a declaração do lake não o inclui.
 
 ## Cuidados de uso
 
