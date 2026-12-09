@@ -5,6 +5,19 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Alterado
+
+- `lake`: `converter.datasets()` passa a declarar as 22 tabelas da base territorial que o conversor já gravava (`base-territorial-tb-uf`, `base-territorial-tb-municip`, `base-territorial-rl-municip-regsaud` e as demais, a lista fixa `lake_bases.TERRITORIAL_TABLES`), no lugar de `base-territorial`, que nunca foi gravado com esse nome, e deixa de declarar `base-territorial-mapas`, que só existe no bruto. A coleta não muda: `base-territorial` e `base-territorial-mapas` continuam em `meta.datasets` e são baixados para as mesmas pastas, e `sync` e `check` os listam como antes.
+- `lake`: `convert --dataset <tabela>` (por exemplo `base-territorial-tb-uf`) escolhe o ZIP mais recente da base territorial e grava só a tabela pedida; antes só o id da pasta do bruto (`base-territorial`) selecionava o ZIP. `--dataset base-territorial` e a conversão sem filtro seguem gravando as 22 tabelas. O pulo de "já em dia" vale para as tabelas pedidas.
+- `lake`: uma tabela do ZIP da base territorial fora da lista de 22 passa a ser erro de conversão (variante não prevista), e nenhuma tabela do ZIP é gravada naquela rodada, em vez de virar um dataset novo sem página.
+
+### Documentação
+
+- Uma página por tabela da base territorial (22 páginas `base-territorial-<tabela>`, todas `convertido`, com `colecao: base-territorial`), e a seção "Base territorial" no `docs/README.md` no lugar da página única de `base-territorial`, que sai. A página de `base-territorial-mapas` segue `so-bruto`, e o teste de documentação a declara à parte.
+- As páginas registram, com evidência do ZIP de 2026-06, o que o dado tem de inesperado: em `tb_uf` três colunas levam nomes que não correspondem ao conteúdo, em `tb_municip` `co_tipo` repete `co_status` e `macrorregi` é a macrorregião de saúde, os vínculos `rl_municip_micibge` e `rl_municip_regmetr` citam códigos que a tabela de domínio não tem, e os acentos de alguns nomes (`tb_regsaud`, `tb_macsaud`, `tb_micibge`, `tb_mis`) chegam trocados porque o DBF não declara a página de códigos.
+
 ## [0.22.2] - 2026-12-01
 
 ### Alterado
