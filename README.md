@@ -350,7 +350,7 @@ Use códigos de duas letras em minúsculas com `--regions`. Use `br` para arquiv
 
 ## Datasets Disponíveis
 
-Para a documentação detalhada de cada dataset — ficha técnica, contexto institucional, variáveis, regras de saneamento e exemplos de uso — consulte o **[índice geral da documentação dos 113 datasets](docs/README.md)**. Todos os códigos abaixo são links diretos para a respectiva página individual em `docs/datasets/`.
+Para a documentação detalhada de cada dataset — ficha técnica, contexto institucional, variáveis, regras de saneamento e exemplos de uso — consulte o **[índice geral da documentação dos datasets](docs/README.md)**. Todos os códigos abaixo são links diretos para a respectiva página individual em `docs/datasets/`.
 
 Estatísticas geradas em **18 de fevereiro de 2025**.
 
@@ -359,7 +359,7 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
 | [`base-populacional-ibge-pop`](docs/datasets/base-populacional-ibge-pop.md) | 33 | 150,4 MB | de 1980 a 2012 |
 | [`base-populacional-ibge-pops`](docs/datasets/base-populacional-ibge-pops.md) | 25 | 81,3 MB | de 2000 a 2024 |
 | [`base-populacional-ibge-popt`](docs/datasets/base-populacional-ibge-popt.md) | 32 | 2,4 MB | de 1992 a 2024 |
-| [`base-territorial`](docs/datasets/base-territorial.md) | 14 | 20,9 MB | — |
+| [`base-territorial`](docs/README.md#base-territorial) | 14 | 20,9 MB | — |
 | [`base-territorial-conversao`](docs/datasets/base-territorial-conversao.md) | 28 | 35,7 MB | — |
 | [`base-territorial-mapas`](docs/datasets/base-territorial-mapas.md) | 83 | 122,2 MB | de 1991 a 2013 |
 | [`cih-cr`](docs/datasets/cih-cr.md) | 868 | 157,5 MB | de 2008-01 a 2011-04 |
@@ -480,7 +480,7 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
   - [`base-populacional-ibge-popt`](docs/datasets/base-populacional-ibge-popt.md): Estimativas TCU
 
 - **Base Territorial** — Limites geográficos e tabelas de conversão
-  - [`base-territorial`](docs/datasets/base-territorial.md): Base Territoriais
+  - [`base-territorial`](docs/README.md#base-territorial): Base Territoriais
   - [`base-territorial-mapas`](docs/datasets/base-territorial-mapas.md): Mapas
   - [`base-territorial-conversao`](docs/datasets/base-territorial-conversao.md): Conversões
 
