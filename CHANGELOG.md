@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-09
+
 ### Alterado
 
 - `lake`: `converter.datasets()` passa a declarar as 22 tabelas da base territorial que o conversor já gravava (`base-territorial-tb-uf`, `base-territorial-tb-municip`, `base-territorial-rl-municip-regsaud` e as demais, a lista fixa `lake_bases.TERRITORIAL_TABLES`), no lugar de `base-territorial`, que nunca foi gravado com esse nome, e deixa de declarar `base-territorial-mapas`, que só existe no bruto. A coleta não muda: `base-territorial` e `base-territorial-mapas` continuam em `meta.datasets` e são baixados para as mesmas pastas, e `sync` e `check` os listam como antes.
