@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 import weakref
 from importlib.metadata import entry_points
 from pathlib import Path
@@ -495,6 +496,22 @@ def test_inventory_coincide_com_convert(tmp_path: Path) -> None:
     converter.convert(raw, tmp_path / "lake")
     assert (tmp_path / "lake" / SOURCE_ID / item.dataset).is_dir()
     assert converter.inventory(tmp_path / "ausente") == []
+
+
+def test_convert_com_muitos_brutos_nao_e_quadratico(tmp_path: Path) -> None:
+    """A pasta real tem centenas de milhares de brutos; cada ``convert`` varre todos.
+
+    Com a busca em lista (``p not in tabular``) a varredura custava O(n²): cerca de
+    uma hora por dataset, e o build do lake roda um ``convert`` por dataset.
+    """
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    raw.mkdir()
+    for i in range(40_000):
+        (raw / f"RDSP{i:06d}.dbc").touch()
+    inicio = time.perf_counter()
+    res = converter.convert(raw, lake, datasets=["sim-do-cid10"])
+    assert time.perf_counter() - inicio < 30
+    assert res.converted == 0
 
 
 def test_dbc_superado_conta_em_skipped_so_dos_datasets_pedidos(

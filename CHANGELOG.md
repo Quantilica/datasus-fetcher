@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- `lake`: `convert` varre a pasta do bruto em tempo linear. A seleção dos brutos vigentes buscava cada arquivo numa lista (`p not in tabular`), O(n²) em pastas com centenas de milhares de arquivos: cada chamada gastava de 50 a 80 minutos antes de converter qualquer coisa, mesmo para uma tabela de poucos KB, e uma reconstrução completa (uma chamada por dataset) levava dias. Agora a chamada de uma tabela pequena leva cerca de 10 s.
+
 ## [0.23.0] - 2026-12-09
 
 ### Alterado

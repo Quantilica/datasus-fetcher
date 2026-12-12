@@ -222,8 +222,11 @@ class LakeConverter:
         if input_dir.is_dir():
             tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
             current = set(select_current(tabular))
+            # Conjunto, não lista: a pasta tem centenas de milhares de brutos e a
+            # busca linear fazia esta linha custar O(n²) (uma hora por dataset).
+            tabulares = set(tabular)
             superadas = [p for p in tabular if p not in current]
-            files = [p for p in files if p not in tabular or p in current]
+            files = [p for p in files if p not in tabulares or p in current]
 
         allowed = set(datasets) if datasets else None
         # Versão anterior de um bruto dos datasets pedidos: pulada, e contada.
