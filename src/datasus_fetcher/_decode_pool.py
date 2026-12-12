@@ -33,7 +33,7 @@ import struct
 import subprocess
 import sys
 import threading
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from pathlib import Path
@@ -52,6 +52,15 @@ WORKERS_ENV = "DATASUS_DECODE_WORKERS"
 #: (ou ``0``) vale o automático: custo do maior membro + ``HEADROOM_BYTES``.
 MEMORY_ENV = "DATASUS_DECODE_MEMORY_MB"
 
+#: Folga mínima, em MB, que deve sobrar no cgroup (ou na máquina) depois de um membro
+#: a mais entrar; valor negativo desliga a verificação (só o teto local vale).
+MARGIN_ENV = "DATASUS_DECODE_MARGIN_MB"
+DEFAULT_MARGIN_BYTES = 3072 * 2**20
+#: De quanto em quanto tempo a folga é lida de novo enquanto um membro espera.
+GATE_POLL_SECONDS = 5.0
+#: Parte da estimativa dos membros em andamento que ainda não aparece no cgroup
+#: (eles crescem até o pico), descontada da folga ao admitir mais um.
+IN_FLIGHT_SHARE = 0.5
 #: Folga, sobre o pico do maior membro, que o automático deixa para os outros.
 HEADROOM_BYTES = 1536 * 2**20
 #: Pico estimado de um membro: ``BASE_BYTES + PEAK_FACTOR * tamanho do .dbf``.
@@ -97,6 +106,88 @@ def configured_budget() -> int | None:
         logger.warning("%s=%r não é um inteiro; usando o automático", MEMORY_ENV, raw)
         return None
     return megabytes * 2**20 if megabytes > 0 else None
+
+
+def configured_margin() -> int | None:
+    """Folga de ``DATASUS_DECODE_MARGIN_MB`` (bytes); ``None`` desliga a verificação."""
+    raw = os.environ.get(MARGIN_ENV, "").strip()
+    if not raw:
+        return DEFAULT_MARGIN_BYTES
+    try:
+        megabytes = int(raw)
+    except ValueError:
+        logger.warning("%s=%r não é um inteiro; usando o padrão", MARGIN_ENV, raw)
+        return DEFAULT_MARGIN_BYTES
+    return megabytes * 2**20 if megabytes >= 0 else None
+
+
+def _read_int(path: Path) -> int | None:
+    try:
+        text = path.read_text().strip()
+        return int(text)
+    except (OSError, ValueError):  # ausente, ilegível ou "max" (sem limite)
+        return None
+
+
+def _stat_value(path: Path, key: str) -> int:
+    try:
+        for line in path.read_text().splitlines():
+            name, _, value = line.partition(" ")
+            if name == key:
+                return int(value)
+    except (OSError, ValueError):
+        pass
+    return 0
+
+
+def cgroup_headroom(
+    proc_root: Path = Path("/proc"), cgroup_root: Path = Path("/sys/fs/cgroup")
+) -> int | None:
+    """Memória que ainda cabe sob o limite mais apertado do cgroup deste processo.
+
+    Sobe do cgroup do processo (``/proc/self/cgroup``) até a raiz e, onde há
+    ``memory.max`` numérico, toma ``max - uso``; vale o menor. O uso é
+    ``memory.current`` sem o cache de arquivos que o núcleo devolve sob pressão
+    (``file - shmem`` de ``memory.stat``): ler o HD enche o cache até o limite sem
+    que isso seja falta de memória. ``None`` se não há cgroup v2 ou limite.
+    """
+    try:
+        lines = (proc_root / "self" / "cgroup").read_text().splitlines()
+    except OSError:
+        return None
+    relative = next((ln[3:] for ln in lines if ln.startswith("0::")), None)
+    if relative is None:
+        return None
+    best: int | None = None
+    node = cgroup_root / relative.strip("/")
+    while True:
+        limit = _read_int(node / "memory.max")
+        current = _read_int(node / "memory.current")
+        if limit is not None and current is not None:
+            stat = node / "memory.stat"
+            cache = max(0, _stat_value(stat, "file") - _stat_value(stat, "shmem"))
+            room = limit - max(0, current - cache)
+            best = room if best is None else min(best, room)
+        if node == cgroup_root or node.parent == node:
+            return best
+        node = node.parent
+
+
+def meminfo_available(proc_root: Path = Path("/proc")) -> int | None:
+    """``MemAvailable`` da máquina (bytes), ou ``None`` se ilegível."""
+    try:
+        for line in (proc_root / "meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def memory_headroom() -> int | None:
+    """Folga de memória agora: o menor entre o cgroup e ``MemAvailable``."""
+    values = [v for v in (cgroup_headroom(), meminfo_available()) if v is not None]
+    return min(values) if values else None
 
 
 def estimate_dbf_bytes(path: Path) -> int:
@@ -393,6 +484,8 @@ def run_jobs(
     workers: int,
     budget: int | None = None,
     runner: Runner | None = None,
+    headroom: Callable[[], int | None] | None = None,
+    margin: int | None = None,
 ) -> dict[Path, Outcome]:
     """Decodifica ``jobs`` em processos, respeitando ``workers`` e o teto de memória.
 
@@ -402,12 +495,21 @@ def run_jobs(
     existem só durante esta chamada: acabada a decodificação, eles saem e a memória
     deles volta antes de o escritor usar a sua.
 
+    Além do teto local, um membro que se junta a outro em andamento só entra se a
+    folga de memória lida em ``headroom`` (por padrão a do cgroup e da máquina,
+    onde os outros datasets também gastam) cobrir o pico dele, ``margin`` e metade
+    do que os em andamento ainda vão crescer; se não cobrir, espera e lê de novo.
+    O primeiro membro entra sempre (com a folga baixa a decodificação cai para um
+    processo, como a serial). ``margin`` ``None`` desliga a verificação.
+
     Returns:
         Um :class:`Outcome` por membro. ``retry`` marca o membro que os processos
         não chegaram a decodificar (um deles morreu, por exemplo); o chamador o
         decodifica no próprio processo, como antes.
     """
     ceiling = effective_budget(jobs, budget)
+    probe = headroom if headroom is not None else memory_headroom
+    floor = configured_margin() if margin is None else margin
     pending = sorted(jobs, key=lambda j: j.cost, reverse=True)
     results: dict[Path, Outcome] = {}
     inflight: dict[Future, Job] = {}
@@ -423,11 +525,19 @@ def run_jobs(
                     results[job.path] = Outcome(retry=True)
                 pending.clear()
             admitted = not broken
+            gated = False
             while admitted and pending and len(inflight) < workers:
                 admitted = False
                 for index, job in enumerate(pending):
                     if inflight and used + job.cost > ceiling:
                         continue
+                    if inflight and floor is not None:
+                        room = probe()
+                        if room is not None and room < (
+                            job.cost + floor + int(IN_FLIGHT_SHARE * used)
+                        ):
+                            gated = True
+                            continue
                     pending.pop(index)
                     future = threads.submit(
                         procs.run,
@@ -442,7 +552,11 @@ def run_jobs(
                     break
             if not inflight:
                 continue
-            done, _ = wait(inflight, return_when=FIRST_COMPLETED)
+            done, _ = wait(
+                inflight,
+                timeout=GATE_POLL_SECONDS if gated else None,
+                return_when=FIRST_COMPLETED,
+            )
             for future in done:
                 job = inflight.pop(future)
                 used -= job.cost

@@ -24,6 +24,12 @@ FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 MB = 2**20
 
 
+@pytest.fixture(autouse=True)
+def _no_memory_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The tests of the scheduler must not depend on this machine's free memory."""
+    monkeypatch.setenv(_decode_pool.MARGIN_ENV, "-1")
+
+
 def _period(raw: Path, ufs: tuple[str, ...]) -> None:
     raw.mkdir(exist_ok=True)
     for uf in ufs:
@@ -673,3 +679,143 @@ def test_a_misbehaving_worker_falls_back_to_the_serial_path(
     assert not res.errors, res.errors
     assert (res.converted, res.skipped) == (3, 0)
     assert _read_group(tmp_path / "lake").height == 3 * 2263
+
+
+# --- the memory the cgroup still has -----------------------------------------------
+
+
+def _fake_cgroup(
+    tmp_path: Path, levels: dict[str, dict[str, str]], leaf: str
+) -> tuple[Path, Path]:
+    proc, root = tmp_path / "proc", tmp_path / "cg"
+    (proc / "self").mkdir(parents=True)
+    (proc / "self" / "cgroup").write_text(f"0::{leaf}\n")
+    for rel, files in levels.items():
+        node = root / rel.strip("/")
+        node.mkdir(parents=True, exist_ok=True)
+        for name, text in files.items():
+            (node / name).write_text(text)
+    return proc, root
+
+
+def test_cgroup_headroom_takes_the_tightest_limit_without_the_file_cache(
+    tmp_path: Path,
+) -> None:
+    gb = 2**30
+    proc, root = _fake_cgroup(
+        tmp_path,
+        {
+            "user.slice": {
+                "memory.max": str(22 * gb),
+                "memory.current": str(20 * gb),
+                # 15 GB of cache, 1 GB of it tmpfs: 14 GB can be reclaimed
+                "memory.stat": f"anon {5 * gb}\nfile {15 * gb}\nshmem {1 * gb}\n",
+            },
+            "user.slice/svc": {"memory.max": "max", "memory.current": str(2 * gb)},
+        },
+        "/user.slice/svc",
+    )
+    # used = 20 - 14 = 6 GB of 22 -> 16 GB (the leaf has no limit)
+    assert _decode_pool.cgroup_headroom(proc, root) == 16 * gb
+
+
+def test_cgroup_headroom_is_none_without_a_limit_or_cgroup_v2(tmp_path: Path) -> None:
+    proc, root = _fake_cgroup(
+        tmp_path, {"a": {"memory.max": "max", "memory.current": "1"}}, "/a"
+    )
+    assert _decode_pool.cgroup_headroom(proc, root) is None
+    (proc / "self" / "cgroup").write_text("12:memory:/a\n")
+    assert _decode_pool.cgroup_headroom(proc, root) is None
+    assert _decode_pool.cgroup_headroom(tmp_path / "nada", root) is None
+
+
+def test_meminfo_available(tmp_path: Path) -> None:
+    (tmp_path / "meminfo").write_text("MemTotal: 100 kB\nMemAvailable:    2048 kB\n")
+    assert _decode_pool.meminfo_available(tmp_path) == 2048 * 1024
+    assert _decode_pool.meminfo_available(tmp_path / "x") is None
+
+
+def test_margin_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(_decode_pool.MARGIN_ENV, raising=False)
+    assert _decode_pool.configured_margin() == _decode_pool.DEFAULT_MARGIN_BYTES
+    monkeypatch.setenv(_decode_pool.MARGIN_ENV, "512")
+    assert _decode_pool.configured_margin() == 512 * MB
+    monkeypatch.setenv(_decode_pool.MARGIN_ENV, "-1")
+    assert _decode_pool.configured_margin() is None
+    monkeypatch.setenv(_decode_pool.MARGIN_ENV, "x")
+    assert _decode_pool.configured_margin() == _decode_pool.DEFAULT_MARGIN_BYTES
+
+
+def test_low_headroom_drops_the_pool_to_one_process(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [100] * 6)
+    fake = _FakeRunner(_costs(jobs))
+    out = _decode_pool.run_jobs(
+        jobs,
+        "sia-pa",
+        workers=4,
+        budget=10**12,
+        runner=fake,
+        headroom=lambda: 0,
+        margin=3 * 2**30,
+    )
+    assert all(o == Outcome() for o in out.values())
+    assert fake.max_running == 1  # the first one always goes; nobody joins it
+
+
+def test_ample_headroom_lets_the_pool_run_wide(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [100] * 6)
+    fake = _FakeRunner(_costs(jobs))
+    _decode_pool.run_jobs(
+        jobs,
+        "sia-pa",
+        workers=4,
+        budget=10**12,
+        runner=fake,
+        headroom=lambda: 10**13,
+        margin=3 * 2**30,
+    )
+    assert fake.max_running == 4
+
+
+def test_a_member_waits_for_the_headroom_and_goes_when_it_grows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.02)
+    jobs = _jobs(tmp_path, [100, 100])
+    fake = _FakeRunner(_costs(jobs), delay=0.5)
+    reads = []
+
+    def room() -> int:
+        reads.append(1)
+        return 0 if len(reads) < 5 else 10**13  # others release memory meanwhile
+
+    _decode_pool.run_jobs(
+        jobs,
+        "sia-pa",
+        workers=2,
+        budget=10**12,
+        runner=fake,
+        headroom=room,
+        margin=0,
+    )
+    assert len(reads) >= 5  # it kept asking while the first one ran
+    assert fake.max_running == 2  # and joined as soon as there was room
+
+
+def test_the_headroom_counts_what_the_running_members_will_still_grow(
+    tmp_path: Path,
+) -> None:
+    jobs = _jobs(tmp_path, [100, 100])
+    cost = jobs[0].cost
+    fake = _FakeRunner(_costs(jobs), delay=0.05)
+    # room for one more member and the margin, but not for half of the other one's peak
+    _decode_pool.run_jobs(
+        jobs,
+        "sia-pa",
+        workers=2,
+        budget=10**12,
+        runner=fake,
+        headroom=lambda: cost + 1000 + int(_decode_pool.IN_FLIGHT_SHARE * cost) - 1,
+        margin=1000,
+    )
+    assert fake.max_running == 1
