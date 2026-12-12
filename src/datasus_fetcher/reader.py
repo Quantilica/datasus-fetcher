@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import logging
+import shutil
 import struct
 import tempfile
 from collections.abc import Callable, Iterator
@@ -193,6 +194,107 @@ def _read_dbf_fastdbf(dbf_path: Path) -> pl.DataFrame:
 
     with fastdbf.Table(str(dbf_path)).open("r") as table:
         return _normalize_frame(pl.from_arrow(table.to_arrow()))
+
+
+# Byte do cabeçalho do dBASE que marca a página de código ("language driver"); 0x58 é o
+# Windows ANSI Latin I (cp1252).
+DBF_LANGUAGE_BYTE = 29
+DBF_LANGUAGE_ANSI = 0x58
+
+# O fastdbf decodifica o texto pela página de código do cabeçalho (cp1252 com 0x58;
+# UTF-8 com perda, ``U+FFFD``, quando o byte é zero) e o dbfread, latin1. As duas
+# leituras só divergem nos bytes 0x80-0x9F: o cp1252 os mapeia para 27 caracteres
+# (``€``, ``‚``, ``ƒ``...) e o latin1 para os controles C1 de mesmo código.
+_CP1252_TO_LATIN1: dict[str, str] = {}
+for _byte in range(0x80, 0xA0):
+    try:
+        _char = bytes([_byte]).decode("cp1252")
+    except (
+        UnicodeDecodeError
+    ):  # 0x81, 0x8D, 0x8F, 0x90, 0x9D: o fastdbf os deixa como C1
+        continue
+    _CP1252_TO_LATIN1[_char] = chr(_byte)
+_CP1252_CLASS = "[" + "".join(_CP1252_TO_LATIN1) + "]"
+_LATIN1_LABELS = frozenset({"latin1", "latin-1", "iso-8859-1", "iso8859-1", "l1"})
+
+
+def _read_dbf_fastdbf_ansi(dbf_path: Path) -> pl.DataFrame:
+    """Lê com o fastdbf forçando a página de código cp1252 (byte 29 do cabeçalho).
+
+    O arquivo é copiado antes: o original pode ser o bruto, que não se altera.
+    """
+    with open(dbf_path, "rb") as src:
+        language = src.read(32)[DBF_LANGUAGE_BYTE]
+    if language == DBF_LANGUAGE_ANSI:
+        return _read_dbf_fastdbf(dbf_path)
+    with tempfile.TemporaryDirectory(prefix="dbf-ansi-") as tmp:
+        patched = Path(tmp) / dbf_path.name
+        shutil.copyfile(dbf_path, patched)
+        with open(patched, "r+b") as out:
+            out.seek(DBF_LANGUAGE_BYTE)
+            out.write(bytes([DBF_LANGUAGE_ANSI]))
+        return _read_dbf_fastdbf(patched)
+
+
+def _latin1_text(frame: pl.DataFrame) -> pl.DataFrame:
+    """Texto lido como cp1252 passa a ser o que a leitura latin1 do dbfread daria."""
+    import polars as pl
+
+    texts = [c for c, t in frame.schema.items() if t == pl.String]
+    if not texts:
+        return frame
+    found = frame.select(pl.col(texts).str.contains(_CP1252_CLASS).any())
+    fix = [c for c in texts if found[c][0]]
+    if not fix:
+        return frame
+    keys = list(_CP1252_TO_LATIN1)
+    values = list(_CP1252_TO_LATIN1.values())
+    return frame.with_columns(pl.col(fix).str.replace_many(keys, values))
+
+
+def _null_like_dbfread(frame: pl.DataFrame) -> pl.DataFrame:
+    """Coluna não textual sem nenhum valor vira ``Null``, como no dbfread.
+
+    O dbfread entrega ``None`` para campo numérico, data ou lógico em branco, e o
+    Polars infere ``Null`` de uma coluna só de ``None``; o fastdbf dá o tipo do campo.
+    """
+    import polars as pl
+
+    empty = [
+        c
+        for c, t in frame.schema.items()
+        if t not in (pl.String, pl.Null)
+        and frame.height
+        and frame[c].null_count() == frame.height
+    ]
+    if not empty:
+        return frame
+    return frame.with_columns(pl.col(empty).cast(pl.Null))
+
+
+def _reread_as_latin1(
+    piece: Path, encoding: str, sanity_rows: int
+) -> pl.DataFrame | None:
+    """Releitura pelo fastdbf quando a divergência com o dbfread é só de codificação.
+
+    Campos de CNS e CPF do DATASUS (``AP_CNSPCN`` do SIA, ``CPF_PROF`` do CNES-PF)
+    trazem bytes 0x80-0x9F, que o fastdbf decodifica diferente do dbfread, e a
+    checagem das primeiras linhas mandava o pedaço inteiro para o dbfread (cerca de
+    30x mais lento). Aqui o pedaço é relido pelo fastdbf em cp1252, o texto ganha os
+    controles C1 do latin1 e a checagem contra o dbfread roda de novo: se agora bate,
+    o resultado é o mesmo da leitura pelo dbfread; senão devolve ``None`` e vale o
+    dbfread.
+    """
+    if encoding.lower() not in _LATIN1_LABELS:
+        return None
+    try:
+        frame = _null_like_dbfread(_latin1_text(_read_dbf_fastdbf_ansi(piece)))
+    except Exception as exc:
+        logger.debug("releitura em cp1252 falhou em %s (%s)", piece.name, exc)
+        return None
+    if _fastdbf_mismatch(frame, piece, encoding, sanity_rows) is not None:
+        return None
+    return frame
 
 
 _EXCEL_EPOCH = datetime.date(1899, 12, 30)
@@ -401,12 +503,22 @@ def _read_dbf_piece(
         if sanity_rows > 0:
             mismatch = _fastdbf_mismatch(frame, piece, encoding, sanity_rows)
             if mismatch is not None:
-                logger.warning(
-                    "fastdbf divergiu do dbfread em %s (%s); usando dbfread",
-                    piece.name,
-                    mismatch,
-                )
-                frame = _read_dbf_dbfread(piece, encoding)
+                recovered = _reread_as_latin1(piece, encoding, sanity_rows)
+                if recovered is not None:
+                    logger.debug(
+                        "fastdbf divergiu do dbfread só na codificação em %s (%s); "
+                        "relido em cp1252 e convertido para latin1",
+                        piece.name,
+                        mismatch,
+                    )
+                    frame = recovered
+                else:
+                    logger.warning(
+                        "fastdbf divergiu do dbfread em %s (%s); usando dbfread",
+                        piece.name,
+                        mismatch,
+                    )
+                    frame = _read_dbf_dbfread(piece, encoding)
     return _exact_decimals(frame, fields)
 
 
