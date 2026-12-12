@@ -391,7 +391,7 @@ class LakeConverter:
             # decoded are found first (cheap) and then decoded together, several
             # at a time when ``DATASUS_DECODE_WORKERS`` allows; the errors come out
             # in the group's order either way.
-            failed: dict[Path, str] = {}
+            dropped: dict[Path, str] = {}
             to_decode: list[Path] = []
             for path, _member in remaining:
                 try:
@@ -400,15 +400,15 @@ class LakeConverter:
                     ):
                         to_decode.append(path)
                 except Exception as exc:
-                    failed[path] = _first_line(exc)
-            failed.update(
+                    dropped[path] = _first_line(exc)
+            dropped.update(
                 LakeConverter._decode_members(item, to_decode, stage, staged, decode)
             )
-            if failed:
+            if dropped:
                 for path, _member in list(remaining):
-                    if path in failed:
-                        result.errors.append(f"{path.name}: {failed[path]}")
-                remaining = [(p, m) for p, m in remaining if p not in failed]
+                    if path in dropped:
+                        result.errors.append(f"{path.name}: {dropped[path]}")
+                remaining = [(p, m) for p, m in remaining if p not in dropped]
 
             while remaining:
                 members = [
