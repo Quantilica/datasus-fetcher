@@ -1,0 +1,567 @@
+"""Tests for the parallel decoding of a period's members (``_decode_pool``)."""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+import struct
+import threading
+import time
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+pytest.importorskip("quantilica.analytics.lake")
+pytest.importorskip("duckdb")
+
+import datasus_fetcher.lake as lake_module  # noqa: E402
+from datasus_fetcher import _decode_pool, reader  # noqa: E402
+from datasus_fetcher._decode_pool import Job, Outcome, WorkerDied  # noqa: E402
+from datasus_fetcher.lake import SOURCE_ID, converter  # noqa: E402
+
+FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
+MB = 2**20
+
+
+def _period(raw: Path, ufs: tuple[str, ...]) -> None:
+    raw.mkdir(exist_ok=True)
+    for uf in ufs:
+        (raw / f"DO{uf}1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+
+
+# --- configuration ---------------------------------------------------------------
+
+
+def test_default_workers_is_half_the_cores_up_to_four(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv(_decode_pool.WORKERS_ENV, raising=False)
+    for cores, expected in ((1, 1), (2, 1), (4, 2), (8, 4), (32, 4)):
+        monkeypatch.setattr(_decode_pool.os, "cpu_count", lambda c=cores: c)
+        assert _decode_pool.configured_workers() == expected
+    monkeypatch.setattr(_decode_pool.os, "cpu_count", lambda: None)
+    assert _decode_pool.configured_workers() == 1
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"), [("1", 1), ("3", 3), ("0", 1), ("-2", 1), (" 6 ", 6)]
+)
+def test_workers_env(monkeypatch: pytest.MonkeyPatch, raw: str, expected: int) -> None:
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, raw)
+    assert _decode_pool.configured_workers() == expected
+
+
+def test_invalid_workers_env_falls_back_with_a_warning(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "muitos")
+    monkeypatch.setattr(_decode_pool.os, "cpu_count", lambda: 8)
+    with caplog.at_level(logging.WARNING):
+        assert _decode_pool.configured_workers() == 4
+    assert "DATASUS_DECODE_WORKERS" in caplog.text
+
+
+def test_memory_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(_decode_pool.MEMORY_ENV, raising=False)
+    assert _decode_pool.configured_budget() is None
+    monkeypatch.setenv(_decode_pool.MEMORY_ENV, "2048")
+    assert _decode_pool.configured_budget() == 2048 * MB
+    monkeypatch.setenv(_decode_pool.MEMORY_ENV, "0")
+    assert _decode_pool.configured_budget() is None
+    monkeypatch.setenv(_decode_pool.MEMORY_ENV, "x")
+    assert _decode_pool.configured_budget() is None
+
+
+# --- estimate --------------------------------------------------------------------
+
+
+def test_estimate_of_a_dbc_is_the_size_of_its_dbf(tmp_path: Path) -> None:
+    dbf = reader.decompress_dbc(FIXTURE_DBC, tmp_path / "x.dbf")
+    assert _decode_pool.estimate_dbf_bytes(FIXTURE_DBC) == dbf.stat().st_size
+    assert _decode_pool.estimate_dbf_bytes(dbf) == dbf.stat().st_size
+
+
+def test_estimate_of_a_corrupt_header_is_bounded(tmp_path: Path) -> None:
+    junk = tmp_path / "x.dbc"
+    junk.write_bytes(b"isto nao e um dbc")
+    assert _decode_pool.estimate_dbf_bytes(junk) == junk.stat().st_size * 12
+    huge = bytearray(32)
+    huge[4:8] = struct.pack("<I", 4_000_000_000)
+    huge[8:12] = struct.pack("<HH", 65, 60_000)
+    junk.write_bytes(bytes(huge))
+    assert _decode_pool.estimate_dbf_bytes(junk) == junk.stat().st_size * 12
+    junk.write_bytes(b"ab")  # shorter than the header fields
+    assert _decode_pool.estimate_dbf_bytes(junk) == 2 * 12
+
+
+def test_peak_estimate_grows_with_the_dbf() -> None:
+    small = _decode_pool.estimate_peak_bytes(10 * MB)
+    big = _decode_pool.estimate_peak_bytes(1900 * MB)
+    assert small < big
+    # measured: 1.9 GB of .dbf peaks at 7.9 GB; the estimate must not be lower
+    assert big >= 7900 * MB
+
+
+# --- scheduler (fake processes) ----------------------------------------------------
+
+
+class _FakeRunner:
+    """Stands for the worker processes: records what ran and how many at once."""
+
+    def __init__(
+        self,
+        costs: dict[Path, int],
+        *,
+        errors: dict[str, str] | None = None,
+        dies: set[str] | None = None,
+        delay: float = 0.03,
+    ) -> None:
+        self.costs = costs
+        self.errors = errors or {}
+        self.dies = dies or set()
+        self.delay = delay
+        self.lock = threading.Lock()
+        self.running: dict[Path, int] = {}
+        self.order: list[str] = []
+        self.together: list[frozenset[Path]] = []
+        self.max_running = 0
+        self.max_cost = 0
+        self.closed = False
+        self.terminated = False
+
+    def run(self, path: Path, dataset_id: str, out: Path):
+        with self.lock:
+            self.order.append(path.name)
+            self.running[path] = self.costs[path]
+            self.together.append(frozenset(self.running))
+            self.max_running = max(self.max_running, len(self.running))
+            self.max_cost = max(self.max_cost, sum(self.running.values()))
+        time.sleep(self.delay)
+        with self.lock:
+            del self.running[path]
+        if path.name in self.dies:
+            raise WorkerDied("morto")
+        if path.name in self.errors:
+            return self.errors[path.name], []
+        out.write_bytes(b"x")
+        return None, [(logging.WARNING, "datasus_fetcher.reader", f"aviso {path.name}")]
+
+    def close(self) -> None:
+        self.closed = True
+
+    def terminate(self) -> None:
+        self.terminated = True
+
+
+def _jobs(tmp_path: Path, sizes_mb: list[int]) -> list[Job]:
+    return [
+        Job(tmp_path / f"m{i}.dbc", tmp_path / f"m{i}.parquet", size * MB)
+        for i, size in enumerate(sizes_mb)
+    ]
+
+
+def _costs(jobs: list[Job]) -> dict[Path, int]:
+    return {j.path: j.cost for j in jobs}
+
+
+def test_concurrency_never_exceeds_workers(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [10] * 12)
+    fake = _FakeRunner(_costs(jobs))
+    out = _decode_pool.run_jobs(jobs, "sia-pa", workers=3, budget=10**12, runner=fake)
+    assert fake.max_running == 3
+    assert all(o == Outcome() for o in out.values()) and len(out) == 12
+    assert fake.closed and not fake.terminated
+
+
+def test_memory_ceiling_limits_what_runs_together(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [100] * 8)
+    cost = jobs[0].cost
+    fake = _FakeRunner(_costs(jobs))
+    _decode_pool.run_jobs(jobs, "sia-pa", workers=4, budget=2 * cost + 1, runner=fake)
+    assert fake.max_running == 2
+    assert fake.max_cost <= 2 * cost + 1
+
+
+def test_a_member_over_the_ceiling_runs_alone(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [2000, 10, 10, 10])
+    big = jobs[0]
+    fake = _FakeRunner(_costs(jobs), delay=0.08)
+    ceiling = jobs[1].cost * 2 + 1  # far below the big member's own estimate
+    assert big.cost > ceiling
+    result = _decode_pool.run_jobs(
+        jobs, "sia-pa", workers=4, budget=ceiling, runner=fake
+    )
+    assert all(o == Outcome() for o in result.values())
+    assert fake.order[0] == big.path.name  # largest first
+    # while the big one ran, nobody else was admitted
+    with_big = [group for group in fake.together if big.path in group]
+    assert with_big and all(len(group) == 1 for group in with_big)
+    # the small ones then ran two at a time (the ceiling)
+    assert fake.max_running == 2
+
+
+def test_automatic_ceiling_is_the_largest_member_plus_headroom(
+    tmp_path: Path,
+) -> None:
+    jobs = _jobs(tmp_path, [500, 100, 100, 100])
+    assert (
+        _decode_pool.effective_budget(jobs)
+        == jobs[0].cost + _decode_pool.HEADROOM_BYTES
+    )
+    assert _decode_pool.effective_budget(jobs, 123) == 123
+    assert _decode_pool.effective_budget([]) == _decode_pool.HEADROOM_BYTES
+    fake = _FakeRunner(_costs(jobs))
+    _decode_pool.run_jobs(jobs, "sia-pa", workers=4, runner=fake)
+    # the process tree never goes past "largest member + headroom" of estimates
+    assert fake.max_cost <= jobs[0].cost + _decode_pool.HEADROOM_BYTES
+
+
+def test_largest_members_start_first(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [5, 50, 20, 80, 1])
+    fake = _FakeRunner(_costs(jobs))
+    _decode_pool.run_jobs(jobs, "sia-pa", workers=1, budget=10**12, runner=fake)
+    assert fake.order == ["m3.dbc", "m1.dbc", "m2.dbc", "m0.dbc", "m4.dbc"]
+
+
+def test_failure_of_a_member_is_isolated(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [10, 10, 10])
+    jobs[1].out.write_bytes(b"parcial")
+    fake = _FakeRunner(_costs(jobs), errors={"m1.dbc": "not a dbc"})
+    out = _decode_pool.run_jobs(jobs, "sia-pa", workers=3, budget=10**12, runner=fake)
+    assert out[jobs[1].path] == Outcome(error="not a dbc")
+    assert out[jobs[0].path] == Outcome() and out[jobs[2].path] == Outcome()
+    assert not jobs[1].out.exists()  # the partial temporary goes away
+
+
+def test_a_dead_worker_sends_the_rest_to_the_serial_path(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [80, 10, 10, 10, 10])
+    fake = _FakeRunner(_costs(jobs), dies={"m0.dbc"})
+    out = _decode_pool.run_jobs(jobs, "sia-pa", workers=1, budget=10**12, runner=fake)
+    assert out[jobs[0].path].retry
+    # workers=1: the others had not started when the first one died
+    assert all(out[j.path].retry for j in jobs)
+    assert fake.order == ["m0.dbc"]
+
+
+def test_worker_warnings_are_logged_by_the_parent(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    jobs = _jobs(tmp_path, [10, 10])
+    fake = _FakeRunner(_costs(jobs))
+    with caplog.at_level(logging.WARNING, logger="datasus_fetcher"):
+        _decode_pool.run_jobs(jobs, "sia-pa", workers=2, budget=10**12, runner=fake)
+    assert "aviso m0.dbc" in caplog.text and "aviso m1.dbc" in caplog.text
+
+
+def test_interrupt_terminates_the_processes(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [10, 10])
+    fake = _FakeRunner(_costs(jobs))
+
+    def boom(path: Path, dataset_id: str, out: Path):
+        raise KeyboardInterrupt
+
+    fake.run = boom  # type: ignore[method-assign]
+    with pytest.raises(KeyboardInterrupt):
+        _decode_pool.run_jobs(jobs, "sia-pa", workers=2, budget=10**12, runner=fake)
+    assert fake.terminated
+
+
+def test_should_parallelize() -> None:
+    small = [Job(Path("a"), Path("a.p"), 1 * MB), Job(Path("b"), Path("b.p"), 1 * MB)]
+    big = [Job(Path("a"), Path("a.p"), 50 * MB), Job(Path("b"), Path("b.p"), 50 * MB)]
+    assert not _decode_pool.should_parallelize(small, 4)
+    assert not _decode_pool.should_parallelize(big, 1)
+    assert not _decode_pool.should_parallelize(big[:1], 4)
+    assert _decode_pool.should_parallelize(big, 2)
+
+
+# --- the worker process ------------------------------------------------------------
+
+
+def test_worker_function_writes_the_same_parquet_as_the_serial_path(
+    tmp_path: Path,
+) -> None:
+    serial = tmp_path / "serial.parquet"
+    _decode_pool.write_member_parquet(
+        lake_module._decode(FIXTURE_DBC, "sim-do-cid10"), serial
+    )
+    out = tmp_path / "worker.parquet"
+    error, records = _decode_pool.decode_to_parquet(
+        str(FIXTURE_DBC), "sim-do-cid10", str(out)
+    )
+    assert error is None and records == []
+    assert out.read_bytes() == serial.read_bytes()
+
+
+def test_worker_function_reports_errors_and_removes_the_partial_file(
+    tmp_path: Path,
+) -> None:
+    junk = tmp_path / "DOSP1996.dbc"
+    junk.write_bytes(b"isto nao e um dbc")
+    out = tmp_path / "x.parquet"
+    out.write_bytes(b"parcial")
+    error, _ = _decode_pool.decode_to_parquet(str(junk), "sim-do-cid10", str(out))
+    assert error
+    assert not out.exists()
+
+
+def test_worker_function_carries_the_readers_warnings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def noisy(path: Path, dataset_id: str) -> pl.DataFrame:
+        logging.getLogger("datasus_fetcher.reader").warning("fastdbf divergiu")
+        logging.getLogger("datasus_fetcher.reader").debug("ruído")
+        return pl.DataFrame({"a": [1]})
+
+    monkeypatch.setattr(_decode_pool, "decode_frame", noisy)
+    error, records = _decode_pool.decode_to_parquet(
+        "x.dbc", "sia-pa", str(tmp_path / "o.parquet")
+    )
+    assert error is None
+    assert records == [(logging.WARNING, "datasus_fetcher.reader", "fastdbf divergiu")]
+    # the collector leaves the logger as it found it
+    assert not any(
+        isinstance(h, _decode_pool._Collector)
+        for h in logging.getLogger("datasus_fetcher").handlers
+    )
+
+
+def test_real_worker_processes_round_trip(tmp_path: Path) -> None:
+    junk = tmp_path / "DOSP1996.dbc"
+    junk.write_bytes(b"isto nao e um dbc")
+    runner = _decode_pool.SubprocessRunner(2)
+    try:
+        ok = tmp_path / "ok.parquet"
+        error, records = runner.run(FIXTURE_DBC, "sim-do-cid10", ok)
+        assert error is None and records == []
+        expected = tmp_path / "expected.parquet"
+        _decode_pool.write_member_parquet(
+            lake_module._decode(FIXTURE_DBC, "sim-do-cid10"), expected
+        )
+        assert ok.read_bytes() == expected.read_bytes()
+        bad = tmp_path / "bad.parquet"
+        error, _ = runner.run(junk, "sim-do-cid10", bad)
+        assert error and not bad.exists()
+    finally:
+        runner.close()
+    assert all(w.process.poll() is not None for w in runner._all)
+
+
+def test_a_killed_worker_is_reported_as_dead(tmp_path: Path) -> None:
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        runner._all[0].process.kill()
+        runner._all[0].process.wait()
+        with pytest.raises(WorkerDied):
+            runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "o.parquet")
+        with pytest.raises(WorkerDied):  # and stays dead for the next member
+            runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "o.parquet")
+    finally:
+        runner.close()
+
+
+# --- the converter, serial x parallel ------------------------------------------------
+
+
+def _hash_members(monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
+    """Hashes (by ``_origem`` key) of the temporary Parquets the writer receives."""
+    seen: dict[str, str] = {}
+    stage = lake_module.LakeWriter._stage_member
+
+    def staging(self, conn, data, src, key, *args, **kwargs):
+        seen[key] = hashlib.sha256(Path(data).read_bytes()).hexdigest()
+        return stage(self, conn, data, src, key, *args, **kwargs)
+
+    monkeypatch.setattr(lake_module.LakeWriter, "_stage_member", staging)
+    return seen
+
+
+def _convert(raw: Path, lake: Path) -> lake_module.ConvertResult:
+    return converter.convert(raw, lake)
+
+
+def _read_group(lake: Path) -> pl.DataFrame:
+    path = next((lake / SOURCE_ID).rglob("*.parquet"))
+    return pl.read_parquet(path)
+
+
+@pytest.fixture
+def force_pool(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fixtures are tiny: lower the size under which the period is decoded serially."""
+    monkeypatch.setattr(_decode_pool, "MIN_PARALLEL_BYTES", 0)
+
+
+def test_parallel_period_is_the_same_as_serial(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP", "MG", "RJ"))
+    hashes = _hash_members(monkeypatch)
+
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "1")
+    res_serial = _convert(raw, tmp_path / "serial")
+    serial_hashes, hashes_after = dict(hashes), None
+    hashes.clear()
+
+    runners: list[_decode_pool.SubprocessRunner] = []
+    original = _decode_pool.SubprocessRunner
+
+    def spy(workers: int) -> _decode_pool.SubprocessRunner:
+        runners.append(original(workers))
+        return runners[-1]
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", spy)
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "3")
+    res_parallel = _convert(raw, tmp_path / "parallel")
+    hashes_after = dict(hashes)
+
+    assert len(runners) == 1  # the pool really ran, once, for the period
+    assert not res_serial.errors and not res_parallel.errors
+    assert (res_serial.converted, res_serial.skipped) == (5, 0)
+    assert (res_parallel.converted, res_parallel.skipped) == (5, 0)
+    # what the writer receives is byte for byte the same
+    assert hashes_after == serial_hashes and len(serial_hashes) == 5
+    a, b = _read_group(tmp_path / "serial"), _read_group(tmp_path / "parallel")
+    assert a.schema == b.schema and a.height == b.height == 5 * 2263
+    # same rows, in the order of the sort keys, per member in the same order
+    key = ["uf", "_origem"]
+    assert a.select(key).equals(b.select(key))
+    assert a.sort(a.columns).equals(b.sort(a.columns))
+    assert list(runners[0]._all) and all(
+        w.process.poll() is not None for w in runners[0]._all
+    )
+
+
+def test_one_worker_keeps_the_serial_behaviour(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "1")
+
+    def forbidden(workers: int):
+        raise AssertionError("no process may start with DATASUS_DECODE_WORKERS=1")
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", forbidden)
+    decoded: list[str] = []
+    decode = lake_module._decode
+
+    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+        decoded.append(path.name)
+        return decode(path, dataset_id)
+
+    monkeypatch.setattr(lake_module, "_decode", counting)
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert sorted(decoded) == ["DOAC1996.dbc", "DORO1996.dbc", "DOSP1996.dbc"]
+
+
+def test_small_periods_do_not_start_processes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "4")
+
+    def forbidden(workers: int):
+        raise AssertionError("a period this small is decoded in the process")
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", forbidden)
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors and res.converted == 3
+
+
+def test_a_bad_member_is_isolated_and_reported_like_the_serial_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "MG"))
+    (raw / "DOSP1996.dbc").write_bytes(b"isto nao e um dbc")
+    (raw / "DOES1996.dbc").write_bytes(b"outro ruim")
+
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "1")
+    serial = _convert(raw, tmp_path / "serial")
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "3")
+    scratch = tmp_path / "scratch"
+    monkeypatch.setenv("QUANTILICA_LAKE_SCRATCH", str(scratch))
+    parallel = _convert(raw, tmp_path / "parallel")
+
+    assert len(parallel.errors) == 2
+    assert parallel.errors == serial.errors  # same messages, same order
+    assert [e.split(":")[0] for e in parallel.errors] == [
+        "DOES1996.dbc",
+        "DOSP1996.dbc",
+    ]
+    assert (parallel.converted, parallel.skipped) == (3, 0)
+    df = _read_group(tmp_path / "parallel")
+    assert sorted(df["uf"].unique().to_list()) == ["ac", "mg", "ro"]
+    # nothing is left in the scratch: no member, no partial file
+    assert list(scratch.iterdir()) == []
+
+
+def test_each_member_is_decoded_once_in_the_pool(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "3")
+    calls: list[str] = []
+
+    class Counting(_FakeRunner):
+        def run(self, path: Path, dataset_id: str, out: Path):
+            calls.append(path.name)
+            error, records = _decode_pool.decode_to_parquet(
+                str(path), dataset_id, str(out)
+            )
+            return error, records
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", lambda n: Counting({}))
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert sorted(calls) == ["DOAC1996.dbc", "DORO1996.dbc", "DOSP1996.dbc"]
+    assert res.converted == 3
+
+
+def test_members_the_workers_could_not_decode_are_decoded_in_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "2")
+
+    class Dying(_FakeRunner):
+        def run(self, path: Path, dataset_id: str, out: Path):
+            raise WorkerDied("OOM")
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", lambda n: Dying({}))
+    decoded: list[str] = []
+    decode = lake_module._decode
+
+    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+        decoded.append(path.name)
+        return decode(path, dataset_id)
+
+    monkeypatch.setattr(lake_module, "_decode", counting)
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped) == (3, 0)
+    assert sorted(decoded) == ["DOAC1996.dbc", "DORO1996.dbc", "DOSP1996.dbc"]
+    assert _read_group(tmp_path / "lake").height == 3 * 2263
+
+
+def test_second_run_skips_without_decoding_even_in_parallel(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "3")
+    first = _convert(raw, tmp_path / "lake")
+    assert (first.converted, first.skipped) == (3, 0)
+
+    def forbidden(workers: int):
+        raise AssertionError("everything is current: nothing to decode")
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", forbidden)
+    second = _convert(raw, tmp_path / "lake")
+    assert (second.converted, second.skipped) == (0, 3)

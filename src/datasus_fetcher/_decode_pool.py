@@ -1,0 +1,414 @@
+"""Decodificação paralela dos membros de um período (um ``.dbc``/``.dbf`` por UF).
+
+O :class:`~datasus_fetcher.lake.LakeConverter` decodifica cada bruto do período para
+um Parquet temporário e só depois entrega os temporários ao escritor do lake. Aqui
+fica o que decodifica vários brutos ao mesmo tempo, sem mudar o que cada um produz:
+
+- **Processos, não threads.** A leitura do DBF pelo ``fastdbf`` (``to_arrow``) segura
+  o GIL, e é a maior fatia do tempo de um membro; threads não adiantam. O resultado
+  de cada membro já chegava ao escritor por arquivo temporário, que é também a forma
+  de devolvê-lo ao processo principal. Os processos são ``subprocess`` com um
+  protocolo de uma linha JSON por membro (não ``multiprocessing``): não reexecutam o
+  ``__main__`` de quem chamou, não dependem de ele ter a guarda ``if __name__``, e
+  morrem sozinhos se o processo principal morrer (o ``stdin`` fecha).
+- **Memória limitada.** O pico de um membro é de cerca de 4x o tamanho do ``.dbf``
+  (medido: 485 MB de ``.dbf`` -> 2,5 GB; 1,9 GB -> 7,9 GB). O agendador só admite um
+  membro quando a soma das estimativas dos que estão em andamento cabe no teto; um
+  membro maior que o teto roda sozinho. O teto padrão é o custo do maior membro do
+  período mais ``HEADROOM_BYTES``, de modo que o pico do conjunto fica perto do que
+  o processo já tinha decodificando o maior membro sozinho.
+- **Mesma ordem, mesmos bytes.** Cada membro é decodificado pela mesma função de antes
+  (:func:`decode_frame`) e gravado do mesmo jeito; o que muda é só quantos ficam em
+  andamento. A ordem em que o escritor recebe os membros não depende da ordem em que
+  terminaram.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import queue
+import struct
+import subprocess
+import sys
+from collections.abc import Sequence
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from dataclasses import dataclass
+from pathlib import Path
+from typing import IO, TYPE_CHECKING, Any, Protocol
+
+from datasus_fetcher import reader
+
+if TYPE_CHECKING:
+    import polars as pl
+
+logger = logging.getLogger(__name__)
+
+#: Quantos membros decodificam ao mesmo tempo (``1`` mantém o comportamento serial).
+WORKERS_ENV = "DATASUS_DECODE_WORKERS"
+#: Teto, em MB, da soma das estimativas de pico dos membros em andamento. Sem valor
+#: (ou ``0``) vale o automático: custo do maior membro + ``HEADROOM_BYTES``.
+MEMORY_ENV = "DATASUS_DECODE_MEMORY_MB"
+
+#: Folga, sobre o pico do maior membro, que o automático deixa para os outros.
+HEADROOM_BYTES = 1536 * 2**20
+#: Pico estimado de um membro: ``BASE_BYTES + PEAK_FACTOR * tamanho do .dbf``.
+BASE_BYTES = 400 * 2**20
+PEAK_FACTOR = 4.5
+#: Abaixo deste total de ``.dbf`` a ``spawn`` dos processos custa mais do que ganha.
+MIN_PARALLEL_BYTES = 64 * 2**20
+#: Na falta do cabeçalho, o ``.dbc`` descomprime em torno de 12x (sia-pa: 11x).
+DBC_RATIO = 12
+#: Acima disto o número do cabeçalho não é de um DBF (o maior bruto tem poucos GB).
+MAX_DBF_BYTES = 16 * 2**30
+
+LogRecord = tuple[int, str, str]
+
+
+def default_workers() -> int:
+    """Concorrência padrão: metade dos núcleos, no máximo 4."""
+    return max(1, min(4, (os.cpu_count() or 2) // 2))
+
+
+def configured_workers() -> int:
+    """Concorrência de ``DATASUS_DECODE_WORKERS`` (ausente ou inválida: o padrão)."""
+    raw = os.environ.get(WORKERS_ENV, "").strip()
+    if not raw:
+        return default_workers()
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        logger.warning("%s=%r não é um inteiro; usando o padrão", WORKERS_ENV, raw)
+        return default_workers()
+
+
+def configured_budget() -> int | None:
+    """Teto de memória pedido em ``DATASUS_DECODE_MEMORY_MB`` (bytes), ou ``None``."""
+    raw = os.environ.get(MEMORY_ENV, "").strip()
+    if not raw:
+        return None
+    try:
+        megabytes = int(raw)
+    except ValueError:
+        logger.warning("%s=%r não é um inteiro; usando o automático", MEMORY_ENV, raw)
+        return None
+    return megabytes * 2**20 if megabytes > 0 else None
+
+
+def estimate_dbf_bytes(path: Path) -> int:
+    """Tamanho do ``.dbf`` do membro, sem descomprimir.
+
+    O cabeçalho do ``.dbc`` guarda os mesmos campos do ``.dbf`` (registros, tamanho do
+    cabeçalho e do registro), então o tamanho descomprimido é exato.
+    """
+    size = path.stat().st_size
+    if path.suffix.lower() != ".dbc":
+        return size
+    try:
+        with open(path, "rb") as src:
+            head = src.read(12)
+        records = struct.unpack("<I", head[4:8])[0]
+        header_len, record_len = struct.unpack("<HH", head[8:12])
+    except (OSError, struct.error):
+        return size * DBC_RATIO
+    estimate = header_len + records * record_len
+    # Um cabeçalho que não é de DBF (arquivo corrompido) dá um número sem sentido.
+    if header_len < 32 or record_len < 1 or estimate > MAX_DBF_BYTES:
+        return size * DBC_RATIO
+    return estimate
+
+
+def estimate_peak_bytes(dbf_bytes: int) -> int:
+    """Pico de memória estimado de um membro com ``dbf_bytes`` de ``.dbf``."""
+    return BASE_BYTES + int(PEAK_FACTOR * dbf_bytes)
+
+
+def decode_frame(path: Path, dataset_id: str) -> pl.DataFrame:
+    """Rows of one raw DBC/DBF, cleaned and with lowercase column names."""
+    if path.suffix.lower() == ".dbc":
+        return reader.read_dbc(path, clean=True, dataset=dataset_id, lowercase=True)
+    return reader.read_dbf(
+        path,
+        transform=lambda f, ds=dataset_id: reader.wrangle_datasus(
+            f, dataset=ds, lowercase=True
+        ),
+    )
+
+
+def write_member_parquet(frame: pl.DataFrame, out: Path) -> None:
+    """Grava o membro decodificado como Parquet temporário."""
+    frame.write_parquet(out, compression="lz4")
+
+
+class _Collector(logging.Handler):
+    """Guarda os avisos do leitor no processo-filho para o principal repetir."""
+
+    def __init__(self) -> None:
+        super().__init__(level=logging.WARNING)
+        self.records: list[LogRecord] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.records.append((record.levelno, record.name, record.getMessage()))
+
+
+def decode_to_parquet(
+    path: str, dataset_id: str, out: str
+) -> tuple[str | None, list[LogRecord]]:
+    """Corpo de um processo-filho: decodifica ``path`` e grava ``out``.
+
+    Devolve ``(None, avisos)`` ou ``(mensagem do erro, avisos)``; o erro vai como
+    texto porque só a mensagem chega ao relatório. Em erro o temporário parcial é
+    removido.
+    """
+    collector = _Collector()
+    package = logging.getLogger("datasus_fetcher")
+    package.addHandler(collector)
+    try:
+        write_member_parquet(decode_frame(Path(path), dataset_id), Path(out))
+    except Exception as exc:
+        Path(out).unlink(missing_ok=True)
+        return str(exc).strip() or repr(exc), collector.records
+    finally:
+        package.removeHandler(collector)
+    return None, collector.records
+
+
+def worker_main() -> None:
+    """Laço de um processo-filho: uma linha JSON de tarefa, uma de resposta.
+
+    O ``stdout`` verdadeiro fica reservado às respostas; o que a biblioteca imprimir
+    por engano vai para o ``stderr``. Sai quando o ``stdin`` fecha.
+    """
+    reply = os.fdopen(os.dup(1), "w", encoding="utf-8")
+    os.dup2(2, 1)
+    for line in sys.stdin:
+        task = json.loads(line)
+        error, records = decode_to_parquet(task["path"], task["dataset"], task["out"])
+        reply.write(json.dumps({"error": error, "records": records}) + "\n")
+        reply.flush()
+
+
+_WORKER_CODE = (
+    "import json, sys; sys.path[:] = json.loads(sys.argv[1]); "
+    "from datasus_fetcher._decode_pool import worker_main; worker_main()"
+)
+
+
+class WorkerDied(RuntimeError):
+    """O processo-filho acabou sem responder (morto pelo sistema, por exemplo)."""
+
+
+class Runner(Protocol):
+    """O que :func:`run_jobs` pede aos processos: decodificar um membro."""
+
+    def run(self, path: Path, dataset_id: str, out: Path) -> tuple[str | None, list]:
+        """Decodifica ``path`` em ``out``; ``(erro ou None, avisos)``."""
+        ...
+
+    def close(self) -> None:
+        """Encerra os processos (esperando-os sair)."""
+        ...
+
+    def terminate(self) -> None:
+        """Encerra os processos já, sem esperar o que fazem."""
+        ...
+
+
+class _Worker:
+    def __init__(self) -> None:
+        self.dead = False
+        self.process = subprocess.Popen(
+            [sys.executable, "-c", _WORKER_CODE, json.dumps(sys.path)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+        )
+
+    @property
+    def stdin(self) -> IO[str]:
+        assert self.process.stdin is not None
+        return self.process.stdin
+
+    @property
+    def stdout(self) -> IO[str]:
+        assert self.process.stdout is not None
+        return self.process.stdout
+
+
+class SubprocessRunner:
+    """``workers`` processos Python que decodificam um membro de cada vez."""
+
+    def __init__(self, workers: int) -> None:
+        self._free: queue.Queue[_Worker] = queue.Queue()
+        self._all: list[_Worker] = []
+        for _ in range(workers):
+            worker = _Worker()
+            self._all.append(worker)
+            self._free.put(worker)
+
+    def run(self, path: Path, dataset_id: str, out: Path) -> tuple[str | None, list]:
+        worker = self._free.get()
+        try:
+            if worker.dead:
+                raise WorkerDied("processo de decodificação já havia morrido")
+            message = json.dumps(
+                {"path": str(path), "dataset": dataset_id, "out": str(out)}
+            )
+            try:
+                worker.stdin.write(message + "\n")
+                worker.stdin.flush()
+                line = worker.stdout.readline()
+            except (OSError, ValueError) as exc:
+                line = ""
+                reason = str(exc)
+            else:
+                reason = "saiu sem responder"
+            if not line:
+                worker.dead = True
+                raise WorkerDied(
+                    f"{reason} (código {worker.process.poll()})"
+                    if worker.process.poll() is not None
+                    else reason
+                )
+            reply: dict[str, Any] = json.loads(line)
+            return reply["error"], [tuple(r) for r in reply["records"]]
+        finally:
+            self._free.put(worker)
+
+    def close(self) -> None:
+        for worker in self._all:
+            try:
+                worker.stdin.close()
+            except OSError:
+                pass
+        for worker in self._all:
+            try:
+                worker.process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                worker.process.kill()
+                worker.process.wait()
+            worker.stdout.close()
+
+    def terminate(self) -> None:
+        for worker in self._all:
+            worker.process.kill()
+        self.close()
+
+
+@dataclass(frozen=True)
+class Job:
+    """Um membro a decodificar e o Parquet temporário que o receberá."""
+
+    path: Path
+    out: Path
+    dbf_bytes: int
+
+    @property
+    def cost(self) -> int:
+        """Pico de memória estimado deste membro."""
+        return estimate_peak_bytes(self.dbf_bytes)
+
+
+@dataclass
+class Outcome:
+    """Resultado de um membro: ``error`` (se falhou) e ``retry`` (refazer em série)."""
+
+    error: str | None = None
+    retry: bool = False
+
+
+def effective_budget(jobs: Sequence[Job], budget: int | None = None) -> int:
+    """Teto de memória efetivo: o pedido, ou o do maior membro mais a folga."""
+    if budget is not None:
+        return budget
+    return max((j.cost for j in jobs), default=0) + HEADROOM_BYTES
+
+
+def should_parallelize(jobs: Sequence[Job], workers: int) -> bool:
+    """Se vale subir processos: ≥ 2 membros, ≥ 2 concorrentes e trabalho suficiente."""
+    if workers < 2 or len(jobs) < 2:
+        return False
+    return sum(j.dbf_bytes for j in jobs) >= MIN_PARALLEL_BYTES
+
+
+def run_jobs(
+    jobs: Sequence[Job],
+    dataset_id: str,
+    *,
+    workers: int,
+    budget: int | None = None,
+    runner: Runner | None = None,
+) -> dict[Path, Outcome]:
+    """Decodifica ``jobs`` em processos, respeitando ``workers`` e o teto de memória.
+
+    Os membros entram do maior para o menor (o último a terminar costuma ser o maior)
+    e um membro só começa se a soma das estimativas em andamento mais a dele couber
+    em ``budget``; com nada em andamento ele começa de qualquer modo. Os processos
+    existem só durante esta chamada: acabada a decodificação, eles saem e a memória
+    deles volta antes de o escritor usar a sua.
+
+    Returns:
+        Um :class:`Outcome` por membro. ``retry`` marca o membro que os processos
+        não chegaram a decodificar (um deles morreu, por exemplo); o chamador o
+        decodifica no próprio processo, como antes.
+    """
+    ceiling = effective_budget(jobs, budget)
+    pending = sorted(jobs, key=lambda j: j.cost, reverse=True)
+    results: dict[Path, Outcome] = {}
+    inflight: dict[Future, Job] = {}
+    used = 0
+    procs = runner if runner is not None else SubprocessRunner(workers)
+    threads = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="decode")
+    broken = False
+    try:
+        while pending or inflight:
+            if broken:
+                # Um processo morreu: o que ainda não começou vai para o caminho serial.
+                for job in pending:
+                    results[job.path] = Outcome(retry=True)
+                pending.clear()
+            admitted = not broken
+            while admitted and pending and len(inflight) < workers:
+                admitted = False
+                for index, job in enumerate(pending):
+                    if inflight and used + job.cost > ceiling:
+                        continue
+                    pending.pop(index)
+                    future = threads.submit(procs.run, job.path, dataset_id, job.out)
+                    inflight[future] = job
+                    used += job.cost
+                    admitted = True
+                    break
+            if not inflight:
+                continue
+            done, _ = wait(inflight, return_when=FIRST_COMPLETED)
+            for future in done:
+                job = inflight.pop(future)
+                used -= job.cost
+                results[job.path] = _outcome(future, job)
+                broken = broken or results[job.path].retry
+    except BaseException:
+        procs.terminate()
+        raise
+    else:
+        procs.close()
+    finally:
+        threads.shutdown(wait=True, cancel_futures=True)
+    return results
+
+
+def _outcome(future: Future, job: Job) -> Outcome:
+    try:
+        error, records = future.result()
+    except WorkerDied as exc:
+        logger.warning("decode: %s (%s); refazendo aqui", job.path.name, exc)
+        job.out.unlink(missing_ok=True)
+        return Outcome(retry=True)
+    for level, name, message in records:
+        logging.getLogger(name).log(level, "%s", message)
+    if error is not None:
+        job.out.unlink(missing_ok=True)
+        return Outcome(error=error)
+    return Outcome()

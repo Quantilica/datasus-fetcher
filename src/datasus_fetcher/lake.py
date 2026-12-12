@@ -17,6 +17,7 @@ import itertools
 import logging
 import os
 import tempfile
+from collections.abc import Callable
 from contextlib import ExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -43,7 +44,13 @@ except ImportError as exc:
         "--index https://index.quantilica.com/simple/"
     ) from exc
 
-from datasus_fetcher import __version__, lake_bases, meta, reader
+from datasus_fetcher import (
+    __version__,
+    _decode_pool,
+    lake_bases,
+    meta,
+    reader,  # noqa: F401  (``lake.reader`` is part of what the tests patch)
+)
 from datasus_fetcher.wrangling import parse_filename_metadata
 
 if TYPE_CHECKING:
@@ -157,14 +164,15 @@ def _first_line(exc: BaseException) -> str:
 
 def _decode(path: Path, dataset_id: str) -> pl.DataFrame:
     """Rows of one raw DBC/DBF, cleaned and with lowercase column names."""
-    if path.suffix.lower() == ".dbc":
-        return reader.read_dbc(path, clean=True, dataset=dataset_id, lowercase=True)
-    return reader.read_dbf(
-        path,
-        transform=lambda f, ds=dataset_id: reader.wrangle_datasus(
-            f, dataset=ds, lowercase=True
-        ),
-    )
+    return _decode_pool.decode_frame(path, dataset_id)
+
+
+def _dbf_bytes(path: Path) -> int:
+    """Size of the member's ``.dbf`` (0 if unreadable: decoding then says why)."""
+    try:
+        return _decode_pool.estimate_dbf_bytes(path)
+    except OSError:
+        return 0
 
 
 class LakeConverter:
@@ -359,8 +367,9 @@ class LakeConverter:
                     return staged[path]
                 out = stage / f"{next(counter):06d}.parquet"
                 try:
-                    frame = _decode(path, item.dataset_id)
-                    frame.write_parquet(out, compression="lz4")
+                    _decode_pool.write_member_parquet(
+                        _decode(path, item.dataset_id), out
+                    )
                 except Exception as exc:
                     out.unlink(missing_ok=True)
                     raise _MemberFailed(path, exc) from exc
@@ -378,22 +387,28 @@ class LakeConverter:
                 return out
 
             # Decode up front what the writer would ask for, so a bad file is
-            # dropped now and the writer runs once.
-            for path, _member in list(remaining):
+            # dropped now and the writer runs once. The members that have to be
+            # decoded are found first (cheap) and then decoded together, several
+            # at a time when ``DATASUS_DECODE_WORKERS`` allows; the errors come out
+            # in the group's order either way.
+            failed: dict[Path, str] = {}
+            to_decode: list[Path] = []
+            for path, _member in remaining:
                 try:
-                    if item.writer.is_current_member(
+                    if not item.writer.is_current_member(
                         path, group_key=item.group, partitions=item.partitions
                     ):
-                        continue
-                    decode(path)
-                except _MemberFailed as failed:
-                    result.errors.append(
-                        f"{failed.path.name}: {_first_line(failed.cause)}"
-                    )
-                    remaining = [(p, m) for p, m in remaining if p != failed.path]
+                        to_decode.append(path)
                 except Exception as exc:
-                    result.errors.append(f"{path.name}: {_first_line(exc)}")
-                    remaining = [(p, m) for p, m in remaining if p != path]
+                    failed[path] = _first_line(exc)
+            failed.update(
+                LakeConverter._decode_members(item, to_decode, stage, staged, decode)
+            )
+            if failed:
+                for path, _member in list(remaining):
+                    if path in failed:
+                        result.errors.append(f"{path.name}: {failed[path]}")
+                remaining = [(p, m) for p, m in remaining if p not in failed]
 
             while remaining:
                 members = [
@@ -436,6 +451,55 @@ class LakeConverter:
                 result.converted += done
                 result.skipped += len(members) - done
                 return
+
+    @staticmethod
+    def _decode_members(
+        item: _Group,
+        paths: list[Path],
+        stage: Path,
+        staged: dict[Path, Path],
+        decode: Callable[[Path], Path],
+    ) -> dict[Path, str]:
+        """Decode ``paths`` into ``stage`` (through ``decode``); the failures by file.
+
+        With ``DATASUS_DECODE_WORKERS`` above 1 and enough work in the period the
+        members are decoded in worker processes, a limited number at a time and
+        within a memory ceiling (see ``datasus_fetcher._decode_pool``); each one
+        gives the same temporary Parquet as ``decode`` would. A member the workers
+        could not decode (a worker that died) is decoded here, one at a time.
+        """
+        workers = _decode_pool.configured_workers()
+        retry = list(paths)
+        failed: dict[Path, str] = {}
+        if workers > 1 and len(paths) > 1:
+            jobs = [
+                _decode_pool.Job(
+                    path, stage / f"pool-{index:06d}.parquet", _dbf_bytes(path)
+                )
+                for index, path in enumerate(paths)
+            ]
+            if _decode_pool.should_parallelize(jobs, workers):
+                outcomes = _decode_pool.run_jobs(
+                    jobs,
+                    item.dataset_id,
+                    workers=min(workers, len(jobs)),
+                    budget=_decode_pool.configured_budget(),
+                )
+                retry = []
+                for job in jobs:
+                    outcome = outcomes[job.path]
+                    if outcome.retry:
+                        retry.append(job.path)
+                    elif outcome.error is not None:
+                        failed[job.path] = _first_line(RuntimeError(outcome.error))
+                    else:
+                        staged[job.path] = job.out
+        for path in retry:
+            try:
+                decode(path)
+            except _MemberFailed as exc:
+                failed[path] = _first_line(exc.cause)
+        return failed
 
     @staticmethod
     def _write_members(

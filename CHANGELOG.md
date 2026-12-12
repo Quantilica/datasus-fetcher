@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `lake`: `convert` decodifica em paralelo os brutos de um período (um `.dbc`/`.dbf` por UF), que antes entravam um de cada vez. A concorrência vem de `DATASUS_DECODE_WORKERS` (padrão: metade dos núcleos, no máximo 4; `1` mantém o comportamento serial). A decodificação roda em processos-filho, não em threads, porque a leitura do DBF pelo `fastdbf` segura o GIL; cada processo grava o mesmo Parquet temporário que o caminho serial gravava, e o escritor do lake recebe os membros na mesma ordem. O resultado gravado é o mesmo.
+- `lake`: a soma das estimativas de pico de memória dos membros em andamento tem teto: `DATASUS_DECODE_MEMORY_MB` ou, sem ele, o pico estimado do maior membro do período mais 1,5 GB (o pico de um membro é de cerca de 4,5 vezes o tamanho do `.dbf`, que o cabeçalho do `.dbc` informa). Um membro maior que o teto roda sozinho. Períodos pequenos (menos de 64 MB de `.dbf` no total) continuam sendo decodificados no próprio processo, sem subir processos-filho.
+- `lake`: se um processo-filho morrer (por exemplo, morto por falta de memória), os membros que ele não decodificou são decodificados no processo principal, como antes; o erro de um membro continua isolado e relatado com a mesma mensagem do caminho serial.
+
 ## [0.23.1] - 2026-12-12
 
 ### Corrigido
