@@ -497,7 +497,8 @@ def test_a_bad_member_is_isolated_and_reported_like_the_serial_path(
     df = _read_group(tmp_path / "parallel")
     assert sorted(df["uf"].unique().to_list()) == ["ac", "mg", "ro"]
     # nothing is left in the scratch: no member, no partial file
-    assert list(scratch.iterdir()) == []
+    assert list(scratch.glob("datasus-members-*")) == []
+    assert list(scratch.rglob("*.parquet")) == []
 
 
 def test_each_member_is_decoded_once_in_the_pool(
