@@ -32,6 +32,7 @@ import queue
 import struct
 import subprocess
 import sys
+import threading
 from collections.abc import Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
@@ -58,6 +59,8 @@ BASE_BYTES = 400 * 2**20
 PEAK_FACTOR = 4.5
 #: Abaixo deste total de ``.dbf`` a ``spawn`` dos processos custa mais do que ganha.
 MIN_PARALLEL_BYTES = 64 * 2**20
+#: Quem decodifica um membro de pico estimado acima disto sai depois dele.
+RECYCLE_BYTES = 1024 * 2**20
 #: Na falta do cabeçalho, o ``.dbc`` descomprime em torno de 12x (sia-pa: 11x).
 DBC_RATIO = 12
 #: Acima disto o número do cabeçalho não é de um DBF (o maior bruto tem poucos GB).
@@ -202,8 +205,14 @@ class WorkerDied(RuntimeError):
 class Runner(Protocol):
     """O que :func:`run_jobs` pede aos processos: decodificar um membro."""
 
-    def run(self, path: Path, dataset_id: str, out: Path) -> tuple[str | None, list]:
-        """Decodifica ``path`` em ``out``; ``(erro ou None, avisos)``."""
+    def run(
+        self, path: Path, dataset_id: str, out: Path, recycle: bool = False
+    ) -> tuple[str | None, list]:
+        """Decodifica ``path`` em ``out``; ``(erro ou None, avisos)``.
+
+        Com ``recycle`` o processo que decodificou sai antes de a chamada voltar
+        (a memória que ele reteve volta ao sistema) e outro toma o lugar dele.
+        """
         ...
 
     def close(self) -> None:
@@ -215,6 +224,18 @@ class Runner(Protocol):
         ...
 
 
+def worker_env() -> dict[str, str]:
+    """Ambiente dos filhos: o do pai (``TMPDIR`` inclusive) e 2 threads do Polars.
+
+    O Polars abre uma thread por núcleo em cada processo; com vários filhos isso
+    sobre-assina a CPU, e dois bastam (o trabalho que escala é o dos próprios
+    filhos). Quem definir ``POLARS_MAX_THREADS`` manda.
+    """
+    env = dict(os.environ)
+    env.setdefault("POLARS_MAX_THREADS", "2")
+    return env
+
+
 class _Worker:
     def __init__(self) -> None:
         self.dead = False
@@ -224,6 +245,7 @@ class _Worker:
             stdout=subprocess.PIPE,
             text=True,
             encoding="utf-8",
+            env=worker_env(),
         )
 
     @property
@@ -236,19 +258,50 @@ class _Worker:
         assert self.process.stdout is not None
         return self.process.stdout
 
+    def stop(self, *, kill: bool = False) -> None:
+        """Encerra o processo e espera ele sair (o ``stdin`` fechado acaba o laço)."""
+        self.dead = True
+        if kill:
+            self.process.kill()
+        try:
+            self.stdin.close()
+        except OSError:
+            pass
+        try:
+            self.process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.stdout.close()
+
 
 class SubprocessRunner:
-    """``workers`` processos Python que decodificam um membro de cada vez."""
+    """``workers`` processos Python que decodificam um membro de cada vez.
+
+    Um processo guarda a memória que o alocador não devolveu (medido: 38% do pico
+    de um membro grande, ocioso depois dele) e ela não volta ao sistema; por isso
+    quem decodificou um membro grande (``recycle``) sai e outro nasce no lugar. O
+    pedido só termina depois de o processo antigo sair.
+    """
 
     def __init__(self, workers: int) -> None:
         self._free: queue.Queue[_Worker] = queue.Queue()
         self._all: list[_Worker] = []
+        self._lock = threading.Lock()
+        self.spawned = 0
         for _ in range(workers):
-            worker = _Worker()
-            self._all.append(worker)
-            self._free.put(worker)
+            self._free.put(self._spawn())
 
-    def run(self, path: Path, dataset_id: str, out: Path) -> tuple[str | None, list]:
+    def _spawn(self) -> _Worker:
+        worker = _Worker()
+        with self._lock:
+            self._all.append(worker)
+            self.spawned += 1
+        return worker
+
+    def run(
+        self, path: Path, dataset_id: str, out: Path, recycle: bool = False
+    ) -> tuple[str | None, list]:
         worker = self._free.get()
         try:
             if worker.dead:
@@ -260,20 +313,25 @@ class SubprocessRunner:
                 worker.stdin.write(message + "\n")
                 worker.stdin.flush()
                 line = worker.stdout.readline()
-            except (OSError, ValueError) as exc:
-                line = ""
-                reason = str(exc)
-            else:
-                reason = "saiu sem responder"
-            if not line:
-                worker.dead = True
-                raise WorkerDied(
-                    f"{reason} (código {worker.process.poll()})"
-                    if worker.process.poll() is not None
-                    else reason
-                )
-            reply: dict[str, Any] = json.loads(line)
-            return reply["error"], [tuple(r) for r in reply["records"]]
+                if not line:
+                    raise WorkerDied(
+                        f"saiu sem responder (código {worker.process.poll()})"
+                    )
+                reply: dict[str, Any] = json.loads(line)
+                error = reply["error"]
+                records = [(int(r[0]), str(r[1]), str(r[2])) for r in reply["records"]]
+            except WorkerDied:
+                worker.stop(kill=True)
+                raise
+            except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+                # Pipe quebrado, linha que não é JSON (algo escreveu no stdout) ou
+                # resposta fora do formato: o processo não é mais confiável.
+                worker.stop(kill=True)
+                raise WorkerDied(f"resposta inválida do processo ({exc!r})") from exc
+            if recycle:
+                worker.stop()
+                worker = self._spawn()
+            return error, records
         finally:
             self._free.put(worker)
 
@@ -284,12 +342,7 @@ class SubprocessRunner:
             except OSError:
                 pass
         for worker in self._all:
-            try:
-                worker.process.wait(timeout=30)
-            except subprocess.TimeoutExpired:
-                worker.process.kill()
-                worker.process.wait()
-            worker.stdout.close()
+            worker.stop()
 
     def terminate(self) -> None:
         for worker in self._all:
@@ -376,7 +429,13 @@ def run_jobs(
                     if inflight and used + job.cost > ceiling:
                         continue
                     pending.pop(index)
-                    future = threads.submit(procs.run, job.path, dataset_id, job.out)
+                    future = threads.submit(
+                        procs.run,
+                        job.path,
+                        dataset_id,
+                        job.out,
+                        job.cost > RECYCLE_BYTES,
+                    )
                     inflight[future] = job
                     used += job.cost
                     admitted = True

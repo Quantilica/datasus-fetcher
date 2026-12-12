@@ -124,14 +124,16 @@ class _FakeRunner:
         self.lock = threading.Lock()
         self.running: dict[Path, int] = {}
         self.order: list[str] = []
+        self.recycled: dict[str, bool] = {}
         self.together: list[frozenset[Path]] = []
         self.max_running = 0
         self.max_cost = 0
         self.closed = False
         self.terminated = False
 
-    def run(self, path: Path, dataset_id: str, out: Path):
+    def run(self, path: Path, dataset_id: str, out: Path, recycle: bool = False):
         with self.lock:
+            self.recycled[path.name] = recycle
             self.order.append(path.name)
             self.running[path] = self.costs[path]
             self.together.append(frozenset(self.running))
@@ -258,7 +260,7 @@ def test_interrupt_terminates_the_processes(tmp_path: Path) -> None:
     jobs = _jobs(tmp_path, [10, 10])
     fake = _FakeRunner(_costs(jobs))
 
-    def boom(path: Path, dataset_id: str, out: Path):
+    def boom(path: Path, dataset_id: str, out: Path, recycle: bool = False):
         raise KeyboardInterrupt
 
     fake.run = boom  # type: ignore[method-assign]
@@ -510,7 +512,7 @@ def test_each_member_is_decoded_once_in_the_pool(
     calls: list[str] = []
 
     class Counting(_FakeRunner):
-        def run(self, path: Path, dataset_id: str, out: Path):
+        def run(self, path: Path, dataset_id: str, out: Path, recycle=False):
             calls.append(path.name)
             error, records = _decode_pool.decode_to_parquet(
                 str(path), dataset_id, str(out)
@@ -532,7 +534,7 @@ def test_members_the_workers_could_not_decode_are_decoded_in_process(
     monkeypatch.setenv(_decode_pool.WORKERS_ENV, "2")
 
     class Dying(_FakeRunner):
-        def run(self, path: Path, dataset_id: str, out: Path):
+        def run(self, path: Path, dataset_id: str, out: Path, recycle=False):
             raise WorkerDied("OOM")
 
     monkeypatch.setattr(_decode_pool, "SubprocessRunner", lambda n: Dying({}))
@@ -566,3 +568,108 @@ def test_second_run_skips_without_decoding_even_in_parallel(
     monkeypatch.setattr(_decode_pool, "SubprocessRunner", forbidden)
     second = _convert(raw, tmp_path / "lake")
     assert (second.converted, second.skipped) == (0, 3)
+
+
+# --- recycling, environment and the protocol -----------------------------------------
+
+
+def test_only_big_members_recycle_their_process(tmp_path: Path) -> None:
+    jobs = _jobs(tmp_path, [5, 50, 400, 800])
+    fake = _FakeRunner(_costs(jobs))
+    _decode_pool.run_jobs(jobs, "sia-pa", workers=2, budget=10**12, runner=fake)
+    for job in jobs:
+        assert fake.recycled[job.path.name] == (job.cost > _decode_pool.RECYCLE_BYTES)
+    assert fake.recycled["m0.dbc"] is False and fake.recycled["m3.dbc"] is True
+
+
+def test_a_recycled_process_exits_before_the_member_is_reported(
+    tmp_path: Path,
+) -> None:
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        first = runner._all[0]
+        out = tmp_path / "a.parquet"
+        error, _ = runner.run(FIXTURE_DBC, "sim-do-cid10", out, recycle=True)
+        assert error is None and out.exists()
+        # the old process is gone by the time run() returns, and another took its place
+        assert first.process.poll() is not None
+        assert runner.spawned == 2
+        second = runner._free.queue[0]
+        assert second is not first and second.process.poll() is None
+        assert second.process.pid != first.process.pid
+        # without recycle the same process serves the next member
+        runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "b.parquet")
+        assert runner.spawned == 2 and runner._free.queue[0] is second
+    finally:
+        runner.close()
+    assert all(w.process.poll() is not None for w in runner._all)
+
+
+def test_worker_env_inherits_tmpdir_and_limits_polars_threads(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    monkeypatch.delenv("POLARS_MAX_THREADS", raising=False)
+    env = _decode_pool.worker_env()
+    assert env["TMPDIR"] == str(tmp_path) and env["POLARS_MAX_THREADS"] == "2"
+    monkeypatch.setenv("POLARS_MAX_THREADS", "5")
+    assert _decode_pool.worker_env()["POLARS_MAX_THREADS"] == "5"
+
+
+def test_worker_temporaries_go_to_tmpdir_and_are_removed(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    tmp = tmp_path / "tmpdir"
+    tmp.mkdir()
+    monkeypatch.setenv("TMPDIR", str(tmp))
+    junk = tmp_path / "DOSP1996.dbc"
+    junk.write_bytes(b"isto nao e um dbc")
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        assert (
+            runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "ok.parquet")[0] is None
+        )
+        assert runner.run(junk, "sim-do-cid10", tmp_path / "bad.parquet")[0]
+    finally:
+        runner.close()
+    # the decompressed .dbf and the chunk folders lived in TMPDIR and are gone
+    assert list(tmp.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        "print('isto nao e json', flush=True)",
+        'print(\'{"sem": "campos"}\', flush=True)',
+        'print(\'{"error": null, "records": [[1]]}\', flush=True)',
+    ],
+)
+def test_a_bad_reply_is_a_dead_worker(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, script: str
+) -> None:
+    code = f"import sys; sys.stdin.readline(); {script}; sys.stdin.read()"
+    monkeypatch.setattr(_decode_pool, "_WORKER_CODE", code)
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        with pytest.raises(WorkerDied):
+            runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "o.parquet")
+        assert runner._all[0].process.poll() is not None  # killed, not left around
+    finally:
+        runner.close()
+
+
+def test_a_misbehaving_worker_falls_back_to_the_serial_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "2")
+    monkeypatch.setattr(
+        _decode_pool,
+        "_WORKER_CODE",
+        "import sys; sys.stdin.readline(); print('lixo', flush=True); sys.stdin.read()",
+    )
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped) == (3, 0)
+    assert _read_group(tmp_path / "lake").height == 3 * 2263
