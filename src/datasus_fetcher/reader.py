@@ -703,7 +703,7 @@ def wrangle_datasus(
         )
 
     exprs: list[pl.Expr] = []
-    cleaned: list[pl.Expr] = []
+    cleaned: dict[str, pl.Expr] = {}  # coluna de entrada -> valor já limpo
     converted: dict[str, str] = {}  # coluna de saída -> coluna de entrada
     sentinels = list(SENTINEL_NULLS)
 
@@ -716,7 +716,7 @@ def wrangle_datasus(
         if dtype == pl.String:
             expr = expr.str.strip_chars()
             expr = pl.when(expr.is_in(sentinels)).then(None).otherwise(expr)
-        cleaned.append(expr.alias(col))
+        cleaned[col] = expr
         target_name = col.lower() if lowercase else col
 
         if u_col in CODE_COLUMNS:
@@ -736,7 +736,7 @@ def wrangle_datasus(
                     .then(None)
                     .otherwise(expr)
                 )
-                cleaned[-1] = expr.alias(col)
+                cleaned[col] = expr
                 expr = _parse_date(expr, dataset)
                 converted[target_name] = col
         elif u_col in FLOAT_COLUMNS:
@@ -757,7 +757,7 @@ def wrangle_datasus(
                     .then(None)
                     .otherwise(expr.str.strip_suffix("."))
                 )
-                cleaned[-1] = expr.alias(col)
+                cleaned[col] = expr
             digits = expr.cast(pl.String).str.strip_chars().str.len_chars()
             expr = expr.cast(pl.Int64, strict=False)
             if u_col == "ANO_DENGUE_ANTERIOR":
@@ -780,7 +780,9 @@ def wrangle_datasus(
 
     # Conversão estrita: o que não era nulo (nem sentinela) e virou nulo é erro.
     if converted:
-        before = df.select(cleaned)
+        # Só as colunas convertidas: limpar as demais de novo não serve à checagem.
+        sources = list(dict.fromkeys(converted.values()))
+        before = df.select([cleaned[source].alias(source) for source in sources])
         problems = []
         for target, source in converted.items():
             lost = before[source].is_not_null() & result[target].is_null()
