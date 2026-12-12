@@ -148,7 +148,8 @@ def cgroup_headroom(
     Sobe do cgroup do processo (``/proc/self/cgroup``) até a raiz e, onde há
     ``memory.max`` numérico, toma ``max - uso``; vale o menor. O uso é
     ``memory.current`` sem o cache de arquivos que o núcleo devolve sob pressão
-    (``file - shmem`` de ``memory.stat``): ler o HD enche o cache até o limite sem
+    (``inactive_file`` de ``memory.stat``; páginas sujas e ativas não contam como
+    folga): ler o HD enche o cache até o limite sem
     que isso seja falta de memória. ``None`` se não há cgroup v2 ou limite.
     """
     try:
@@ -165,7 +166,7 @@ def cgroup_headroom(
         current = _read_int(node / "memory.current")
         if limit is not None and current is not None:
             stat = node / "memory.stat"
-            cache = max(0, _stat_value(stat, "file") - _stat_value(stat, "shmem"))
+            cache = _stat_value(stat, "inactive_file")
             room = limit - max(0, current - cache)
             best = room if best is None else min(best, room)
         if node == cgroup_root or node.parent == node:
@@ -421,7 +422,13 @@ class SubprocessRunner:
                 raise WorkerDied(f"resposta inválida do processo ({exc!r})") from exc
             if recycle:
                 worker.stop()
-                worker = self._spawn()
+                try:
+                    worker = self._spawn()
+                except Exception:
+                    # Sem processo novo (fork sem memória, por exemplo): o membro
+                    # já decodificado vale; o slot fica com o processo parado e o
+                    # próximo pedido vira WorkerDied, que cai no caminho serial.
+                    pass
             return error, records
         finally:
             self._free.put(worker)

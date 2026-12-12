@@ -611,6 +611,26 @@ def test_a_recycled_process_exits_before_the_member_is_reported(
     assert all(w.process.poll() is not None for w in runner._all)
 
 
+def test_a_failed_respawn_keeps_the_member_and_sends_the_next_to_serial(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+
+        def no_fork() -> None:
+            raise OSError(12, "Cannot allocate memory")
+
+        monkeypatch.setattr(runner, "_spawn", no_fork)
+        out = tmp_path / "a.parquet"
+        error, _ = runner.run(FIXTURE_DBC, "sim-do-cid10", out, recycle=True)
+        assert error is None and out.exists()
+        with pytest.raises(WorkerDied):
+            runner.run(FIXTURE_DBC, "sim-do-cid10", tmp_path / "b.parquet")
+    finally:
+        runner.close()
+    assert all(w.process.poll() is not None for w in runner._all)
+
+
 def test_worker_env_inherits_tmpdir_and_limits_polars_threads(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -708,8 +728,13 @@ def test_cgroup_headroom_takes_the_tightest_limit_without_the_file_cache(
             "user.slice": {
                 "memory.max": str(22 * gb),
                 "memory.current": str(20 * gb),
-                # 15 GB of cache, 1 GB of it tmpfs: 14 GB can be reclaimed
-                "memory.stat": f"anon {5 * gb}\nfile {15 * gb}\nshmem {1 * gb}\n",
+                # 15 GB of cache, 1 GB of it tmpfs and dirty/active pages: only the
+                # 14 GB of inactive_file count as reclaimable
+                "memory.stat": (
+                    f"anon {5 * gb}\nfile {15 * gb}\nshmem {1 * gb}\n"
+                    f"active_file {1 * gb}\ninactive_file {14 * gb}\n"
+                    f"file_dirty {2 * gb}\n"
+                ),
             },
             "user.slice/svc": {"memory.max": "max", "memory.current": str(2 * gb)},
         },
