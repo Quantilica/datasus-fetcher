@@ -1212,3 +1212,32 @@ def test_the_worker_streams_the_blank_pieces_and_never_asks_for_memory(
         is None
     )
     assert pl.read_parquet(out).height == 300
+
+
+def test_the_runner_raises_needs_memory_and_keeps_the_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A stand-in worker that answers the protocol: it asks for memory unless the
+    # task says it may use it.
+    monkeypatch.setattr(
+        _decode_pool,
+        "_WORKER_CODE",
+        "import sys, json\n"
+        "for line in sys.stdin:\n"
+        "    task = json.loads(line)\n"
+        "    error = None if task['memory'] else '\\x00needs-memory'\n"
+        "    print(json.dumps({'error': error, 'records': []}), flush=True)\n",
+    )
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        out = tmp_path / "o.parquet"
+        with pytest.raises(_decode_pool.NeedsMemory):
+            runner.run(Path("x.dbc"), "ds", out)
+        # the same process serves the retry, with memory allowed
+        assert runner.run(Path("x.dbc"), "ds", out, memory=True) == (None, [])
+        assert runner.spawned == 1
+        with pytest.raises(_decode_pool.NeedsMemory):
+            runner.run(Path("x.dbc"), "ds", out, recycle=True)
+        assert runner.spawned == 2  # a recycled process leaves, another is born
+    finally:
+        runner.close()
