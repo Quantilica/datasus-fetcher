@@ -69,7 +69,7 @@ HEADROOM_BYTES = 1536 * 2**20
 #: 6,6 milhões por 122, 2,3 GB; os dois com o mesmo Parquet de antes (que passava de
 #: 8 GB e de 16 GB). O pico não cresce com o tamanho do ``.dbf``.
 BASE_BYTES = 400 * 2**20
-BYTES_PER_CELL = 150
+BYTES_PER_CELL = 170
 #: Sem o cabeçalho (ou fora do fluxo), o pico do quadro inteiro: ``BASE_BYTES +
 #: PEAK_FACTOR * tamanho do .dbf``, que subestima os membros de muitas colunas curtas.
 PEAK_FACTOR = 4.5

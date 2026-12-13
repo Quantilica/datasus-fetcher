@@ -109,6 +109,33 @@ def test_peak_estimate_grows_with_the_dbf() -> None:
     assert big >= 7900 * MB
 
 
+def test_peak_estimate_by_cells_does_not_grow_with_the_dbf() -> None:
+    # streamed: only the piece read at once counts (sia-pa measured at 1.2 GB for
+    # 1.9 GB of .dbf, sinan-deng at 2.3 GB for 2.0 GB of .dbf)
+    cells = 5_100_000
+    assert _decode_pool.estimate_peak_bytes(10 * MB, cells) == (
+        _decode_pool.estimate_peak_bytes(1900 * MB, cells)
+    )
+    assert _decode_pool.estimate_peak_bytes(0, 12_500_000) >= 2300 * MB
+    assert _decode_pool.estimate_peak_bytes(0, 5_100_000) >= 1220 * MB
+
+
+def test_piece_cells_follow_records_times_fields(tmp_path: Path) -> None:
+    def dbf(records: int, fields: int, record_len: int) -> Path:
+        path = tmp_path / f"{records}-{fields}.dbf"
+        header_len = 32 + 32 * fields + 1
+        head = struct.pack("<BBBBIHH", 3, 24, 1, 1, records, header_len, record_len)
+        path.write_bytes(head + b"\0" * 20)
+        return path
+
+    # small: the whole file is read at once
+    assert _decode_pool.estimate_piece_cells(dbf(1000, 10, 100)) == 1000 * 10
+    # large: the piece is DBF_CHUNK_BYTES of records
+    rows = reader.DBF_CHUNK_BYTES // 400
+    assert _decode_pool.estimate_piece_cells(dbf(10_000_000, 60, 400)) == rows * 60
+    assert _decode_pool.estimate_piece_cells(tmp_path / "sem-cabecalho") == 0
+
+
 # --- scheduler (fake processes) ----------------------------------------------------
 
 
