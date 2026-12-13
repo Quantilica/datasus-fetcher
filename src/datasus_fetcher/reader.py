@@ -239,9 +239,6 @@ for _byte in range(0x80, 0x100):
 _NOT_CP1252 = "[^\\x00-\\xff" + "".join(c for c in _CP1252_CHARS if ord(c) > 0xFF) + "]"
 # Bytes que não aparecem no pedaço e que o fastdbf lê como caractere sem espaço, para
 # fazer de 0xA0 (ver ``_substitute_a0``); ASCII de controle, que não é espaço em branco.
-# Páginas em que o 0xA0 é o espaço inseparável (lixo no fim de campo, que o aparo do
-# texto já tira); nas outras (cp850: ``á``) perdê-lo muda a palavra.
-_NBSP_IS_JUNK = frozenset({"latin1", "cp1252"})
 _A0_PARTNERS = (0x7F, 0x1F, 0x1E, 0x1D, 0x1C, 0x1B, 0x19, 0x18, 0x17, 0x16, 0x15)
 
 
@@ -272,8 +269,10 @@ def _dbf_codec(encoding: str, dbf_path: Path) -> str | None:
     """Página de código com que o texto do .dbf é decodificado, ou ``None``.
 
     ``"auto"`` pega a do byte 29 do cabeçalho (``DBF_CODEPAGES``; o que não está lá é
-    latin1) e ``"latin1"`` força latin1. Qualquer outro valor devolve ``None``: o
-    arquivo é lido como o fastdbf o lê e conferido contra o dbfread nessa codificação.
+    latin1) e ``"latin1"`` usa latin1 como página, sem olhar o byte 29. Nos dois, o
+    valor que é UTF-8 válido (``_UTF8_CHARS``) fica UTF-8: a página é só a do resto.
+    Qualquer outro valor devolve ``None``: o arquivo é lido como o fastdbf o lê e
+    conferido contra o dbfread nessa codificação.
     """
     if encoding.lower() == DBF_ENCODING_AUTO:
         return DBF_CODEPAGES.get(dbf_language(dbf_path), "latin1")
@@ -434,9 +433,10 @@ def _substitute_a0(body: bytes) -> tuple[bytes, int | None]:
 
     Returns:
         Os registros trocados e o byte escolhido. O byte é ``None`` quando não há
-        0xA0 ou quando todos os candidatos ocorrem (pedaço de bytes aleatórios, como
-        os campos de CNS pseudonimizados), caso em que o 0xA0 no fim de campo pode
-        sumir.
+        0xA0 ou quando todos os candidatos ocorrem (pedaço de bytes aleatórios), caso
+        em que o chamador lê o pedaço com o dbfread: sem a troca o 0xA0 do fim do campo
+        some (`N\\xc3\\xa0` viraria `NÃ`, e `Nà` num pedaço com byte livre), e isso
+        muda o valor, em qualquer página. Nos dados do DATASUS não houve pedaço assim.
     """
     if b"\xa0" not in body:
         return body, None
@@ -569,7 +569,7 @@ def _read_dbf_text(dbf_path: Path, codec: str) -> tuple[pl.DataFrame, str | None
         da primeira coluna afetada (o chamador relê o pedaço com o dbfread).
     """
     frame, partner, lost = _read_dbf_fastdbf_ansi(dbf_path)
-    if lost and codec not in _NBSP_IS_JUNK:
+    if lost:
         return frame, "0xA0 sem byte livre para trocar (o fim de campo pode ter sumido)"
     extra = chr(partner) if partner is not None else None
     wide = _non_ascii_columns(frame, extra)
@@ -965,8 +965,11 @@ def read_dbf(
             cp850 for 0x02) and everything else as latin1, which is what the DATASUS
             text is: the aim is correct Portuguese text, not what a reader would give
             by the byte alone (fastdbf turns every byte >= 0x80 into ``U+FFFD`` or
-            Cyrillic with 0x00, 0x02, 0x25 or 0x35). ``"latin1"`` forces latin1. Any
-            other value is the codec of dbfread and fastdbf reads it by the header.
+            Cyrillic with 0x00, 0x02, 0x25 or 0x35). ``"latin1"`` uses latin1
+            as the code page, ignoring byte 29. With both, a value whose bytes are valid
+            UTF-8 (``UTF8_TEXT_CHARS`` and ``UTF8_DOS_CHARS`` characters only) is read
+            as UTF-8, and the code page decodes the rest. Any other value is the codec
+            of dbfread and fastdbf reads it by the header.
         chunk_bytes: Piece size, in bytes of records, for the fastdbf path.
             ``None`` reads the whole file at once.
         transform: Optional function applied to each raw piece before the pieces

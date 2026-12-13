@@ -312,18 +312,35 @@ def test_pedaco_cp850_sem_byte_livre_para_o_a0_cai_no_dbfread(
     assert [r for r in caplog.records if "sem byte livre" in r.getMessage()]
 
 
-def test_pedaco_latin1_sem_byte_livre_para_o_a0_nao_cai_no_dbfread(
-    tmp_path: Path, monkeypatch
+@pytest.mark.parametrize("language", [0x00, 0x58])
+def test_pedaco_latin1_sem_byte_livre_decide_o_utf8_como_um_com_byte_livre(
+    tmp_path: Path, caplog, language
 ):
+    """``N\\xc3\\xa0``: o fastdbf apararia o 0xA0 e o valor sairia ``NÃ`` num pedaço."""
     lixo = bytes(reader._A0_PARTNERS)  # noqa: SLF001
-    path = _text_dbf(tmp_path / "x.dbf", [(b"J\xa0", b"1"), (lixo, b"2")], 0x00)
-    monkeypatch.setattr(reader, "_fastdbf_mismatch", lambda *_a, **_k: None)
+    rows = [(b"N\xc3\xa0", b"1"), (b"Paran\xc3\xa1", b"2")]
+    livre = reader.read_dbf(_text_dbf(tmp_path / "a.dbf", rows, language))
+    ocupado_path = _text_dbf(tmp_path / "b.dbf", [*rows, (lixo, b"3")], language)
+    with caplog.at_level(logging.WARNING, logger=reader.__name__):
+        ocupado = reader.read_dbf(ocupado_path)
+    assert livre["CNS"].to_list() == ["Nà", "Paraná"]
+    assert ocupado["CNS"][:2].to_list() == livre["CNS"].to_list()
+    assert [r for r in caplog.records if "sem byte livre" in r.getMessage()]
 
-    def proibido(*_a, **_k):
-        raise AssertionError("latin1 não precisa do dbfread aqui")
 
-    monkeypatch.setattr(reader, "_read_dbf_dbfread", proibido)
-    assert reader.read_dbf(path)["CNS"][1] == lixo.decode("latin1")
+def test_a0_em_campo_numerico_com_byte_livre_vai_ao_dbfread_sem_corromper(
+    tmp_path: Path, caplog
+):
+    """O 0xA0 trocado vira lixo no número: o fastdbf recusa e o dbfread lê o pedaço."""
+    fields = [(b"CNS", b"C", 12), (b"QTD", b"N", 4)]
+    rows = [[b"J\xa0", b"12"], [b"Paran\xa0", b"7"], [b"x", b"3\xa0"]]
+    path = _dbf(tmp_path / "x.dbf", fields, rows, 0x02)
+    with caplog.at_level(logging.DEBUG, logger=reader.__name__):
+        frame = reader.read_dbf(path)
+    assert frame["CNS"].to_list() == ["Já", "Paraná", "x"]
+    assert frame["QTD"].to_list() == [12, 7, 3]
+    assert [r for r in caplog.records if "fastdbf falhou" in r.getMessage()]
+    assert not any("\ufffd" in v for v in frame["CNS"])
 
 
 # --- UTF-8 por valor ---------------------------------------------------------------
