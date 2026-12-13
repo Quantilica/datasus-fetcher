@@ -65,6 +65,17 @@ _SCHEMA_HINT = "`schema`"
 
 SOURCE_ID = "datasus"
 
+# Revisão da saída do conversor, gravada em cada Parquet
+# (``quantilica.converter_revision``). Sobe quando a saída muda para o mesmo bruto (a
+# decodificação do texto, uma regra de coluna); o ``lake build --if-converter-older``
+# (ou ``QUANTILICA_IF_CONVERTER_OLDER=1``) reconverte então só o que foi gravado com
+# revisão menor, sem refazer o que não mudou.
+# Sem ela, tudo o que já está no lake vale 0.
+#   1: o texto passa a ser decodificado pela página de código do byte 29 do cabeçalho
+#      (cp850, cp1252) ou latin1; antes, o ``U+FFFD`` e o cirílico do ``fastdbf``
+#      (que lia pelo byte 29, sem conferir) ficavam no lugar dos acentos.
+CONVERTER_REVISION = 1
+
 
 @dataclass
 class ConvertResult:
@@ -293,6 +304,7 @@ class LakeConverter:
                         partition_types=partition_types_for(partition_keys),
                     ),
                     force=force,
+                    converter_revision=CONVERTER_REVISION,
                 )
 
             slot = (dataset_id, group, tuple(partition_values.items()))
@@ -324,6 +336,7 @@ class LakeConverter:
                         lake_dir / SOURCE_ID / dataset_id,
                         lake_bases.descriptor(dataset_id, keys),
                         force=force,
+                        converter_revision=CONVERTER_REVISION,
                     )
                     sessions.enter_context(writers[key].session())
                 return writers[key]
