@@ -317,14 +317,18 @@ class Runner(Protocol):
 
 
 def worker_env() -> dict[str, str]:
-    """Ambiente dos filhos: o do pai (``TMPDIR`` inclusive) e 2 threads do Polars.
+    """Ambiente dos filhos: o do pai (``TMPDIR`` inclusive) e 2 threads por pool.
 
-    O Polars abre uma thread por núcleo em cada processo; com vários filhos isso
-    sobre-assina a CPU, e dois bastam (o trabalho que escala é o dos próprios
-    filhos). Quem definir ``POLARS_MAX_THREADS`` manda.
+    O Polars abre uma thread por núcleo em cada processo, e o ``fastdbf`` (rayon)
+    também; com vários filhos isso sobre-assina a CPU, e dois bastam (o trabalho que
+    escala é o dos próprios filhos). Medido em um membro de 840 MB de ``.dbf``: o pool
+    do rayon com todos os núcleos gasta 40 s de CPU para 20 s de relógio, e com 2
+    threads, cerca de 30 s de CPU e 23 s de relógio. Quem definir
+    ``POLARS_MAX_THREADS`` ou ``RAYON_NUM_THREADS`` manda.
     """
     env = dict(os.environ)
     env.setdefault("POLARS_MAX_THREADS", "2")
+    env.setdefault("RAYON_NUM_THREADS", "2")
     return env
 
 

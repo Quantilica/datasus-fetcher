@@ -636,10 +636,14 @@ def test_worker_env_inherits_tmpdir_and_limits_polars_threads(
 ) -> None:
     monkeypatch.setenv("TMPDIR", str(tmp_path))
     monkeypatch.delenv("POLARS_MAX_THREADS", raising=False)
+    monkeypatch.delenv("RAYON_NUM_THREADS", raising=False)
     env = _decode_pool.worker_env()
     assert env["TMPDIR"] == str(tmp_path) and env["POLARS_MAX_THREADS"] == "2"
+    assert env["RAYON_NUM_THREADS"] == "2"
     monkeypatch.setenv("POLARS_MAX_THREADS", "5")
+    monkeypatch.setenv("RAYON_NUM_THREADS", "3")
     assert _decode_pool.worker_env()["POLARS_MAX_THREADS"] == "5"
+    assert _decode_pool.worker_env()["RAYON_NUM_THREADS"] == "3"
 
 
 def test_worker_temporaries_go_to_tmpdir_and_are_removed(
