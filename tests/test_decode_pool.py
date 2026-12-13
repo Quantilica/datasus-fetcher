@@ -317,12 +317,12 @@ def test_worker_function_reports_errors_and_removes_the_partial_file(
 def test_worker_function_carries_the_readers_warnings(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def noisy(path: Path, dataset_id: str) -> pl.DataFrame:
+    def noisy(path: Path, dataset_id: str):
         logging.getLogger("datasus_fetcher.reader").warning("fastdbf divergiu")
         logging.getLogger("datasus_fetcher.reader").debug("ruído")
-        return pl.DataFrame({"a": [1]})
+        yield pl.DataFrame({"a": [1]})
 
-    monkeypatch.setattr(_decode_pool, "decode_frame", noisy)
+    monkeypatch.setattr(_decode_pool, "_member_frames", noisy)
     error, records = _decode_pool.decode_to_parquet(
         "x.dbc", "sia-pa", str(tmp_path / "o.parquet")
     )
@@ -453,13 +453,13 @@ def test_one_worker_keeps_the_serial_behaviour(
 
     monkeypatch.setattr(_decode_pool, "SubprocessRunner", forbidden)
     decoded: list[str] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
 
-    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
         decoded.append(path.name)
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", counting)
+    monkeypatch.setattr(lake_module, "_write_member", counting)
     res = _convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     assert sorted(decoded) == ["DOAC1996.dbc", "DORO1996.dbc", "DOSP1996.dbc"]
@@ -545,13 +545,13 @@ def test_members_the_workers_could_not_decode_are_decoded_in_process(
 
     monkeypatch.setattr(_decode_pool, "SubprocessRunner", lambda n: Dying({}))
     decoded: list[str] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
 
-    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
         decoded.append(path.name)
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", counting)
+    monkeypatch.setattr(lake_module, "_write_member", counting)
     res = _convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     assert (res.converted, res.skipped) == (3, 0)
@@ -848,3 +848,65 @@ def test_the_headroom_counts_what_the_running_members_will_still_grow(
         margin=1000,
     )
     assert fake.max_running == 1
+
+
+def _chunks(*frames: pl.DataFrame):
+    def fake(path: Path, dataset_id: str):
+        yield from frames
+
+    return fake
+
+
+def _same_bytes_as_in_memory(tmp_path: Path, frames: list[pl.DataFrame]) -> bool:
+    """O fluxo grava o mesmo arquivo que ``write_member_parquet`` do quadro junto."""
+    streamed = tmp_path / "stream.parquet"
+    assert _decode_pool.stream_member_parquet(Path("x.dbc"), "ds", streamed)
+    whole = tmp_path / "whole.parquet"
+    _decode_pool.write_member_parquet(
+        pl.concat(frames, how="diagonal_relaxed", rechunk=False), whole
+    )
+    return streamed.read_bytes() == whole.read_bytes()
+
+
+def test_stream_member_parquet_has_the_bytes_of_the_in_memory_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    frames = [
+        pl.DataFrame({"a": range(n, n + 70_000), "b": [str(i) for i in range(70_000)]})
+        for n in (0, 70_000, 140_000, 210_000, 280_000)
+    ]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*frames))
+    assert _same_bytes_as_in_memory(tmp_path, frames)
+
+
+def test_stream_member_parquet_gives_up_when_the_chunk_types_differ(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    frames = [pl.DataFrame({"a": [1, 2]}), pl.DataFrame({"a": ["x"]})]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*frames))
+    out = tmp_path / "o.parquet"
+    assert _decode_pool.stream_member_parquet(Path("x.dbc"), "ds", out) is False
+    assert not out.exists()
+
+
+def test_stream_member_parquet_without_chunks_leaves_it_to_the_caller(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks())
+    out = tmp_path / "o.parquet"
+    assert _decode_pool.stream_member_parquet(Path("x.dbc"), "ds", out) is False
+    assert not out.exists()
+
+
+def test_stream_member_parquet_raises_the_readers_own_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def broken(path: Path, dataset_id: str):
+        yield pl.DataFrame({"a": [1]})
+        raise ValueError("Valores fora do formato esperado: DT_X")
+
+    monkeypatch.setattr(_decode_pool, "_member_frames", broken)
+    out = tmp_path / "o.parquet"
+    with pytest.raises(ValueError, match="Valores fora do formato esperado"):
+        _decode_pool.stream_member_parquet(Path("x.dbc"), "ds", out)
+    assert not out.exists()

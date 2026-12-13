@@ -167,6 +167,11 @@ def _decode(path: Path, dataset_id: str) -> pl.DataFrame:
     return _decode_pool.decode_frame(path, dataset_id)
 
 
+def _write_member(path: Path, dataset_id: str, out: Path) -> None:
+    """Temporary Parquet of one raw DBC/DBF (cleaned rows), streamed if possible."""
+    _decode_pool.write_member(path, dataset_id, out)
+
+
 def _dbf_bytes(path: Path) -> int:
     """Size of the member's ``.dbf`` (0 if unreadable: decoding then says why)."""
     try:
@@ -367,7 +372,7 @@ class LakeConverter:
                     return staged[path]
                 out = stage / f"{next(counter):06d}.parquet"
                 try:
-                    _decode_pool.write_member(path, item.dataset_id, out)
+                    _write_member(path, item.dataset_id, out)
                 except Exception as exc:
                     out.unlink(missing_ok=True)
                     raise _MemberFailed(path, exc) from exc

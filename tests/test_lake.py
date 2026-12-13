@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import time
-import weakref
 from importlib.metadata import entry_points
 from pathlib import Path
 
@@ -246,17 +245,15 @@ def test_grupo_nao_usa_write_member_nem_segura_dois_arquivos(
         raise AssertionError("write_member não deve ser usado")
 
     monkeypatch.setattr(lake_module.LakeWriter, "write_member", refuses)
-    alive: list[weakref.ref] = []
-    decode = lake_module._decode
+    alive: list[Path] = []
+    decode = lake_module._write_member
 
-    def watched(path: Path, dataset_id: str) -> pl.DataFrame:
-        # Os arquivos anteriores já foram soltos quando o próximo é decodificado.
-        assert [r for r in alive if r() is not None] == []
-        frame = decode(path, dataset_id)
-        alive.append(weakref.ref(frame))
-        return frame
+    def watched(path: Path, dataset_id: str, out: Path) -> None:
+        # Cada membro vai direto para o temporário: nenhum quadro fica vivo.
+        decode(path, dataset_id, out)
+        alive.append(path)
 
-    monkeypatch.setattr(lake_module, "_decode", watched)
+    monkeypatch.setattr(lake_module, "_write_member", watched)
     res = converter.convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     assert res.converted == 3
@@ -274,13 +271,13 @@ def test_grupo_so_decodifica_o_membro_novo(
 
     _periodo_com_ufs(raw, ("AC", "RO"))
     decoded: list[str] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
 
-    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
         decoded.append(path.name)
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", counting)
+    monkeypatch.setattr(lake_module, "_write_member", counting)
     res = converter.convert(raw, lake)
     assert not res.errors, res.errors
     assert (res.converted, res.skipped) == (1, 1)
@@ -366,13 +363,13 @@ def test_duas_versoes_do_mesmo_bruto_valem_a_mais_nova(
     (raw / "DOAC1996@20260906.dbc").write_bytes(b"versao velha")
     (raw / "DOAC1996@20261016.dbc").write_bytes(FIXTURE_DBC.read_bytes())
     decoded: list[str] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
 
-    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
         decoded.append(path.name)
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", counting)
+    monkeypatch.setattr(lake_module, "_write_member", counting)
     res = converter.convert(raw, lake)
     assert not res.errors, res.errors
     assert (res.converted, res.skipped) == (2, 1)
@@ -391,13 +388,13 @@ def test_grupo_cada_bruto_e_decodificado_uma_vez_mesmo_com_um_ruim(
     _periodo_com_ufs(raw, ("AC", "RO"))
     (raw / "DOSP1996.dbc").write_bytes(b"isto nao e um dbc")  # o último da ordem
     decoded: list[str] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
 
-    def counting(path: Path, dataset_id: str) -> pl.DataFrame:
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
         decoded.append(path.name)
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", counting)
+    monkeypatch.setattr(lake_module, "_write_member", counting)
     res = converter.convert(raw, tmp_path / "lake")
     assert len(res.errors) == 1 and res.errors[0].startswith("DOSP1996.dbc:")
     assert (res.converted, res.skipped) == (2, 0)
@@ -414,7 +411,7 @@ def test_grupo_temporarios_ficam_no_scratch_e_somem(
     scratch = tmp_path / "scratch"
     monkeypatch.setenv("QUANTILICA_LAKE_SCRATCH", str(scratch))
     seen: list[Path] = []
-    decode = lake_module._decode
+    decode = lake_module._write_member
     alive: list[int] = []
     stage = lake_module.LakeWriter._stage_member
 
@@ -425,11 +422,11 @@ def test_grupo_temporarios_ficam_no_scratch_e_somem(
 
     monkeypatch.setattr(lake_module.LakeWriter, "_stage_member", staging)
 
-    def watching(path: Path, dataset_id: str) -> pl.DataFrame:
+    def watching(path: Path, dataset_id: str, out: Path) -> None:
         seen.extend(scratch.glob("datasus-members-*"))
-        return decode(path, dataset_id)
+        decode(path, dataset_id, out)
 
-    monkeypatch.setattr(lake_module, "_decode", watching)
+    monkeypatch.setattr(lake_module, "_write_member", watching)
     res = converter.convert(raw, tmp_path / "lake")
     assert not res.errors, res.errors
     assert seen and all(p.parent == scratch for p in seen)
