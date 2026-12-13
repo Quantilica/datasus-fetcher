@@ -600,6 +600,61 @@ def decompress_dbc(dbc_path: Path | str, dbf_path: Path | str | None = None) -> 
     return dest
 
 
+def iter_dbf_frames(
+    dbf_path: Path | str,
+    encoding: str = "latin1",
+    chunk_bytes: int | None = DBF_CHUNK_BYTES,
+    transform: Callable[[pl.DataFrame], pl.DataFrame] | None = None,
+) -> Iterator[pl.DataFrame]:
+    """Os pedaços de um .dbf, um DataFrame por vez, já com ``transform`` aplicado.
+
+    É o que :func:`read_dbf` junta: cada pedaço (``chunk_bytes`` de registros) sai
+    como um DataFrame compacto, e os sem colunas (``transform`` devolveu vazio) ficam
+    de fora. Quem só precisa gravar o arquivo (o lake) consome um pedaço de cada vez
+    e o pico de memória não cresce com o tamanho do .dbf.
+    """
+    src = Path(dbf_path)
+    if not src.exists():
+        raise FileNotFoundError(f"Arquivo .dbf não encontrado: {src}")
+    for raw in _dbf_frames(src, encoding, chunk_bytes):
+        frame = transform(raw) if transform is not None else raw
+        if frame.width:
+            # Compacta os buffers de texto do pedaço (as visões do Polars guardam os
+            # buffers das etapas anteriores): o pico cai cerca de um quinto.
+            yield frame.rechunk()
+
+
+def iter_dbc_frames(
+    dbc_path: Path | str,
+    encoding: str = "latin1",
+    dataset: str | None = None,
+    lowercase: bool = True,
+    extra_columns: dict[str, Any] | None = None,
+) -> Iterator[pl.DataFrame]:
+    """Os pedaços de um .dbc descomprimido e limpo (``wrangle_datasus``).
+
+    O .dbf intermediário fica num temporário que some quando o gerador termina ou é
+    fechado.
+    """
+    src = Path(dbc_path)
+
+    def wrangle(frame: pl.DataFrame) -> pl.DataFrame:
+        return wrangle_datasus(
+            frame,
+            dataset=dataset,
+            lowercase=lowercase,
+            extra_columns=extra_columns,
+        )
+
+    with tempfile.NamedTemporaryFile(suffix=".dbf", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        decompress_dbc(src, tmp_path)
+        yield from iter_dbf_frames(tmp_path, encoding, DBF_CHUNK_BYTES, wrangle)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
 def read_dbf(
     dbf_path: Path | str,
     encoding: str = "latin1",
@@ -641,13 +696,7 @@ def read_dbf(
     if not src.exists():
         raise FileNotFoundError(f"Arquivo .dbf não encontrado: {src}")
 
-    frames = []
-    for raw in _dbf_frames(src, encoding, chunk_bytes):
-        frame = transform(raw) if transform is not None else raw
-        if frame.width:
-            # Compacta os buffers de texto do pedaço (as visões do Polars guardam os
-            # buffers das etapas anteriores): o pico cai cerca de um quinto.
-            frames.append(frame.rechunk())
+    frames = list(iter_dbf_frames(src, encoding, chunk_bytes, transform))
     if not frames:
         # Arquivo sem registros (o DATASUS publica meses vazios): zero linhas, mas
         # com as colunas do cabeçalho e os tipos que os leitores dariam a elas.

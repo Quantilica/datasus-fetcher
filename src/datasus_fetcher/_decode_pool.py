@@ -33,7 +33,7 @@ import struct
 import subprocess
 import sys
 import threading
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from pathlib import Path
@@ -236,6 +236,87 @@ def write_member_parquet(frame: pl.DataFrame, out: Path) -> None:
     frame.write_parquet(out, compression="lz4")
 
 
+def _member_frames(path: Path, dataset_id: str) -> Iterator[pl.DataFrame]:
+    """Os pedaços limpos do membro (o que ``decode_frame`` junta)."""
+    if path.suffix.lower() == ".dbc":
+        return reader.iter_dbc_frames(path, dataset=dataset_id, lowercase=True)
+    return reader.iter_dbf_frames(
+        path,
+        transform=lambda f, ds=dataset_id: reader.wrangle_datasus(
+            f, dataset=ds, lowercase=True
+        ),
+    )
+
+
+class _SchemaDrift(Exception):  # noqa: N818
+    """Um pedaço do membro tem tipos diferentes dos do primeiro."""
+
+
+def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
+    """Grava o Parquet temporário do membro sem juntar o arquivo na memória.
+
+    Os pedaços de ``decode_frame`` vão para o escritor um de cada vez
+    (``sink_parquet`` sobre uma fonte que os gera), em vez de todos juntos num
+    DataFrame: o pico de memória deixa de crescer com o tamanho do ``.dbf`` (um membro
+    de 6,5 milhões de linhas por 122 colunas passava de 12 GB) e fica em torno de um
+    pedaço mais um grupo de linhas. O arquivo tem os mesmos bytes que
+    ``write_member_parquet(decode_frame(...))``.
+
+    Devolve ``False``, sem deixar arquivo, quando não dá para garantir isso: o membro
+    não tem registros, ou os pedaços não têm todos os mesmos tipos (a união dos tipos
+    só se conhece depois de ler todos). O chamador usa então o caminho em memória. Um
+    erro de leitura ou de conversão do membro é levantado como seria nesse caminho.
+    """
+    from polars.io.plugins import register_io_source
+
+    frames = _member_frames(path, dataset_id)
+    try:
+        first = next(frames, None)
+        if first is None:
+            return False
+        schema = first.schema
+        failure: list[BaseException] = []
+
+        def source(
+            _columns: list[str] | None,
+            _predicate: pl.Expr | None,
+            _n_rows: int | None,
+            _batch_size: int | None,
+        ) -> Iterator[pl.DataFrame]:
+            try:
+                yield first
+                for frame in frames:
+                    if frame.schema != schema:
+                        raise _SchemaDrift
+                    yield frame
+            except BaseException as exc:
+                failure.append(exc)
+                raise
+
+        try:
+            register_io_source(source, schema=schema).sink_parquet(
+                out, compression="lz4", statistics=True
+            )
+        except Exception as exc:
+            out.unlink(missing_ok=True)
+            if not failure:
+                raise
+            if isinstance(failure[0], _SchemaDrift):
+                return False
+            raise failure[0] from exc
+        return True
+    finally:
+        close = getattr(frames, "close", None)
+        if close is not None:
+            close()
+
+
+def write_member(path: Path, dataset_id: str, out: Path) -> None:
+    """O membro decodificado como Parquet temporário, em fluxo se possível."""
+    if not stream_member_parquet(path, dataset_id, out):
+        write_member_parquet(decode_frame(path, dataset_id), out)
+
+
 class _Collector(logging.Handler):
     """Guarda os avisos do leitor no processo-filho para o principal repetir."""
 
@@ -260,7 +341,7 @@ def decode_to_parquet(
     package = logging.getLogger("datasus_fetcher")
     package.addHandler(collector)
     try:
-        write_member_parquet(decode_frame(Path(path), dataset_id), Path(out))
+        write_member(Path(path), dataset_id, Path(out))
     except Exception as exc:
         Path(out).unlink(missing_ok=True)
         return str(exc).strip() or repr(exc), collector.records

@@ -367,9 +367,7 @@ class LakeConverter:
                     return staged[path]
                 out = stage / f"{next(counter):06d}.parquet"
                 try:
-                    _decode_pool.write_member_parquet(
-                        _decode(path, item.dataset_id), out
-                    )
+                    _decode_pool.write_member(path, item.dataset_id, out)
                 except Exception as exc:
                     out.unlink(missing_ok=True)
                     raise _MemberFailed(path, exc) from exc
