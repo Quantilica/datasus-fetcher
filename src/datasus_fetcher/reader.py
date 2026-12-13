@@ -281,26 +281,6 @@ def _latin1_text(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns(pl.col(fix).str.replace_many(keys, values))
 
 
-def _null_like_dbfread(frame: pl.DataFrame) -> pl.DataFrame:
-    """Coluna não textual sem nenhum valor vira ``Null``, como no dbfread.
-
-    O dbfread entrega ``None`` para campo numérico, data ou lógico em branco, e o
-    Polars infere ``Null`` de uma coluna só de ``None``; o fastdbf dá o tipo do campo.
-    """
-    import polars as pl
-
-    empty = [
-        c
-        for c, t in frame.schema.items()
-        if t not in (pl.String, pl.Null)
-        and frame.height
-        and frame[c].null_count() == frame.height
-    ]
-    if not empty:
-        return frame
-    return frame.with_columns(pl.col(empty).cast(pl.Null))
-
-
 def _read_dbf_latin1(dbf_path: Path) -> pl.DataFrame:
     """Lê com o fastdbf e entrega o texto como o dbfread o entregaria em latin1.
 

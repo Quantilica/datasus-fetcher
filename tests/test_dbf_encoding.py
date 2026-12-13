@@ -96,20 +96,6 @@ def test_texto_cp1252_vira_latin1_so_nos_27_caracteres():
     assert len(reader._CP1252_TO_LATIN1) == 27  # noqa: SLF001
 
 
-def test_coluna_nao_textual_sem_valores_vira_null_como_no_dbfread():
-    frame = pl.DataFrame(
-        {
-            "S": pl.Series([None, None], dtype=pl.String),
-            "I": pl.Series([None, None], dtype=pl.Int64),
-            "J": [1, None],
-        }
-    )
-    out = reader._null_like_dbfread(frame)  # noqa: SLF001
-    assert out.schema["S"] == pl.String
-    assert out.schema["I"] == pl.Null
-    assert out.schema["J"] == pl.Int64
-
-
 LANGUAGES = [0x00, 0x02, 0x25, 0x35, 0x58]
 # Texto do DATASUS depois da linha 50 (a checagem contra o dbfread só vê as primeiras).
 LONG_ROWS = (
