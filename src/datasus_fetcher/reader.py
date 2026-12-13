@@ -139,7 +139,12 @@ def _has_wrong_displacements(dbf_path: Path) -> bool:
     return _fix_field_displacements(full_header) != full_header
 
 
-def _iter_dbf_chunks(dbf_path: Path, chunk_bytes: int, tmp_dir: Path) -> Iterator[Path]:
+def _iter_dbf_chunks(
+    dbf_path: Path,
+    chunk_bytes: int,
+    tmp_dir: Path,
+    language: int | None = None,
+) -> Iterator[Path]:
     """Divide um .dbf em .dbf menores (mesmo cabeçalho, menos registros).
 
     O formato dBASE tem cabeçalho de tamanho fixo (bytes 8-9), registros de tamanho fixo
@@ -153,6 +158,8 @@ def _iter_dbf_chunks(dbf_path: Path, chunk_bytes: int, tmp_dir: Path) -> Iterato
         dbf_path: Arquivo .dbf de origem.
         chunk_bytes: Tamanho alvo, em bytes de registros, de cada pedaço.
         tmp_dir: Pasta temporária para os pedaços.
+        language: Se dado, valor gravado no byte 29 (página de código) do cabeçalho
+            de cada pedaço; ``None`` mantém o do arquivo de origem.
 
     Yields:
         Caminho de cada pedaço, em ordem.
@@ -163,6 +170,8 @@ def _iter_dbf_chunks(dbf_path: Path, chunk_bytes: int, tmp_dir: Path) -> Iterato
         header_len, record_len = struct.unpack("<HH", header[8:12])
         src.seek(0)
         full_header = _fix_field_displacements(src.read(header_len))
+        if language is not None:
+            full_header = _with_language(full_header, language)
         per_chunk = max(1, chunk_bytes // max(record_len, 1))
         done = 0
         index = 0
@@ -201,10 +210,14 @@ def _read_dbf_fastdbf(dbf_path: Path) -> pl.DataFrame:
 DBF_LANGUAGE_BYTE = 29
 DBF_LANGUAGE_ANSI = 0x58
 
-# O fastdbf decodifica o texto pela página de código do cabeçalho (cp1252 com 0x58;
-# UTF-8 com perda, ``U+FFFD``, quando o byte é zero) e o dbfread, latin1. As duas
-# leituras só divergem nos bytes 0x80-0x9F: o cp1252 os mapeia para 27 caracteres
-# (``€``, ``‚``, ``ƒ``...) e o latin1 para os controles C1 de mesmo código.
+# O fastdbf decodifica o texto pela página de código do cabeçalho (byte 29): cp1252 com
+# 0x58; UTF-8 com perda (``U+FFFD`` em todo byte >= 0x80) com 0x00 ou 0x35; cirílico
+# (cp866/cp855: 0xE9 vira ``щ``) com 0x02 ou 0x25. Os arquivos do DATASUS trazem 0x00,
+# 0x02 ou 0x58 conforme o sistema, e o texto deles é latin1. Só o cp1252 do cabeçalho
+# 0x58 serve de ponte: ele difere do latin1 apenas nos bytes 0x80-0x9F, em que o cp1252
+# mapeia 27 caracteres (``€``, ``‚``, ``ƒ``...) e o latin1 os controles C1 de mesmo
+# código (``_latin1_text`` desfaz isso). Conferido byte a byte: os 256 valores saem
+# iguais aos do dbfread em latin1 (tests/test_dbf_encoding.py).
 _CP1252_TO_LATIN1: dict[str, str] = {}
 for _byte in range(0x80, 0xA0):
     try:
@@ -216,12 +229,28 @@ for _byte in range(0x80, 0xA0):
     _CP1252_TO_LATIN1[_char] = chr(_byte)
 _CP1252_CLASS = "[" + "".join(_CP1252_TO_LATIN1) + "]"
 _LATIN1_LABELS = frozenset({"latin1", "latin-1", "iso-8859-1", "iso8859-1", "l1"})
+# Caractere fora do latin1: no texto lido como latin1 nunca ocorre; é a assinatura do
+# U+FFFD e do cirílico de uma página de código errada.
+_NOT_LATIN1 = "[^\\x00-\\xff]"
+
+
+def _is_latin1(encoding: str) -> bool:
+    return encoding.lower() in _LATIN1_LABELS
+
+
+def _with_language(header: bytes, language: int) -> bytes:
+    """Cópia do cabeçalho com o byte 29 (página de código) trocado."""
+    fixed = bytearray(header)
+    fixed[DBF_LANGUAGE_BYTE] = language
+    return bytes(fixed)
 
 
 def _read_dbf_fastdbf_ansi(dbf_path: Path) -> pl.DataFrame:
     """Lê com o fastdbf forçando a página de código cp1252 (byte 29 do cabeçalho).
 
-    O arquivo é copiado antes: o original pode ser o bruto, que não se altera.
+    O arquivo é copiado antes, a menos que o cabeçalho já traga 0x58 (os pedaços de
+    :func:`_iter_dbf_chunks` já saem assim): o original pode ser o bruto, que não se
+    altera.
     """
     with open(dbf_path, "rb") as src:
         language = src.read(32)[DBF_LANGUAGE_BYTE]
@@ -272,29 +301,38 @@ def _null_like_dbfread(frame: pl.DataFrame) -> pl.DataFrame:
     return frame.with_columns(pl.col(empty).cast(pl.Null))
 
 
-def _reread_as_latin1(
-    piece: Path, encoding: str, sanity_rows: int
-) -> pl.DataFrame | None:
-    """Releitura pelo fastdbf quando a divergência com o dbfread é só de codificação.
+def _read_dbf_latin1(dbf_path: Path) -> pl.DataFrame:
+    """Lê com o fastdbf e entrega o texto como o dbfread o entregaria em latin1.
 
-    Campos de CNS e CPF do DATASUS (``AP_CNSPCN`` do SIA, ``CPF_PROF`` do CNES-PF)
-    trazem bytes 0x80-0x9F, que o fastdbf decodifica diferente do dbfread, e a
-    checagem das primeiras linhas mandava o pedaço inteiro para o dbfread (cerca de
-    30x mais lento). Aqui o pedaço é relido pelo fastdbf em cp1252, o texto ganha os
-    controles C1 do latin1 e a checagem contra o dbfread roda de novo: se agora bate,
-    o resultado é o mesmo da leitura pelo dbfread; senão devolve ``None`` e vale o
-    dbfread.
+    O texto do DATASUS é latin1, mas o byte 29 do cabeçalho não diz isso (0x00, 0x02
+    ou 0x58 conforme o sistema) e o fastdbf decodifica por ele: com 0x00 todo byte
+    >= 0x80 vira ``U+FFFD`` e com 0x02 vira cirílico, sem erro nem aviso. Por isso o
+    arquivo é sempre lido como cp1252 (0x58) e os 27 caracteres que o cp1252 põe nos
+    bytes 0x80-0x9F voltam aos controles C1 do latin1.
     """
-    if encoding.lower() not in _LATIN1_LABELS:
+    return _latin1_text(_read_dbf_fastdbf_ansi(dbf_path))
+
+
+def _non_latin1_mismatch(frame: pl.DataFrame) -> str | None:
+    """Acusa texto com caractere fora do latin1, em todas as linhas do pedaço.
+
+    Lido como latin1, nenhum campo tem ``U+FFFD`` nem cirílico: se aparece, a
+    decodificação do fastdbf não foi a esperada. Cobre o pedaço inteiro, não só as
+    linhas que a checagem contra o dbfread compara.
+
+    Returns:
+        Descrição da primeira coluna afetada, ou ``None``.
+    """
+    import polars as pl
+
+    texts = [c for c, t in frame.schema.items() if t == pl.String]
+    if not texts:
         return None
-    try:
-        frame = _null_like_dbfread(_latin1_text(_read_dbf_fastdbf_ansi(piece)))
-    except Exception as exc:
-        logger.debug("releitura em cp1252 falhou em %s (%s)", piece.name, exc)
-        return None
-    if _fastdbf_mismatch(frame, piece, encoding, sanity_rows) is not None:
-        return None
-    return frame
+    found = frame.select(pl.col(texts).str.contains(_NOT_LATIN1).any())
+    for column in texts:
+        if found[column][0]:
+            return f"{column} tem caractere fora do latin1"
+    return None
 
 
 _EXCEL_EPOCH = datetime.date(1899, 12, 30)
@@ -486,40 +524,36 @@ def _read_dbf_piece(
     Um campo numérico com lixo (por exemplo ``"2165198310000EP3170"`` num SIA-PA)
     faz o fastdbf levantar ``DbfFormatError``. Como o fallback vale só para o
     pedaço que falhou, o custo do dbfread fica limitado a ele. Erros silenciosos
-    também caem no dbfread: as primeiras ``sanity_rows`` linhas do fastdbf são
-    comparadas com as do dbfread e, se divergirem, o pedaço é relido com o dbfread
-    e um aviso é registrado.
+    também caem no dbfread: o texto do pedaço inteiro é conferido contra a
+    codificação (em latin1, caractere fora do latin1 é decodificação errada) e as
+    primeiras ``sanity_rows`` linhas do fastdbf são comparadas com as do dbfread; se
+    divergirem, o pedaço é relido com o dbfread e um aviso é registrado.
+
+    Com ``encoding`` latin1 o fastdbf lê sempre como cp1252, ver
+    :func:`_read_dbf_latin1`: a página de código do cabeçalho não é confiável.
     """
+    latin1 = _is_latin1(encoding)
     with open(piece, "rb") as src:
         head = src.read(32)
         header_len = struct.unpack("<H", head[8:10])[0]
         fields = _dbf_fields(head + src.read(header_len - 32))
     try:
-        frame = _read_dbf_fastdbf(piece)
+        frame = _read_dbf_latin1(piece) if latin1 else _read_dbf_fastdbf(piece)
     except Exception as exc:
         logger.debug("fastdbf falhou em %s (%s), usando dbfread", piece.name, exc)
         frame = _read_dbf_dbfread(piece, encoding)
     else:
-        if sanity_rows > 0:
+        mismatch = _non_latin1_mismatch(frame) if latin1 else None
+        if mismatch is None and sanity_rows > 0:
             mismatch = _fastdbf_mismatch(frame, piece, encoding, sanity_rows)
-            if mismatch is not None:
-                del frame  # libera a primeira leitura antes da segunda
-                recovered = _reread_as_latin1(piece, encoding, sanity_rows)
-                if recovered is not None:
-                    logger.debug(
-                        "fastdbf divergiu do dbfread só na codificação em %s (%s); "
-                        "relido em cp1252 e convertido para latin1",
-                        piece.name,
-                        mismatch,
-                    )
-                    frame = recovered
-                else:
-                    logger.warning(
-                        "fastdbf divergiu do dbfread em %s (%s); usando dbfread",
-                        piece.name,
-                        mismatch,
-                    )
-                    frame = _read_dbf_dbfread(piece, encoding)
+        if mismatch is not None:
+            del frame  # libera a primeira leitura antes da segunda
+            logger.warning(
+                "fastdbf divergiu do dbfread em %s (%s); usando dbfread",
+                piece.name,
+                mismatch,
+            )
+            frame = _read_dbf_dbfread(piece, encoding)
     return _exact_decimals(frame, fields)
 
 
@@ -539,7 +573,9 @@ def _dbf_frames(
             return
         chunk_bytes = max(size, 1)
     with tempfile.TemporaryDirectory(prefix="dbf-chunks-") as tmp:
-        for piece in _iter_dbf_chunks(src, chunk_bytes, Path(tmp)):
+        # Os pedaços são cópias nossas: o byte 29 já sai 0x58 e a leitura não recopia.
+        language = DBF_LANGUAGE_ANSI if _is_latin1(encoding) else None
+        for piece in _iter_dbf_chunks(src, chunk_bytes, Path(tmp), language):
             yield _read_dbf_piece(piece, encoding)
 
 
