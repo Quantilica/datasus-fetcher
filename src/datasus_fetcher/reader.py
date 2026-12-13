@@ -324,10 +324,32 @@ def _latin1_to_codec(codec: str) -> tuple[list[str], list[str]]:
 UTF8_TEXT_CHARS = frozenset(
     {chr(c) for c in range(0xC0, 0x100)} - {"\xd7", "\xf7"} | set("ªº°§¿¡²³€")
 )
-# Valor em espaço latin1 que contém um começo de sequência UTF-8 permitida (um byte de
-# 0xC2 ou 0xC3 seguido de um de continuação, ou o euro): barato e sem falso negativo,
-# decide quem vai ao Python.
-_UTF8_CANDIDATE = "[\xc2\xc3][\x80-\xbf]|\xe2\x82\xac"
+
+
+def _utf8_text_pattern() -> str:
+    """Regex do valor, em espaço latin1, que é UTF-8 só de ``UTF8_TEXT_CHARS``.
+
+    Casa o valor inteiro (ASCII e sequências UTF-8 permitidas) e exige ao menos uma
+    sequência. É o mesmo critério de ``_utf8_text``, mas roda no Polars e descarta de
+    cara os valores aleatórios (CNS pseudonimizado), que não formam UTF-8: o Python só
+    vê o que sobra.
+    """
+    by_lead: dict[int, list[int]] = {}
+    for char in sorted(c for c in UTF8_TEXT_CHARS):
+        raw = char.encode("utf-8")
+        by_lead.setdefault(raw[0], []).append(raw[1])
+        if len(raw) == 3:  # o euro: E2 82 AC
+            by_lead.pop(raw[0])
+    sequences = [
+        f"\\x{lead:02x}[" + "".join(f"\\x{c:02x}" for c in conts) + "]"
+        for lead, conts in sorted(by_lead.items())
+    ]
+    sequences.append("\\xe2\\x82\\xac")  # euro, a única sequência de 3 bytes
+    seq = "(?:" + "|".join(sequences) + ")"
+    return f"^[\\x00-\\x7f]*{seq}(?:[\\x00-\\x7f]|{seq})*$"
+
+
+_UTF8_CANDIDATE = _utf8_text_pattern()
 
 
 def _utf8_text(raw: bytes) -> str | None:
