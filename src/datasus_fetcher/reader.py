@@ -503,6 +503,7 @@ def _read_dbf_piece(
         if sanity_rows > 0:
             mismatch = _fastdbf_mismatch(frame, piece, encoding, sanity_rows)
             if mismatch is not None:
+                del frame  # libera a primeira leitura antes da segunda
                 recovered = _reread_as_latin1(piece, encoding, sanity_rows)
                 if recovered is not None:
                     logger.debug(
