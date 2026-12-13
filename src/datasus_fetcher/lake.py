@@ -63,6 +63,8 @@ logger = logging.getLogger(__name__)
 # its ``schema`` argument; the other ``LakeError`` (rows that do not add up, a
 # file that is not the group) are not a reason to rewrite the period.
 _SCHEMA_HINT = "`schema`"
+# What the writer says when a declared type cannot hold the members' values.
+_LOSSY_HINT = "loses information"
 
 SOURCE_ID = "datasus"
 
@@ -168,6 +170,19 @@ class _MemberFailed(Exception):  # noqa: N818
         super().__init__(str(cause))
         self.path = path
         self.cause = cause
+
+
+def _lossy_union_message(exc: BaseException, differing: dict[str, list[str]]) -> str:
+    """The error of a period whose members' types cannot be united without loss."""
+    columns = "; ".join(
+        f"{column}: {' x '.join(kinds)}" for column, kinds in sorted(differing.items())
+    )
+    return (
+        "união dos tipos dos membros perde informação, o período não foi gravado "
+        f"({_first_line(exc)}). Colunas com tipos diferentes entre os membros: "
+        f"{columns or 'nenhuma identificada'}. Os membros precisam do mesmo tipo "
+        "nessas colunas (ou o tipo declarado deve caber nos valores)."
+    )
 
 
 def _first_line(exc: BaseException) -> str:
@@ -440,6 +455,7 @@ class LakeConverter:
                 remaining = [(p, m) for p, m in remaining if p not in dropped]
 
             declared: dict[str, str] | None = None
+            differing: dict[str, list[str]] = {}
             while remaining:
                 # With a declared schema every temporary file is kept until the
                 # period ends (the union was computed from all of them).
@@ -469,7 +485,19 @@ class LakeConverter:
                     remaining = [(p, m) for p, m in remaining if p != failed.path]
                     continue
                 except LakeError as exc:
-                    if _SCHEMA_HINT not in str(exc) or declared is not None:
+                    if declared is not None:
+                        # Second refusal, with the union declared: the union itself
+                        # loses information, or the error is another one (rows that
+                        # do not add up, a file that is not the group).
+                        lossy = _LOSSY_HINT in str(exc) or _SCHEMA_HINT in str(exc)
+                        message = (
+                            _lossy_union_message(exc, differing)
+                            if lossy
+                            else _first_line(exc)
+                        )
+                        result.errors.append(f"{item.group}: {message}")
+                        return
+                    if _SCHEMA_HINT not in str(exc):
                         result.errors.append(f"{item.group}: {_first_line(exc)}")
                         return
                     logger.warning(
@@ -482,10 +510,14 @@ class LakeConverter:
                     # The writer released the temporary files as it went: decode
                     # again the members it has to write, all of them kept this time.
                     for done in asked:
-                        staged.pop(done, Path()).unlink(missing_ok=True)
+                        released = staged.pop(done, None)
+                        if released is not None:
+                            released.unlink(missing_ok=True)
                     asked.clear()
+                    # Not the ones that already failed and left the period.
+                    kept = {p for p, _m in remaining}
                     again = LakeConverter._decode_members(
-                        item, to_decode, stage, staged, decode
+                        item, [p for p in to_decode if p in kept], stage, staged, decode
                     )
                     if again:
                         for path, _member in list(remaining):
@@ -493,7 +525,7 @@ class LakeConverter:
                                 result.errors.append(f"{path.name}: {again[path]}")
                         remaining = [(p, m) for p, m in remaining if p not in again]
                     try:
-                        declared = LakeConverter._united_schema(
+                        declared, differing = LakeConverter._united_schema(
                             item, [staged[p] for p, _m in remaining if p in staged]
                         )
                     except Exception as union_exc:
@@ -562,7 +594,9 @@ class LakeConverter:
         return failed
 
     @staticmethod
-    def _united_schema(item: _Group, parts: list[Path]) -> dict[str, str]:
+    def _united_schema(
+        item: _Group, parts: list[Path]
+    ) -> tuple[dict[str, str], dict[str, list[str]]]:
         """The type of each data column once ``parts`` (and the file) are united.
 
         DuckDB's own rule for ``UNION ALL BY NAME``, which is what the writer
@@ -571,6 +605,9 @@ class LakeConverter:
         ``DECIMAL(10,1)`` the ``DECIMAL`` that holds both, a column of ``NULL`` takes
         the others' type. Only the Parquet footers are read. The partition keys,
         the member columns and ``_origem`` belong to the writer and stay out.
+
+        Returns the united types and, for the columns the sources type differently, the
+        distinct types they bring (to explain a union that loses information).
         """
         import duckdb
 
@@ -583,7 +620,7 @@ class LakeConverter:
             sources.append(existing)
         sources.extend(parts)
         if not sources:
-            return {}
+            return {}, {}
         reserved = {
             ORIGIN_COLUMN,
             *item.partitions,
@@ -600,9 +637,25 @@ class LakeConverter:
         conn = duckdb.connect()
         try:
             described = conn.execute(f"DESCRIBE {query}").fetchall()
+            brought: dict[str, list[str]] = {}
+            for path in sources:
+                own = conn.execute(
+                    f"DESCRIBE SELECT * FROM read_parquet({literal(path)}, "
+                    "hive_partitioning=false)"
+                ).fetchall()
+                for row in own:
+                    kinds = brought.setdefault(row[0], [])
+                    if row[1] not in kinds:
+                        kinds.append(row[1])
         finally:
             conn.close()
-        return {row[0]: row[1] for row in described if row[0] not in reserved}
+        united = {row[0]: row[1] for row in described if row[0] not in reserved}
+        differing = {
+            c: kinds
+            for c, kinds in brought.items()
+            if c in united and len(set(kinds) - {"NULL"}) > 1
+        }
+        return united, differing
 
     def inventory(self, input_dir: Path) -> list[Planned]:
         """Um ``Planned`` por arquivo bruto: o dataset ou o motivo de ignorar.

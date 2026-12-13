@@ -33,6 +33,7 @@ import struct
 import subprocess
 import sys
 import threading
+import time
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, replace
@@ -58,6 +59,9 @@ MARGIN_ENV = "DATASUS_DECODE_MARGIN_MB"
 DEFAULT_MARGIN_BYTES = 3072 * 2**20
 #: De quanto em quanto tempo a folga é lida de novo enquanto um membro espera.
 GATE_POLL_SECONDS = 5.0
+#: Quanto o membro que só cabe em memória espera, com o pool vazio, a folga de memória
+#: cobrir o pico dele; depois roda mesmo assim.
+IN_MEMORY_WAIT_SECONDS = 30 * 60
 #: Parte da estimativa dos membros em andamento que ainda não aparece no cgroup
 #: (eles crescem até o pico), descontada da folga ao admitir mais um.
 IN_FLIGHT_SHARE = 0.5
@@ -482,19 +486,23 @@ class NeedsMemory(Exception):  # noqa: N818
 
 
 def write_member(
-    path: Path, dataset_id: str, out: Path, *, memory: bool = True
+    path: Path, dataset_id: str, out: Path, *, memory: bool | None = None
 ) -> None:
     """O membro decodificado como Parquet temporário, em fluxo se possível.
 
     Os pedaços de tipos concretos diferentes só se juntam no caminho em memória
-    (``decode_frame``). Com ``memory=False`` esse caminho não é tomado: levanta
-    :class:`NeedsMemory`, para o agendador do pool cobrar o pico dele antes de refazer.
+    (``decode_frame``). ``memory`` escolhe o caminho: ``None`` (padrão) tenta o fluxo e
+    cai na memória se precisar; ``False`` só tenta o fluxo e levanta
+    :class:`NeedsMemory` se precisar da memória, para o agendador do pool cobrar o pico
+    dele antes de refazer; ``True`` vai direto à memória (o pool já sabe que o fluxo
+    não serve, e não lê o membro mais uma vez para descobrir).
     """
-    state = stream_member(path, dataset_id, out)
-    if state == STREAMED:
-        return
-    if state == DRIFT and not memory:
-        raise NeedsMemory
+    if memory is not True:
+        state = stream_member(path, dataset_id, out)
+        if state == STREAMED:
+            return
+        if state == DRIFT and memory is False:
+            raise NeedsMemory
     write_member_parquet(decode_frame(path, dataset_id), out)
 
 
@@ -510,7 +518,7 @@ class _Collector(logging.Handler):
 
 
 def decode_to_parquet(
-    path: str, dataset_id: str, out: str, memory: bool = True
+    path: str, dataset_id: str, out: str, memory: bool | None = None
 ) -> tuple[str | None, list[LogRecord]]:
     """Corpo de um processo-filho: decodifica ``path`` e grava ``out``.
 
@@ -548,7 +556,7 @@ def worker_main() -> None:
     for line in sys.stdin:
         task = json.loads(line)
         error, records = decode_to_parquet(
-            task["path"], task["dataset"], task["out"], task.get("memory", True)
+            task["path"], task["dataset"], task["out"], task.get("memory")
         )
         reply.write(json.dumps({"error": error, "records": records}) + "\n")
         reply.flush()
@@ -835,6 +843,7 @@ def run_jobs(
     procs = runner if runner is not None else SubprocessRunner(workers)
     threads = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="decode")
     broken = False
+    waiting: dict[Path, float] = {}
     try:
         while pending or inflight:
             if broken:
@@ -856,6 +865,14 @@ def run_jobs(
                         ):
                             gated = True
                             continue
+                    if (
+                        not inflight
+                        and job.in_memory
+                        and floor is not None
+                        and _waits_for_room(job, ceiling, probe, waiting)
+                    ):
+                        gated = True
+                        continue
                     pending.pop(index)
                     extra = {"memory": True} if job.in_memory else {}
                     future = threads.submit(
@@ -871,6 +888,8 @@ def run_jobs(
                     admitted = True
                     break
             if not inflight:
+                if gated:
+                    time.sleep(GATE_POLL_SECONDS)
                 continue
             done, _ = wait(
                 inflight,
@@ -905,6 +924,40 @@ def run_jobs(
     finally:
         threads.shutdown(wait=True, cancel_futures=True)
     return results
+
+
+def _waits_for_room(
+    job: Job,
+    ceiling: int,
+    probe: Callable[[], int | None],
+    waiting: dict[Path, float],
+) -> bool:
+    """Se o membro de caminho em memória, sozinho, deve esperar a folga de memória.
+
+    Ele entra com o pool vazio e não passa pelo teto local, mas o pico dele (o
+    membro inteiro, de 4 a 28 GB) pode passar do que a máquina tem livre agora: espera
+    a folga (cgroup e ``MemAvailable``, como a dos outros) cobrir o menor entre o custo
+    e o teto, até ``IN_MEMORY_WAIT_SECONDS``; passado o prazo roda assim mesmo, com
+    aviso, pois o caminho serial teria o mesmo pico.
+    """
+    room = probe()
+    need = min(job.cost, ceiling)
+    if room is None or room >= need:
+        waiting.pop(job.path, None)
+        return False
+    started = waiting.setdefault(job.path, time.monotonic())
+    if time.monotonic() - started >= IN_MEMORY_WAIT_SECONDS:
+        logger.warning(
+            "decode: %s espera há %d min por folga de memória (%d MB livres, pico "
+            "estimado %d MB); decodificando assim mesmo",
+            job.path.name,
+            IN_MEMORY_WAIT_SECONDS // 60,
+            room // MB,
+            job.cost // MB,
+        )
+        waiting.pop(job.path, None)
+        return False
+    return True
 
 
 def _outcome(future: Future, job: Job) -> Outcome:

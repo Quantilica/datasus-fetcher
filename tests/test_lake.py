@@ -429,6 +429,64 @@ def test_grupo_recusado_une_tambem_as_linhas_que_o_arquivo_ja_tinha(
     assert df.filter(pl.col("uf") != "sp")["extra"].null_count() == 2 * 2263
 
 
+def test_uniao_com_perda_e_erro_do_periodo_que_diz_as_colunas_e_os_tipos(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """DECIMAL(38,3) next to DECIMAL(38,1): DuckDB unites them as DECIMAL(38,1)."""
+    from decimal import Decimal
+
+    if not FIXTURE_DBC.exists():
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _periodo_com_ufs(raw, ("AC", "RO"))
+    real = lake_module._write_member
+
+    def diverging(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        frame = pl.read_parquet(out)
+        scale, value = (3, "1.525") if path.name.startswith("DOAC") else (1, "1.5")
+        frame.with_columns(
+            pl.Series(
+                "peso_x", [Decimal(value)] * frame.height, dtype=pl.Decimal(38, scale)
+            )
+        ).write_parquet(out, compression="lz4")
+
+    monkeypatch.setattr(lake_module, "_write_member", diverging)
+    res = converter.convert(raw, lake)
+    assert res.fallbacks == 1 and res.converted == 0
+    assert len(res.errors) == 1
+    message = res.errors[0]
+    assert message.startswith("sim-do-cid10_1996: união dos tipos dos membros perde")
+    assert "peso_x: DECIMAL(38,3) x DECIMAL(38,1)" in message
+    assert "casting column 'peso_x' from DECIMAL(38,3) to DECIMAL(38,1)" in message
+    assert "o período não foi gravado" in message
+    assert not list((lake / SOURCE_ID).rglob("*.parquet"))
+
+
+def test_o_fallback_nao_decodifica_de_novo_o_membro_que_falhou(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if not FIXTURE_DBC.exists():
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _periodo_com_ufs(raw, ("AC", "RO"))
+    (raw / "DOSP1996.dbc").write_bytes(b"isto nao e um dbc")
+    _divergent_members(monkeypatch)
+    inner = lake_module._write_member
+    decoded: list[str] = []
+
+    def counting(path: Path, dataset_id: str, out: Path) -> None:
+        decoded.append(path.name)
+        inner(path, dataset_id, out)
+
+    monkeypatch.setattr(lake_module, "_write_member", counting)
+    res = converter.convert(raw, lake)
+    assert res.fallbacks == 1 and res.converted == 2
+    assert [e.split(":")[0] for e in res.errors] == ["DOSP1996.dbc"]
+    assert decoded.count("DOSP1996.dbc") == 1  # failed once, never retried
+    assert decoded.count("DOAC1996.dbc") == 2  # the others: once per pass
+
+
 def test_grupo_recusado_mesmo_com_o_esquema_declarado_e_erro(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

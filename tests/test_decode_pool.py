@@ -164,7 +164,14 @@ class _FakeRunner:
         self.closed = False
         self.terminated = False
 
-    def run(self, path: Path, dataset_id: str, out: Path, recycle: bool = False):
+    def run(
+        self,
+        path: Path,
+        dataset_id: str,
+        out: Path,
+        recycle: bool = False,
+        memory: bool = False,
+    ):
         with self.lock:
             self.recycled[path.name] = recycle
             self.order.append(path.name)
@@ -1191,7 +1198,16 @@ def test_a_dbf_with_blank_pieces_streams_like_memory(
     # the first pieces have no values: the Null of the dbfread's reading
     assert pieces[0].schema["dt_x"] == pl.Null
     out = tmp_path / "s.parquet"
+    restored: list[list[str]] = []
+    real = _decode_pool._restore_null_columns
+    monkeypatch.setattr(
+        _decode_pool,
+        "_restore_null_columns",
+        lambda path, columns: (restored.append(columns), real(path, columns))[1],
+    )
     assert _decode_pool.stream_member(dbf, "sinan-viol", out) == _decode_pool.STREAMED
+    # only the column that never got a value is turned back into Null
+    assert restored == ([["dt_x", "n_x"]] if blank_pieces == 6 else [])
     whole = tmp_path / "w.parquet"
     _decode_pool.write_member_parquet(
         pl.concat(pieces, how="diagonal_relaxed", rechunk=False), whole
@@ -1241,3 +1257,233 @@ def test_the_runner_raises_needs_memory_and_keeps_the_process(
         assert runner.spawned == 2  # a recycled process leaves, another is born
     finally:
         runner.close()
+
+
+# --- the in-memory member waits for free memory --------------------------------------
+
+
+def _in_memory_job(tmp_path: Path, name: str = "big") -> Job:
+    return Job(
+        tmp_path / f"{name}.dbc",
+        tmp_path / f"{name}.parquet",
+        100 * MB,
+        1_000_000,
+        10_000_000,
+        in_memory=True,
+    )
+
+
+def test_the_in_memory_member_waits_for_the_headroom_to_cover_its_peak(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.01)
+    job = _in_memory_job(tmp_path)
+    reads: list[int] = []
+
+    def room() -> int:
+        reads.append(1)
+        return job.cost - 1 if len(reads) < 6 else job.cost  # memory frees up
+
+    fake = _FakeRunner(_costs([job]), delay=0)
+    _decode_pool.run_jobs(
+        [job], "ds", workers=1, budget=10**13, runner=fake, headroom=room, margin=0
+    )
+    assert len(reads) == 6  # it asked until the headroom covered the whole peak
+    assert fake.order == ["big.dbc"]
+
+
+def test_the_wait_is_for_the_ceiling_when_it_is_lower_than_the_peak(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.01)
+    job = _in_memory_job(tmp_path)
+    ceiling = job.cost // 2
+    reads: list[int] = []
+
+    def room() -> int:
+        reads.append(1)
+        return ceiling if len(reads) > 2 else 0
+
+    fake = _FakeRunner(_costs([job]), delay=0)
+    _decode_pool.run_jobs(
+        [job], "ds", workers=1, budget=ceiling, runner=fake, headroom=room, margin=0
+    )
+    assert len(reads) == 3 and fake.order == ["big.dbc"]
+
+
+def test_the_in_memory_member_runs_anyway_after_the_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.01)
+    monkeypatch.setattr(_decode_pool, "IN_MEMORY_WAIT_SECONDS", 0.05)
+    job = _in_memory_job(tmp_path)
+    fake = _FakeRunner(_costs([job]), delay=0)
+    with caplog.at_level(logging.WARNING):
+        out = _decode_pool.run_jobs(
+            [job],
+            "ds",
+            workers=1,
+            budget=10**13,
+            runner=fake,
+            headroom=lambda: 0,  # never any room
+            margin=0,
+        )
+    assert out[job.path] == Outcome() and fake.order == ["big.dbc"]
+    assert "decodificando assim mesmo" in caplog.text
+
+
+def test_the_wait_does_not_hold_back_the_other_members(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.01)
+    big = _in_memory_job(tmp_path)
+    small = Job(tmp_path / "s.dbc", tmp_path / "s.parquet", 1 * MB)
+    fake = _FakeRunner(_costs([big, small]), delay=0)
+
+    def room() -> int:
+        # only enough once the small member is out of the way
+        return big.cost if "s.dbc" in fake.order else 0
+
+    _decode_pool.run_jobs(
+        [big, small],
+        "ds",
+        workers=2,
+        budget=10**13,
+        runner=fake,
+        headroom=room,
+        margin=0,
+    )
+    assert fake.order == ["s.dbc", "big.dbc"]
+
+
+def test_without_the_memory_check_the_in_memory_member_does_not_wait(
+    tmp_path: Path,
+) -> None:
+    job = _in_memory_job(tmp_path)
+    fake = _FakeRunner(_costs([job]), delay=0)
+    out = _decode_pool.run_jobs(
+        [job],
+        "ds",
+        workers=1,
+        budget=10**13,
+        runner=fake,
+        headroom=lambda: 0,
+        margin=None,
+    )
+    assert out[job.path] == Outcome()
+
+
+# --- the pool asks for memory directly, without reading the member again --------------
+
+
+def test_memory_true_goes_straight_to_the_whole_member(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    frame = pl.DataFrame({"a": [1, 2]})
+
+    def never(*args, **kwargs):
+        raise AssertionError("the stream was read again")
+
+    monkeypatch.setattr(_decode_pool, "stream_member", never)
+    monkeypatch.setattr(_decode_pool, "decode_frame", lambda p, d: frame)
+    out = tmp_path / "o.parquet"
+    _decode_pool.write_member(Path("x.dbc"), "ds", out, memory=True)
+    assert pl.read_parquet(out)["a"].to_list() == [1, 2]
+    error, _ = _decode_pool.decode_to_parquet("x.dbc", "ds", str(out), True)
+    assert error is None
+
+
+# --- real processes on a DBF whose pieces really diverge -----------------------------
+
+# A worker like the real one, but reading the .dbf in small pieces.
+_SMALL_PIECES_WORKER = (
+    "import json, sys; sys.path[:] = json.loads(sys.argv[1])\n"
+    "from datasus_fetcher import _decode_pool as dp, reader\n"
+    "dp._member_frames = lambda path, ds: reader.iter_dbf_frames(\n"
+    "    path, chunk_bytes=1200, transform=lambda f: reader.wrangle_datasus(\n"
+    "        f, dataset=ds, lowercase=True))\n"
+    "dp.worker_main()\n"
+)
+
+
+def _wide_decimal_dbf(path: Path) -> Path:
+    """``N(6,3)``: the first pieces fit ``Decimal(6,3)``, the last has ``3415.0``."""
+    from tests.test_reader_strict import make_dbf
+
+    rows = [("1.500",)] * 700 + [("3415.0",)] * 100
+    return make_dbf(path, [("PESO", "N", 6, 3)], rows)
+
+
+def test_real_worker_asks_for_memory_and_the_retry_decodes_the_whole_member(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "_WORKER_CODE", _SMALL_PIECES_WORKER)
+    dbf = _wide_decimal_dbf(tmp_path / "m.dbf")
+    runner = _decode_pool.SubprocessRunner(1)
+    try:
+        out = tmp_path / "o.parquet"
+        with pytest.raises(_decode_pool.NeedsMemory):
+            runner.run(dbf, "sinan-viol", out)
+        assert not out.exists()
+        assert runner.run(dbf, "sinan-viol", out, memory=True) == (None, [])
+        frame = pl.read_parquet(out)
+        assert frame.height == 800
+        assert frame.schema["peso"] == pl.Decimal(38, 3)
+        assert runner.spawned == 1
+    finally:
+        runner.close()
+
+
+def test_run_jobs_with_real_processes_requeues_the_drifting_member(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "_WORKER_CODE", _SMALL_PIECES_WORKER)
+    monkeypatch.setattr(_decode_pool, "GATE_POLL_SECONDS", 0.05)
+    drifting = _wide_decimal_dbf(tmp_path / "m.dbf")
+    job = Job(
+        drifting,
+        tmp_path / "m.parquet",
+        drifting.stat().st_size,
+        _decode_pool.estimate_piece_cells(drifting),
+        _decode_pool.estimate_member_cells(drifting),
+    )
+    out = _decode_pool.run_jobs(
+        [job], "sinan-viol", workers=1, budget=10**12, margin=-1
+    )
+    assert out[drifting] == Outcome()
+    assert pl.read_parquet(job.out).schema["peso"] == pl.Decimal(38, 3)
+
+
+def test_fallback_with_the_real_pool_decodes_twice_in_processes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, force_pool: None
+) -> None:
+    raw = tmp_path / "raw"
+    _period(raw, ("AC", "RO", "SP"))
+    monkeypatch.setenv(_decode_pool.WORKERS_ENV, "2")
+    pools: list[_decode_pool.SubprocessRunner] = []
+    real_runner = _decode_pool.SubprocessRunner
+
+    def counting(workers: int) -> _decode_pool.SubprocessRunner:
+        pools.append(real_runner(workers))
+        return pools[-1]
+
+    monkeypatch.setattr(_decode_pool, "SubprocessRunner", counting)
+    real = lake_module.LakeWriter.write_group
+    calls: list[object] = []
+
+    def refuses_bare(self, *args, **kwargs):
+        calls.append(kwargs.get("schema"))
+        if kwargs.get("schema") is None:
+            raise lake_module.LakeError(
+                "x: column 'a' is BIGINT but the group has VARCHAR; "
+                "declare the type in `schema`"
+            )
+        return real(self, *args, **kwargs)
+
+    monkeypatch.setattr(lake_module.LakeWriter, "write_group", refuses_bare)
+    res = _convert(raw, tmp_path / "lake")
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped, res.fallbacks) == (3, 0, 1)
+    assert len(pools) == 2  # the period, then the period again for the fallback
+    assert calls[0] is None and isinstance(calls[1], dict)
+    assert _read_group(tmp_path / "lake").height == 3 * 2263
