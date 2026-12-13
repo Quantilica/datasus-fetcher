@@ -265,15 +265,33 @@ def _read_dbf_fastdbf_ansi(dbf_path: Path) -> pl.DataFrame:
         return _read_dbf_fastdbf(patched)
 
 
-def _latin1_text(frame: pl.DataFrame) -> pl.DataFrame:
-    """Texto lido como cp1252 passa a ser o que a leitura latin1 do dbfread daria."""
+def _non_ascii_columns(frame: pl.DataFrame) -> list[str]:
+    """Colunas de texto com algum caractere fora do ASCII.
+
+    Quase todas as colunas do DATASUS são ASCII puro; comparar bytes e caracteres
+    (``len_bytes`` x ``len_chars``) custa uma fração das expressões regulares, que
+    então só rodam nas colunas que sobram.
+    """
     import polars as pl
 
     texts = [c for c, t in frame.schema.items() if t == pl.String]
     if not texts:
+        return []
+    found = frame.select(
+        (pl.col(texts).str.len_bytes() != pl.col(texts).str.len_chars()).any()
+    )
+    return [c for c in texts if found[c][0]]
+
+
+def _latin1_text(frame: pl.DataFrame) -> pl.DataFrame:
+    """Texto lido como cp1252 passa a ser o que a leitura latin1 do dbfread daria."""
+    import polars as pl
+
+    wide = _non_ascii_columns(frame)
+    if not wide:
         return frame
-    found = frame.select(pl.col(texts).str.contains(_CP1252_CLASS).any())
-    fix = [c for c in texts if found[c][0]]
+    found = frame.select(pl.col(wide).str.contains(_CP1252_CLASS).any())
+    fix = [c for c in wide if found[c][0]]
     if not fix:
         return frame
     keys = list(_CP1252_TO_LATIN1)
@@ -305,11 +323,11 @@ def _non_latin1_mismatch(frame: pl.DataFrame) -> str | None:
     """
     import polars as pl
 
-    texts = [c for c, t in frame.schema.items() if t == pl.String]
-    if not texts:
+    wide = _non_ascii_columns(frame)
+    if not wide:
         return None
-    found = frame.select(pl.col(texts).str.contains(_NOT_LATIN1).any())
-    for column in texts:
+    found = frame.select(pl.col(wide).str.contains(_NOT_LATIN1).any())
+    for column in wide:
         if found[column][0]:
             return f"{column} tem caractere fora do latin1"
     return None
