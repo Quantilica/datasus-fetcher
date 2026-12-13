@@ -180,6 +180,11 @@ def _dbf_bytes(path: Path) -> int:
         return 0
 
 
+def _piece_cells(path: Path) -> int:
+    """Cells of the largest piece read at once (0 if the header says nothing)."""
+    return _decode_pool.estimate_piece_cells(path)
+
+
 class LakeConverter:
     """Converter registered under the ``quantilica.lake`` entry point."""
 
@@ -477,7 +482,10 @@ class LakeConverter:
         if workers > 1 and len(paths) > 1:
             jobs = [
                 _decode_pool.Job(
-                    path, stage / f"pool-{index:06d}.parquet", _dbf_bytes(path)
+                    path,
+                    stage / f"pool-{index:06d}.parquet",
+                    _dbf_bytes(path),
+                    _piece_cells(path),
                 )
                 for index, path in enumerate(paths)
             ]

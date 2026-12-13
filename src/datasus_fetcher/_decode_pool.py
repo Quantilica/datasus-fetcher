@@ -63,8 +63,15 @@ GATE_POLL_SECONDS = 5.0
 IN_FLIGHT_SHARE = 0.5
 #: Folga, sobre o pico do maior membro, que o automático deixa para os outros.
 HEADROOM_BYTES = 1536 * 2**20
-#: Pico estimado de um membro: ``BASE_BYTES + PEAK_FACTOR * tamanho do .dbf``.
+#: Pico estimado de um membro decodificado em fluxo (``stream_member_parquet``):
+#: ``BASE_BYTES + BYTES_PER_CELL * células do maior pedaço lido de uma vez``. Medido
+#: em 2026-12: SIA-PA de 5,3 milhões de linhas por 61 campos, 1,2 GB; SINAN-DENG de
+#: 6,6 milhões por 122, 2,3 GB; os dois com o mesmo Parquet de antes (que passava de
+#: 8 GB e de 16 GB). O pico não cresce com o tamanho do ``.dbf``.
 BASE_BYTES = 400 * 2**20
+BYTES_PER_CELL = 150
+#: Sem o cabeçalho (ou fora do fluxo), o pico do quadro inteiro: ``BASE_BYTES +
+#: PEAK_FACTOR * tamanho do .dbf``, que subestima os membros de muitas colunas curtas.
 PEAK_FACTOR = 4.5
 #: Abaixo deste total de ``.dbf`` a ``spawn`` dos processos custa mais do que ganha.
 MIN_PARALLEL_BYTES = 64 * 2**20
@@ -214,8 +221,37 @@ def estimate_dbf_bytes(path: Path) -> int:
     return estimate
 
 
-def estimate_peak_bytes(dbf_bytes: int) -> int:
-    """Pico de memória estimado de um membro com ``dbf_bytes`` de ``.dbf``."""
+def estimate_piece_cells(path: Path) -> int:
+    """Células (registros x campos) do maior pedaço que o leitor lê de uma vez.
+
+    O ``fastdbf`` e o Polars gastam memória por célula (campos curtos custam o mesmo
+    que longos), e o leitor lê o ``.dbf`` em pedaços de ``DBF_CHUNK_BYTES`` (o arquivo
+    inteiro quando cabe em dois). Devolve 0 se o cabeçalho não permite saber.
+    """
+    try:
+        with open(path, "rb") as src:
+            head = src.read(12)
+        records = struct.unpack("<I", head[4:8])[0]
+        header_len, record_len = struct.unpack("<HH", head[8:12])
+    except (OSError, struct.error):
+        return 0
+    if header_len < 33 or record_len < 1:
+        return 0
+    fields = (header_len - 33) // 32
+    whole = records * record_len
+    chunk = reader.DBF_CHUNK_BYTES
+    rows = records if whole <= 2 * chunk else max(1, chunk // record_len)
+    return rows * fields
+
+
+def estimate_peak_bytes(dbf_bytes: int, piece_cells: int = 0) -> int:
+    """Pico de memória estimado de um membro.
+
+    Com ``piece_cells`` (ver :func:`estimate_piece_cells`) vale o modelo do fluxo; sem
+    ele, o do quadro inteiro, proporcional ao ``.dbf``.
+    """
+    if piece_cells > 0:
+        return BASE_BYTES + BYTES_PER_CELL * piece_cells
     return BASE_BYTES + int(PEAK_FACTOR * dbf_bytes)
 
 
@@ -540,11 +576,12 @@ class Job:
     path: Path
     out: Path
     dbf_bytes: int
+    piece_cells: int = 0
 
     @property
     def cost(self) -> int:
         """Pico de memória estimado deste membro."""
-        return estimate_peak_bytes(self.dbf_bytes)
+        return estimate_peak_bytes(self.dbf_bytes, self.piece_cells)
 
 
 @dataclass
