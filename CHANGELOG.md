@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-13
+
 ### Adicionado
 
 - `lake`: `convert` decodifica em paralelo os brutos de um período (um `.dbc`/`.dbf` por UF), que antes entravam um de cada vez. A concorrência vem de `DATASUS_DECODE_WORKERS` (padrão: metade dos núcleos, no máximo 4; `1` mantém o comportamento serial). A decodificação roda em processos-filho, não em threads, porque a leitura do DBF pelo `fastdbf` segura o GIL; cada processo grava o mesmo Parquet temporário que o caminho serial gravava, e o escritor do lake recebe os membros na mesma ordem. O resultado gravado é o mesmo.
