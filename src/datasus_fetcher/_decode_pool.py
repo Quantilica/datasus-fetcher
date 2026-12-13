@@ -35,7 +35,7 @@ import sys
 import threading
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import IO, TYPE_CHECKING, Any, Protocol
 
@@ -70,11 +70,16 @@ HEADROOM_BYTES = 1536 * 2**20
 #: 8 GB e de 16 GB). O pico não cresce com o tamanho do ``.dbf``.
 BASE_BYTES = 400 * 2**20
 BYTES_PER_CELL = 170
+#: Pico por célula do membro inteiro no caminho em memória (``decode_frame``), que só
+#: um membro de pedaços com tipos diferentes toma: o DataFrame do arquivo todo, mais um
+#: pedaço em decodificação. Ver ``estimate_peak_bytes``.
+MEMORY_BYTES_PER_CELL = 20
 #: Sem o cabeçalho (ou fora do fluxo), o pico do quadro inteiro: ``BASE_BYTES +
 #: PEAK_FACTOR * tamanho do .dbf``, que subestima os membros de muitas colunas curtas.
 PEAK_FACTOR = 4.5
 #: Abaixo deste total de ``.dbf`` a ``spawn`` dos processos custa mais do que ganha.
 MIN_PARALLEL_BYTES = 64 * 2**20
+MB = 2**20
 #: Quem decodifica um membro de pico estimado acima disto sai depois dele.
 RECYCLE_BYTES = 1024 * 2**20
 #: Na falta do cabeçalho, o ``.dbc`` descomprime em torno de 12x (sia-pa: 11x).
@@ -83,6 +88,10 @@ DBC_RATIO = 12
 MAX_DBF_BYTES = 16 * 2**30
 
 LogRecord = tuple[int, str, str]
+
+#: Resposta de um processo-filho que parou ao ver que o membro só cabe no caminho em
+#: memória (não é um erro de decodificação: o pool refaz o pedido).
+NEEDS_MEMORY = "\x00needs-memory"
 
 
 def default_workers() -> int:
@@ -221,6 +230,20 @@ def estimate_dbf_bytes(path: Path) -> int:
     return estimate
 
 
+def _header_counts(path: Path) -> tuple[int, int, int] | None:
+    """``(registros, campos, bytes do registro)`` do cabeçalho, ou ``None``."""
+    try:
+        with open(path, "rb") as src:
+            head = src.read(12)
+        records = struct.unpack("<I", head[4:8])[0]
+        header_len, record_len = struct.unpack("<HH", head[8:12])
+    except (OSError, struct.error):
+        return None
+    if header_len < 33 or record_len < 1:
+        return None
+    return records, (header_len - 33) // 32, record_len
+
+
 def estimate_piece_cells(path: Path) -> int:
     """Células (registros x campos) do maior pedaço que o leitor lê de uma vez.
 
@@ -228,28 +251,36 @@ def estimate_piece_cells(path: Path) -> int:
     que longos), e o leitor lê o ``.dbf`` em pedaços de ``DBF_CHUNK_BYTES`` (o arquivo
     inteiro quando cabe em dois). Devolve 0 se o cabeçalho não permite saber.
     """
-    try:
-        with open(path, "rb") as src:
-            head = src.read(12)
-        records = struct.unpack("<I", head[4:8])[0]
-        header_len, record_len = struct.unpack("<HH", head[8:12])
-    except (OSError, struct.error):
+    counts = _header_counts(path)
+    if counts is None:
         return 0
-    if header_len < 33 or record_len < 1:
-        return 0
-    fields = (header_len - 33) // 32
+    records, fields, record_len = counts
     whole = records * record_len
     chunk = reader.DBF_CHUNK_BYTES
     rows = records if whole <= 2 * chunk else max(1, chunk // record_len)
     return rows * fields
 
 
-def estimate_peak_bytes(dbf_bytes: int, piece_cells: int = 0) -> int:
+def estimate_member_cells(path: Path) -> int:
+    """Células (registros x campos) do membro inteiro, ou 0 sem o cabeçalho."""
+    counts = _header_counts(path)
+    return 0 if counts is None else counts[0] * counts[1]
+
+
+def estimate_peak_bytes(
+    dbf_bytes: int, piece_cells: int = 0, member_cells: int | None = None
+) -> int:
     """Pico de memória estimado de um membro.
 
     Com ``piece_cells`` (ver :func:`estimate_piece_cells`) vale o modelo do fluxo; sem
-    ele, o do quadro inteiro, proporcional ao ``.dbf``.
+    ele, o do quadro inteiro, proporcional ao ``.dbf``. ``member_cells`` (``0`` se o
+    cabeçalho não diz) pede o caminho em memória, em que o membro inteiro vira um
+    DataFrame: vale o maior entre o modelo do ``.dbf`` e o das células do membro.
     """
+    if member_cells is not None:
+        return BASE_BYTES + max(
+            int(PEAK_FACTOR * dbf_bytes), MEMORY_BYTES_PER_CELL * member_cells
+        )
     if piece_cells > 0:
         return BASE_BYTES + BYTES_PER_CELL * piece_cells
     return BASE_BYTES + int(PEAK_FACTOR * dbf_bytes)
@@ -288,7 +319,43 @@ class _SchemaDrift(Exception):  # noqa: N818
     """Um pedaço do membro tem tipos diferentes dos do primeiro."""
 
 
-def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
+#: Resultados de :func:`stream_member`.
+STREAMED = "streamed"
+EMPTY = "empty"
+DRIFT = "drift"
+
+
+def null_column_types(path: Path, dataset_id: str, columns: Sequence[str]) -> dict:
+    """O tipo que o leitor dá a ``columns`` quando elas têm valores, pelo cabeçalho.
+
+    Um pedaço lido pelo dbfread em que uma coluna não tem valor nenhum (``D`` só de
+    ``********``, ``N`` só de brancos) sai com o tipo ``Null``, e o mesmo campo num
+    pedaço lido pelo ``fastdbf`` sai tipado. O tipo vem do cabeçalho do ``.dbc`` ou
+    ``.dbf`` (os descritores estão sem compressão nos dois) e é o que
+    ``wrangle_datasus`` dá a uma linha toda nula com os tipos do campo
+    (``_empty_frame``, os mesmos que o ``fastdbf`` e ``_exact_decimals`` produzem), de
+    modo que o dataset (código, data, contagem) é levado em conta. Sem o cabeçalho
+    (ou se a limpeza recusar a linha) devolve ``{}``: as colunas ficam como estão e a
+    divergência de tipo vira o caminho em memória.
+    """
+    import polars as pl
+
+    try:
+        empty = reader._empty_frame(path)
+        probe = pl.DataFrame({c: [None] for c in empty.columns}, schema=empty.schema)
+        probe = probe.with_columns(pl.lit(False).alias("_deleted"))
+        typed = reader.wrangle_datasus(probe, dataset=dataset_id, lowercase=True)
+    except Exception as exc:
+        logger.debug("decode: sem tipos do cabeçalho de %s (%s)", path.name, exc)
+        return {}
+    return {
+        c: typed.schema[c]
+        for c in columns
+        if c in typed.schema and typed.schema[c] != pl.Null
+    }
+
+
+def stream_member(path: Path, dataset_id: str, out: Path) -> str:
     """Grava o Parquet temporário do membro sem juntar o arquivo na memória.
 
     Os pedaços de ``decode_frame`` vão para o escritor um de cada vez
@@ -298,20 +365,54 @@ def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
     pedaço mais um grupo de linhas. O arquivo tem os mesmos bytes que
     ``write_member_parquet(decode_frame(...))``.
 
-    Devolve ``False``, sem deixar arquivo, quando não dá para garantir isso: o membro
-    não tem registros, ou os pedaços não têm todos os mesmos tipos (a união dos tipos
-    só se conhece depois de ler todos). O chamador usa então o caminho em memória. Um
-    erro de leitura ou de conversão do membro é levantado como seria nesse caminho.
+    Uma coluna ``Null`` (sem nenhum valor no pedaço, lido pelo dbfread) junto de outra
+    tipada não é divergência: o ``pl.concat(..., how="diagonal_relaxed")`` do caminho
+    em memória dá a ela o tipo da outra, e aqui o pedaço ``Null`` é convertido ao tipo
+    do esquema. Se o primeiro pedaço é que tem a coluna ``Null``, o esquema do arquivo
+    usa o tipo que o cabeçalho dá ao campo (:func:`null_column_types`), e a coluna que
+    chega ao fim sem nenhum valor volta a ``Null`` (como no caminho em memória, onde
+    nenhum pedaço a tipava).
+
+    Devolve ``STREAMED``; ``EMPTY``, sem deixar arquivo, quando o membro não tem
+    registros; ou ``DRIFT``, também sem arquivo, quando os pedaços têm tipos concretos
+    diferentes (a união dos tipos só se conhece depois de ler todos). O chamador usa
+    então o caminho em memória. Um erro de leitura ou de conversão do membro é
+    levantado como seria nesse caminho.
     """
+    import polars as pl
     from polars.io.plugins import register_io_source
 
     frames = _member_frames(path, dataset_id)
     try:
         first = next(frames, None)
         if first is None:
-            return False
-        schema = first.schema
+            return EMPTY
+        # Pedaços lidos adiante só para saber se a coluna ``Null`` do primeiro ganha
+        # tipo; sem segundo pedaço o arquivo fica como o do caminho em memória.
+        held = [first]
+        nulls = [c for c, t in first.schema.items() if t == pl.Null]
+        hints: dict = {}
+        if nulls:
+            second = next(frames, None)
+            if second is not None:
+                held.append(second)
+                hints = null_column_types(path, dataset_id, nulls)
+        schema = pl.Schema({**first.schema, **hints})
+        # Colunas que o esquema tipou só pelo cabeçalho e ainda não viram valor.
+        unseen = set(hints)
         failure: list[BaseException] = []
+
+        def conform(frame: pl.DataFrame) -> pl.DataFrame:
+            unseen.difference_update(c for c, t in frame.schema.items() if t != pl.Null)
+            casts = {
+                c: schema[c]
+                for c, t in frame.schema.items()
+                if t == pl.Null and c in schema and schema[c] != pl.Null
+            }
+            frame = frame.cast(casts) if casts else frame
+            if frame.schema != schema:
+                raise _SchemaDrift
+            return frame
 
         def source(
             _columns: list[str] | None,
@@ -320,11 +421,10 @@ def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
             _batch_size: int | None,
         ) -> Iterator[pl.DataFrame]:
             try:
-                yield first
+                while held:
+                    yield conform(held.pop(0))
                 for frame in frames:
-                    if frame.schema != schema:
-                        raise _SchemaDrift
-                    yield frame
+                    yield conform(frame)
             except BaseException as exc:
                 failure.append(exc)
                 raise
@@ -338,19 +438,55 @@ def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
             if not failure:
                 raise
             if isinstance(failure[0], _SchemaDrift):
-                return False
+                return DRIFT
             raise failure[0] from exc
-        return True
+        if unseen:
+            _restore_null_columns(out, sorted(unseen))
+        return STREAMED
     finally:
         close = getattr(frames, "close", None)
         if close is not None:
             close()
 
 
-def write_member(path: Path, dataset_id: str, out: Path) -> None:
-    """O membro decodificado como Parquet temporário, em fluxo se possível."""
-    if not stream_member_parquet(path, dataset_id, out):
-        write_member_parquet(decode_frame(path, dataset_id), out)
+def _restore_null_columns(out: Path, columns: list[str]) -> None:
+    """Devolve ``Null`` às ``columns`` de ``out`` (sem valor em nenhum pedaço)."""
+    import polars as pl
+
+    again = out.with_name(out.name + ".null")
+    try:
+        pl.scan_parquet(out).with_columns(
+            [pl.col(c).cast(pl.Null) for c in columns]
+        ).sink_parquet(again, compression="lz4", statistics=True)
+        again.replace(out)
+    finally:
+        again.unlink(missing_ok=True)
+
+
+def stream_member_parquet(path: Path, dataset_id: str, out: Path) -> bool:
+    """``True`` se o membro foi gravado em fluxo (ver :func:`stream_member`)."""
+    return stream_member(path, dataset_id, out) == STREAMED
+
+
+class NeedsMemory(Exception):  # noqa: N818
+    """O membro só se decodifica no caminho em memória (tipos que divergem)."""
+
+
+def write_member(
+    path: Path, dataset_id: str, out: Path, *, memory: bool = True
+) -> None:
+    """O membro decodificado como Parquet temporário, em fluxo se possível.
+
+    Os pedaços de tipos concretos diferentes só se juntam no caminho em memória
+    (``decode_frame``). Com ``memory=False`` esse caminho não é tomado: levanta
+    :class:`NeedsMemory`, para o agendador do pool cobrar o pico dele antes de refazer.
+    """
+    state = stream_member(path, dataset_id, out)
+    if state == STREAMED:
+        return
+    if state == DRIFT and not memory:
+        raise NeedsMemory
+    write_member_parquet(decode_frame(path, dataset_id), out)
 
 
 class _Collector(logging.Handler):
@@ -365,19 +501,25 @@ class _Collector(logging.Handler):
 
 
 def decode_to_parquet(
-    path: str, dataset_id: str, out: str
+    path: str, dataset_id: str, out: str, memory: bool = True
 ) -> tuple[str | None, list[LogRecord]]:
     """Corpo de um processo-filho: decodifica ``path`` e grava ``out``.
 
     Devolve ``(None, avisos)`` ou ``(mensagem do erro, avisos)``; o erro vai como
     texto porque só a mensagem chega ao relatório. Em erro o temporário parcial é
-    removido.
+    removido. Com ``memory`` falso um membro que só se decodifica em memória
+    (:class:`NeedsMemory`) devolve ``(NEEDS_MEMORY, [])``: o pool refaz o pedido
+    cobrando o pico desse caminho, e os avisos da tentativa se perdem para não se
+    repetirem na segunda.
     """
     collector = _Collector()
     package = logging.getLogger("datasus_fetcher")
     package.addHandler(collector)
     try:
-        write_member(Path(path), dataset_id, Path(out))
+        write_member(Path(path), dataset_id, Path(out), memory=memory)
+    except NeedsMemory:
+        Path(out).unlink(missing_ok=True)
+        return NEEDS_MEMORY, []
     except Exception as exc:
         Path(out).unlink(missing_ok=True)
         return str(exc).strip() or repr(exc), collector.records
@@ -396,7 +538,9 @@ def worker_main() -> None:
     os.dup2(2, 1)
     for line in sys.stdin:
         task = json.loads(line)
-        error, records = decode_to_parquet(task["path"], task["dataset"], task["out"])
+        error, records = decode_to_parquet(
+            task["path"], task["dataset"], task["out"], task.get("memory", True)
+        )
         reply.write(json.dumps({"error": error, "records": records}) + "\n")
         reply.flush()
 
@@ -415,12 +559,19 @@ class Runner(Protocol):
     """O que :func:`run_jobs` pede aos processos: decodificar um membro."""
 
     def run(
-        self, path: Path, dataset_id: str, out: Path, recycle: bool = False
+        self,
+        path: Path,
+        dataset_id: str,
+        out: Path,
+        recycle: bool = False,
+        memory: bool = False,
     ) -> tuple[str | None, list]:
         """Decodifica ``path`` em ``out``; ``(erro ou None, avisos)``.
 
         Com ``recycle`` o processo que decodificou sai antes de a chamada voltar
         (a memória que ele reteve volta ao sistema) e outro toma o lugar dele.
+        Sem ``memory`` o membro que só se decodifica em memória levanta
+        :class:`NeedsMemory` (o pool o refaz com ``memory=True``, cobrando o pico).
         """
         ...
 
@@ -513,14 +664,24 @@ class SubprocessRunner:
         return worker
 
     def run(
-        self, path: Path, dataset_id: str, out: Path, recycle: bool = False
+        self,
+        path: Path,
+        dataset_id: str,
+        out: Path,
+        recycle: bool = False,
+        memory: bool = False,
     ) -> tuple[str | None, list]:
         worker = self._free.get()
         try:
             if worker.dead:
                 raise WorkerDied("processo de decodificação já havia morrido")
             message = json.dumps(
-                {"path": str(path), "dataset": dataset_id, "out": str(out)}
+                {
+                    "path": str(path),
+                    "dataset": dataset_id,
+                    "out": str(out),
+                    "memory": memory,
+                }
             )
             try:
                 worker.stdin.write(message + "\n")
@@ -550,6 +711,8 @@ class SubprocessRunner:
                     # já decodificado vale; o slot fica com o processo parado e o
                     # próximo pedido vira WorkerDied, que cai no caminho serial.
                     pass
+            if error == NEEDS_MEMORY:
+                raise NeedsMemory
             return error, records
         finally:
             self._free.put(worker)
@@ -577,19 +740,36 @@ class Job:
     out: Path
     dbf_bytes: int
     piece_cells: int = 0
+    member_cells: int = 0
+    #: O membro só se decodifica em memória (tipos de pedaços que divergem): o
+    #: custo passa a ser o do DataFrame inteiro, não o de um pedaço.
+    in_memory: bool = False
 
     @property
     def cost(self) -> int:
         """Pico de memória estimado deste membro."""
+        if self.in_memory:
+            return estimate_peak_bytes(
+                self.dbf_bytes, self.piece_cells, self.member_cells
+            )
         return estimate_peak_bytes(self.dbf_bytes, self.piece_cells)
+
+    def in_memory_job(self) -> Job:
+        """O mesmo membro, para o caminho em memória (custo do quadro inteiro)."""
+        return replace(self, in_memory=True)
 
 
 @dataclass
 class Outcome:
-    """Resultado de um membro: ``error`` (se falhou) e ``retry`` (refazer em série)."""
+    """Resultado de um membro: ``error`` (se falhou) e ``retry`` (refazer em série).
+
+    ``memory``: o processo parou ao ver que o membro só se decodifica em memória; o
+    agendador o devolve à fila com o custo do caminho em memória.
+    """
 
     error: str | None = None
     retry: bool = False
+    memory: bool = False
 
 
 def effective_budget(jobs: Sequence[Job], budget: int | None = None) -> int:
@@ -668,12 +848,14 @@ def run_jobs(
                             gated = True
                             continue
                     pending.pop(index)
+                    extra = {"memory": True} if job.in_memory else {}
                     future = threads.submit(
                         procs.run,
                         job.path,
                         dataset_id,
                         job.out,
                         job.cost > RECYCLE_BYTES,
+                        **extra,
                     )
                     inflight[future] = job
                     used += job.cost
@@ -689,8 +871,23 @@ def run_jobs(
             for future in done:
                 job = inflight.pop(future)
                 used -= job.cost
-                results[job.path] = _outcome(future, job)
-                broken = broken or results[job.path].retry
+                outcome = _outcome(future, job)
+                if outcome.memory and not broken:
+                    # Os tipos dos pedaços divergem: só o caminho em memória junta o
+                    # membro. Volta à fila com o custo dele, que costuma passar do
+                    # teto (e então ele roda sozinho, depois dos que já andam).
+                    logger.info(
+                        "decode: %s tem pedaços de tipos diferentes; refazendo em "
+                        "memória (pico estimado %d MB)",
+                        job.path.name,
+                        job.in_memory_job().cost // MB,
+                    )
+                    pending.insert(0, job.in_memory_job())
+                    continue
+                if outcome.memory:
+                    outcome = Outcome(retry=True)
+                results[job.path] = outcome
+                broken = broken or outcome.retry
     except BaseException:
         procs.terminate()
         raise
@@ -704,6 +901,9 @@ def run_jobs(
 def _outcome(future: Future, job: Job) -> Outcome:
     try:
         error, records = future.result()
+    except NeedsMemory:
+        job.out.unlink(missing_ok=True)
+        return Outcome(memory=True)
     except WorkerDied as exc:
         logger.warning("decode: %s (%s); refazendo aqui", job.path.name, exc)
         job.out.unlink(missing_ok=True)

@@ -499,6 +499,7 @@ class LakeConverter:
                     stage / f"pool-{index:06d}.parquet",
                     _dbf_bytes(path),
                     _piece_cells(path),
+                    _decode_pool.estimate_member_cells(path),
                 )
                 for index, path in enumerate(paths)
             ]
