@@ -321,9 +321,9 @@ def worker_env() -> dict[str, str]:
 
     O Polars abre uma thread por núcleo em cada processo, e o ``fastdbf`` (rayon)
     também; com vários filhos isso sobre-assina a CPU, e dois bastam (o trabalho que
-    escala é o dos próprios filhos). Medido em um membro de 840 MB de ``.dbf``: o pool
-    do rayon com todos os núcleos gasta 40 s de CPU para 20 s de relógio, e com 2
-    threads, cerca de 30 s de CPU e 23 s de relógio. Quem definir
+    escala é o dos próprios filhos). Medido numa máquina ociosa, em um membro de
+    840 MB de ``.dbf``: o rayon com todos os núcleos (8) gasta 40 s de CPU para 20 s
+    de relógio; com 1 thread, 28 s de CPU para 25 s de relógio. Quem definir
     ``POLARS_MAX_THREADS`` ou ``RAYON_NUM_THREADS`` manda.
     """
     env = dict(os.environ)
