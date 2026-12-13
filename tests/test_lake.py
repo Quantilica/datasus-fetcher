@@ -310,15 +310,136 @@ def test_grupo_arquivo_ruim_nao_derruba_os_outros(tmp_path: Path) -> None:
     assert df["uf"].unique().sort().to_list() == ["ac", "sp"]
 
 
-def test_grupo_recusado_cai_para_membro_a_membro(
+def _divergent_members(monkeypatch: pytest.MonkeyPatch) -> None:
+    """RO has ``idade`` as an integer and SP an extra column: the group is refused."""
+    real = lake_module._write_member
+
+    def diverging(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        frame = pl.read_parquet(out)
+        if path.name.startswith("DORO"):
+            frame = frame.with_columns(pl.col("idade").cast(pl.Int64, strict=False))
+        if path.name.startswith("DOSP"):
+            frame = frame.with_columns(pl.lit(7, dtype=pl.Int64).alias("extra"))
+        frame.write_parquet(out, compression="lz4")
+
+    monkeypatch.setattr(lake_module, "_write_member", diverging)
+
+
+def _old_way(raw: Path, lake: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """What the fallback did: ``write_member`` per file, each frame whole."""
+    from quantilica.analytics.lake import LakeWriter
+    from quantilica.core.lake import DatasetDescriptor, partition_types_for
+
+    from datasus_fetcher import lake_bases
+
+    writer = LakeWriter(
+        lake / SOURCE_ID / "sim-do-cid10",
+        DatasetDescriptor(
+            source_id=SOURCE_ID,
+            dataset_id="sim-do-cid10",
+            alias="sim-do-cid10",
+            partition_keys=["ano"],
+            partition_types=partition_types_for(["ano"]),
+        ),
+    )
+    for path in sorted(raw.glob("*.dbc")):
+        dataset_id, meta_dict = lake_module.route_file(path)
+        _keys, values, member, group = lake_bases.group_partitions(
+            dataset_id, *resolve_partitions(meta_dict)
+        )
+        tmp = path.with_suffix(".tmp.parquet")
+        lake_module._write_member(path, dataset_id, tmp)
+        writer.write_member(
+            pl.read_parquet(tmp),
+            path,
+            group_key=group,
+            partitions=values,
+            member_columns=member,
+        )
+        tmp.unlink()
+
+
+def test_grupo_recusado_por_esquema_declara_a_uniao_sem_quadro_inteiro(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if not FIXTURE_DBC.exists():
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    raw, lake, old = tmp_path / "raw", tmp_path / "lake", tmp_path / "old"
+    _periodo_com_ufs(raw, ("AC", "RO", "SP"))
+    _divergent_members(monkeypatch)
+    _old_way(raw, old, monkeypatch)
+
+    # The fallback must not build a member's frame in memory.
+    def never(*args, **kwargs):
+        raise AssertionError("decoded a whole member in memory")
+
+    monkeypatch.setattr(lake_module._decode_pool, "decode_frame", never)
+    res = converter.convert(raw, lake)
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped, res.fallbacks) == (3, 0, 1)
+
+    dataset = lake / SOURCE_ID / "sim-do-cid10"
+    new = scan_dataset(dataset).collect()
+    expected = scan_dataset(old / SOURCE_ID / "sim-do-cid10").collect()
+    assert new.height == expected.height == 3 * 2263
+    assert new.schema["idade"] == expected.schema["idade"] == pl.String
+    assert new.schema["extra"] == expected.schema["extra"]
+    assert set(new.columns) == set(expected.columns)
+    columns = sorted(new.columns)
+    assert (
+        new.select(columns).sort(columns).equals(expected.select(columns).sort(columns))
+    )
+    assert new.filter(pl.col("uf") == "sp")["extra"].unique().to_list() == [7]
+    assert new.filter(pl.col("uf") != "sp")["extra"].null_count() == 2 * 2263
+    # Pulado na segunda rodada.
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped) == (0, 3)
+
+
+def test_grupo_recusado_une_tambem_as_linhas_que_o_arquivo_ja_tinha(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.fallbacks) == (2, 0)
+    # A third member arrives with a column and a type the file does not have.
+    (raw / "DOSP1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+    real = lake_module._write_member
+
+    def diverging(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        if path.name.startswith("DOSP"):
+            pl.read_parquet(out).with_columns(
+                pl.col("idade").cast(pl.Int64, strict=False),
+                pl.lit(7, dtype=pl.Int64).alias("extra"),
+            ).write_parquet(out, compression="lz4")
+
+    monkeypatch.setattr(lake_module, "_write_member", diverging)
+    res = converter.convert(raw, lake)
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped, res.fallbacks) == (1, 2, 1)
+    df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
+    assert df.height == 3 * 2263
+    assert df.schema["idade"] == pl.String
+    assert df.filter(pl.col("uf") == "sp")["extra"].unique().to_list() == [7]
+    assert df.filter(pl.col("uf") != "sp")["extra"].null_count() == 2 * 2263
+
+
+def test_grupo_recusado_mesmo_com_o_esquema_declarado_e_erro(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if not FIXTURE_DBC.exists():
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _periodo_com_ufs(raw, ("AC", "RO"))
+    calls: list[object] = []
 
     def refuses(*args, **kwargs):
+        calls.append(kwargs.get("schema"))
         raise lake_module.LakeError(
             "x: column 'a' is BIGINT but the group has VARCHAR; "
             "declare the type in `schema`"
@@ -326,14 +447,14 @@ def test_grupo_recusado_cai_para_membro_a_membro(
 
     monkeypatch.setattr(lake_module.LakeWriter, "write_group", refuses)
     res = converter.convert(raw, lake)
-    assert not res.errors, res.errors
-    assert (res.converted, res.skipped, res.fallbacks) == (2, 0, 1)
-    df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
-    assert df.height == 2 * 2263
-    assert df["uf"].unique().sort().to_list() == ["ac", "ro"]
-    # Pulado na segunda rodada, também pelo caminho de reserva.
-    res = converter.convert(raw, lake)
-    assert (res.converted, res.skipped) == (0, 2)
+    assert res.fallbacks == 1
+    assert res.converted == 0
+    assert len(res.errors) == 1
+    assert res.errors[0].startswith("sim-do-cid10_1996:")
+    # Asked twice: bare, then with the union declared; never a third time.
+    assert calls[0] is None
+    assert isinstance(calls[1], dict) and "idade" in calls[1]
+    assert len(calls) == 2
 
 
 def test_grupo_recusa_de_integridade_e_erro_nao_queda(

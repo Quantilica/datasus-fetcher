@@ -34,6 +34,7 @@ try:
     )
     from quantilica.core.lake import (
         DatasetDescriptor,
+        partition_dir,
         partition_types_for,
         select_current,
     )
@@ -365,10 +366,16 @@ class LakeConverter:
 
         The rows a file had in the Parquet stay if it is left out
         (``prune=False``), as do members whose raw file is gone. A period the
-        writer refuses because the members' columns or types differ is rewritten
-        member by member, which merges them by column name as before, and is
-        counted in ``result.fallbacks``; any other refusal (rows that do not add
-        up, a file that is not the group) is an error of the period.
+        writer refuses because the members' columns or types differ is written
+        again, still in one pass and still from temporary Parquet files, with
+        ``schema`` declaring for each column the type DuckDB gives it when the
+        members (and the rows the file already has) are united by column name,
+        which is what writing them one by one did; it is counted in
+        ``result.fallbacks``. No member is ever held whole in memory: the old
+        member-by-member write (``LakeWriter.write_member``) collects the
+        member's frame (the SINAN-DENG of 2024, 6.6 million rows by 122 columns,
+        took more than 16 GB). Any other refusal (rows that do not add up, a file
+        that is not the group) is an error of the period.
         """
         converter_tag = f"datasus-fetcher {__version__}"
         remaining = list(item.files)
@@ -431,9 +438,15 @@ class LakeConverter:
                         result.errors.append(f"{path.name}: {dropped[path]}")
                 remaining = [(p, m) for p, m in remaining if p not in dropped]
 
+            declared: dict[str, str] | None = None
             while remaining:
+                # With a declared schema every temporary file is kept until the
+                # period ends (the union was computed from all of them).
+                take = decode if declared is not None else release
                 members = [
-                    GroupMember(path, data=lambda path=path: release(path), columns=m)
+                    GroupMember(
+                        path, data=lambda path=path, take=take: take(path), columns=m
+                    )
                     for path, m in remaining
                 ]
                 try:
@@ -444,6 +457,7 @@ class LakeConverter:
                         converter=converter_tag,
                         prune=False,
                         sort_by=[*remaining[0][1], ORIGIN_COLUMN],
+                        schema=declared,
                     )
                 except _MemberFailed as failed:
                     # Only a file the up-front pass saw as current but the writer
@@ -454,17 +468,37 @@ class LakeConverter:
                     remaining = [(p, m) for p, m in remaining if p != failed.path]
                     continue
                 except LakeError as exc:
-                    if _SCHEMA_HINT not in str(exc):
+                    if _SCHEMA_HINT not in str(exc) or declared is not None:
                         result.errors.append(f"{item.group}: {_first_line(exc)}")
                         return
                     logger.warning(
-                        "lake: group %s refused (%s); writing it member by member",
+                        "lake: group %s refused (%s); declaring the union of the "
+                        "members' types",
                         item.group,
                         _first_line(exc),
                     )
                     result.fallbacks += 1
-                    LakeConverter._write_members(item, remaining, converter_tag, result)
-                    return
+                    # The writer released the temporary files as it went: decode
+                    # again the members it has to write, all of them kept this time.
+                    for done in asked:
+                        staged.pop(done, Path()).unlink(missing_ok=True)
+                    asked.clear()
+                    again = LakeConverter._decode_members(
+                        item, to_decode, stage, staged, decode
+                    )
+                    if again:
+                        for path, _member in list(remaining):
+                            if path in again:
+                                result.errors.append(f"{path.name}: {again[path]}")
+                        remaining = [(p, m) for p, m in remaining if p not in again]
+                    try:
+                        declared = LakeConverter._united_schema(
+                            item, [staged[p] for p, _m in remaining if p in staged]
+                        )
+                    except Exception as union_exc:
+                        result.errors.append(f"{item.group}: {_first_line(union_exc)}")
+                        return
+                    continue
                 except (OSError, pl.exceptions.PolarsError, Exception) as exc:
                     result.errors.append(f"{item.group}: {_first_line(exc)}")
                     return
@@ -527,37 +561,47 @@ class LakeConverter:
         return failed
 
     @staticmethod
-    def _write_members(
-        item: _Group,
-        files: list[tuple[Path, dict[str, str]]],
-        converter_tag: str,
-        result: ConvertResult,
-    ) -> None:
-        """Write the group one raw file at a time (``write_member``)."""
-        for path, member in files:
-            try:
-                # Decodificar um DBC custa caro; o arquivo já presente no lake com
-                # o mesmo sha256 é pulado antes da leitura.
-                if item.writer.is_current_member(
-                    path, group_key=item.group, partitions=item.partitions
-                ):
-                    result.skipped += 1
-                    continue
-                written = item.writer.write_member(
-                    _decode(path, item.dataset_id),
-                    path,
-                    group_key=item.group,
-                    partitions=item.partitions,
-                    member_columns=member,
-                    converter=converter_tag,
-                )
-            except (LakeError, OSError, pl.exceptions.PolarsError, Exception) as exc:
-                result.errors.append(f"{path.name}: {_first_line(exc)}")
-                continue
-            if written.status == "skipped":
-                result.skipped += 1
-            else:
-                result.converted += 1
+    def _united_schema(item: _Group, parts: list[Path]) -> dict[str, str]:
+        """The type of each data column once ``parts`` (and the file) are united.
+
+        DuckDB's own rule for ``UNION ALL BY NAME``, which is what the writer
+        applied member after member (the file first, then each member in turn):
+        an integer next to text becomes text, ``DECIMAL(8,2)`` next to
+        ``DECIMAL(10,1)`` the ``DECIMAL`` that holds both, a column of ``NULL`` takes
+        the others' type. Only the Parquet footers are read. The partition keys,
+        the member columns and ``_origem`` belong to the writer and stay out.
+        """
+        import duckdb
+
+        sources: list[Path] = []
+        existing = (
+            partition_dir(item.writer.dataset_dir, item.partitions)
+            / f"{item.group}.parquet"
+        )
+        if existing.is_file():
+            sources.append(existing)
+        sources.extend(parts)
+        if not sources:
+            return {}
+        reserved = {
+            ORIGIN_COLUMN,
+            *item.partitions,
+            *(c for _path, member in item.files for c in member),
+        }
+
+        def literal(path: Path) -> str:
+            return "'" + str(path).replace("'", "''") + "'"
+
+        query = " UNION ALL BY NAME ".join(
+            f"SELECT * FROM read_parquet({literal(path)}, hive_partitioning=false)"
+            for path in sources
+        )
+        conn = duckdb.connect()
+        try:
+            described = conn.execute(f"DESCRIBE {query}").fetchall()
+        finally:
+            conn.close()
+        return {row[0]: row[1] for row in described if row[0] not in reserved}
 
     def inventory(self, input_dir: Path) -> list[Planned]:
         """Um ``Planned`` por arquivo bruto: o dataset ou o motivo de ignorar.
