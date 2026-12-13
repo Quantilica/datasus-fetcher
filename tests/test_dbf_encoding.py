@@ -54,7 +54,7 @@ def _dbf(
     return path
 
 
-TEXT = [(b"CNS", b"C", 12), (b"QTD", b"N", 3)]
+TEXT = [(b"CNS", b"C", 20), (b"QTD", b"N", 3)]
 
 
 def _text_dbf(path, rows, language, offsets=False):
@@ -159,10 +159,11 @@ def test_a_tabela_de_paginas_so_traz_o_que_foi_conferido_no_bruto():
 
 
 def test_tabela_de_bytes_do_latin1_so_tem_os_27_caracteres_do_cp1252():
-    keys, values = reader._byte_tables("latin1", None)  # noqa: SLF001
+    keys, values = reader._cp1252_to_latin1(None)  # noqa: SLF001
     # 27 do cp1252 nos bytes 0x80-0x9F; o 0xA0 não difere sem substituição
     assert len(keys) == 27
     assert dict(zip(keys, values, strict=True))["€"] == "\x80"
+    assert reader._latin1_to_codec("latin1") == ([], [])  # noqa: SLF001
 
 
 @pytest.mark.parametrize("offsets", [False, True])
@@ -252,10 +253,10 @@ def test_varios_pedacos_com_acento_depois_da_linha_50_de_cada_um(
         rows.append((text, str(i % 100).encode()))
     path = _text_dbf(tmp_path / "x.dbf", rows, language)
     esperado = _reference(path, _codec(language))
-    pedacos = list(reader.iter_dbf_frames(path, chunk_bytes=100 * 16))
+    pedacos = list(reader.iter_dbf_frames(path, chunk_bytes=100 * 24))
     assert len(pedacos) >= 3
     _forbid_dbfread(monkeypatch)
-    frame = reader.read_dbf(path, chunk_bytes=100 * 16)
+    frame = reader.read_dbf(path, chunk_bytes=100 * 24)
     assert frame["CNS"].to_list() == esperado["CNS"]
     assert frame["QTD"].to_list() == esperado["QTD"]
 
@@ -291,7 +292,7 @@ def test_texto_de_so_ascii_nao_passa_por_tabela(tmp_path: Path, monkeypatch):
     path = _text_dbf(tmp_path / "x.dbf", [(b"abc", b"1")] * 5, 0x02)
     monkeypatch.setattr(
         reader,
-        "_byte_tables",
+        "_cp1252_to_latin1",
         lambda *_a: (_ for _ in ()).throw(AssertionError("sem tabela")),
     )
     assert reader.read_dbf(path)["CNS"].to_list() == ["abc"] * 5
@@ -323,3 +324,108 @@ def test_pedaco_latin1_sem_byte_livre_para_o_a0_nao_cai_no_dbfread(
 
     monkeypatch.setattr(reader, "_read_dbf_dbfread", proibido)
     assert reader.read_dbf(path)["CNS"][1] == lixo.decode("latin1")
+
+
+# --- UTF-8 por valor ---------------------------------------------------------------
+# Parte do SINAN (byte 29 = 0x00) traz UTF-8 misturado ao latin1 e ao cp850, na mesma
+# coluna. O valor é UTF-8 se os bytes >= 0x80 formam UTF-8 válido e todo caractere não
+# ASCII está em ``UTF8_TEXT_CHARS``; senão vale a página do byte 29.
+
+MISTURA = [
+    (b"pr\xc3\xa9-exposi\xc3\xa7\xc3\xa3o", b"1"),  # UTF-8: pré-exposição
+    (b"HIPERTENS\xc3O", b"2"),  # latin1: o Ã de ``HIPERTENSÃO`` termina em ASCII
+    (b"AUTOLES\xe3O", b"3"),  # latin1: ã
+    (b"R$ 5 \xe2\x82\xac", b"4"),  # UTF-8: euro
+    (b"m\xc2\xb2 e 1\xc2\xba", b"5"),  # UTF-8: m² e 1º
+    (b"N\xc7O", b"6"),  # cp850/latin1: Ç
+]
+
+
+@pytest.mark.parametrize("language", [0x00, 0x58, 0x02])
+def test_utf8_e_a_pagina_na_mesma_coluna(tmp_path: Path, language):
+    rows = [(f"r{i:03d}".encode(), b"0") for i in range(60)] + MISTURA
+    path = _text_dbf(tmp_path / "x.dbf", rows, language)
+    out = reader.read_dbf(path)["CNS"].to_list()[60:]
+    codec = _codec(language)
+    assert out[0] == "pré-exposição"
+    assert out[3] == "R$ 5 €"
+    assert out[4] == "m² e 1º"
+    # o que não é UTF-8 sai na página do byte 29, como antes
+    for i, raw in ((1, b"HIPERTENS\xc3O"), (2, b"AUTOLES\xe3O"), (5, b"N\xc7O")):
+        assert out[i] == raw.decode(codec)
+
+
+def test_o_fastdbf_e_o_dbfread_decidem_igual(tmp_path: Path, monkeypatch):
+    """Fallback e checagem das 50 linhas usam o mesmo critério do caminho rápido."""
+    rows = MISTURA + [(f"r{i:03d}".encode(), b"0") for i in range(60)]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    rapido = reader.read_dbf(path)["CNS"].to_list()
+    monkeypatch.setattr(
+        reader,
+        "_read_dbf_fastdbf_ansi",
+        lambda p: (_ for _ in ()).throw(RuntimeError("força o dbfread")),
+    )
+    lento = reader.read_dbf(path)["CNS"].to_list()
+    assert lento == rapido
+    assert lento[0] == "pré-exposição"
+
+
+def test_checagem_das_50_linhas_aceita_utf8(tmp_path: Path, caplog):
+    rows = MISTURA + [(f"r{i:03d}".encode(), b"0") for i in range(10)]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    with caplog.at_level(logging.WARNING, logger=reader.__name__):
+        frame = reader.read_dbf(path)
+    assert frame["CNS"][0] == "pré-exposição"
+    assert not [r for r in caplog.records if "divergiu" in r.getMessage()]
+
+
+def test_utf8_com_caractere_fora_do_conjunto_fica_na_pagina(tmp_path: Path):
+    # ``Ǩ`` (U+01E8, C7 A8) e uma seta (E2 86 92): UTF-8 válido, mas não é português
+    rows = [(b"N\xc7\xa8O", b"1"), (b"a \xe2\x86\x92 b", b"2")]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    out = reader.read_dbf(path)["CNS"].to_list()
+    assert out == [b"N\xc7\xa8O".decode("latin1"), b"a \xe2\x86\x92 b".decode("latin1")]
+
+
+def test_dupla_codificacao_fica_como_esta(tmp_path: Path):
+    # UTF-8 de um texto que já era UTF-8 lido como latin1: ``Ã§Ã£`` → ``ç ã`` só uma vez
+    dupla = "ç".encode().decode("latin1").encode("utf-8")  # C3 83 C2 A7
+    path = _text_dbf(tmp_path / "x.dbf", [(b"A" + dupla, b"1")], 0x00)
+    out = reader.read_dbf(path)["CNS"][0]
+    assert out == "AÃ§"  # uma camada desfeita; a outra era do arquivo, não se adivinha
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"A\xc3\xaa",  # latin1 ``AÃª`` (Ã seguido de ª): coincide com UTF-8 de ``Aê``
+        b"N\xc2\xba 1",  # latin1 ``NÂº 1``: coincide com UTF-8 de ``Nº 1``
+    ],
+)
+def test_latin1_genuino_que_parece_utf8_vira_utf8(tmp_path: Path, raw):
+    """Limitação documentada: uma maiúscula acentuada seguida de byte 0x80-0xBF.
+
+    Em latin1 de verdade isso exigiria ``Ã`` ou ``Â`` seguido de símbolo ou
+    controle, algo que nenhuma palavra portuguesa tem; nas 59 mil células de texto
+    legível medidas fora do SINAN-UTF-8 nenhuma coincidiu.
+    """
+    path = _text_dbf(tmp_path / "x.dbf", [(raw, b"1")], 0x00)
+    assert reader.read_dbf(path)["CNS"][0] == raw.decode("utf-8")
+
+
+def test_palavras_latin1_em_portugues_nao_viram_utf8(tmp_path: Path):
+    rows = [(w, b"1") for w in (b"A\xc7\xc3O", b"N\xc3O", b"CORA\xc7\xc3O", b"\xc1GUA")]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    assert reader.read_dbf(path)["CNS"].to_list() == [
+        "AÇÃO",
+        "NÃO",
+        "CORAÇÃO",
+        "ÁGUA",
+    ]
+
+
+def test_utf8_no_fim_do_campo_e_com_a0(tmp_path: Path):
+    # ``á`` em UTF-8 é C3 A1; ``à`` é C3 A0 (o 0xA0 trocado pelo byte livre)
+    rows = [(b"Par\xc3\xa0", b"1"), (b"Paran\xc3\xa1", b"2")]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    assert reader.read_dbf(path)["CNS"].to_list() == ["Parà", "Paraná"]

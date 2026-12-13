@@ -282,25 +282,99 @@ def _dbf_codec(encoding: str, dbf_path: Path) -> str | None:
     return None
 
 
-def _byte_tables(codec: str, partner: int | None) -> tuple[list[str], list[str]]:
-    """Caracteres lidos como cp1252 e os da página ``codec``, para os bytes 0x80-0xFF.
+def _cp1252_to_latin1(partner: int | None) -> tuple[list[str], list[str]]:
+    """Caracteres que o fastdbf lê (cp1252) e os do latin1, nos bytes 0x80-0xFF.
 
-    Só entram os que diferem. Com ``partner``, o byte 0xA0 chegou ao fastdbf como esse
-    byte (ver ``_substitute_a0``) e sai como ele.
+    Com ``partner``, o byte 0xA0 chegou ao fastdbf como esse byte (ver
+    ``_substitute_a0``). O resultado é o texto "em espaço latin1", em que cada
+    caractere é o byte que veio do arquivo.
     """
     keys, values = [], []
     for offset, seen in enumerate(_CP1252_CHARS):
         byte = 0x80 + offset
         if byte == 0xA0 and partner is not None:
             seen = chr(partner)
+        if seen != chr(byte):
+            keys.append(seen)
+            values.append(chr(byte))
+    return keys, values
+
+
+def _latin1_to_codec(codec: str) -> tuple[list[str], list[str]]:
+    """Caracteres do espaço latin1 e os da página ``codec``, nos bytes 0x80-0xFF."""
+    keys, values = [], []
+    for byte in range(0x80, 0x100):
         try:
             want = bytes([byte]).decode(codec)
         except UnicodeDecodeError:  # byte indefinido na página: fica o controle C1
             want = chr(byte)
-        if want != seen:
-            keys.append(seen)
+        if want != chr(byte):
+            keys.append(chr(byte))
             values.append(want)
     return keys, values
+
+
+# Caracteres não ASCII que um texto UTF-8 do DATASUS pode ter para valer como UTF-8: as
+# letras acentuadas do latin1 (U+00C0-U+00FF, sem o × e o ÷), o ordinal feminino e o
+# masculino, o grau, o parágrafo, o ponto de interrogação e o de exclamação invertidos,
+# o 2 e o 3 sobrescritos (m², m³) e o euro. É o que aparece em texto em português; fora
+# disso (letras do latin estendido, símbolos, desenho de caixa) o valor que parece
+# UTF-8 é, quase sempre, outra codificação que por acaso forma sequências válidas
+# (`NǨO` é `NÇ¨O`, de um texto DOS), e fica na página do byte 29.
+UTF8_TEXT_CHARS = frozenset(
+    {chr(c) for c in range(0xC0, 0x100)} - {"\xd7", "\xf7"} | set("ªº°§¿¡²³€")
+)
+# Valor em espaço latin1 que contém um começo de sequência UTF-8 permitida (um byte de
+# 0xC2 ou 0xC3 seguido de um de continuação, ou o euro): barato e sem falso negativo,
+# decide quem vai ao Python.
+_UTF8_CANDIDATE = "[\xc2\xc3][\x80-\xbf]|\xe2\x82\xac"
+
+
+def _utf8_text(raw: bytes) -> str | None:
+    """O texto, se ``raw`` é UTF-8 válido só com caracteres de ``UTF8_TEXT_CHARS``."""
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    if text.isascii() or not all(c.isascii() or c in UTF8_TEXT_CHARS for c in text):
+        return None
+    return text
+
+
+def _decode_cell(raw: bytes, codec: str) -> str:
+    """Um valor de campo: UTF-8 português se for, senão a página ``codec``."""
+    if raw.isascii():
+        return raw.decode("ascii")
+    return _utf8_text(raw) or raw.decode(codec, errors=DBF_DECODE_ERRORS)
+
+
+def _search_auto_codec(name: str) -> codecs.CodecInfo | None:
+    """Codec ``dbf-auto-<página>`` para o dbfread: ``_decode_cell`` em cada valor."""
+    prefix = "dbf_auto_"
+    if not name.startswith(prefix):
+        return None
+    codec = name.removeprefix(prefix)
+    if codec not in _AUTO_CODECS:
+        return None
+
+    def decode(data: Any, errors: str = "strict") -> tuple[str, int]:
+        raw = bytes(data)
+        return _decode_cell(raw, _AUTO_CODECS[codec]), len(raw)
+
+    def encode(text: str, errors: str = "strict") -> tuple[bytes, int]:
+        return text.encode(_AUTO_CODECS[codec], errors), len(text)
+
+    return codecs.CodecInfo(encode, decode, name=name)
+
+
+# Página de código de cada codec ``dbf-auto-*`` (as do ``DBF_CODEPAGES`` e o latin1).
+_AUTO_CODECS = {c.replace("-", "_"): c for c in {*DBF_CODEPAGES.values(), "latin1"}}
+codecs.register(_search_auto_codec)
+
+
+def _auto_codec(codec: str) -> str:
+    """Nome do codec do dbfread que decide valor a valor (UTF-8 ou ``codec``)."""
+    return "dbf-auto-" + codec
 
 
 def _substitute_a0(body: bytes) -> tuple[bytes, int | None]:
@@ -373,15 +447,46 @@ def _non_ascii_columns(frame: pl.DataFrame, extra: str | None = None) -> list[st
 def _decode_text(
     frame: pl.DataFrame, wide: list[str], codec: str, partner: int | None
 ) -> pl.DataFrame:
-    """Texto lido como cp1252 passa a ser o da página de código ``codec``."""
+    """Texto lido como cp1252 passa a ser o texto certo: UTF-8 ou a página ``codec``.
+
+    Em duas etapas, só nas colunas ``wide``: o cp1252 volta ao espaço latin1 (cada
+    caractere é o byte do arquivo) e daí cada valor DISTINTO que for UTF-8 português
+    (``_utf8_text``) vira esse texto e o resto vai para ``codec`` por tabela. Quem
+    decide o que é UTF-8 é o Python, mas só sobre os distintos que passam por uma regex
+    (``_UTF8_CANDIDATE``); o resto do quadro não sai do Polars.
+    """
     import polars as pl
 
     if not wide:
         return frame
-    keys, values = _byte_tables(codec, partner)
-    if not keys:
-        return frame
-    return frame.with_columns(pl.col(wide).str.replace_many(keys, values))
+    keys, values = _cp1252_to_latin1(partner)
+    if keys:
+        frame = frame.with_columns(pl.col(wide).str.replace_many(keys, values))
+    page_keys, page_values = _latin1_to_codec(codec)
+    exprs = []
+    for column in wide:
+        distinct = (
+            frame.lazy()
+            .filter(pl.col(column).str.contains(_UTF8_CANDIDATE))
+            .select(pl.col(column).unique())
+            .collect()[column]
+        )
+        decoded = {}
+        for value in distinct:
+            text = _utf8_text(value.encode("latin1"))
+            if text is not None:
+                decoded[value] = text
+        expr = pl.col(column)
+        if page_keys:
+            expr = expr.str.replace_many(page_keys, page_values)
+        if decoded:
+            expr = (
+                pl.when(pl.col(column).is_in(list(decoded)))
+                .then(pl.col(column).replace(decoded))
+                .otherwise(expr)
+            )
+        exprs.append(expr.alias(column))
+    return frame.with_columns(exprs)
 
 
 def _non_latin1_mismatch(frame: pl.DataFrame, wide: list[str]) -> str | None:
@@ -627,7 +732,7 @@ def _read_dbf_piece(
     Outro ``encoding`` fica como o fastdbf lê, conferido contra o dbfread.
     """
     codec = _dbf_codec(encoding, piece)
-    target = codec or encoding
+    target = _auto_codec(codec) if codec else encoding
     with open(piece, "rb") as src:
         head = src.read(32)
         header_len = struct.unpack("<H", head[8:10])[0]
