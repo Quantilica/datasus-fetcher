@@ -429,3 +429,25 @@ def test_utf8_no_fim_do_campo_e_com_a0(tmp_path: Path):
     rows = [(b"Par\xc3\xa0", b"1"), (b"Paran\xc3\xa1", b"2")]
     path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
     assert reader.read_dbf(path)["CNS"].to_list() == ["Parà", "Paraná"]
+
+
+def test_utf8_de_texto_dos_regravado_fica_utf8(tmp_path: Path):
+    # `HIPERTENS├O`: a `Ã` do latin1 vista como `├` do cp850 e gravada em UTF-8; o
+    # código antigo o lia assim e a página do byte 29 o transformaria em `âcontrole`.
+    texto = "HIPERTENS├O".encode()
+    rows = [(texto, b"1"), ("AUTOLES├O ═".encode(), b"2")]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x00)
+    assert reader.read_dbf(path)["CNS"].to_list() == ["HIPERTENS├O", "AUTOLES├O ═"]
+
+
+def test_o_conjunto_do_utf8_e_a_regex_dizem_o_mesmo():
+    import re
+
+    regex = re.compile(reader._UTF8_CANDIDATE)  # noqa: SLF001
+    for char in sorted(reader._UTF8_CHARS):  # noqa: SLF001
+        raw = ("a" + char).encode("utf-8")
+        assert regex.match(raw.decode("latin1")), char
+    for fora in ("Ǩ", "→", "’", "\xa0"):
+        raw = ("a" + fora).encode("utf-8")
+        assert not regex.match(raw.decode("latin1")), fora
+        assert reader._utf8_text(raw) is None  # noqa: SLF001

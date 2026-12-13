@@ -318,33 +318,58 @@ def _latin1_to_codec(codec: str) -> tuple[list[str], list[str]]:
 # letras acentuadas do latin1 (U+00C0-U+00FF, sem o × e o ÷), o ordinal feminino e o
 # masculino, o grau, o parágrafo, o ponto de interrogação e o de exclamação invertidos,
 # o 2 e o 3 sobrescritos (m², m³) e o euro. É o que aparece em texto em português; fora
-# disso (letras do latin estendido, símbolos, desenho de caixa) o valor que parece
-# UTF-8 é, quase sempre, outra codificação que por acaso forma sequências válidas
-# (`NǨO` é `NÇ¨O`, de um texto DOS), e fica na página do byte 29.
+# disso (letras do latin estendido, símbolos) o valor que parece UTF-8 é, quase sempre,
+# outra codificação que por acaso forma sequências válidas (`NǨO` é `NÇ¨O`, de um texto
+# DOS), e fica na página do byte 29; o desenho de caixa e os símbolos de DOS têm a sua
+# lista em ``UTF8_DOS_CHARS``.
 UTF8_TEXT_CHARS = frozenset(
     {chr(c) for c in range(0xC0, 0x100)} - {"\xd7", "\xf7"} | set("ªº°§¿¡²³€")
 )
 
 
+# Os caracteres das páginas DOS (cp437 e cp850) que não são letra portuguesa: desenho de
+# caixa, blocos, símbolos, letras gregas e a libra, o quarto e o "não". O SINAN traz
+# texto escrito em DOS e regravado em UTF-8 (`HIPERTENS├O`, a `Ã` do latin1 vista como
+# `├` do cp850): é UTF-8 válido, o código antigo o lia assim e a página do byte 29 o
+# estragaria (`HIPERTENSâ\x94\x9cO`); ficando em UTF-8 segue ilegível como antes, mas
+# recuperável. Nenhum texto em latin1 coincide: exigiria `â` seguido de controle.
+UTF8_DOS_CHARS = (
+    frozenset(
+        chr(b).encode("latin1").decode(page, errors="ignore")
+        for page in ("cp437", "cp850")
+        for b in range(0x80, 0x100)
+    )
+    - UTF8_TEXT_CHARS
+    - {"", "\xa0", "\xad"}  # o espaço inseparável e o hífen invisível não contam
+)
+_UTF8_CHARS = UTF8_TEXT_CHARS | UTF8_DOS_CHARS
+
+
 def _utf8_text_pattern() -> str:
-    """Regex do valor, em espaço latin1, que é UTF-8 só de ``UTF8_TEXT_CHARS``.
+    """Regex do valor, em espaço latin1, que é UTF-8 só de ``_UTF8_CHARS``.
 
     Casa o valor inteiro (ASCII e sequências UTF-8 permitidas) e exige ao menos uma
     sequência. É o mesmo critério de ``_utf8_text``, mas roda no Polars e descarta de
     cara os valores aleatórios (CNS pseudonimizado), que não formam UTF-8: o Python só
     vê o que sobra.
     """
-    by_lead: dict[int, list[int]] = {}
-    for char in sorted(c for c in UTF8_TEXT_CHARS):
+    two: dict[int, list[int]] = {}
+    three: dict[tuple[int, int], list[int]] = {}
+    for char in sorted(_UTF8_CHARS):
         raw = char.encode("utf-8")
-        by_lead.setdefault(raw[0], []).append(raw[1])
-        if len(raw) == 3:  # o euro: E2 82 AC
-            by_lead.pop(raw[0])
-    sequences = [
-        f"\\x{lead:02x}[" + "".join(f"\\x{c:02x}" for c in conts) + "]"
-        for lead, conts in sorted(by_lead.items())
+        if len(raw) == 2:
+            two.setdefault(raw[0], []).append(raw[1])
+        else:
+            three.setdefault((raw[0], raw[1]), []).append(raw[2])
+
+    def klass(values: list[int]) -> str:
+        return "[" + "".join(f"\\x{v:02x}" for v in values) + "]"
+
+    sequences = [f"\\x{lead:02x}{klass(c)}" for lead, c in sorted(two.items())]
+    sequences += [
+        f"\\x{lead:02x}\\x{mid:02x}{klass(c)}"
+        for (lead, mid), c in sorted(three.items())
     ]
-    sequences.append("\\xe2\\x82\\xac")  # euro, a única sequência de 3 bytes
     seq = "(?:" + "|".join(sequences) + ")"
     return f"^[\\x00-\\x7f]*{seq}(?:[\\x00-\\x7f]|{seq})*$"
 
@@ -353,12 +378,12 @@ _UTF8_CANDIDATE = _utf8_text_pattern()
 
 
 def _utf8_text(raw: bytes) -> str | None:
-    """O texto, se ``raw`` é UTF-8 válido só com caracteres de ``UTF8_TEXT_CHARS``."""
+    """O texto, se ``raw`` é UTF-8 válido só com caracteres de ``_UTF8_CHARS``."""
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    if text.isascii() or not all(c.isascii() or c in UTF8_TEXT_CHARS for c in text):
+    if text.isascii() or not all(c.isascii() or c in _UTF8_CHARS for c in text):
         return None
     return text
 
