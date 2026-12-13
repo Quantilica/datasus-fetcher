@@ -85,7 +85,8 @@ class ConvertResult:
     converted: int = 0
     skipped: int = 0
     errors: list[str] = field(default_factory=list)
-    #: Períodos que o escritor recusou por esquema e foram regravados membro a membro.
+    #: Períodos que o escritor recusou por esquema e foram regravados com a união dos
+    #: tipos declarada (``schema``), em uma passada.
     fallbacks: int = 0
 
 

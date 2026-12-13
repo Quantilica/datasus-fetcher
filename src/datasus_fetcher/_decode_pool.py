@@ -70,10 +70,17 @@ HEADROOM_BYTES = 1536 * 2**20
 #: 8 GB e de 16 GB). O pico não cresce com o tamanho do ``.dbf``.
 BASE_BYTES = 400 * 2**20
 BYTES_PER_CELL = 170
-#: Pico por célula do membro inteiro no caminho em memória (``decode_frame``), que só
-#: um membro de pedaços com tipos diferentes toma: o DataFrame do arquivo todo, mais um
-#: pedaço em decodificação. Ver ``estimate_peak_bytes``.
-MEMORY_BYTES_PER_CELL = 20
+#: Pico do membro inteiro no caminho em memória (``decode_frame``), que só um membro de
+#: pedaços com tipos concretos diferentes toma: ``BASE_BYTES + max(MEMORY_PEAK_FACTOR *
+#: tamanho do .dbf, MEMORY_BYTES_PER_CELL * células do membro)``. Medido em 2026-12
+#: (pico do ``write_member_parquet(decode_frame(...))``): SINAN-VIOL 2024, 333 MB de
+#: ``.dbf`` e 98 M de células, 2,8 GB; CNES-PF-SP, 294 MB e 54 M, 2,1 GB; SIH-RD-SP,
+#: 149 MB e 25 M, 1,1 GB; SIM-DO 2024, 716 MB e 133 M, 3,0 GB; SINAN-DENG 2019, 481 MB
+#: e 187 M, 4,4 GB; SINASC 2024, 510 MB e 146 M, 3,5 GB (de 4,1 a 9,1 vezes o ``.dbf``,
+#: de 20 a 35 bytes por célula; os maiores, SIA-PA e SINAN-DENG de 2 GB de ``.dbf``,
+#: passam de 8 e de 16 GB). Fica acima de todas as medidas.
+MEMORY_PEAK_FACTOR = 9
+MEMORY_BYTES_PER_CELL = 35
 #: Sem o cabeçalho (ou fora do fluxo), o pico do quadro inteiro: ``BASE_BYTES +
 #: PEAK_FACTOR * tamanho do .dbf``, que subestima os membros de muitas colunas curtas.
 PEAK_FACTOR = 4.5
@@ -278,9 +285,11 @@ def estimate_peak_bytes(
     DataFrame: vale o maior entre o modelo do ``.dbf`` e o das células do membro.
     """
     if member_cells is not None:
-        return BASE_BYTES + max(
-            int(PEAK_FACTOR * dbf_bytes), MEMORY_BYTES_PER_CELL * member_cells
+        whole = BASE_BYTES + max(
+            int(MEMORY_PEAK_FACTOR * dbf_bytes), MEMORY_BYTES_PER_CELL * member_cells
         )
+        # Também decodifica pedaço a pedaço, então nunca custa menos que o fluxo.
+        return max(whole, BASE_BYTES + BYTES_PER_CELL * piece_cells)
     if piece_cells > 0:
         return BASE_BYTES + BYTES_PER_CELL * piece_cells
     return BASE_BYTES + int(PEAK_FACTOR * dbf_bytes)

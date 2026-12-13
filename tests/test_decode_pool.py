@@ -937,3 +937,278 @@ def test_stream_member_parquet_raises_the_readers_own_error(
     with pytest.raises(ValueError, match="Valores fora do formato esperado"):
         _decode_pool.stream_member_parquet(Path("x.dbc"), "ds", out)
     assert not out.exists()
+
+
+# --- types that diverge between pieces ---------------------------------------------
+
+
+def _frames_of(*frames: pl.DataFrame):
+    return _chunks(*frames)
+
+
+def _hints(monkeypatch: pytest.MonkeyPatch, hints: dict) -> list[list[str]]:
+    asked: list[list[str]] = []
+
+    def types(path: Path, dataset_id: str, columns):
+        asked.append(list(columns))
+        return {c: hints[c] for c in columns if c in hints}
+
+    monkeypatch.setattr(_decode_pool, "null_column_types", types)
+    return asked
+
+
+def _date_frames(null_first: bool) -> list[pl.DataFrame]:
+    import datetime as dt
+
+    empty = pl.DataFrame({"a": [1, 2], "d": pl.Series([None, None], dtype=pl.Null)})
+    typed = pl.DataFrame({"a": [3], "d": [dt.date(2024, 1, 2)]})
+    return [empty, typed] if null_first else [typed, empty]
+
+
+@pytest.mark.parametrize("null_first", [True, False])
+def test_a_null_piece_next_to_a_typed_one_streams_with_the_bytes_of_memory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, null_first: bool
+) -> None:
+    frames = _date_frames(null_first)
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*frames))
+    _hints(monkeypatch, {"d": pl.Date})
+    assert _same_bytes_as_in_memory(tmp_path, frames)
+    out = pl.read_parquet(tmp_path / "stream.parquet")
+    assert out.schema["d"] == pl.Date
+    assert out["a"].to_list() == ([1, 2, 3] if null_first else [3, 1, 2])
+
+
+def test_a_null_column_in_every_piece_stays_null(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The header says Date, but no piece had a value: memory gives a Null column.
+    empty = [
+        pl.DataFrame(
+            {"a": range(n, n + 70_000), "d": pl.Series([None] * 70_000, dtype=pl.Null)}
+        )
+        for n in (0, 70_000, 140_000)
+    ]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*empty))
+    _hints(monkeypatch, {"d": pl.Date})
+    assert _same_bytes_as_in_memory(tmp_path, empty)
+    assert pl.read_parquet(tmp_path / "stream.parquet").schema["d"] == pl.Null
+
+
+def test_the_header_is_only_read_when_a_piece_has_a_null_column(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    typed = [pl.DataFrame({"a": [1]}), pl.DataFrame({"a": [2]})]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*typed))
+    asked = _hints(monkeypatch, {})
+    assert _decode_pool.stream_member(Path("x.dbc"), "ds", tmp_path / "o.parquet") == (
+        _decode_pool.STREAMED
+    )
+    # a single piece with a Null column is written as it is (no second piece to
+    # type it): the same Parquet as in memory
+    single = [_date_frames(True)[0]]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*single))
+    assert _same_bytes_as_in_memory(tmp_path, single)
+    assert asked == []
+
+
+def test_a_null_column_the_header_cannot_type_is_a_real_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*_date_frames(True)))
+    _hints(monkeypatch, {})
+    out = tmp_path / "o.parquet"
+    assert _decode_pool.stream_member(Path("x.dbc"), "ds", out) == _decode_pool.DRIFT
+    assert not out.exists()
+
+
+def test_concrete_types_that_differ_are_a_drift_without_a_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    frames = [pl.DataFrame({"a": [1, 2]}), pl.DataFrame({"a": ["x"]})]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*frames))
+    out = tmp_path / "o.parquet"
+    assert _decode_pool.stream_member(Path("x.dbc"), "ds", out) == _decode_pool.DRIFT
+    assert not out.exists()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_write_member_without_memory_asks_for_it_on_a_real_drift(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    frames = [pl.DataFrame({"a": [1, 2]}), pl.DataFrame({"a": ["x"]})]
+    monkeypatch.setattr(_decode_pool, "_member_frames", _chunks(*frames))
+    out = tmp_path / "o.parquet"
+    with pytest.raises(_decode_pool.NeedsMemory):
+        _decode_pool.write_member(Path("x.dbc"), "ds", out, memory=False)
+    assert not out.exists()
+    # with memory allowed it falls to the whole-member path, as before
+    monkeypatch.setattr(
+        _decode_pool,
+        "decode_frame",
+        lambda p, d: pl.concat(frames, how="vertical_relaxed"),
+    )
+    _decode_pool.write_member(Path("x.dbc"), "ds", out)
+    assert pl.read_parquet(out)["a"].to_list() == ["1", "2", "x"]
+
+
+def test_decode_to_parquet_reports_the_need_for_memory_without_warnings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def needs(path: Path, dataset_id: str, out: Path, *, memory: bool = True) -> None:
+        out.write_bytes(b"partial")
+        logging.getLogger("datasus_fetcher.reader").warning("repeated later")
+        raise _decode_pool.NeedsMemory
+
+    monkeypatch.setattr(_decode_pool, "write_member", needs)
+    out = tmp_path / "o.parquet"
+    error, records = _decode_pool.decode_to_parquet("x.dbc", "ds", str(out), False)
+    assert error == _decode_pool.NEEDS_MEMORY and records == []
+    assert not out.exists()
+
+
+# --- the member that only fits in memory is charged for it --------------------------
+
+
+class _DriftingRunner(_FakeRunner):
+    """The first try of ``drifting`` asks for memory; the second one decodes."""
+
+    def __init__(self, costs: dict[Path, int], drifting: set[str], **kw) -> None:
+        super().__init__(costs, **kw)
+        self.drifting = drifting
+        self.tries: list[tuple[str, bool]] = []
+
+    def run(self, path, dataset_id, out, recycle=False, memory=False):
+        self.tries.append((path.name, memory))
+        if path.name in self.drifting and not memory:
+            raise _decode_pool.NeedsMemory
+        return super().run(path, dataset_id, out, recycle)
+
+
+def test_in_memory_cost_is_the_whole_member_not_a_piece(tmp_path: Path) -> None:
+    job = Job(tmp_path / "a.dbc", tmp_path / "a.parquet", 2000 * MB, 5_000_000)
+    whole = job.in_memory_job()
+    assert whole.in_memory and whole.path == job.path
+    # never less than the streamed cost, and the .dbf model when there are no cells
+    assert whole.cost >= job.cost
+    assert whole.cost == _decode_pool.estimate_peak_bytes(2000 * MB, member_cells=0)
+    assert whole.cost > 3 * job.cost
+    # sinan-deng 2024: 6.6 million rows by 122 fields; more than 16 GB measured
+    deng = Job(tmp_path / "d.dbc", tmp_path / "d.parquet", 2040 * MB, 12_500_000)
+    assert deng.cost < 3000 * MB
+    full = Job(*(deng.path, deng.out), 2040 * MB, 12_500_000, 794_000_000)
+    assert full.in_memory_job().cost >= 16_000 * MB
+
+
+def test_a_drifting_member_is_requeued_at_its_in_memory_cost_and_runs_alone(
+    tmp_path: Path,
+) -> None:
+    jobs = [
+        Job(
+            tmp_path / f"m{i}.dbc",
+            tmp_path / f"m{i}.parquet",
+            50 * MB,
+            1_000_000,
+            80_000_000,
+        )
+        for i in range(6)
+    ]
+    fake = _DriftingRunner(_costs(jobs), {"m2.dbc"}, delay=0.1)
+    # the member's streamed cost fits two at a time, its in-memory cost does not fit
+    # with anyone
+    budget = 2 * jobs[0].cost + 1
+    assert jobs[2].in_memory_job().cost > budget
+    out = _decode_pool.run_jobs(
+        jobs, "sinan-deng", workers=3, budget=budget, runner=fake, margin=-1
+    )
+    assert all(o == Outcome() for o in out.values()) and len(out) == 6
+    assert fake.tries.count(("m2.dbc", False)) == 1
+    assert fake.tries.count(("m2.dbc", True)) == 1
+    # the second try ran with nobody else in flight
+    in_memory_run = [t for t in fake.together if jobs[2].path in t][-1]
+    assert in_memory_run == frozenset({jobs[2].path})
+    assert fake.closed and not fake.terminated
+
+
+def test_a_member_that_drifts_in_memory_too_is_reported_not_requeued_forever(
+    tmp_path: Path,
+) -> None:
+    jobs = _jobs(tmp_path, [10, 10])
+
+    class Always(_FakeRunner):
+        def run(self, path, dataset_id, out, recycle=False, memory=False):
+            if path.name == "m0.dbc" and memory:
+                return "boom", []
+            if path.name == "m0.dbc":
+                raise _decode_pool.NeedsMemory
+            return super().run(path, dataset_id, out, recycle)
+
+    out = _decode_pool.run_jobs(
+        jobs, "ds", workers=2, budget=10**12, runner=Always(_costs(jobs)), margin=-1
+    )
+    assert out[jobs[0].path] == Outcome(error="boom")
+    assert out[jobs[1].path] == Outcome()
+
+
+# --- the real processes, on a DBF whose pieces diverge -----------------------------
+
+
+def _drifting_dbf(path: Path, blank_pieces: int) -> Path:
+    from tests.test_reader_strict import make_dbf
+
+    fields = [("N_X", "N", 5, 0), ("DT_X", "D", 8, 0), ("TXT", "C", 10, 0)]
+    rows = []
+    for i in range(300):
+        blank = i < blank_pieces * 50
+        rows.append((i if not blank else "", "********" if blank else "20240102", "t"))
+    return make_dbf(path, fields, rows)
+
+
+def _small_pieces(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Pieces of ~50 records (a record here has 24 bytes)."""
+
+    def frames(path: Path, dataset_id: str):
+        return reader.iter_dbf_frames(
+            path,
+            chunk_bytes=1200,
+            transform=lambda f: reader.wrangle_datasus(
+                f, dataset=dataset_id, lowercase=True
+            ),
+        )
+
+    monkeypatch.setattr(_decode_pool, "_member_frames", frames)
+
+
+@pytest.mark.parametrize("blank_pieces", [1, 3, 6])
+def test_a_dbf_with_blank_pieces_streams_like_memory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, blank_pieces: int
+) -> None:
+    dbf = _drifting_dbf(tmp_path / "m.dbf", blank_pieces)
+    _small_pieces(monkeypatch)
+    pieces = list(_decode_pool._member_frames(dbf, "sinan-viol"))
+    assert len(pieces) == 6
+    hinted = _decode_pool.null_column_types(dbf, "sinan-viol", ["dt_x", "n_x"])
+    assert hinted == {"dt_x": pl.Date, "n_x": pl.Int64}
+    # the first pieces have no values: the Null of the dbfread's reading
+    assert pieces[0].schema["dt_x"] == pl.Null
+    out = tmp_path / "s.parquet"
+    assert _decode_pool.stream_member(dbf, "sinan-viol", out) == _decode_pool.STREAMED
+    whole = tmp_path / "w.parquet"
+    _decode_pool.write_member_parquet(
+        pl.concat(pieces, how="diagonal_relaxed", rechunk=False), whole
+    )
+    assert out.read_bytes() == whole.read_bytes()
+    schema = pl.read_parquet(out).schema
+    assert schema["dt_x"] == (pl.Null if blank_pieces == 6 else pl.Date)
+
+
+def test_the_worker_streams_the_blank_pieces_and_never_asks_for_memory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dbf = _drifting_dbf(tmp_path / "m.dbf", 2)
+    _small_pieces(monkeypatch)
+    out = tmp_path / "o.parquet"
+    assert (
+        _decode_pool.decode_to_parquet(str(dbf), "sinan-viol", str(out), False)[0]
+        is None
+    )
+    assert pl.read_parquet(out).height == 300
