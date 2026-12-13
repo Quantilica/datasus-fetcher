@@ -239,6 +239,9 @@ for _byte in range(0x80, 0x100):
 _NOT_CP1252 = "[^\\x00-\\xff" + "".join(c for c in _CP1252_CHARS if ord(c) > 0xFF) + "]"
 # Bytes que não aparecem no pedaço e que o fastdbf lê como caractere sem espaço, para
 # fazer de 0xA0 (ver ``_substitute_a0``); ASCII de controle, que não é espaço em branco.
+# Páginas em que o 0xA0 é o espaço inseparável (lixo no fim de campo, que o aparo do
+# texto já tira); nas outras (cp850: ``á``) perdê-lo muda a palavra.
+_NBSP_IS_JUNK = frozenset({"latin1", "cp1252"})
 _A0_PARTNERS = (0x7F, 0x1F, 0x1E, 0x1D, 0x1C, 0x1B, 0x19, 0x18, 0x17, 0x16, 0x15)
 
 
@@ -309,8 +312,10 @@ def _substitute_a0(body: bytes) -> tuple[bytes, int | None]:
     primeiro de ``_A0_PARTNERS``), logo é reversível; ``_decode_text`` a desfaz.
 
     Returns:
-        Os registros trocados e o byte escolhido, ou ``None`` quando não há 0xA0 (ou
-        todos os candidatos ocorrem, caso em que o fim de campo pode perder o 0xA0).
+        Os registros trocados e o byte escolhido. O byte é ``None`` quando não há
+        0xA0 ou quando todos os candidatos ocorrem (pedaço de bytes aleatórios, como
+        os campos de CNS pseudonimizados), caso em que o 0xA0 no fim de campo pode
+        sumir.
     """
     if b"\xa0" not in body:
         return body, None
@@ -320,20 +325,22 @@ def _substitute_a0(body: bytes) -> tuple[bytes, int | None]:
     return body, None
 
 
-def _read_dbf_fastdbf_ansi(dbf_path: Path) -> tuple[pl.DataFrame, int | None]:
+def _read_dbf_fastdbf_ansi(dbf_path: Path) -> tuple[pl.DataFrame, int | None, bool]:
     """Lê com o fastdbf como cp1252, numa cópia com o byte 29 em 0x58.
 
     A cópia também troca o 0xA0 (``_substitute_a0``). O original pode ser o bruto, que
     não se altera.
 
     Returns:
-        O quadro e o byte que ficou no lugar do 0xA0 (``None`` se nenhum).
+        O quadro, o byte que ficou no lugar do 0xA0 (``None`` se nenhum) e se há 0xA0
+        que não pôde ser trocado (o do fim de campo pode ter sumido).
     """
     with open(dbf_path, "rb") as src:
         head = bytearray(src.read(32))
         header_len = struct.unpack("<H", head[8:10])[0]
         head += src.read(header_len - 32)
         body, partner = _substitute_a0(src.read())
+    lost = partner is None and b"\xa0" in body
     head[DBF_LANGUAGE_BYTE] = DBF_LANGUAGE_ANSI
     with tempfile.TemporaryDirectory(prefix="dbf-ansi-") as tmp:
         patched = Path(tmp) / Path(dbf_path).name
@@ -341,7 +348,7 @@ def _read_dbf_fastdbf_ansi(dbf_path: Path) -> tuple[pl.DataFrame, int | None]:
             out.write(head)
             out.write(body)
         del body
-        return _read_dbf_fastdbf(patched), partner
+        return _read_dbf_fastdbf(patched), partner, lost
 
 
 def _non_ascii_columns(frame: pl.DataFrame, extra: str | None = None) -> list[str]:
@@ -409,7 +416,9 @@ def _read_dbf_text(dbf_path: Path, codec: str) -> tuple[pl.DataFrame, str | None
         O quadro e, se o texto lido tem caractere impossível em cp1252, a descrição
         da primeira coluna afetada (o chamador relê o pedaço com o dbfread).
     """
-    frame, partner = _read_dbf_fastdbf_ansi(dbf_path)
+    frame, partner, lost = _read_dbf_fastdbf_ansi(dbf_path)
+    if lost and codec not in _NBSP_IS_JUNK:
+        return frame, "0xA0 sem byte livre para trocar (o fim de campo pode ter sumido)"
     extra = chr(partner) if partner is not None else None
     wide = _non_ascii_columns(frame, extra)
     mismatch = _non_latin1_mismatch(frame, wide)

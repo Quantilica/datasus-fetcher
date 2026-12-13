@@ -266,7 +266,9 @@ def test_pedaco_com_caractere_impossivel_em_cp1252_cai_no_dbfread(
     """Se a decodificação voltasse a errar, o aviso e o dbfread valem para o pedaço."""
     path = _text_dbf(tmp_path / "x.dbf", LONG_ROWS, 0x00)
     original = reader._read_dbf_fastdbf  # noqa: SLF001
-    monkeypatch.setattr(reader, "_read_dbf_fastdbf_ansi", lambda p: (original(p), None))
+    monkeypatch.setattr(
+        reader, "_read_dbf_fastdbf_ansi", lambda p: (original(p), None, False)
+    )
     monkeypatch.setattr(reader, "_fastdbf_mismatch", lambda *_a, **_k: None)
     with caplog.at_level(logging.WARNING, logger=reader.__name__):
         frame = reader.read_dbf(path)
@@ -293,3 +295,31 @@ def test_texto_de_so_ascii_nao_passa_por_tabela(tmp_path: Path, monkeypatch):
         lambda *_a: (_ for _ in ()).throw(AssertionError("sem tabela")),
     )
     assert reader.read_dbf(path)["CNS"].to_list() == ["abc"] * 5
+
+
+def test_pedaco_cp850_sem_byte_livre_para_o_a0_cai_no_dbfread(
+    tmp_path: Path, monkeypatch, caplog
+):
+    """Bytes aleatórios (CNS pseudonimizado) ocupam os candidatos: sem troca segura."""
+    lixo = bytes(reader._A0_PARTNERS)  # noqa: SLF001
+    rows = [(b"J\xa0", b"1"), (b"Paran\xa0", b"2"), (lixo, b"3")]
+    path = _text_dbf(tmp_path / "x.dbf", rows, 0x02)
+    with caplog.at_level(logging.WARNING, logger=reader.__name__):
+        frame = reader.read_dbf(path)
+    assert frame["CNS"].to_list() == _reference(path, "cp850")["CNS"]
+    assert frame["CNS"][:2].to_list() == ["Já", "Paraná"]
+    assert [r for r in caplog.records if "sem byte livre" in r.getMessage()]
+
+
+def test_pedaco_latin1_sem_byte_livre_para_o_a0_nao_cai_no_dbfread(
+    tmp_path: Path, monkeypatch
+):
+    lixo = bytes(reader._A0_PARTNERS)  # noqa: SLF001
+    path = _text_dbf(tmp_path / "x.dbf", [(b"J\xa0", b"1"), (lixo, b"2")], 0x00)
+    monkeypatch.setattr(reader, "_fastdbf_mismatch", lambda *_a, **_k: None)
+
+    def proibido(*_a, **_k):
+        raise AssertionError("latin1 não precisa do dbfread aqui")
+
+    monkeypatch.setattr(reader, "_read_dbf_dbfread", proibido)
+    assert reader.read_dbf(path)["CNS"][1] == lixo.decode("latin1")
