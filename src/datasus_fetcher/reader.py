@@ -644,13 +644,19 @@ def read_dbf(
     for raw in _dbf_frames(src, encoding, chunk_bytes):
         frame = transform(raw) if transform is not None else raw
         if frame.width:
-            frames.append(frame)
+            # Compacta os buffers de texto do pedaço (as visões do Polars guardam os
+            # buffers das etapas anteriores): o pico cai cerca de um quinto.
+            frames.append(frame.rechunk())
     if not frames:
         # Arquivo sem registros (o DATASUS publica meses vazios): zero linhas, mas
         # com as colunas do cabeçalho e os tipos que os leitores dariam a elas.
         empty = _empty_frame(src)
         return transform(empty) if transform is not None else empty
-    return pl.concat(frames, how="diagonal_relaxed") if len(frames) > 1 else frames[0]
+    if len(frames) == 1:
+        return frames[0]
+    # Sem ``rechunk``: juntar copiaria o arquivo inteiro, e o Parquet gravado de um
+    # quadro em vários pedaços tem os mesmos bytes.
+    return pl.concat(frames, how="diagonal_relaxed", rechunk=False)
 
 
 def _empty_frame(dbf_path: Path) -> pl.DataFrame:
