@@ -15,6 +15,18 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `lake`: antes de juntar mais um membro aos que já decodificam, o pool lê a folga de memória real (o menor entre o limite do cgroup, sem o cache de arquivos, e `MemAvailable`, em que os outros processos de conversão também gastam) e só admite o membro se ela cobrir o pico estimado dele, uma margem (`DATASUS_DECODE_MARGIN_MB`, padrão 3072; negativo desliga) e metade do que os membros em andamento ainda vão crescer; senão espera e lê de novo. O primeiro membro entra sempre, de modo que com a folga baixa a decodificação cai para um processo.
 - `lake`: se um processo-filho morrer, ou responder algo que não seja o protocolo, (por exemplo, morto por falta de memória), os membros que ele não decodificou são decodificados no processo principal, como antes; o erro de um membro continua isolado e relatado com a mesma mensagem do caminho serial.
 
+### Corrigido
+
+- `lake`: a decodificação de um membro não guarda mais o arquivo inteiro na memória. O Parquet temporário é gravado em fluxo (um pedaço de 32 MB de `.dbf` por vez, `sink_parquet`), com os mesmos bytes de antes (conferido por sha256 em membros de SIA-PA, SIH-RD, CNES-PF, SINAN e outros). O pico antes era de cerca de 20 bytes por célula (registros x campos) do arquivo todo: 8 GB para 1,9 GB de `.dbf` do SIA-PA e 16 GB para o SINAN-DENG 2024 (6,6 milhões de registros por 122 campos), que matou uma conversão por falta de memória; agora é de 1,2 GB e 2,3 GB, e não cresce com o tamanho do arquivo. Se os pedaços de um membro não tiverem todos os mesmos tipos (a união só se conhece depois de ler todos) ou o membro não tiver registros, vale o caminho em memória de antes.
+- `lake`: o pool estima o pico de cada membro pelas células do maior pedaço lido de uma vez (`BASE + 170 bytes x células`), e não por 4,5 vezes o tamanho do `.dbf`, que superestimava os arquivos longos (9 GB para um que pica em 1,2 GB) e subestimava os de muitas colunas curtas.
+- `reader`: o texto com bytes 0x80-0x9F (CNS e CPF pseudonimizados do SIA e do CNES-PF) fazia a checagem contra o dbfread divergir (cp1252 do fastdbf contra latin1) e mandava cada pedaço inteiro para o dbfread, cerca de 30 vezes mais lento. Agora o pedaço é relido pelo fastdbf em cp1252 e convertido para o latin1 do dbfread, e a checagem roda de novo; se ainda divergir, vale o dbfread. O resultado é o mesmo (CNES-PF de 2026-10: 470 s para 260 s no total, 174 s para 63 s em SP).
+
+### Alterado
+
+- `reader`: `read_dbf` junta os pedaços sem copiar o resultado (`rechunk=False`) e compacta cada pedaço; o pico de quem usa o quadro inteiro cai cerca de 20%. `iter_dbf_frames` e `iter_dbc_frames` entregam os pedaços um a um.
+- `reader`: a checagem estrita do `wrangle_datasus` limpa só as colunas convertidas, e as sentinelas nulas saem com `replace`, cerca de 2x mais rápido que `when/is_in`, com o mesmo resultado.
+- `lake`: os processos-filho de decodificação limitam o rayon do `fastdbf` a 2 threads (`RAYON_NUM_THREADS`, se não definido): com todos os núcleos, um membro de 840 MB de `.dbf` gastava 40 s de CPU para 20 s de relógio, contra 28 s de CPU para 25 s com uma thread.
+
 ## [0.23.1] - 2026-12-12
 
 ### Corrigido
