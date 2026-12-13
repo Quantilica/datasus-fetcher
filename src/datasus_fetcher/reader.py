@@ -329,15 +329,17 @@ def _read_dbf_fastdbf_ansi(dbf_path: Path) -> tuple[pl.DataFrame, int | None]:
     Returns:
         O quadro e o byte que ficou no lugar do 0xA0 (``None`` se nenhum).
     """
-    data = Path(dbf_path).read_bytes()
-    header_len = struct.unpack("<H", data[8:10])[0]
-    body, partner = _substitute_a0(data[header_len:])
-    head = bytearray(data[:header_len])
+    with open(dbf_path, "rb") as src:
+        head = bytearray(src.read(32))
+        header_len = struct.unpack("<H", head[8:10])[0]
+        head += src.read(header_len - 32)
+        body, partner = _substitute_a0(src.read())
     head[DBF_LANGUAGE_BYTE] = DBF_LANGUAGE_ANSI
-    del data
     with tempfile.TemporaryDirectory(prefix="dbf-ansi-") as tmp:
         patched = Path(tmp) / Path(dbf_path).name
-        patched.write_bytes(bytes(head) + body)
+        with open(patched, "wb") as out:
+            out.write(head)
+            out.write(body)
         del body
         return _read_dbf_fastdbf(patched), partner
 

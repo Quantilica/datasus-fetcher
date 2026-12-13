@@ -225,7 +225,11 @@ def test_grupo_em_uma_passada_igual_ao_membro_a_membro(tmp_path: Path) -> None:
         kv = pq.ParquetFile(path).schema_arrow.metadata
         entries = json.loads(kv[b"quantilica.members"])
         return {
-            k: {f: v for f, v in e.items() if f != "converted_at"}
+            k: {
+                f: v
+                for f, v in e.items()
+                if f not in ("converted_at", "converter_revision")
+            }
             for k, e in entries.items()
         }
 
