@@ -833,7 +833,8 @@ def wrangle_datasus(
         # Sanitizar strings e sentinelas
         if dtype == pl.String:
             expr = expr.str.strip_chars()
-            expr = pl.when(expr.is_in(sentinels)).then(None).otherwise(expr)
+            # replace é cerca de 2x mais rápido que when/is_in para o mesmo resultado.
+            expr = expr.replace(sentinels, None)
         cleaned[col] = expr
         target_name = col.lower() if lowercase else col
 
