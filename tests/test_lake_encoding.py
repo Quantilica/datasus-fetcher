@@ -15,9 +15,12 @@ pq = pytest.importorskip("pyarrow.parquet")
 
 import datasus_fetcher.lake as lake_module  # noqa: E402
 from datasus_fetcher import _decode_pool  # noqa: E402
-from datasus_fetcher.lake import CONVERTER_REVISION, SOURCE_ID, converter  # noqa: E402
-
-FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
+from datasus_fetcher.lake import (  # noqa: E402
+    DATASETS_REVISAO_1,
+    REVISAO_DO_CONVERSOR,
+    SOURCE_ID,
+    converter,
+)
 
 
 def _member(path: Path, rows: list[bytes], language: int) -> Path:
@@ -73,9 +76,10 @@ def test_o_pool_decodifica_em_processo_filho_com_a_pagina_do_byte_29(tmp_path: P
     assert pl.read_parquet(out)["aud_just"][80:85].to_list() == ESPERADO[0x02]
 
 
-def _footer_revision(lake: Path) -> set[int]:
+def _footer_revision(lake: Path, dataset: str | None = None) -> set[int]:
     revs = set()
-    for parquet in (lake / SOURCE_ID).rglob("*.parquet"):
+    root = lake / SOURCE_ID / dataset if dataset else lake / SOURCE_ID
+    for parquet in root.rglob("*.parquet"):
         meta = pq.read_metadata(parquet).metadata or {}
         members = meta.get(b"quantilica.members")
         if members:
@@ -83,37 +87,99 @@ def _footer_revision(lake: Path) -> set[int]:
                 int(m.get("converter_revision", 0))
                 for m in json.loads(members).values()
             }
-        elif b"quantilica.converter_revision" in meta:
-            revs.add(int(meta[b"quantilica.converter_revision"]))
+        else:
+            revs.add(int(meta.get(b"quantilica.converter_revision", 0)))
     return revs
+
+
+def _parquets(lake: Path, dataset: str) -> dict[str, int]:
+    """``{caminho relativo: mtime_ns}`` dos Parquets de um dataset."""
+    root = lake / SOURCE_ID / dataset
+    return {
+        str(p.relative_to(root)): p.stat().st_mtime_ns for p in root.rglob("*.parquet")
+    }
+
+
+FIXTURES = Path(__file__).parent / "fixtures"
+#: Um bruto de um dataset afetado e um de um não afetado.
+AFETADO = ("DOAC1996.dbc", "sim-do-cid10")
+NAO_AFETADO = ("PNAL1201.dbc", "sisprenatal-pn")
 
 
 def _raw(tmp_path: Path) -> Path:
     raw = tmp_path / "raw"
     raw.mkdir()
-    (raw / "DOAC1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+    for nome, dataset in (AFETADO, NAO_AFETADO):
+        (raw / dataset).mkdir()
+        (raw / dataset / nome).write_bytes((FIXTURES / nome).read_bytes())
     return raw
 
 
-def test_o_lake_grava_a_revisao_do_conversor(tmp_path: Path):
+def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
+    afetados = set(REVISAO_DO_CONVERSOR)
+    assert afetados == DATASETS_REVISAO_1
+    assert set(REVISAO_DO_CONVERSOR.values()) == {1}
+    # todo id do mapa existe, e o mapa traz todos os ``sinan-*``
+    assert afetados <= set(lake_module.meta.datasets)
+    assert {d for d in lake_module.meta.datasets if d.startswith("sinan-")} <= afetados
+    esperados = {
+        "cnes-sr", "cnes-st", "sih-rd", "sih-rj", "sia-ab", "sia-aq", "sia-atd",
+        "sinasc-dn", "sim-do-cid09", "sim-do-cid10", "sim-doinf-cid10",
+        "sim-dofet-cid10", "sim-doext-cid10", "resp",
+    }  # fmt: skip
+    assert esperados <= afetados
+    # fora do mapa: os que a correção não atinge, para o build nunca os reabrir
+    for dataset in ("sia-pa", "sia-ps", "sih-sp", "cnes-pf", "sisprenatal-pn"):
+        assert dataset not in afetados
+
+
+def test_o_lake_grava_a_revisao_so_nos_datasets_afetados(tmp_path: Path):
     raw, lake = _raw(tmp_path), tmp_path / "lake"
     assert not converter.convert(raw, lake).errors
-    assert CONVERTER_REVISION >= 1
-    assert _footer_revision(lake) == {CONVERTER_REVISION}
+    assert _footer_revision(lake, AFETADO[1]) == {1}
+    assert _footer_revision(lake, NAO_AFETADO[1]) == {0}
 
 
-def test_if_converter_older_reconverte_so_o_que_tem_revisao_menor(
+def test_lake_publicado_sem_revisao_reconverte_so_o_afetado_sem_force(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     raw, lake = _raw(tmp_path), tmp_path / "lake"
-    monkeypatch.setattr(lake_module, "CONVERTER_REVISION", 1)
-    assert converter.convert(raw, lake).converted == 1
-    # sem a opção, a mesma revisão ou outra não muda a decisão de pular
-    monkeypatch.setattr(lake_module, "CONVERTER_REVISION", 2)
-    assert converter.convert(raw, lake).skipped == 1
-    # com a opção, o que está com revisão menor é reconvertido (uma vez)
-    monkeypatch.setenv("QUANTILICA_IF_CONVERTER_OLDER", "1")
+    # o lake como foi publicado: sem revisão nenhuma nos rodapés
+    with monkeypatch.context() as m:
+        m.setattr(lake_module, "REVISAO_DO_CONVERSOR", {})
+        res = converter.convert(raw, lake)
+        assert (res.converted, res.skipped, res.errors) == (2, 0, [])
+        assert converter.convert(raw, lake).skipped == 2
+    assert _footer_revision(lake) == {0}
+    afetado = _parquets(lake, AFETADO[1])
+    nao_afetado = _parquets(lake, NAO_AFETADO[1])
+    assert afetado and nao_afetado
+
+    # sem ``--force`` e sem variável de ambiente: o afetado é regravado, o outro não
     res = converter.convert(raw, lake)
-    assert (res.converted, res.skipped) == (1, 0)
-    assert _footer_revision(lake) == {2}
-    assert converter.convert(raw, lake).skipped == 1
+    assert (res.converted, res.skipped, res.errors) == (1, 1, [])
+    assert _footer_revision(lake, AFETADO[1]) == {1}
+    assert _footer_revision(lake, NAO_AFETADO[1]) == {0}
+    novo = _parquets(lake, AFETADO[1])
+    assert novo.keys() == afetado.keys()
+    assert all(novo[k] != afetado[k] for k in afetado)  # todas as partições
+    assert _parquets(lake, NAO_AFETADO[1]) == nao_afetado  # nenhuma
+
+    # a segunda rodada não reabre nada
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+    assert _parquets(lake, AFETADO[1]) == novo
+    assert _parquets(lake, NAO_AFETADO[1]) == nao_afetado
+
+
+def test_a_revisao_maior_de_um_dataset_reconverte_so_ele(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    raw, lake = _raw(tmp_path), tmp_path / "lake"
+    assert converter.convert(raw, lake).converted == 2
+    mapa = {**REVISAO_DO_CONVERSOR, AFETADO[1]: 2}
+    monkeypatch.setattr(lake_module, "REVISAO_DO_CONVERSOR", mapa)
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped) == (1, 1)
+    assert _footer_revision(lake, AFETADO[1]) == {2}
+    assert converter.convert(raw, lake).skipped == 2

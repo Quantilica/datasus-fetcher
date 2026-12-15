@@ -68,16 +68,58 @@ _LOSSY_HINT = "loses information"
 
 SOURCE_ID = "datasus"
 
-# Revisão da saída do conversor, gravada em cada Parquet
+# Revisão da saída do conversor, por dataset, gravada em cada Parquet do dataset
 # (``quantilica.converter_revision``). Sobe quando a saída muda para o mesmo bruto (a
-# decodificação do texto, uma regra de coluna); o ``lake build --if-converter-older``
-# (ou ``QUANTILICA_IF_CONVERTER_OLDER=1``) reconverte então só o que foi gravado com
-# revisão menor, sem refazer o que não mudou.
-# Sem ela, tudo o que já está no lake vale 0.
+# decodificação do texto, uma regra de coluna) e só nos datasets que a mudança atinge.
+# Os writers pedem ``if_converter_older``: o build seguinte reconverte sozinho, sem
+# ``--force``, o que foi gravado com revisão menor (sem revisão no rodapé vale 0), e só
+# isso. Dataset fora do mapa não declara revisão: nada o reabre por causa disso.
+#
 #   1: o texto passa a ser decodificado pela página de código do byte 29 do cabeçalho
-#      (cp850, cp1252) ou latin1; antes, o ``U+FFFD`` e o cirílico do ``fastdbf``
-#      (que lia pelo byte 29, sem conferir) ficavam no lugar dos acentos.
-CONVERTER_REVISION = 1
+#      (cp850, cp1252) ou latin1, com o UTF-8 por valor; antes, o ``U+FFFD`` e o
+#      cirílico do ``fastdbf`` (que lia pelo byte 29, sem conferir) ficavam no lugar dos
+#      acentos. Atinge os datasets abaixo, que o lake publicou antes da correção.
+#
+# Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
+DATASETS_REVISAO_1: frozenset[str] = frozenset(
+    {
+        "cnes-sr",
+        "cnes-st",
+        "sih-rd",
+        "sih-rj",
+        "sia-ab",
+        "sia-aq",
+        "sia-atd",
+        "sinasc-dn",
+        "sim-do-cid09",
+        "sim-do-cid10",
+        "sim-doext-cid10",
+        "sim-dofet-cid10",
+        "sim-doinf-cid10",
+        "resp",
+    }
+    | {dataset for dataset in meta.datasets if dataset.startswith("sinan-")}
+)
+REVISAO_DO_CONVERSOR: dict[str, int] = {
+    dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)
+}
+
+
+def _novo_writer(
+    dataset_dir: Path,
+    descriptor: DatasetDescriptor,
+    dataset_id: str,
+    *,
+    force: bool,
+) -> LakeWriter:
+    """``LakeWriter`` do dataset, com a revisão do conversor dele (se houver)."""
+    return LakeWriter(
+        dataset_dir,
+        descriptor,
+        force=force,
+        converter_revision=REVISAO_DO_CONVERSOR.get(dataset_id),
+        if_converter_older=True,
+    )
 
 
 @dataclass
@@ -311,7 +353,7 @@ class LakeConverter:
             )
 
             if dataset_id not in writers:
-                writers[dataset_id] = LakeWriter(
+                writers[dataset_id] = _novo_writer(
                     lake_dir / SOURCE_ID / dataset_id,
                     DatasetDescriptor(
                         source_id=SOURCE_ID,
@@ -320,8 +362,8 @@ class LakeConverter:
                         partition_keys=partition_keys,
                         partition_types=partition_types_for(partition_keys),
                     ),
+                    dataset_id,
                     force=force,
-                    converter_revision=CONVERTER_REVISION,
                 )
 
             slot = (dataset_id, group, tuple(partition_values.items()))
@@ -349,11 +391,11 @@ class LakeConverter:
             def writer_for(dataset_id: str, keys: list[str]) -> LakeWriter:
                 key = f"{dataset_id}:{','.join(keys)}"
                 if key not in writers:
-                    writers[key] = LakeWriter(
+                    writers[key] = _novo_writer(
                         lake_dir / SOURCE_ID / dataset_id,
                         lake_bases.descriptor(dataset_id, keys),
+                        dataset_id,
                         force=force,
-                        converter_revision=CONVERTER_REVISION,
                     )
                     sessions.enter_context(writers[key].session())
                 return writers[key]

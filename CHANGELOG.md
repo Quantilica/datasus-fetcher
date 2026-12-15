@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Corrigido
+
+- `lake`: a revisão do conversor (`quantilica.converter_revision`) passa a ser por dataset, não mais uma constante global. `REVISAO_DO_CONVERSOR` (em `datasus_fetcher.lake`) dá a revisão 1 só aos datasets que a correção de acentos da 0.25.0 muda: `cnes-sr`, `cnes-st`, `sih-rd`, `sih-rj`, `sia-ab`, `sia-aq`, `sia-atd`, `sinasc-dn`, `sim-do-cid09`, `sim-do-cid10`, `sim-doinf-cid10`, `sim-dofet-cid10`, `sim-doext-cid10`, `resp` e todos os `sinan-*`. Os demais não declaram revisão e o build nunca os reabre por causa disso. Os writers dos datasets e os das bases auxiliares pedem sempre `if_converter_older`: um Parquet gravado antes da correção (sem revisão no rodapé, que vale 0) é reconvertido no `convert` seguinte, sem `--force` nem `QUANTILICA_IF_CONVERTER_OLDER`, e só os datasets listados; a rodada seguinte não reabre nada. Antes, a revisão 1 valia para todos os datasets, e só o `--if-converter-older` do build a aplicava. `CONVERTER_REVISION` deixa de existir.
+
 ## [0.25.0] - 2026-12-15
 
 ### Corrigido
