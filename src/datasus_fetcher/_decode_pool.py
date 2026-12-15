@@ -422,7 +422,8 @@ def stream_member(path: Path, dataset_id: str, out: Path) -> str:
                 for c, t in frame.schema.items()
                 if t == pl.Null and c in schema and schema[c] != pl.Null
             }
-            frame = frame.cast(casts) if casts else frame
+            if casts:
+                frame = frame.with_columns(pl.col(c).cast(t) for c, t in casts.items())
             if frame.schema != schema:
                 raise _SchemaDrift
             return frame
