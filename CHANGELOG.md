@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.25.2] - 2026-12-18
+
 ### Corrigido
 
 - `reader`: `wrangle_datasus` devolvia o quadro sem registros como veio do cabeçalho do `.dbf`, com os nomes em maiúsculas (`UF_ZI`, `CO_SEQ`), a coluna `_deleted` e sem a limpeza de tipos. O DATASUS publica UFs sem registro dentro de períodos de várias UFs (SIH-RJ de 2009-09 no Acre; o `resp` do Amapá, Roraima e outras UFs de 2015 em diante), e o Parquet gravado dessa UF não tinha as colunas das outras (`UF_ZI` ao lado de `uf_zi`, mais o `_deleted`): o escritor do lake recusava o período inteiro, também depois de declarar a união dos tipos ("união dos tipos dos membros perde informação, o período não foi gravado"). O quadro vazio passa pela mesma limpeza do quadro com linhas (nomes em minúsculas, tipos de código, data, contagem e valor, `_deleted` descartada), então a UF vazia tem as colunas e os tipos das outras e o período é gravado. Afeta `read_dbf` (com `transform`) e `read_dbc` (com `clean`) sobre um arquivo sem registros. Quadro sem colunas continua sendo devolvido como veio. Ao regravar um período cujo Parquet anterior vem de um conversor mais antigo (nomes em maiúsculas, `_deleted`, sem revisão), a união dos tipos declarada no lake só considera o arquivo existente quando alguma linha dele é mantida (membro vigente ou fora desta rodada); se todos os membros são regravados, só valem os membros novos. Antes o arquivo antigo entrava na união e o Parquet saía com as colunas em maiúsculas (nulas), os dados em `<nome>_1`, `_deleted` mantida e datas como texto.
