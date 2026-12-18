@@ -1154,6 +1154,11 @@ def wrangle_datasus(
     """
     import polars as pl
 
+    if df.width == 0:
+        # Sem colunas não há o que limpar (e ``with_columns`` de ``extra_columns``
+        # daria uma linha só com as colunas extras).
+        return df
+
     # Sem atalho para o quadro vazio (o DATASUS publica meses e UFs sem registro):
     # ele também sai com nomes em minúsculas, tipos limpos e sem ``_deleted``, para
     # que a UF vazia some ao período em vez de trazer colunas "novas" (``UF_ZI`` ao

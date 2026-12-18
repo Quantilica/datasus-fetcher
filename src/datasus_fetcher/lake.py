@@ -14,6 +14,7 @@ partitioning contract.
 from __future__ import annotations
 
 import itertools
+import json
 import logging
 import os
 import tempfile
@@ -34,6 +35,7 @@ try:
     )
     from quantilica.core.lake import (
         DatasetDescriptor,
+        file_key,
         partition_dir,
         partition_types_for,
         select_current,
@@ -566,9 +568,14 @@ class LakeConverter:
                             if path in again:
                                 result.errors.append(f"{path.name}: {again[path]}")
                         remaining = [(p, m) for p, m in remaining if p not in again]
+                    writing = [p for p, _m in remaining if p in to_decode]
                     try:
                         declared, differing = LakeConverter._united_schema(
-                            item, [staged[p] for p, _m in remaining if p in staged]
+                            item,
+                            [staged[p] for p, _m in remaining if p in staged],
+                            keep_existing=LakeConverter._file_carries_rows(
+                                item, writing
+                            ),
                         )
                     except Exception as union_exc:
                         result.errors.append(f"{item.group}: {_first_line(union_exc)}")
@@ -636,8 +643,38 @@ class LakeConverter:
         return failed
 
     @staticmethod
+    def _file_carries_rows(item: _Group, writing: list[Path]) -> bool:
+        """Whether the period's existing file keeps rows after this write.
+
+        It does when its footer lists a member that is not among the ones being
+        written now: a member that is current (its rows are copied from the file)
+        or one that is not in this run (``prune=False`` carries it over). When
+        every member of the footer is rewritten, or the file is not a grouped file,
+        none of its rows survives and neither its column names nor its types may
+        shape the union (a file from an older converter has other names, a
+        ``_deleted`` column and other types).
+        """
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        existing = (
+            partition_dir(item.writer.dataset_dir, item.partitions)
+            / f"{item.group}.parquet"
+        )
+        if not existing.is_file():
+            return False
+        try:
+            footer = pq.read_schema(existing).metadata or {}
+            members = json.loads(footer[b"quantilica.members"])
+        except (OSError, KeyError, ValueError, pa.ArrowException):
+            return False
+        if not isinstance(members, dict):
+            return False
+        return bool(set(members) - {file_key(path) for path in writing})
+
+    @staticmethod
     def _united_schema(
-        item: _Group, parts: list[Path]
+        item: _Group, parts: list[Path], *, keep_existing: bool = True
     ) -> tuple[dict[str, str], dict[str, list[str]]]:
         """The type of each data column once ``parts`` (and the file) are united.
 
@@ -646,7 +683,9 @@ class LakeConverter:
         an integer next to text becomes text, ``DECIMAL(8,2)`` next to
         ``DECIMAL(10,1)`` the ``DECIMAL`` that holds both, a column of ``NULL`` takes
         the others' type. Only the Parquet footers are read. The partition keys,
-        the member columns and ``_origem`` belong to the writer and stay out.
+        the member columns and ``_origem`` belong to the writer and stay out. The
+        existing file counts only with ``keep_existing`` (rows of it survive this
+        write, see :meth:`_file_carries_rows`).
 
         Returns the united types and, for the columns the sources type differently, the
         distinct types they bring (to explain a union that loses information).
@@ -658,7 +697,7 @@ class LakeConverter:
             partition_dir(item.writer.dataset_dir, item.partitions)
             / f"{item.group}.parquet"
         )
-        if existing.is_file():
+        if keep_existing and existing.is_file():
             sources.append(existing)
         sources.extend(parts)
         if not sources:

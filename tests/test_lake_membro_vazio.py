@@ -116,3 +116,63 @@ def test_periodo_com_uf_sem_registros_e_outra_com_coluna_a_mais(
     assert df.filter(pl.col("uf") == "ac")["frequencia"].null_count() == 2263
     assert df.filter(pl.col("uf") == "sp")["id_mn_resi"].unique().to_list() == [7]
     assert [c for c in df.columns if c != c.lower()] == []
+
+
+def test_uniao_declarada_nao_herda_as_colunas_de_um_arquivo_sem_nada_a_carregar(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Parquet antigo (maiúsculas, ``_deleted``, sem revisão) e membro com coluna extra.
+
+    Todos os membros são regravados (o arquivo não tem revisão): nenhuma linha do
+    arquivo antigo é carregada, então os nomes e os tipos dele não entram na união
+    declarada. Antes, a união trazia as colunas em maiúsculas (nulas), os dados
+    iam para ``<nome>_1`` e o ``_deleted`` ficava, tudo carimbado com a revisão.
+    """
+    real = lake_module._write_member
+
+    def formato_antigo(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        frame = pl.read_parquet(out)
+        frame = frame.rename({c: c.upper() for c in frame.columns})
+        frame.with_columns(pl.lit(False).alias("_deleted")).write_parquet(
+            out, compression="lz4"
+        )
+
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    raw.mkdir()
+    (raw / "DOAC1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+    (raw / "DOSP1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+    monkeypatch.setattr(lake_module, "_write_member", formato_antigo)
+    monkeypatch.setattr(lake_module, "REVISAO_DO_CONVERSOR", {})
+    first = converter.convert(raw, lake)
+    assert not first.errors, first.errors
+    monkeypatch.undo()
+
+    def com_coluna_a_mais(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        if path.name.startswith("DOSP"):
+            frame = pl.read_parquet(out).with_columns(pl.lit("x").alias("frequencia"))
+            frame.write_parquet(out, compression="lz4")
+
+    monkeypatch.setattr(lake_module, "_write_member", com_coluna_a_mais)
+    res = converter.convert(raw, lake)
+
+    assert not res.errors, res.errors
+    assert (res.converted, res.fallbacks) == (2, 1)
+    dataset = lake / SOURCE_ID / "sim-do-cid10"
+    assert check_dataset(dataset) == []
+    df = scan_dataset(dataset).collect()
+    assert df.height == 2 * 2263
+    assert [c for c in df.columns if c != c.lower()] == []
+    assert [c for c in df.columns if c.endswith("_1")] == []
+    assert "_deleted" not in df.columns
+    assert df.filter(pl.col("uf") == "ac")["frequencia"].null_count() == 2263
+    assert df["contador"].null_count() == 0
+
+
+def test_wrangle_sem_colunas_devolve_o_quadro_como_veio() -> None:
+    limpo = reader.wrangle_datasus(
+        pl.DataFrame(), dataset="sih-rj", extra_columns={"uf": "ac"}
+    )
+
+    assert limpo.shape == (0, 0)
