@@ -1154,9 +1154,10 @@ def wrangle_datasus(
     """
     import polars as pl
 
-    if df.is_empty():
-        return df
-
+    # Sem atalho para o quadro vazio (o DATASUS publica meses e UFs sem registro):
+    # ele também sai com nomes em minúsculas, tipos limpos e sem ``_deleted``, para
+    # que a UF vazia some ao período em vez de trazer colunas "novas" (``UF_ZI`` ao
+    # lado de ``uf_zi``) que o escritor do lake recusa.
     renames = _column_renames(dataset)
     if renames:
         df = df.rename(
