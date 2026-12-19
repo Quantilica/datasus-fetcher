@@ -13,6 +13,8 @@ pytest.importorskip("quantilica.analytics.lake")
 pytest.importorskip("duckdb")
 pq = pytest.importorskip("pyarrow.parquet")
 
+from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
+
 import datasus_fetcher.lake as lake_module  # noqa: E402
 from datasus_fetcher import _decode_pool  # noqa: E402
 from datasus_fetcher.lake import (  # noqa: E402
@@ -100,6 +102,22 @@ def _parquets(lake: Path, dataset: str) -> dict[str, int]:
     }
 
 
+def _colunas(lake: Path, dataset: str) -> set[str]:
+    """Os nomes de coluna dos Parquets de um dataset."""
+    root = lake / SOURCE_ID / dataset
+    return {c for p in root.rglob("*.parquet") for c in pq.read_schema(p).names}
+
+
+def _membros(lake: Path, dataset: str) -> set[str]:
+    """As chaves dos brutos que o rodapé dos Parquets de um dataset lista."""
+    root = lake / SOURCE_ID / dataset
+    membros: set[str] = set()
+    for p in root.rglob("*.parquet"):
+        rodape = pq.read_metadata(p).metadata or {}
+        membros |= set(json.loads(rodape[b"quantilica.members"]))
+    return membros
+
+
 FIXTURES = Path(__file__).parent / "fixtures"
 #: Um bruto de um dataset afetado e um de um não afetado.
 AFETADO = ("DOAC1996.dbc", "sim-do-cid10")
@@ -115,22 +133,62 @@ def _raw(tmp_path: Path) -> Path:
     return raw
 
 
+#: Os ids fixos da revisão 1 (acentos); os ``sinan-*`` entram todos, pelo prefixo.
+REVISAO_1_FIXOS = {
+    "cnes-sr", "cnes-st", "sih-rd", "sih-rj", "sia-ab", "sia-aq", "sia-atd",
+    "sinasc-dn", "sim-do-cid09", "sim-do-cid10", "sim-doinf-cid10",
+    "sim-dofet-cid10", "sim-doext-cid10", "resp",
+}  # fmt: skip
+#: Os da revisão 2 (UF sem registros): três ``sinan-*`` que já estavam na 1 e quatro
+#: que não declaravam revisão.
+SETE_DA_REVISAO_2 = {
+    "sinan-cole", "sinan-pest", "sinan-tetn",
+    "cnes-ee", "siscolo-hc", "sismama-cm", "sismama-hm",
+}  # fmt: skip
+#: Fora do mapa de propósito: reconverter o dataset inteiro leva horas.
+FORA_DO_MAPA = ("sih-sp", "sia-pa", "siscolo-cc")
+
+
+def _sinan() -> set[str]:
+    return {d for d in lake_module.meta.datasets if d.startswith("sinan-")}
+
+
 def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
     afetados = set(REVISAO_DO_CONVERSOR)
-    assert afetados == DATASETS_REVISAO_1
-    assert set(REVISAO_DO_CONVERSOR.values()) == {1}
+    assert afetados == DATASETS_REVISAO_1 | lake_module.DATASETS_REVISAO_2
+    assert set(REVISAO_DO_CONVERSOR.values()) == {1, 2}
     # todo id do mapa existe, e o mapa traz todos os ``sinan-*``
     assert afetados <= set(lake_module.meta.datasets)
-    assert {d for d in lake_module.meta.datasets if d.startswith("sinan-")} <= afetados
-    esperados = {
-        "cnes-sr", "cnes-st", "sih-rd", "sih-rj", "sia-ab", "sia-aq", "sia-atd",
-        "sinasc-dn", "sim-do-cid09", "sim-do-cid10", "sim-doinf-cid10",
-        "sim-dofet-cid10", "sim-doext-cid10", "resp",
-    }  # fmt: skip
-    assert esperados <= afetados
-    # fora do mapa: os que a correção não atinge, para o build nunca os reabrir
-    for dataset in ("sia-pa", "sia-ps", "sih-sp", "cnes-pf", "sisprenatal-pn"):
+    assert _sinan() <= afetados
+    assert REVISAO_1_FIXOS <= afetados
+    # fora do mapa: os que as correções não atingem ou que custam demais para
+    # reabrir, para o build nunca os reabrir
+    for dataset in ("sia-ps", "cnes-pf", "sisprenatal-pn", *FORA_DO_MAPA):
         assert dataset not in afetados
+
+
+def test_o_mapa_final_e_o_anterior_mais_os_sete_em_revisao_2():
+    anterior = dict.fromkeys(REVISAO_1_FIXOS | _sinan(), 1)
+    assert REVISAO_DO_CONVERSOR == {**anterior, **dict.fromkeys(SETE_DA_REVISAO_2, 2)}
+    # os de valor 2 são exatamente os sete; todos os outros valem 1
+    em_2 = {d for d, revisao in REVISAO_DO_CONVERSOR.items() if revisao == 2}
+    assert em_2 == SETE_DA_REVISAO_2 == lake_module.DATASETS_REVISAO_2
+    assert {r for d, r in REVISAO_DO_CONVERSOR.items() if d not in em_2} == {1}
+    # os demais ``sinan-*`` seguem na 1, e ``resp`` e ``sih-rj`` também
+    demais_sinan = _sinan() - SETE_DA_REVISAO_2
+    assert demais_sinan
+    assert {REVISAO_DO_CONVERSOR[d] for d in demais_sinan} == {1}
+    assert REVISAO_DO_CONVERSOR["resp"] == REVISAO_DO_CONVERSOR["sih-rj"] == 1
+    # os três de reconversão cara seguem fora do mapa
+    assert not set(FORA_DO_MAPA) & set(REVISAO_DO_CONVERSOR)
+
+
+def test_os_datasets_da_revisao_2_existem_no_catalogo():
+    """Um erro de digitação no id deixaria o dataset sem a revisão, sem erro algum."""
+    catalogo = set(lake_module.meta.datasets)
+    assert lake_module.DATASETS_REVISAO_2 <= catalogo
+    # os ids que os testes citam também existem (senão a ausência não prova nada)
+    assert SETE_DA_REVISAO_2 | {"resp", "sih-rj", *FORA_DO_MAPA} <= catalogo
 
 
 def test_o_lake_grava_a_revisao_so_nos_datasets_afetados(tmp_path: Path):
@@ -183,3 +241,86 @@ def test_a_revisao_maior_de_um_dataset_reconverte_so_ele(
     assert (res.converted, res.skipped) == (1, 1)
     assert _footer_revision(lake, AFETADO[1]) == {2}
     assert converter.convert(raw, lake).skipped == 2
+
+
+# Fim de fluxo do PKWARE implode (sem nenhum literal), como o DATASUS grava o .dbc de
+# um arquivo sem registros.
+FIM_DE_FLUXO = bytes.fromhex("000601ff")
+
+
+def _dbc_sem_registros(destino: Path) -> None:
+    """O fixture com zero registros: mesmo cabeçalho, nenhum dado."""
+    dados = (FIXTURES / "DOAC1996.dbc").read_bytes()
+    tamanho_cabecalho = struct.unpack("<H", dados[8:10])[0]
+    destino.write_bytes(
+        dados[:4]
+        + struct.pack("<I", 0)
+        + dados[8:tamanho_cabecalho]
+        + dados[tamanho_cabecalho : tamanho_cabecalho + 4]
+        + FIM_DE_FLUXO
+    )
+
+
+@pytest.mark.parametrize("revisao_gravada", [1, 0], ids=["gravada-na-1", "sem-revisao"])
+@pytest.mark.parametrize("dataset", sorted(SETE_DA_REVISAO_2))
+def test_lake_com_o_defeito_da_uf_vazia_e_regravado_limpo_na_revisao_2(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    dataset: str,
+    revisao_gravada: int,
+):
+    """Período com UF sem registros, gravado antes da correção: regravado limpo.
+
+    O Parquet antigo tem as colunas em maiúsculas e a ``_deleted``, com a revisão de
+    então (1, ou nenhuma); o build seguinte, sem ``--force``, o regrava na revisão 2.
+    """
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    (raw / dataset).mkdir(parents=True)
+    (raw / dataset / "DOAC1996.dbc").write_bytes(
+        (FIXTURES / "DOAC1996.dbc").read_bytes()
+    )
+    _dbc_sem_registros(raw / dataset / "DORO1996.dbc")
+    real = lake_module._write_member
+
+    def formato_antigo(path: Path, dataset_id: str, out: Path) -> None:
+        real(path, dataset_id, out)
+        frame = pl.read_parquet(out)
+        frame = frame.rename({c: c.upper() for c in frame.columns})
+        frame.with_columns(pl.lit(False).alias("_deleted")).write_parquet(
+            out, compression="lz4"
+        )
+
+    # o lake como o conversor antigo o deixou: com o defeito e a revisão de então
+    mapa_antigo = {dataset: revisao_gravada} if revisao_gravada else {}
+    with monkeypatch.context() as m:
+        m.setattr(lake_module, "_write_member", formato_antigo)
+        m.setattr(lake_module, "REVISAO_DO_CONVERSOR", mapa_antigo)
+        res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped, res.errors) == (2, 0, [])
+    assert _footer_revision(lake, dataset) == {revisao_gravada}
+    colunas = _colunas(lake, dataset)
+    assert "_deleted" in colunas
+    assert [c for c in colunas if c != c.lower()]
+    antigo = _parquets(lake, dataset)
+
+    # sem ``--force``: a revisão 2 é maior que a gravada, o período é regravado limpo
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped, res.errors) == (2, 0, [])
+    assert _footer_revision(lake, dataset) == {2}
+    assert _membros(lake, dataset) == {"DOAC1996", "DORO1996"}
+    colunas = _colunas(lake, dataset)
+    assert "_deleted" not in colunas
+    assert [c for c in colunas if c != c.lower()] == []
+    pasta = lake / SOURCE_ID / dataset
+    assert check_dataset(pasta) == []
+    df = scan_dataset(pasta).collect()
+    assert df.height == 2263
+    assert df["uf"].unique().to_list() == ["ac"]
+    novo = _parquets(lake, dataset)
+    assert novo.keys() == antigo.keys()
+    assert all(novo[k] != antigo[k] for k in antigo)
+
+    # gravado com a 2, o período está em dia: a rodada seguinte o pula
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.skipped, res.errors) == (0, 2, [])
+    assert _parquets(lake, dataset) == novo

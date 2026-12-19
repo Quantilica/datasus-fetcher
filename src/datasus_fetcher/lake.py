@@ -81,6 +81,14 @@ SOURCE_ID = "datasus"
 #      (cp850, cp1252) ou latin1, com o UTF-8 por valor; antes, o ``U+FFFD`` e o
 #      cirílico do ``fastdbf`` (que lia pelo byte 29, sem conferir) ficavam no lugar dos
 #      acentos. Atinge os datasets abaixo, que o lake publicou antes da correção.
+#   2: a UF sem registros, que o DATASUS publica dentro de períodos de várias UFs, saía
+#      do leitor com as colunas em maiúsculas e a ``_deleted``, e os períodos gravados
+#      assim ficaram com essas colunas a mais. Atinge os datasets de
+#      ``DATASETS_REVISAO_2``: três ``sinan-*`` que a revisão 1 dá por em dia, mesmo com
+#      o defeito, e quatro que não declaravam revisão (valem 0). Ficam de fora
+#      ``resp`` e ``sih-rj`` (seguem na 1: os períodos com o defeito valem 0 e ela já os
+#      reabre) e ``sih-sp``, ``sia-pa`` e ``siscolo-cc`` (fora do mapa de propósito:
+#      reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos períodos).
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
@@ -102,8 +110,21 @@ DATASETS_REVISAO_1: frozenset[str] = frozenset(
     }
     | {dataset for dataset in meta.datasets if dataset.startswith("sinan-")}
 )
+DATASETS_REVISAO_2: frozenset[str] = frozenset(
+    {
+        "cnes-ee",
+        "sinan-cole",
+        "sinan-pest",
+        "sinan-tetn",
+        "siscolo-hc",
+        "sismama-cm",
+        "sismama-hm",
+    }
+)
 REVISAO_DO_CONVERSOR: dict[str, int] = {
-    dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)
+    **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
+    # depois da 1: o dataset que está nas duas fica com a 2
+    **{dataset: 2 for dataset in sorted(DATASETS_REVISAO_2)},
 }
 
 
