@@ -7,6 +7,8 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.25.3] - 2026-12-19
+
 ### Corrigido
 
 - `lake`: sete datasets passam à revisão 2 do conversor (`REVISAO_DO_CONVERSOR`, em `datasus_fetcher.lake`): `sinan-cole`, `sinan-pest`, `sinan-tetn`, `cnes-ee`, `siscolo-hc`, `sismama-cm` e `sismama-hm`. A 0.25.2 corrigiu o leitor para a UF sem registros, mas os períodos já publicados em que ela deixou colunas em maiúsculas e a coluna `_deleted` só são regravados se a revisão do dataset subir. O build seguinte, sem `--force`, reconverte esses sete datasets por inteiro (de 13 s a 28 min por dataset) e regrava esses períodos. Na regravação, em `sinan-tetn`, as colunas de data inteiramente nulas de três períodos (2011, 2023 e 2024) passam do tipo nulo para `date32`; é efeito do leitor atual, sem mudar valores. `sih-sp`, `sia-pa` e `siscolo-cc` ficam de fora por custo: reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos períodos. Nesses três, só os períodos publicados com o defeito são regravados, pela revisão por período (próximo item).
