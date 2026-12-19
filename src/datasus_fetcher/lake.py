@@ -80,7 +80,8 @@ SOURCE_ID = "datasus"
 #   1: o texto passa a ser decodificado pela página de código do byte 29 do cabeçalho
 #      (cp850, cp1252) ou latin1, com o UTF-8 por valor; antes, o ``U+FFFD`` e o
 #      cirílico do ``fastdbf`` (que lia pelo byte 29, sem conferir) ficavam no lugar dos
-#      acentos. Atinge os datasets abaixo, que o lake publicou antes da correção.
+#      acentos. Atinge os datasets de ``DATASETS_REVISAO_1``, que o lake publicou
+#      antes da correção.
 #   2: a UF sem registros, que o DATASUS publica dentro de períodos de várias UFs, saía
 #      do leitor com as colunas em maiúsculas e a ``_deleted``, e os períodos gravados
 #      assim ficaram com essas colunas a mais. Atinge os datasets de
