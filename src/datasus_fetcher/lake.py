@@ -88,8 +88,9 @@ SOURCE_ID = "datasus"
 #      ``DATASETS_REVISAO_2``: três ``sinan-*`` que a revisão 1 dá por em dia, mesmo com
 #      o defeito, e quatro que não declaravam revisão (valem 0). Ficam de fora
 #      ``resp`` e ``sih-rj`` (seguem na 1: os períodos com o defeito valem 0 e ela já os
-#      reabre) e ``sih-sp``, ``sia-pa`` e ``siscolo-cc`` (fora do mapa de propósito:
-#      reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos períodos).
+#      reabre) e ``sih-sp``, ``sia-pa`` e ``siscolo-cc``, fora do mapa por dataset de
+#      propósito (reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos
+#      períodos): os períodos deles com o defeito estão em ``REVISAO_POR_PERIODO``.
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
@@ -128,20 +129,73 @@ REVISAO_DO_CONVERSOR: dict[str, int] = {
     **{dataset: 2 for dataset in sorted(DATASETS_REVISAO_2)},
 }
 
+# Revisão do conversor por PERÍODO, para regravar só alguns períodos de um dataset cuja
+# reconversão inteira custa horas e que por isso fica fora de ``REVISAO_DO_CONVERSOR``.
+# ``{dataset: {período: revisão}}``, com o período pela chave do Parquet dele
+# (``<dataset>_<AAAAMM>``, o ``quantilica.file_key`` do rodapé). O período marcado vale
+# a maior entre a revisão do dataset e a marcada (``revisao_do_periodo``): o build
+# seguinte, sem ``--force``, regrava o que foi gravado com revisão menor (sem revisão no
+# rodapé vale 0), carimba cada membro e o rodapé e dá o período por em dia; os demais
+# períodos do dataset não mudam. Só entra aqui o período com o bruto de TODOS os
+# membros listados no rodapé: o membro sem bruto não é regravado (``prune=False`` o
+# mantém como estava, com o defeito) e o período seria carimbado mesmo assim. Quando a
+# revisão do dataset alcançar a marcada, a marca deixa de valer e sai daqui (o teste do
+# mapa exige).
+#
+#   2: a UF sem registros (a revisão 2 acima) em quinze períodos publicados com o
+#      defeito: ``sih-sp`` 2007/10 (membro vazio ``ap``) e 2009/09 (``ac``), ``sia-pa``
+#      2004/09 (``ma``) e doze de ``siscolo-cc``.
+REVISAO_POR_PERIODO: dict[str, dict[str, int]] = {
+    "sih-sp": {
+        "sih-sp_200710": 2,
+        "sih-sp_200909": 2,
+    },
+    "sia-pa": {
+        "sia-pa_200409": 2,
+    },
+    "siscolo-cc": {
+        "siscolo-cc_200703": 2,
+        "siscolo-cc_200705": 2,
+        "siscolo-cc_200706": 2,
+        "siscolo-cc_200801": 2,
+        "siscolo-cc_200803": 2,
+        "siscolo-cc_200804": 2,
+        "siscolo-cc_200811": 2,
+        "siscolo-cc_201408": 2,
+        "siscolo-cc_201412": 2,
+        "siscolo-cc_201501": 2,
+        "siscolo-cc_201502": 2,
+        "siscolo-cc_201504": 2,
+    },
+}
+
+
+def revisao_do_periodo(dataset_id: str, group: str) -> int | None:
+    """Revisão do conversor de um período: a do dataset, ou a marcada se for maior.
+
+    ``group`` é a chave do Parquet do período (``sih-sp_200909``). Sem marca, vale a
+    revisão do dataset (``None`` se ele não declara nenhuma).
+    """
+    do_dataset = REVISAO_DO_CONVERSOR.get(dataset_id)
+    marcada = REVISAO_POR_PERIODO.get(dataset_id, {}).get(group)
+    if marcada is None:
+        return do_dataset
+    return max(do_dataset or 0, marcada)
+
 
 def _novo_writer(
     dataset_dir: Path,
     descriptor: DatasetDescriptor,
-    dataset_id: str,
+    revisao: int | None,
     *,
     force: bool,
 ) -> LakeWriter:
-    """``LakeWriter`` do dataset, com a revisão do conversor dele (se houver)."""
+    """``LakeWriter`` com a revisão do conversor já resolvida (``None``: nenhuma)."""
     return LakeWriter(
         dataset_dir,
         descriptor,
         force=force,
-        converter_revision=REVISAO_DO_CONVERSOR.get(dataset_id),
+        converter_revision=revisao,
         if_converter_older=True,
     )
 
@@ -346,7 +400,10 @@ class LakeConverter:
             dataset_id, _ = route_file(path)
             if dataset_id and (allowed is None or dataset_id in allowed):
                 result.skipped += 1
-        writers: dict[str, LakeWriter] = {}
+        # Um escritor por dataset e revisão do conversor (ver ``REVISAO_POR_PERIODO``);
+        # os das bases auxiliares, um por dataset e partições, ficam à parte.
+        writers: dict[tuple[str, int | None], LakeWriter] = {}
+        bases: dict[str, LakeWriter] = {}
         groups: dict[tuple, _Group] = {}
         base_zips: list[tuple[Path, str, dict[str, Any]]] = []
 
@@ -376,8 +433,13 @@ class LakeConverter:
                 lake_bases.group_partitions(dataset_id, *resolve_partitions(meta_dict))
             )
 
-            if dataset_id not in writers:
-                writers[dataset_id] = _novo_writer(
+            # O período de ``REVISAO_POR_PERIODO`` tem o escritor da revisão dele, na
+            # mesma pasta e com o mesmo descritor; os demais períodos do dataset
+            # ficam com o escritor da revisão do dataset.
+            revisao = revisao_do_periodo(dataset_id, group)
+            writer_key = (dataset_id, revisao)
+            if writer_key not in writers:
+                writers[writer_key] = _novo_writer(
                     lake_dir / SOURCE_ID / dataset_id,
                     DatasetDescriptor(
                         source_id=SOURCE_ID,
@@ -386,24 +448,27 @@ class LakeConverter:
                         partition_keys=partition_keys,
                         partition_types=partition_types_for(partition_keys),
                     ),
-                    dataset_id,
+                    revisao,
                     force=force,
                 )
 
             slot = (dataset_id, group, tuple(partition_values.items()))
             if slot not in groups:
                 groups[slot] = _Group(
-                    dataset_id, group, partition_values, writers[dataset_id]
+                    dataset_id, group, partition_values, writers[writer_key]
                 )
             groups[slot].files.append((path, member))
 
-        # Os grupos de um dataset dividem uma conexão DuckDB (``LakeWriter.session()``),
-        # em vez de abrir uma por período; ela fecha ao fim do dataset, antes de o
-        # próximo começar.
-        by_dataset: dict[str, list[_Group]] = {}
+        # Os grupos de um escritor dividem uma conexão DuckDB
+        # (``LakeWriter.session()``), em vez de abrir uma por período; ela fecha ao
+        # fim dos grupos dele, antes de o próximo escritor começar. Um dataset só tem
+        # mais de um escritor quando tem período em ``REVISAO_POR_PERIODO``, e então
+        # as sessões vêm uma de cada vez: com duas abertas o buffer pool do DuckDB
+        # dobra no processo (o ``sih-sp`` de 2009/09 tem 8 milhões de linhas).
+        by_writer: dict[LakeWriter, list[_Group]] = {}
         for item in groups.values():
-            by_dataset.setdefault(item.dataset_id, []).append(item)
-        for items in by_dataset.values():
+            by_writer.setdefault(item.writer, []).append(item)
+        for items in by_writer.values():
             with items[0].writer.session():
                 for item in items:
                     self._write_group(item, result)
@@ -414,15 +479,15 @@ class LakeConverter:
 
             def writer_for(dataset_id: str, keys: list[str]) -> LakeWriter:
                 key = f"{dataset_id}:{','.join(keys)}"
-                if key not in writers:
-                    writers[key] = _novo_writer(
+                if key not in bases:
+                    bases[key] = _novo_writer(
                         lake_dir / SOURCE_ID / dataset_id,
                         lake_bases.descriptor(dataset_id, keys),
-                        dataset_id,
+                        REVISAO_DO_CONVERSOR.get(dataset_id),
                         force=force,
                     )
-                    sessions.enter_context(writers[key].session())
-                return writers[key]
+                    sessions.enter_context(bases[key].session())
+                return bases[key]
 
             lake_bases.convert_base_zips(
                 base_zips,

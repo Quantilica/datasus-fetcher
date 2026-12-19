@@ -145,7 +145,9 @@ SETE_DA_REVISAO_2 = {
     "sinan-cole", "sinan-pest", "sinan-tetn",
     "cnes-ee", "siscolo-hc", "sismama-cm", "sismama-hm",
 }  # fmt: skip
-#: Fora do mapa de propósito: reconverter o dataset inteiro leva horas.
+#: Fora do mapa por dataset de propósito: reconverter o dataset inteiro leva horas. Os
+#: períodos deles com o defeito vão em ``REVISAO_POR_PERIODO``, que
+#: ``test_lake_revisao_periodo.py`` cobre.
 FORA_DO_MAPA = ("sih-sp", "sia-pa", "siscolo-cc")
 
 
