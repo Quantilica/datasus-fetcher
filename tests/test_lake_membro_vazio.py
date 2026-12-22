@@ -20,8 +20,17 @@ pytest.importorskip("duckdb")
 from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
 
 import datasus_fetcher.lake as lake_module  # noqa: E402
-from datasus_fetcher import reader  # noqa: E402
+from datasus_fetcher import lake_bases, lake_contratos, reader  # noqa: E402
 from datasus_fetcher.lake import SOURCE_ID, converter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _sem_contrato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Usa o caminho sem contrato para testar união dinâmica com membro vazio."""
+    monkeypatch.setattr(lake_module, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_bases, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_contratos, "contrato", lambda _dataset_id: None)
+
 
 FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 # Fim de fluxo do PKWARE implode (sem nenhum literal), como o DATASUS grava o
@@ -142,11 +151,11 @@ def test_uniao_declarada_nao_herda_as_colunas_de_um_arquivo_sem_nada_a_carregar(
     raw.mkdir()
     (raw / "DOAC1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
     (raw / "DOSP1996.dbc").write_bytes(FIXTURE_DBC.read_bytes())
-    monkeypatch.setattr(lake_module, "_write_member", formato_antigo)
-    monkeypatch.setattr(lake_module, "REVISAO_DO_CONVERSOR", {})
-    first = converter.convert(raw, lake)
+    with monkeypatch.context() as m:
+        m.setattr(lake_module, "_write_member", formato_antigo)
+        m.setattr(lake_module, "REVISAO_DO_CONVERSOR", {})
+        first = converter.convert(raw, lake)
     assert not first.errors, first.errors
-    monkeypatch.undo()
 
     def com_coluna_a_mais(path: Path, dataset_id: str, out: Path) -> None:
         real(path, dataset_id, out)

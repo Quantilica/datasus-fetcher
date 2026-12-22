@@ -95,9 +95,9 @@ def test_convert_end_to_end(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
 
     df = scan_dataset(dataset_dir).collect()
     assert df.height == 2263
-    assert "uf" in df.columns
+    assert "sigla_uf_arquivo" in df.columns
     assert "ano" in df.columns
-    assert df["uf"][0] == "ac"
+    assert df["sigla_uf_arquivo"][0] == "ac"
     assert df["ano"][0] == 1996
 
     # Second pass skips without decoding the DBC again
@@ -152,7 +152,7 @@ def test_ufs_do_mesmo_periodo_dividem_um_parquet(tmp_path: Path) -> None:
     assert check_dataset(dataset_dir) == []
     df = scan_dataset(dataset_dir).collect()
     assert df.height == 2 * 2263
-    assert df["uf"].unique().sort().to_list() == ["ac", "ro"]
+    assert df["sigla_uf_arquivo"].unique().sort().to_list() == ["ac", "ro"]
     assert df["_origem"].unique().sort().to_list() == ["DOAC1996", "DORO1996"]
 
 
@@ -193,9 +193,21 @@ def _metodo_antigo(raw_dir: Path, lake_dir: Path) -> None:
         )
 
 
-def test_grupo_em_uma_passada_igual_ao_membro_a_membro(tmp_path: Path) -> None:
+def _desativar_contrato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Usa o caminho sem contrato para testar a união dinâmica de membros."""
+    from datasus_fetcher import lake_bases, lake_contratos
+
+    monkeypatch.setattr(lake_module, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_bases, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_contratos, "contrato", lambda _dataset_id: None)
+
+
+def test_grupo_em_uma_passada_igual_ao_membro_a_membro(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw = tmp_path / "raw"
     _periodo_com_ufs(raw, ("AC", "RO", "SP"))
     novo, antigo = tmp_path / "novo", tmp_path / "antigo"
@@ -287,7 +299,7 @@ def test_grupo_so_decodifica_o_membro_novo(
     assert (res.converted, res.skipped) == (1, 1)
     assert decoded == ["DORO1996.dbc"]
     df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
-    assert df["uf"].unique().sort().to_list() == ["ac", "ro"]
+    assert df["sigla_uf_arquivo"].unique().sort().to_list() == ["ac", "ro"]
     # Nada a fazer na terceira vez.
     decoded.clear()
     res = converter.convert(raw, lake)
@@ -307,7 +319,7 @@ def test_grupo_arquivo_ruim_nao_derruba_os_outros(tmp_path: Path) -> None:
     assert res.errors[0].startswith("DORO1996.dbc:")
     assert (res.converted, res.skipped) == (2, 0)
     df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
-    assert df["uf"].unique().sort().to_list() == ["ac", "sp"]
+    assert df["sigla_uf_arquivo"].unique().sort().to_list() == ["ac", "sp"]
 
 
 def _divergent_members(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -365,6 +377,7 @@ def test_grupo_recusado_por_esquema_declara_a_uniao_sem_quadro_inteiro(
 ) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw, lake, old = tmp_path / "raw", tmp_path / "lake", tmp_path / "old"
     _periodo_com_ufs(raw, ("AC", "RO", "SP"))
     _divergent_members(monkeypatch)
@@ -402,6 +415,7 @@ def test_grupo_recusado_une_tambem_as_linhas_que_o_arquivo_ja_tinha(
 ) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
     res = converter.convert(raw, lake)
@@ -437,6 +451,7 @@ def test_uniao_com_perda_e_erro_do_periodo_que_diz_as_colunas_e_os_tipos(
 
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
     real = lake_module._write_member
@@ -468,6 +483,7 @@ def test_o_fallback_nao_decodifica_de_novo_o_membro_que_falhou(
 ) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
     (raw / "DOSP1996.dbc").write_bytes(b"isto nao e um dbc")
@@ -492,6 +508,7 @@ def test_grupo_recusado_mesmo_com_o_esquema_declarado_e_erro(
 ) -> None:
     if not FIXTURE_DBC.exists():
         pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    _desativar_contrato(monkeypatch)
     raw, lake = tmp_path / "raw", tmp_path / "lake"
     _periodo_com_ufs(raw, ("AC", "RO"))
     calls: list[object] = []
@@ -558,7 +575,7 @@ def test_duas_versoes_do_mesmo_bruto_valem_a_mais_nova(
     assert (res.converted, res.skipped) == (2, 1)
     assert sorted(decoded) == ["DOAC1996@20261016.dbc", "DORO1996.dbc"]
     df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
-    assert df["uf"].unique().sort().to_list() == ["ac", "ro"]
+    assert df["sigla_uf_arquivo"].unique().sort().to_list() == ["ac", "ro"]
     assert df["_origem"].unique().sort().to_list() == ["DOAC1996", "DORO1996"]
 
 

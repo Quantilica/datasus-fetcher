@@ -7,420 +7,316 @@
   ],
   "colunas": [
     {
-      "nome": "contador",
+      "nome": "numero_sequencial_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "cartorio",
+      "nome": "codigo_cartorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "registro",
+      "nome": "numero_registro_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "datareg",
+      "nome": "texto_data_registro_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "tipobito",
+      "nome": "codigo_tipo_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "dataobito",
+      "nome": "texto_data_obito_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "estcivil",
+      "nome": "codigo_estado_civil_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "datanasc",
+      "nome": "texto_data_nascimento_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "idade",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "lococor",
+      "nome": "codigo_local_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "codigo",
+      "nome": "codigo_registro_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "muniocor",
+      "nome": "codigo_municipio_ocorrencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "munires",
+      "nome": "codigo_municipio_residencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "baires",
+      "nome": "codigo_bairro_residencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "areares",
+      "nome": "codigo_area_residencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "ocupacao",
+      "nome": "codigo_ocupacao_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "natural",
+      "nome": "codigo_naturalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "instrucao",
+      "nome": "codigo_escolaridade_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "ocuppai",
+      "nome": "codigo_ocupacao_pai_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "instrpai",
+      "nome": "codigo_escolaridade_pai_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "ocupmae",
+      "nome": "codigo_ocupacao_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "idademae",
+      "nome": "idade_mae_anos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "instrmae",
+      "nome": "codigo_escolaridade_mae_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "filhvivos",
+      "nome": "filhos_vivos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "filhmort",
+      "nome": "filhos_mortos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "semangest",
+      "nome": "semanas_gestacao_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "tipograv",
+      "nome": "codigo_tipo_gravidez_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "tipoparto",
+      "nome": "codigo_tipo_parto_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "pesonasc",
+      "nome": "peso_nascer_codigo_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "assistmed",
+      "nome": "codigo_assistencia_medica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "atestante",
+      "nome": "codigo_atestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "exame",
+      "nome": "codigo_exame",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "cirurgia",
+      "nome": "codigo_cirurgia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "necropsia",
+      "nome": "codigo_necropsia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "obitofe1",
+      "nome": "codigo_obito_fetal_1_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "obitofe2",
+      "nome": "codigo_obito_fetal_2_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "causabas",
+      "nome": "cid_causa_basica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "tipoviol",
+      "nome": "codigo_tipo_violencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "tipoacid",
+      "nome": "codigo_tipo_acidente_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "fontinfo",
+      "nome": "codigo_fonte_informacao_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "acidtrab",
+      "nome": "codigo_acidente_trabalho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "locacid",
+      "nome": "codigo_local_acidente_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "critica",
+      "nome": "codigo_critica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "numexport",
+      "nome": "numero_exportacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "crsocor",
+      "nome": "codigo_coordenadoria_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "crsres",
+      "nome": "codigo_coordenadoria_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "ufinform",
+      "nome": "codigo_uf_informante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
+      ]
+    },
+    {
+      "nome": "codigo_etnia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1979",
-      "periodo_fim": "1995"
-    },
-    {
-      "nome": "racacor",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "1995"
-    },
-    {
-      "nome": "etnia",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "1995"
+      ]
     }
   ],
   "arquivos": 5

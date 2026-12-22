@@ -710,6 +710,7 @@ class _Worker:
 
 
 class SubprocessRunner:
+    supports_contract = True
     """``workers`` processos Python que decodificam um membro de cada vez.
 
     Um processo guarda a memória que o alocador não devolveu (medido: 38% do pico
@@ -941,7 +942,7 @@ def run_jobs(
                         continue
                     pending.pop(index)
                     extra: dict[str, Any] = {"memory": True} if job.in_memory else {}
-                    if apply_contract and isinstance(procs, SubprocessRunner):
+                    if apply_contract and getattr(procs, "supports_contract", False):
                         extra["apply_contract"] = True
                         extra["partition_keys"] = partition_keys
                     future = threads.submit(

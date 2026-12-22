@@ -467,7 +467,7 @@ def test_parallel_period_is_the_same_as_serial(
     a, b = _read_group(tmp_path / "serial"), _read_group(tmp_path / "parallel")
     assert a.schema == b.schema and a.height == b.height == 5 * 2263
     # same rows, in the order of the sort keys, per member in the same order
-    key = ["uf", "_origem"]
+    key = ["sigla_uf_arquivo", "_origem"]
     assert a.select(key).equals(b.select(key))
     assert a.sort(a.columns).equals(b.sort(a.columns))
     assert list(runners[0]._all) and all(
@@ -537,7 +537,7 @@ def test_a_bad_member_is_isolated_and_reported_like_the_serial_path(
     ]
     assert (parallel.converted, parallel.skipped) == (3, 0)
     df = _read_group(tmp_path / "parallel")
-    assert sorted(df["uf"].unique().to_list()) == ["ac", "mg", "ro"]
+    assert sorted(df["sigla_uf_arquivo"].unique().to_list()) == ["ac", "mg", "ro"]
     # nothing is left in the scratch: no member, no partial file
     assert list(scratch.glob("datasus-members-*")) == []
     assert list(scratch.rglob("*.parquet")) == []

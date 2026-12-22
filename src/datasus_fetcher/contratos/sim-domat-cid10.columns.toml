@@ -1,0 +1,629 @@
+# Contrato de colunas do dataset datasus/sim-domat-cid10.
+
+[dataset]
+id = "sim-domat-cid10"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_sequencial_registro"
+nome_na_fonte = ["CONTADOR"]
+tipo = "string"
+descricao = "Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_tipo_obito"
+nome_na_fonte = ["TIPOBITO"]
+tipo = "string"
+descricao = "Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária."
+
+[[coluna]]
+nome = "texto_data_obito"
+nome_na_fonte = ["DTOBITO"]
+tipo = "string"
+descricao = "Data em que occoreu o óbito."
+
+[[coluna]]
+nome = "codigo_naturalidade"
+nome_na_fonte = ["NATURAL"]
+tipo = "string"
+descricao = "Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País."
+
+[[coluna]]
+nome = "texto_data_nascimento"
+nome_na_fonte = ["DTNASC"]
+tipo = "string"
+descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["IDADE"]
+tipo = "string"
+descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["RACACOR"]
+tipo = "string"
+descricao = "Cor informada pelo responsável pelas informações do falecido."
+
+[[coluna]]
+nome = "codigo_estado_civil"
+nome_na_fonte = ["ESTCIV"]
+tipo = "string"
+descricao = "Situação conjugal do falecido informada pelos familiares."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["ESC"]
+tipo = "string"
+descricao = "Escolaridade em anos."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["OCUP"]
+tipo = "string"
+descricao = "Tipo de trabalho que o falecido desenvolveu na maior parte de sua vida produtiva. Preenchimento de acordo com Classificação Brasileira de Ocupações – CBO 2002."
+
+[[coluna]]
+nome = "codigo_bairro_residencia"
+nome_na_fonte = ["CODBAIRES"]
+tipo = "string"
+descricao = "Código do bairro de residência do falecido (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["CODMUNRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe."
+
+[[coluna]]
+nome = "codigo_local_ocorrencia"
+nome_na_fonte = ["LOCOCOR"]
+tipo = "string"
+descricao = "Local de ocorrência do óbito."
+
+[[coluna]]
+nome = "codigo_municipio_ocorrencia"
+nome_na_fonte = ["CODMUNOCOR"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código relativo ao município onde ocorreu o óbito."
+
+[[coluna]]
+nome = "idade_mae_anos"
+nome_na_fonte = ["IDADEMAE"]
+tipo = "string"
+descricao = "Idade da mãe."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae"
+nome_na_fonte = ["ESCMAE"]
+tipo = "string"
+descricao = "Escolaridade da mãe em anos."
+
+[[coluna]]
+nome = "codigo_ocupacao_mae"
+nome_na_fonte = ["OCUPMAE"]
+tipo = "string"
+descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
+
+[[coluna]]
+nome = "filhos_vivos_codigo"
+nome_na_fonte = ["QTDFILVIVO"]
+tipo = "string"
+descricao = "Número de filhos vivos."
+
+[[coluna]]
+nome = "filhos_mortos_codigo"
+nome_na_fonte = ["QTDFILMORT"]
+tipo = "string"
+descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
+
+[[coluna]]
+nome = "codigo_tipo_gravidez"
+nome_na_fonte = ["GRAVIDEZ"]
+tipo = "string"
+descricao = "Tipo de gravidez."
+
+[[coluna]]
+nome = "codigo_semanas_gestacao_faixa"
+nome_na_fonte = ["GESTACAO"]
+tipo = "string"
+descricao = "Faixas de semanas de gestação."
+
+[[coluna]]
+nome = "codigo_tipo_parto"
+nome_na_fonte = ["PARTO"]
+tipo = "string"
+descricao = "Tipo de parto."
+
+[[coluna]]
+nome = "codigo_obito_parto"
+nome_na_fonte = ["OBITOPARTO"]
+tipo = "string"
+descricao = "Momento do óbito em relação ao parto."
+
+[[coluna]]
+nome = "peso_nascer_texto"
+nome_na_fonte = ["PESO"]
+tipo = "string"
+descricao = "Peso ao nascer em gramas."
+
+[[coluna]]
+nome = "codigo_obito_gravidez"
+nome_na_fonte = ["OBITOGRAV"]
+tipo = "string"
+descricao = "Óbito na gravidez."
+
+[[coluna]]
+nome = "codigo_obito_puerperio"
+nome_na_fonte = ["OBITOPUERP"]
+tipo = "string"
+descricao = "Óbito no puerpério."
+
+[[coluna]]
+nome = "codigo_assistencia_medica"
+nome_na_fonte = ["ASSISTMED"]
+tipo = "string"
+descricao = "Se refere ao atendimento médico continuado que o paciente recebeu, ou não, durante a enfermidade que ocasionou o óbito."
+
+[[coluna]]
+nome = "codigo_exame"
+nome_na_fonte = ["EXAME"]
+tipo = "string"
+descricao = "Realização de exame."
+
+[[coluna]]
+nome = "codigo_cirurgia"
+nome_na_fonte = ["CIRURGIA"]
+tipo = "string"
+descricao = "Realização de cirurgia."
+
+[[coluna]]
+nome = "codigo_necropsia"
+nome_na_fonte = ["NECROPSIA"]
+tipo = "string"
+descricao = "Refere-se a execução ou não de necropsia para confirmação do diagnóstico."
+
+[[coluna]]
+nome = "cid_causa_basica"
+nome_na_fonte = ["CAUSABAS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Causa básica da DO."
+
+[[coluna]]
+nome = "cid_linha_a"
+nome_na_fonte = ["LINHAA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados na Linha A da DO referente ao diagnóstico na Linha A da DO (causa terminal - doença ou estado mórbido que causou diretamente a morte)."
+
+[[coluna]]
+nome = "cid_linha_b"
+nome_na_fonte = ["LINHAB"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados na Linha B da DO referente ao diagnóstico na Linha B da DO (causa antecedente ou conseqüencial - estado mórbido, se existir, que produziu a causa direta da morte registrada na linha A)."
+
+[[coluna]]
+nome = "cid_linha_c"
+nome_na_fonte = ["LINHAC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados na Linha C da DO referente ao diagnóstico na Linha C da DO (causa antecedente ou conseqüencial - estado mórbido, se existir, que produziu a causa."
+
+[[coluna]]
+nome = "cid_linha_d"
+nome_na_fonte = ["LINHAD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados na Linha D da DO referente ao diagnóstico na Linha D da DO (causa básica – estado mórbido, se existir, que produziu a causa direta da morte registrada na linha A)."
+
+[[coluna]]
+nome = "cid_linha_ii"
+nome_na_fonte = ["LINHAII"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados na Parte II da DO."
+
+[[coluna]]
+nome = "codigo_circunstancia_obito"
+nome_na_fonte = ["CIRCOBITO"]
+tipo = "string"
+descricao = "Tipo de morte violenta ou circunstâncias em que se deu a morte não natural."
+
+[[coluna]]
+nome = "codigo_acidente_trabalho"
+nome_na_fonte = ["ACIDTRAB"]
+tipo = "string"
+descricao = "Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho."
+
+[[coluna]]
+nome = "codigo_fonte_informacao"
+nome_na_fonte = ["FONTE"]
+tipo = "string"
+descricao = "fonte de informação utilizada para o preenchimento dos campos 48 e 49."
+
+[[coluna]]
+nome = "codigo_estabelecimento"
+nome_na_fonte = ["CODESTAB"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
+
+[[coluna]]
+nome = "codigo_atestante"
+nome_na_fonte = ["ATESTANTE"]
+tipo = "string"
+descricao = "Condição do médico atestante."
+
+[[coluna]]
+nome = "codigo_uf_informante"
+nome_na_fonte = ["UFINFORM"]
+tipo = "string"
+descricao = "UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_origem_registro"
+nome_na_fonte = ["ORIGEM"]
+tipo = "string"
+descricao = "Origem do registro: 01 Oracle; 02 banco estadual disponibilizado via FTP; 03 banco SEADE; 9 ignorado."
+
+[[coluna]]
+nome = "texto_hora_obito"
+nome_na_fonte = ["HORAOBITO"]
+tipo = "string"
+descricao = "Horário do óbito."
+
+[[coluna]]
+nome = "codigo_municipio_svo_iml"
+nome_na_fonte = ["COMUNSVOIM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município do SVO ou do IML."
+
+[[coluna]]
+nome = "texto_data_atestado"
+nome_na_fonte = ["DTATESTADO"]
+tipo = "string"
+descricao = "Data em que o atestado foi assinado."
+
+[[coluna]]
+nome = "indicador_obito_investigado"
+nome_na_fonte = ["TPPOS"]
+tipo = "string"
+descricao = "Óbito investigado."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DTINVESTIG"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da investigação do óbito."
+
+[[coluna]]
+nome = "cid_causa_basica_original"
+nome_na_fonte = ["CAUSABAS_O"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Causa básica informada antes da resseleção."
+
+[[coluna]]
+nome = "data_cadastro"
+nome_na_fonte = ["DTCADASTRO"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do cadastro do óbito."
+
+[[coluna]]
+nome = "codigo_fonte_investigacao"
+nome_na_fonte = ["FONTEINV"]
+tipo = "string"
+descricao = "Fonte de investigação."
+
+[[coluna]]
+nome = "data_recebimento"
+nome_na_fonte = ["DTRECEBIM"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do recebimento."
+
+[[coluna]]
+nome = "data_recebimento_original_legado"
+nome_na_fonte = ["DTRECORIG"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data de recebimento original do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_recebimento_original"
+nome_na_fonte = ["DTRECORIGA"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Campo Criado no Tratamento para Data do recebimento original."
+
+[[coluna]]
+nome = "cid_causa_materna"
+nome_na_fonte = ["CAUSAMAT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID da causa externa associada a uma causa materna."
+
+[[coluna]]
+nome = "codigo_escolaridade_2010"
+nome_na_fonte = ["ESC2010"]
+tipo = "string"
+descricao = "Escolaridade 2010. Nível da última série concluída pelo falecido."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae_2010"
+nome_na_fonte = ["ESCMAE2010"]
+tipo = "string"
+descricao = "Escolaridade 2010. Nível da última série concluída pela mãe."
+
+[[coluna]]
+nome = "indicador_do_epidemiologica"
+nome_na_fonte = ["STDOEPIDEM"]
+tipo = "string"
+descricao = "Status de DO Epidemiológica."
+
+[[coluna]]
+nome = "indicador_do_nova"
+nome_na_fonte = ["STDONOVA"]
+tipo = "string"
+descricao = "Status de DO Nova."
+
+[[coluna]]
+nome = "data_cadastro_investigacao"
+nome_na_fonte = ["DTCADINV"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do cadastro de investigação."
+
+[[coluna]]
+nome = "tipo_obito_ocorrencia"
+nome_na_fonte = ["TPOBITOCOR"]
+tipo = "string"
+descricao = "Momento do óbito em relação à gestação, parto ou puerpério (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_cadastro_investigacao_infantil"
+nome_na_fonte = ["DTCADINF"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Quando preenchido indica se a investigação foi realizada."
+
+[[coluna]]
+nome = "codigo_morte_parto"
+nome_na_fonte = ["MORTEPARTO"]
+tipo = "string"
+descricao = "Momento do óbito em relação ao parto após investigação."
+
+[[coluna]]
+nome = "codigo_municipio_naturalidade"
+nome_na_fonte = ["CODMUNNATU"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município de naturalidade do falecido."
+
+[[coluna]]
+nome = "serie_escolaridade_falecido"
+nome_na_fonte = ["SERIESCFAL"]
+tipo = "string"
+descricao = "Última série escolar concluída pelo falecido."
+
+[[coluna]]
+nome = "descricao_estabelecimento_ocorrencia"
+nome_na_fonte = ["ESTABDESCR"]
+tipo = "string"
+descricao = "Descrição do estabelecimento de ocorrência do óbito (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "serie_escolaridade_mae"
+nome_na_fonte = ["SERIESCMAE"]
+tipo = "string"
+descricao = "Última série escolar concluída pela mãe."
+
+[[coluna]]
+nome = "semanas_gestacao_codigo"
+nome_na_fonte = ["SEMAGESTAC"]
+tipo = "string"
+descricao = "Semanas de gestação com dois algarismos."
+
+[[coluna]]
+nome = "tipo_morte_ocorrencia"
+nome_na_fonte = ["TPMORTEOCO"]
+tipo = "string"
+descricao = "Situação gestacional ou pósgestacional em que ocorreu o óbito."
+
+[[coluna]]
+nome = "cid_causa_basica_pre_investigacao"
+nome_na_fonte = ["CB_PRE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Causa básica (CID-10) antes da investigação do óbito (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_crm_medico"
+nome_na_fonte = ["CRM"]
+tipo = "string"
+descricao = "Número do CRM do médico que assinou a declaração de óbito."
+
+[[coluna]]
+nome = "numero_lote"
+nome_na_fonte = ["NUMEROLOTE"]
+tipo = "string"
+descricao = "Número do lote."
+
+[[coluna]]
+nome = "codigo_status_codificacao"
+nome_na_fonte = ["STCODIFICA"]
+tipo = "string"
+descricao = "Status de instalação."
+
+[[coluna]]
+nome = "indicador_codificado"
+nome_na_fonte = ["CODIFICADO"]
+tipo = "string"
+descricao = "Informa se formulario foi codificado."
+
+[[coluna]]
+nome = "versao_sistema"
+nome_na_fonte = ["VERSAOSIST"]
+tipo = "string"
+descricao = "Versão do sistema."
+
+[[coluna]]
+nome = "versao_seletor_causa_basica"
+nome_na_fonte = ["VERSAOSCB"]
+tipo = "string"
+descricao = "Versão do seletor de causa básica."
+
+[[coluna]]
+nome = "cid_atestado"
+nome_na_fonte = ["ATESTADO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CIDs informados no atestado."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae_agregada"
+nome_na_fonte = ["ESCMAEAGR1"]
+tipo = "string"
+descricao = "Escolaridade da mãe agregada (ormulário a partir de 2010)."
+
+[[coluna]]
+nome = "codigo_escolaridade_falecido_agregada"
+nome_na_fonte = ["ESCFALAGR1"]
+tipo = "string"
+descricao = "Escolaridade do falecido agregada (formulário a partir de 2010)."
+
+[[coluna]]
+nome = "diferenca_dias_obito_recebimento"
+nome_na_fonte = ["DIFDATA"]
+tipo = "int32"
+unidade = "dias"
+descricao = "Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG])."
+
+[[coluna]]
+nome = "dias_obito_conclusao"
+nome_na_fonte = ["NUDIASOBCO"]
+tipo = "int32"
+unidade = "dias"
+descricao = "Diferença entre a data óbito e a data conclusão da investigação, em dias."
+
+[[coluna]]
+nome = "dias_obito_inicio_investigacao"
+nome_na_fonte = ["NUDIASOBIN"]
+tipo = "int32"
+unidade = "dias"
+descricao = "Número de dias entre o óbito e o início da investigação."
+
+[[coluna]]
+nome = "data_conclusao_investigacao"
+nome_na_fonte = ["DTCONINV"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da conclusão da investigação."
+
+[[coluna]]
+nome = "codigo_fontes_investigacao"
+nome_na_fonte = ["FONTES"]
+tipo = "string"
+descricao = "Combinado de caracteres conforme o preenchimento dos campos de fontes (FONTENTREV, FONTEAMBUL, FONTEPRONT, FONTESVO, FONTEIML, FONTEPROF): se preenchido caractere “S”, se o campo estiver vazio caractere “X”."
+
+[[coluna]]
+nome = "tipo_resgate_informacao"
+nome_na_fonte = ["TPRESGINFO"]
+tipo = "string"
+descricao = "Informa se a investigação permitiu o resgate de alguma causa de óbito não informado, ou a correção de alguma antes informada."
+
+[[coluna]]
+nome = "tipo_nivel_investigador"
+nome_na_fonte = ["TPNIVELINV"]
+tipo = "string"
+descricao = "Tipo de nível investigador."
+
+[[coluna]]
+nome = "dias_investigacao_infantil"
+nome_na_fonte = ["NUDIASINF"]
+tipo = "int32"
+unidade = "dias"
+descricao = "Número de dias entre datas do processo de investigação do óbito (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_conclusao_caso"
+nome_na_fonte = ["DTCONCASO"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data de conclusão do caso."
+
+[[coluna]]
+nome = "codigo_fontes_investigacao_infantil"
+nome_na_fonte = ["FONTESINF"]
+tipo = "string"
+descricao = "Fontes de informação usadas na investigação do óbito (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_alteracao_causa"
+nome_na_fonte = ["ALTCAUSA"]
+tipo = "string"
+descricao = "Indica se houve correção ou alteração da causa do óbito após investigação."
+
+[[coluna]]
+nome = "codigo_bairro_ocorrencia"
+nome_na_fonte = ["CODBAIOCOR"]
+tipo = "string"
+descricao = "Código do bairro de ocorrência do óbito."
+
+[[coluna]]
+nome = "codigo_cartorio_registro"
+nome_na_fonte = ["CODCART"]
+tipo = "string"
+descricao = "Código do cartório de registro do óbito."
+
+[[coluna]]
+nome = "codigo_municipio_cartorio"
+nome_na_fonte = ["CODMUNCART"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município do cartório de registro."
+
+[[coluna]]
+nome = "texto_data_registro_cartorio"
+nome_na_fonte = ["DTREGCART"]
+tipo = "string"
+descricao = "Data do registro do óbito no cartório (DDMMAAAA), preservada como texto por eventuais inconsistências históricas."
+
+[[coluna]]
+nome = "indicador_diferenca_data_exportacao"
+nome_na_fonte = ["EXPDIFDATA"]
+tipo = "string"
+descricao = "Indicador de diferença de datas de exportação no leiaute histórico."
+
+[[coluna]]
+nome = "numero_registro_cartorio"
+nome_na_fonte = ["NUMREGCART"]
+tipo = "string"
+descricao = "Número do registro do óbito no cartório."
+
+[[coluna]]
+nome = "tipo_assinatura"
+nome_na_fonte = ["TPASSINA"]
+tipo = "string"
+descricao = "Tipo de assinatura da Declaração de Óbito."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

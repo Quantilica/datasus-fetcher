@@ -3,10 +3,14 @@ dataset:
   id: sim-dofet-cid09
   fonte: datasus
   titulo: Declarações de Óbito Fetais CID-9
-  resumo: 'Declarações de Óbito Fetais CID-9 do DATASUS: um óbito fetal, de 1979 a 1995 (CID-9).'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
+  resumo: 'Declarações de Óbito Fetais CID-9 do DATASUS: um óbito fetal, de 1979 a
+    1995 (CID-9).'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '1979'
@@ -15,13 +19,14 @@ dataset:
   granularidade:
     espacial: município de residência e de ocorrência do óbito
     temporal: dia do óbito; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por ano (por UF de residência no dataset `do`; nacional nos recortes)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por ano (por UF de residência no dataset `do`; nacional nos recortes)
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 51
+    colunas: 52
   dados_pessoais:
   - coluna: datanasc
     categoria: data de nascimento
@@ -30,6 +35,7 @@ dataset:
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Declarações de Óbito Fetais CID-9 (`sim-dofet-cid09`)
@@ -115,65 +121,76 @@ Layout CID-9: este arquivo antecede a DO atual. A tabela lista as variáveis de 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `contador` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `cartorio` | `CARTORIO` | texto | Cartório de registro civil onde o óbito foi registrado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `registro` | `REGISTRO` | texto | Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `datareg` | `DATAREG` | texto | Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tipobito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária | 1-Fetal; 2-Não Fetal | todos |
-| `dataobito` | `DATAOBITO` | texto | Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`) | — | todos |
-| `estcivil` | `ESTCIVIL` | texto | Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`) | — | todos |
-| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo | M,1 – masculino; F,2 – feminino; I,0,9 - ignorado | todos |
-| `datanasc` | `DATANASC` | texto | Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`) | — | todos |
-| `idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos | Idade: composto de dois subcampos. - O primeiro, de 1 dígito, indica a unidade da idade (se 1 = minuto, se 2 = hora, se 3 = mês, se 4 = ano, se = 5 idade maior que 100 anos). - O segundo, de dois dígitos, indica a qua... | todos |
-| `lococor` | `LOCOCOR` | texto | Local de ocorrência do óbito | 1 – hospital; 2 – outros estabelecimentos de saúde; 3 – domicílio; 4 – via pública; 5 – outros; 6 - aldeia indígena; 9 – ignorado. | todos |
-| `codigo` | `CODIGO` | texto | Código do leiaute antigo do SIM sem definição na documentação consultada | — | todos |
-| `muniocor` | `MUNIOCOR` | texto | Município de ocorrência do óbito (leiaute antigo; equivale a `CODMUNOCOR`) | — | todos |
-| `munires` | `MUNIRES` | texto | Município de residência do falecido (leiaute antigo; equivale a `CODMUNRES`) | — | todos |
-| `baires` | `BAIRES` | texto | Bairro de residência do falecido (código) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `areares` | `AREARES` | texto | Área de residência do falecido (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ocupacao` | `OCUPACAO` | texto | Ocupação do falecido (leiaute antigo; equivale a `OCUP`) | — | todos |
-| `natural` | `NATURAL` | texto | Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País | Números | todos |
-| `instrucao` | `INSTRUCAO` | texto | Escolaridade do falecido (leiaute antigo; equivale a `ESC`) | — | todos |
-| `ocuppai` | `OCUPPAI` | texto | Ocupação do pai (leiaute antigo) | — | todos |
-| `instrpai` | `INSTRPAI` | texto | Escolaridade do pai (leiaute antigo) | — | todos |
-| `ocupmae` | `OCUPMAE` | texto | Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior. | — | todos |
-| `idademae` | `IDADEMAE` | texto | Idade da mãe | Números | todos |
-| `instrmae` | `INSTRMAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`) | — | todos |
-| `filhvivos` | `FILHVIVOS` | texto | Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`) | — | todos |
-| `filhmort` | `FILHMORT` | texto | Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`) | — | todos |
-| `semangest` | `SEMANGEST` | texto | Semanas de gestação (leiaute antigo; equivale a `GESTACAO`) | — | todos |
-| `tipograv` | `TIPOGRAV` | texto | Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`) | — | todos |
-| `tipoparto` | `TIPOPARTO` | texto | Tipo de parto (leiaute antigo; equivale a `PARTO`) | — | todos |
-| `pesonasc` | `PESONASC` | texto | Peso ao nascer em gramas (leiaute antigo; equivale a `PESO`) | — | todos |
-| `assistmed` | `ASSISTMED` | texto | Se refere ao atendimento médico continuado que o paciente recebeu, ou não, durante a enfermidade que ocasionou o óbito | 1 – sim; 2 – não; 9 – ignorado | todos |
-| `atestante` | `ATESTANTE` | texto | Condição do médico atestante | 1 - Assistente; 2 – Substituto; 3 – IML; 4 – SVO; 5 – Outro | todos |
-| `exame` | `EXAME` | texto | Realização de exame | 1 – sim; 2 – não; 9 – ignorado | todos |
-| `cirurgia` | `CIRURGIA` | texto | Realização de cirurgia | 1 – sim; 2 – não; 9 – ignorado | todos |
-| `necropsia` | `NECROPSIA` | texto | Refere-se a execução ou não de necropsia para confirmação do diagnóstico | 1 – sim; 2 – não; 9 – ignorado | todos |
-| `obitofe1` | `OBITOFE1` | texto | Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `obitofe2` | `OBITOFE2` | texto | Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `causabas` | `CAUSABAS` | texto | Causa básica da DO | *;letras; números; | todos |
-| `tipoviol` | `TIPOVIOL` | texto | Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tipoacid` | `TIPOACID` | texto | Tipo de acidente (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `fontinfo` | `FONTINFO` | texto | Fonte de informação sobre a circunstância do óbito por causa externa (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `acidtrab` | `ACIDTRAB` | texto | Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho | 1 – sim; 2 – não; 9 – ignorado | todos |
-| `locacid` | `LOCACID` | texto | Local de ocorrência do acidente ou da violência (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `critica` | `CRITICA` | texto | Código da crítica aplicada ao registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `numexport` | `NUMEXPORT` | texto | Número de exportação do lote (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `crsocor` | `CRSOCOR` | texto | Coordenadoria Regional de Saúde (CRS) do local de ocorrência (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `crsres` | `CRSRES` | texto | Coordenadoria Regional de Saúde (CRS) do local de residência (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ufinform` | `UFINFORM` | texto | UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `racacor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido | 1 – Branca; 2 – Preta; 3 – Amarela; 4 – Parda; 5 – Indígena | só em 1995 |
-| `etnia` | `ETNIA` | texto | Etnia do falecido, quando indígena (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1995 |
+| `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cartorio` | `CARTORIO` | texto | Cartório de registro civil onde o óbito foi registrado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_registro_legado` | `REGISTRO` | texto | Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_registro_legado` | `DATAREG` | texto | Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
+| `texto_data_obito_legado` | `DATAOBITO` | texto | Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`). | — | — |
+| `codigo_estado_civil_legado` | `ESTCIVIL` | texto | Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`). | — | — |
+| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
+| `texto_data_nascimento_legado` | `DATANASC` | texto | Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`). | — | — |
+| `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `codigo_local_ocorrencia` | `LOCOCOR` | texto | Local de ocorrência do óbito. | — | — |
+| `codigo_registro_legado` | `CODIGO` | texto | Código do leiaute antigo do SIM sem definição na documentação consultada. | — | — |
+| `codigo_municipio_ocorrencia_legado` | `MUNIOCOR` | texto | Município de ocorrência do óbito (leiaute antigo; equivale a `CODMUNOCOR`). | — | — |
+| `codigo_municipio_residencia_legado` | `MUNIRES` | texto | Município de residência do falecido (leiaute antigo; equivale a `CODMUNRES`). | — | — |
+| `codigo_bairro_residencia_legado` | `BAIRES` | texto | Bairro de residência do falecido (código) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_area_residencia_legado` | `AREARES` | texto | Área de residência do falecido (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_ocupacao_legado` | `OCUPACAO` | texto | Ocupação do falecido (leiaute antigo; equivale a `OCUP`). | — | — |
+| `codigo_naturalidade` | `NATURAL` | texto | Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País. | — | — |
+| `codigo_escolaridade_legado` | `INSTRUCAO` | texto | Escolaridade do falecido (leiaute antigo; equivale a `ESC`). | — | — |
+| `codigo_ocupacao_pai_legado` | `OCUPPAI` | texto | Ocupação do pai (leiaute antigo). | — | — |
+| `codigo_escolaridade_pai_legado` | `INSTRPAI` | texto | Escolaridade do pai (leiaute antigo). | — | — |
+| `codigo_ocupacao_mae` | `OCUPMAE` | texto | Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior. | — | — |
+| `idade_mae_anos` | `IDADEMAE` | texto | Idade da mãe. | — | — |
+| `codigo_escolaridade_mae_legado` | `INSTRMAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`). | — | — |
+| `filhos_vivos_legado` | `FILHVIVOS` | texto | Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`). | — | — |
+| `filhos_mortos_legado` | `FILHMORT` | texto | Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`). | — | — |
+| `semanas_gestacao_legado` | `SEMANGEST` | texto | Semanas de gestação (leiaute antigo; equivale a `GESTACAO`). | — | — |
+| `codigo_tipo_gravidez_legado` | `TIPOGRAV` | texto | Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`). | — | — |
+| `codigo_tipo_parto_legado` | `TIPOPARTO` | texto | Tipo de parto (leiaute antigo; equivale a `PARTO`). | — | — |
+| `peso_nascer_codigo_legado` | `PESONASC` | texto | Peso ao nascer em gramas (leiaute antigo; equivale a `PESO`). | — | — |
+| `codigo_assistencia_medica` | `ASSISTMED` | texto | Se refere ao atendimento médico continuado que o paciente recebeu, ou não, durante a enfermidade que ocasionou o óbito. | — | — |
+| `codigo_atestante` | `ATESTANTE` | texto | Condição do médico atestante. | — | — |
+| `codigo_exame` | `EXAME` | texto | Realização de exame. | — | — |
+| `codigo_cirurgia` | `CIRURGIA` | texto | Realização de cirurgia. | — | — |
+| `codigo_necropsia` | `NECROPSIA` | texto | Refere-se a execução ou não de necropsia para confirmação do diagnóstico. | — | — |
+| `codigo_obito_fetal_1_legado` | `OBITOFE1` | texto | Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_obito_fetal_2_legado` | `OBITOFE2` | texto | Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_causa_basica` | `CAUSABAS` | texto | Causa básica da DO. | — | — |
+| `codigo_tipo_violencia_legado` | `TIPOVIOL` | texto | Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_tipo_acidente_legado` | `TIPOACID` | texto | Tipo de acidente (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_fonte_informacao_legado` | `FONTINFO` | texto | Fonte de informação sobre a circunstância do óbito por causa externa (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_acidente_trabalho` | `ACIDTRAB` | texto | Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho. | — | — |
+| `codigo_local_acidente_legado` | `LOCACID` | texto | Local de ocorrência do acidente ou da violência (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_critica` | `CRITICA` | texto | Código da crítica aplicada ao registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_exportacao` | `NUMEXPORT` | texto | Número de exportação do lote (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_coordenadoria_ocorrencia` | `CRSOCOR` | texto | Coordenadoria Regional de Saúde (CRS) do local de ocorrência (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_coordenadoria_residencia` | `CRSRES` | texto | Coordenadoria Regional de Saúde (CRS) do local de residência (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_informante` | `UFINFORM` | texto | UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
+| `codigo_etnia` | `ETNIA` | texto | Etnia do falecido, quando indígena (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sim-dofet-cid09`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sim-dofet-cid09`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
 - **Tipos nas amostras** (número de colunas): texto: 51.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).

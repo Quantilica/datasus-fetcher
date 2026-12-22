@@ -1,0 +1,315 @@
+# Contrato de colunas do dataset datasus/sim-doext-cid09.
+
+[dataset]
+id = "sim-doext-cid09"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "numero_sequencial_registro"
+nome_na_fonte = ["CONTADOR"]
+tipo = "string"
+descricao = "Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_cartorio"
+nome_na_fonte = ["CARTORIO"]
+tipo = "string"
+descricao = "Cartório de registro civil onde o óbito foi registrado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_registro_legado"
+nome_na_fonte = ["REGISTRO"]
+tipo = "string"
+descricao = "Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_registro_legado"
+nome_na_fonte = ["DATAREG"]
+tipo = "string"
+descricao = "Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_tipo_obito"
+nome_na_fonte = ["TIPOBITO"]
+tipo = "string"
+descricao = "Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária."
+
+[[coluna]]
+nome = "texto_data_obito_legado"
+nome_na_fonte = ["DATAOBITO"]
+tipo = "string"
+descricao = "Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`)."
+
+[[coluna]]
+nome = "codigo_estado_civil_legado"
+nome_na_fonte = ["ESTCIVIL"]
+tipo = "string"
+descricao = "Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo."
+
+[[coluna]]
+nome = "texto_data_nascimento_legado"
+nome_na_fonte = ["DATANASC"]
+tipo = "string"
+descricao = "Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["IDADE"]
+tipo = "string"
+descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
+
+[[coluna]]
+nome = "codigo_local_ocorrencia"
+nome_na_fonte = ["LOCOCOR"]
+tipo = "string"
+descricao = "Local de ocorrência do óbito."
+
+[[coluna]]
+nome = "codigo_registro_legado"
+nome_na_fonte = ["CODIGO"]
+tipo = "string"
+descricao = "Código do leiaute antigo do SIM sem definição na documentação consultada."
+
+[[coluna]]
+nome = "codigo_municipio_ocorrencia_legado"
+nome_na_fonte = ["MUNIOCOR"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de ocorrência do óbito (leiaute antigo; equivale a `CODMUNOCOR`)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_legado"
+nome_na_fonte = ["MUNIRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência do falecido (leiaute antigo; equivale a `CODMUNRES`)."
+
+[[coluna]]
+nome = "codigo_bairro_residencia_legado"
+nome_na_fonte = ["BAIRES"]
+tipo = "string"
+descricao = "Bairro de residência do falecido (código) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_area_residencia_legado"
+nome_na_fonte = ["AREARES"]
+tipo = "string"
+descricao = "Área de residência do falecido (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_ocupacao_legado"
+nome_na_fonte = ["OCUPACAO"]
+tipo = "string"
+descricao = "Ocupação do falecido (leiaute antigo; equivale a `OCUP`)."
+
+[[coluna]]
+nome = "codigo_naturalidade"
+nome_na_fonte = ["NATURAL"]
+tipo = "string"
+descricao = "Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País."
+
+[[coluna]]
+nome = "codigo_escolaridade_legado"
+nome_na_fonte = ["INSTRUCAO"]
+tipo = "string"
+descricao = "Escolaridade do falecido (leiaute antigo; equivale a `ESC`)."
+
+[[coluna]]
+nome = "codigo_ocupacao_pai_legado"
+nome_na_fonte = ["OCUPPAI"]
+tipo = "string"
+descricao = "Ocupação do pai (leiaute antigo)."
+
+[[coluna]]
+nome = "codigo_escolaridade_pai_legado"
+nome_na_fonte = ["INSTRPAI"]
+tipo = "string"
+descricao = "Escolaridade do pai (leiaute antigo)."
+
+[[coluna]]
+nome = "codigo_ocupacao_mae"
+nome_na_fonte = ["OCUPMAE"]
+tipo = "string"
+descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
+
+[[coluna]]
+nome = "idade_mae_anos"
+nome_na_fonte = ["IDADEMAE"]
+tipo = "string"
+descricao = "Idade da mãe."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae_legado"
+nome_na_fonte = ["INSTRMAE"]
+tipo = "string"
+descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
+
+[[coluna]]
+nome = "filhos_vivos_legado"
+nome_na_fonte = ["FILHVIVOS"]
+tipo = "string"
+descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
+
+[[coluna]]
+nome = "filhos_mortos_legado"
+nome_na_fonte = ["FILHMORT"]
+tipo = "string"
+descricao = "Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`)."
+
+[[coluna]]
+nome = "semanas_gestacao_legado"
+nome_na_fonte = ["SEMANGEST"]
+tipo = "string"
+descricao = "Semanas de gestação (leiaute antigo; equivale a `GESTACAO`)."
+
+[[coluna]]
+nome = "codigo_tipo_gravidez_legado"
+nome_na_fonte = ["TIPOGRAV"]
+tipo = "string"
+descricao = "Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`)."
+
+[[coluna]]
+nome = "codigo_tipo_parto_legado"
+nome_na_fonte = ["TIPOPARTO"]
+tipo = "string"
+descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`)."
+
+[[coluna]]
+nome = "peso_nascer_codigo_legado"
+nome_na_fonte = ["PESONASC"]
+tipo = "string"
+descricao = "Peso ao nascer em gramas (leiaute antigo; equivale a `PESO`)."
+
+[[coluna]]
+nome = "codigo_assistencia_medica"
+nome_na_fonte = ["ASSISTMED"]
+tipo = "string"
+descricao = "Se refere ao atendimento médico continuado que o paciente recebeu, ou não, durante a enfermidade que ocasionou o óbito."
+
+[[coluna]]
+nome = "codigo_atestante"
+nome_na_fonte = ["ATESTANTE"]
+tipo = "string"
+descricao = "Condição do médico atestante."
+
+[[coluna]]
+nome = "codigo_exame"
+nome_na_fonte = ["EXAME"]
+tipo = "string"
+descricao = "Realização de exame."
+
+[[coluna]]
+nome = "codigo_cirurgia"
+nome_na_fonte = ["CIRURGIA"]
+tipo = "string"
+descricao = "Realização de cirurgia."
+
+[[coluna]]
+nome = "codigo_necropsia"
+nome_na_fonte = ["NECROPSIA"]
+tipo = "string"
+descricao = "Refere-se a execução ou não de necropsia para confirmação do diagnóstico."
+
+[[coluna]]
+nome = "codigo_obito_fetal_1_legado"
+nome_na_fonte = ["OBITOFE1"]
+tipo = "string"
+descricao = "Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_obito_fetal_2_legado"
+nome_na_fonte = ["OBITOFE2"]
+tipo = "string"
+descricao = "Campo do óbito fetal do leiaute antigo (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "cid_causa_basica"
+nome_na_fonte = ["CAUSABAS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Causa básica da DO."
+
+[[coluna]]
+nome = "codigo_tipo_violencia_legado"
+nome_na_fonte = ["TIPOVIOL"]
+tipo = "string"
+descricao = "Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_tipo_acidente_legado"
+nome_na_fonte = ["TIPOACID"]
+tipo = "string"
+descricao = "Tipo de acidente (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_fonte_informacao_legado"
+nome_na_fonte = ["FONTINFO"]
+tipo = "string"
+descricao = "Fonte de informação sobre a circunstância do óbito por causa externa (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_acidente_trabalho"
+nome_na_fonte = ["ACIDTRAB"]
+tipo = "string"
+descricao = "Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho."
+
+[[coluna]]
+nome = "codigo_local_acidente_legado"
+nome_na_fonte = ["LOCACID"]
+tipo = "string"
+descricao = "Local de ocorrência do acidente ou da violência (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_critica"
+nome_na_fonte = ["CRITICA"]
+tipo = "string"
+descricao = "Código da crítica aplicada ao registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_exportacao"
+nome_na_fonte = ["NUMEXPORT"]
+tipo = "string"
+descricao = "Número de exportação do lote (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_coordenadoria_ocorrencia"
+nome_na_fonte = ["CRSOCOR"]
+tipo = "string"
+descricao = "Coordenadoria Regional de Saúde (CRS) do local de ocorrência (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_coordenadoria_residencia"
+nome_na_fonte = ["CRSRES"]
+tipo = "string"
+descricao = "Coordenadoria Regional de Saúde (CRS) do local de residência (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_informante"
+nome_na_fonte = ["UFINFORM"]
+tipo = "string"
+descricao = "UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["RACACOR"]
+tipo = "string"
+descricao = "Cor informada pelo responsável pelas informações do falecido."
+
+[[coluna]]
+nome = "codigo_etnia"
+nome_na_fonte = ["ETNIA"]
+tipo = "string"
+descricao = "Etnia do falecido, quando indígena (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

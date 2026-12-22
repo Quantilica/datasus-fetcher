@@ -7,740 +7,604 @@
   ],
   "colunas": [
     {
-      "nome": "contador",
+      "nome": "numero_sequencial_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "tipobito",
+      "nome": "codigo_tipo_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dtobito",
+      "nome": "texto_data_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "natural",
+      "nome": "codigo_naturalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dtnasc",
+      "nome": "texto_data_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "idade",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "racacor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "estciv",
+      "nome": "codigo_estado_civil",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "esc",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "ocup",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "codbaires",
+      "nome": "codigo_bairro_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2005"
+      ]
     },
     {
-      "nome": "codmunres",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "lococor",
+      "nome": "codigo_local_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "codmunocor",
+      "nome": "codigo_municipio_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "idademae",
+      "nome": "idade_mae_anos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "escmae",
+      "nome": "codigo_escolaridade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "ocupmae",
+      "nome": "codigo_ocupacao_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "qtdfilvivo",
+      "nome": "filhos_vivos_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "qtdfilmort",
+      "nome": "filhos_mortos_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "gravidez",
+      "nome": "codigo_tipo_gravidez",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "gestacao",
+      "nome": "codigo_semanas_gestacao_faixa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "parto",
+      "nome": "codigo_tipo_parto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "obitoparto",
+      "nome": "codigo_obito_parto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "peso",
+      "nome": "peso_nascer_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "obitograv",
+      "nome": "codigo_obito_gravidez",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "obitopuerp",
+      "nome": "codigo_obito_puerperio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "assistmed",
+      "nome": "codigo_assistencia_medica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "exame",
+      "nome": "codigo_exame",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cirurgia",
+      "nome": "codigo_cirurgia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "necropsia",
+      "nome": "codigo_necropsia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "causabas",
+      "nome": "cid_causa_basica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "linhaa",
+      "nome": "cid_linha_a",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "linhab",
+      "nome": "cid_linha_b",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "linhac",
+      "nome": "cid_linha_c",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "linhad",
+      "nome": "cid_linha_d",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "linhaii",
+      "nome": "cid_linha_ii",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "circobito",
+      "nome": "codigo_circunstancia_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "acidtrab",
+      "nome": "codigo_acidente_trabalho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "fonte",
+      "nome": "codigo_fonte_informacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
+      ]
+    },
+    {
+      "nome": "codigo_estabelecimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_atestante",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_uf_informante",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_origem_registro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_hora_obito",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_svo_iml",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_atestado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_obito_investigado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_investigacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "cid_causa_basica_original",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cadastro",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_fonte_investigacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_recebimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_recebimento_original_legado",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_recebimento_original",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "cid_causa_materna",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_2010",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_mae_2010",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_do_epidemiologica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_do_nova",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cadastro_investigacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "tipo_obito_ocorrencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cadastro_investigacao_infantil",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_morte_parto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_naturalidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "serie_escolaridade_falecido",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "descricao_estabelecimento_ocorrencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "serie_escolaridade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "semanas_gestacao_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_morte_ocorrencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_causa_basica_pre_investigacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_crm_medico",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_lote",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_status_codificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_codificado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "versao_sistema",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "versao_seletor_causa_basica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_atestado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_mae_agregada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_falecido_agregada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "diferenca_dias_obito_recebimento",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "dias_obito_conclusao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "dias_obito_inicio_investigacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "data_conclusao_investigacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_fontes_investigacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_resgate_informacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_nivel_investigador",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dias_investigacao_infantil",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "data_conclusao_caso",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_fontes_investigacao_infantil",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_alteracao_causa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_bairro_ocorrencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_cartorio_registro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_cartorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_registro_cartorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_diferenca_data_exportacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_registro_cartorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_assinatura",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1996",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "codestab",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2005",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "atestante",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2005",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "ufinform",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2005",
-      "periodo_fim": "2005"
-    },
-    {
-      "nome": "origem",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "horaobito",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "comunsvoim",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtatestado",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tppos",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtinvestig",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "causabas_o",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtcadastro",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "fonteinv",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtrecebim",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtrecorig",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2011"
-    },
-    {
-      "nome": "dtrecoriga",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "causamat",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "esc2010",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "escmae2010",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "stdoepidem",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "stdonova",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtcadinv",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tpobitocor",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtcadinf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "morteparto",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "codmunnatu",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "seriescfal",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "estabdescr",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "seriescmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "semagestac",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tpmorteoco",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "cb_pre",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "crm",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2017"
-    },
-    {
-      "nome": "numerolote",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "stcodifica",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "codificado",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "versaosist",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "versaoscb",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "atestado",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "escmaeagr1",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "escfalagr1",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "difdata",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nudiasobco",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nudiasobin",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtconinv",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "fontes",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tpresginfo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "tpnivelinv",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nudiasinf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dtconcaso",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "fontesinf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "altcausa",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2025"
+      ]
     }
   ],
   "arquivos": 5
