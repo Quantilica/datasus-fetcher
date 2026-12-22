@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Macrorregião Interestadual de Saúde
-  resumo: Os municípios da Macrorregião Interestadual de Saúde do Vale do Médio São Francisco (MIS-PEBA), da Base Territorial do DATASUS.
+  resumo: Os municípios da Macrorregião Interestadual de Saúde do Vale do Médio São
+    Francisco (MIS-PEBA), da Base Territorial do DATASUS.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,12 +19,13 @@ dataset:
   granularidade:
     espacial: município
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_munic_i
+    - codigo_municipio_ibge
     colunas: 4
   dados_pessoais: nenhum
   eras: []
@@ -76,27 +80,38 @@ Lista dos 53 municípios que formam a Macrorregião Interestadual de Saúde do V
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_mis` | `CO_MIS` | texto | Código da macrorregião interestadual de saúde (MIS); vale `1` nas 53 linhas, porque o ZIP traz uma única MIS | 1 | todos |
-| `nome_mis` | `NOME_MIS` | texto | Nome da MIS: `Macrorregião Interestadual de Saúde do Vale do Médio São Francisco - Pernambuco e Bahia (MIS-PEBA)` nas 53 linhas. Os acentos chegam trocados (ver Cuidados de uso) | — | todos |
-| `co_munic_i` | `CO_MUNIC_I` | texto | Código IBGE (6 dígitos) de um município que integra a MIS; um por linha | — | todos |
-| `nu_ordem` | `NU_ORDEM` | texto | Vale `S` nas 53 linhas; nas outras tabelas o campo de mesmo nome é um código de ordenação numérico. Significado não documentado | S | todos |
+| `codigo_macrorregiao_interestadual_saude` | `CO_MIS` | texto | Código da macrorregião interestadual de saúde (MIS). | — | — |
+| `nome_macrorregiao_interestadual_saude` | `NOME_MIS` | texto | Nome da macrorregião interestadual de saúde (MIS). | — | — |
+| `codigo_municipio_ibge` | `CO_MUNIC_I` | texto | Código IBGE (6 dígitos) de um município integrante da MIS. | — | — |
+| `situacao_ordem` | `NU_ORDEM` | texto | Campo de situação ou marcador (vale S no arquivo; significado não documentado). | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-mis`, sem partições, com um arquivo Parquet (`tb_mis.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_munic_i`, única nas 53 linhas (conferido em 2026-12-09).
+- **Chave:** `codigo_municipio_ibge`, única nas 53 linhas (conferido em 2026-12-09).
 - **Tipos** (4 colunas): texto: 4. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-mis.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
-- O nome da MIS (`nome_mis`) chega com os acentos trocados nas 53 linhas (`Macrorregi\x84o`, `Sa\xa3de`, `M\x82dio`, `S\x84o`): o DBF desta tabela não declara a página de códigos e traz texto em código DOS, que o conversor lê como Latin-1; o `.csv` do mesmo ZIP, em UTF-8, traz os acentos corretos. Conferido em 2026-12-09 contra o ZIP de 2026-06. Para identificar a MIS, use `co_mis` e os códigos de município, não o nome.
-- `nu_ordem` vale `S` nas 53 linhas e `co_mis` vale `1`: não há como distinguir mais de uma MIS neste ZIP.
+- O nome da MIS (`nome_macrorregiao_interestadual_saude`) chega com os acentos trocados nas 53 linhas (`Macrorregi\x84o`, `Sa\xa3de`, `M\x82dio`, `S\x84o`): o DBF desta tabela não declara a página de códigos e traz texto em código DOS, que o conversor lê como Latin-1; o `.csv` do mesmo ZIP, em UTF-8, traz os acentos corretos. Conferido em 2026-12-09 contra o ZIP de 2026-06. Para identificar a MIS, use `codigo_macrorregiao_interestadual_saude` e os códigos de município, não o nome.
+- `situacao_ordem` vale `S` nas 53 linhas e `codigo_macrorregiao_interestadual_saude` vale `1`: não há como distinguir mais de uma MIS neste ZIP.
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -114,10 +129,10 @@ import polars as pl
         pl.scan_parquet("lake/datasus/base-territorial-tb-municip/*.parquet").select(
             "co_municip", "ds_nome", "uf"
         ),
-        left_on="co_munic_i",
+        left_on="codigo_municipio_ibge",
         right_on="co_municip",
     )
-    .select("co_munic_i", "ds_nome", "uf")
+    .select("codigo_municipio_ibge", "ds_nome", "uf")
     .sort("uf", "ds_nome")
     .collect()
 )

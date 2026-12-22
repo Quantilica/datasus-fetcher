@@ -1,55 +1,55 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-tb-uf",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_uf",
+      "nome": "codigo_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_sigla",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_status",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nome",
+      "nome": "nome_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nomepad",
+      "nome": "nome_padronizado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_sucess",
+      "nome": "codigo_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_regiao",
+      "nome": "campo_co_regiao_nao_documentado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "nu_area",
+      "nome": "ordem",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     }
   ],

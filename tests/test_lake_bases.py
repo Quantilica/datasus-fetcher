@@ -12,8 +12,25 @@ from quantilica.analytics.lake import scan_dataset  # noqa: E402
 
 from datasus_fetcher.lake import converter  # noqa: E402
 from datasus_fetcher.lake_bases import expand_codes, read_cnv  # noqa: E402
+from tests.test_reader_strict import make_dbf  # noqa: E402
 
-DBF = Path(__file__).parent / "fixtures" / "dbf" / "DOAC2022_head.dbf"
+
+def _pop_dbf(path: Path) -> bytes:
+    """DBF mínimo no esquema real de ``base-populacional-ibge-pop``."""
+    dbf = make_dbf(
+        path,
+        [
+            ("MUNIC_RES", "C", 6, 0),
+            ("ANO", "N", 4, 0),
+            ("SEXO", "C", 1, 0),
+            ("SITUACAO", "C", 1, 0),
+            ("FXETARIA", "C", 4, 0),
+            ("POPULACAO", "N", 8, 0),
+        ],
+        [("120001", "2022", "1", "1", "0004", "100")],
+    )
+    return dbf.read_bytes()
+
 
 CNV_SIMPLES = (
     "4 6\r\n"
@@ -71,7 +88,7 @@ def test_convert_base_zips(tmp_path: Path) -> None:
         raw
         / "base-populacional-ibge-pop/2022"
         / "base-populacional-ibge-pop_2022-br@20240101.zip",
-        {"POPBR22.DBF": DBF.read_bytes(), "POPBR22.csv": b"x"},
+        {"POPBR22.DBF": _pop_dbf(tmp_path / "pop22.dbf"), "POPBR22.csv": b"x"},
     )
     _zip(
         raw / "base-territorial-conversao/base-territorial-conversao_ac@20261015.zip",
@@ -83,7 +100,7 @@ def test_convert_base_zips(tmp_path: Path) -> None:
     _zip(
         raw / new,
         {
-            "tb_regiao.csv": b"co_regiao;ds_nome\n1;Norte\n2;Nordeste\n",
+            "tb_regiao.csv": b"co_regiao;no_regiao\n1;Norte\n2;Nordeste\n",
             "tb_regiao_layout.csv": b"campo;tipo\n",
         },
     )
@@ -103,7 +120,7 @@ def test_convert_base_zips(tmp_path: Path) -> None:
         "base-territorial-tb-regiao",
     ]
     assert scan_dataset(lake / "base-territorial-tb-regiao").collect()[
-        "ds_nome"
+        "nome_regiao"
     ].to_list() == [
         "Norte",
         "Nordeste",
@@ -123,7 +140,9 @@ CNV_OUTRO = (
 
 
 def _pop_zip(raw: Path, stamp: str, *, extra: bool = False) -> Path:
-    members = {"POPBR22.DBF": DBF.read_bytes()}
+    dbf_path = raw.parent / "_pop_fixture.dbf"
+    members = {"POPBR22.DBF": _pop_dbf(dbf_path)}
+    dbf_path.unlink(missing_ok=True)
     if extra:  # bytes diferentes, mesmos dados
         members["LEIAME.txt"] = b"revisao"
     return _zip(raw / POP_DIR / f"{POP}@{stamp}.zip", members)

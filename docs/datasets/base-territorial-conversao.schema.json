@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-conversao",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:45:49+00:00",
   "particoes": [],
   "colunas": [
     {
@@ -13,13 +13,13 @@
     {
       "nome": "sequencia",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
       "nome": "nivel",
       "tipos": [
-        "int64"
+        "int32"
       ]
     },
     {
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
       ]

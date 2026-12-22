@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Municípios por Divisão Administrativa Estadual
-  resumo: O vínculo de cada município à sua divisão administrativa estadual na Base Territorial do DATASUS.
+  resumo: O vínculo de cada município à sua divisão administrativa estadual na Base
+    Territorial do DATASUS.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,13 +19,14 @@ dataset:
   granularidade:
     espacial: município
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_municip
-    - co_divadm
+    - codigo_municipio_ibge
+    - codigo_divisao_administrativa
     colunas: 2
   dados_pessoais: nenhum
   eras: []
@@ -77,17 +81,28 @@ Vincula 5.658 municípios (um por linha) a uma das 255 divisões de `base-territ
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_municip` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito de controle (6 dígitos) | — | todos |
-| `co_divadm` | `CO_DIVADM` | texto | Código da divisão administrativa estadual | — | todos |
+| `codigo_municipio_ibge` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito verificador (6 dígitos). | — | — |
+| `codigo_divisao_administrativa` | `CO_DIVADM` | texto | Código da divisão administrativa estadual. | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-rl-municip-divadm`, sem partições, com um arquivo Parquet (`rl_municip_divadm.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_municip`, `co_divadm`, única nas 5.658 linhas (conferido em 2026-12-09).
+- **Chave:** `codigo_municipio_ibge`, `codigo_divisao_administrativa`, única nas 5.658 linhas (conferido em 2026-12-09).
 - **Tipos** (2 colunas): texto: 2. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-rl-municip-divadm.schema.json`, gerado por conversão local do ZIP de 2026-06.
@@ -95,7 +110,7 @@ Descrições do layout oficial do ZIP quando o campo consta dele, do informe `ba
 ## Cuidados de uso
 
 - Dos 5.658 vínculos, só 3.763 apontam para divisões `ATIVO`; 1.808 vão para `OUTROS` (sem divisão administrativa estadual), 60 para `TRANSF` e 27 para `IGNOR`. Filtre `co_status == "ATIVO"` na tabela de domínio para ficar só com as divisões. Conferido em 2026-12-09 contra o ZIP de 2026-06.
-- O vínculo `000000` não existe em `base-territorial-tb-municip` (no ZIP o município ignorado nacional tem `co_municip` nulo).
+- O vínculo `000000` não existe em `base-territorial-tb-municip` (no ZIP o município ignorado nacional tem `codigo_municipio_ibge` nulo).
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -113,10 +128,10 @@ import polars as pl
         pl.scan_parquet("lake/datasus/base-territorial-tb-divadm/*.parquet").filter(
             pl.col("co_status") == "ATIVO"
         ),
-        left_on="co_divadm",
-        right_on="co_divadm",
+        left_on="codigo_divisao_administrativa",
+        right_on="codigo_divisao_administrativa",
     )
-    .group_by("co_divadm", "ds_nomepad")
+    .group_by("codigo_divisao_administrativa", "ds_nomepad")
     .agg(pl.len().alias("municipios"))
     .sort("municipios", descending=True)
     .head(5)

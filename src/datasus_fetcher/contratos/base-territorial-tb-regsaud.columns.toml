@@ -1,0 +1,43 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-regsaud.
+
+[dataset]
+id = "base-territorial-tb-regsaud"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_regiao_saude"
+nome_na_fonte = ["CO_REGSAUD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da região de saúde (5 dígitos; os dois primeiros são o código da UF)."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["CO_STATUS"]
+tipo = "string"
+descricao = "Situação do registro (S nas linhas do arquivo)."
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome da região de saúde, com a sigla da UF."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "nome_abreviado"
+nome_na_fonte = ["DS_ABREV"]
+tipo = "string"
+descricao = "Nome abreviado, em caixa mista e sem acentos."
+
+[[coluna]]
+nome = "situacao_ordem"
+nome_na_fonte = ["NU_ORDEM"]
+tipo = "string"
+descricao = "Campo de situação ou marcador (vale S no arquivo; significado não documentado)."

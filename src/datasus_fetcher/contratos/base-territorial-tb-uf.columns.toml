@@ -1,0 +1,57 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-uf.
+
+[dataset]
+id = "base-territorial-tb-uf"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação (2 dígitos; 0 na linha de ignorado/exterior)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["DS_SIGLA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação (IG ignorado/exterior; FN Fernando de Noronha)."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["CO_STATUS"]
+tipo = "string"
+descricao = "Situação do registro (ATIVO nas 27 UFs, EXTINT em Fernando de Noronha e IGNOR no ignorado/exterior)."
+
+[[coluna]]
+nome = "nome_uf"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome da unidade da federação."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["CO_SUCESS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da região do país a que a UF pertence (0 sem região); no arquivo da fonte o campo traz o nome CO_SUCESS."
+
+[[coluna]]
+nome = "campo_co_regiao_nao_documentado"
+nome_na_fonte = ["CO_REGIAO"]
+tipo = "string"
+descricao = "Valor numérico de significado não documentado trazido pelo arquivo sob o nome CO_REGIAO (não corresponde a código de região nem à área da UF)."
+
+[[coluna]]
+nome = "ordem"
+nome_na_fonte = ["NU_AREA"]
+tipo = "int32"
+descricao = "Código de ordenação do registro (1 nas 27 UFs, 6 extinta, 8 ignorado); no arquivo da fonte o campo traz o nome NU_AREA."

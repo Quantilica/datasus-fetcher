@@ -3,15 +3,20 @@ dataset:
   id: base-populacional-ibge-popt
   fonte: datasus
   titulo: POPT - Estimativas TCU
-  resumo: 'POPT - Estimativas TCU do DATASUS: a população total estimada de um município em um ano (estimativas para o TCU).'
-  orgao: Instituto Brasileiro de Geografia e Estatística (IBGE), distribuído pelo DATASUS / Ministério da Saúde
+  resumo: 'POPT - Estimativas TCU do DATASUS: a população total estimada de um município
+    em um ano (estimativas para o TCU).'
+  orgao: Instituto Brasileiro de Geografia e Estatística (IBGE), distribuído pelo
+    DATASUS / Ministério da Saúde
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/IBGE/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '1992'
     fim: em-curso
-  unidade: a população total estimada de um município em um ano (estimativas para o TCU)
+  unidade: a população total estimada de um município em um ano (estimativas para
+    o TCU)
   granularidade:
     espacial: município; arquivo nacional por ano
     temporal: ano
@@ -23,7 +28,7 @@ dataset:
     chave: []
     colunas: 4
   unidades_de_medida:
-    populacao: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    quantidade_populacao: 'número inteiro: contagem ou código numérico (ver Descrição)'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
@@ -83,18 +88,30 @@ Aplicações analíticas típicas: denominador populacional total para taxas ger
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `munic_res` | `MUNIC_RES` | texto | Código do município pelo padrão IBGE, com 6 dígitos (sem o dígito verificador) | — | todos |
-| `populacao` | `POPULACAO` | inteiro | População residente total estimada para o município, em 1º de julho, em pessoas | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `codigo_municipio_ibge` | `MUNIC_RES` | texto | Código IBGE do município de residência (6 dígitos nos arquivos mais antigos e 7 dígitos nos mais recentes). | — | 1992 a 2025 |
+| `ano` | `ANO` | inteiro | Ano de referência da estimativa; coincide com a partição ano e não é gravado dentro do arquivo. | — | — |
+| `quantidade_populacao` | `POPULACAO` | inteiro | População residente total estimada para o município em 1º de julho. | pessoas | 1992 a 2025 |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | 1992 a 2025 |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/base-populacional-ibge-popt`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/base-populacional-ibge-popt`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
 - **Tipos nas amostras** (número de colunas): inteiro: 1, texto: 3.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
@@ -122,7 +139,7 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
     how="diagonal_relaxed",
 )
 
-(dados.group_by("ano", "uf").agg(pl.len().alias("linhas")).sort("ano", "uf").collect())
+(dados.group_by("ano", "sigla_uf_arquivo").agg(pl.len().alias("linhas")).sort("ano", "sigla_uf_arquivo").collect())
 ```
 
 O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada sobre a conversão local de amostras de 2026-11-16.

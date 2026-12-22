@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Territórios da Cidadania
-  resumo: Os Territórios da Cidadania da Base Territorial do DATASUS, com código e nome.
+  resumo: Os Territórios da Cidadania da Base Territorial do DATASUS, com código e
+    nome.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,15 +19,16 @@ dataset:
   granularidade:
     espacial: território da cidadania
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_terrcid
+    - codigo_territorio_cidadania
     colunas: 5
   unidades_de_medida:
-    nu_ordmap: 'número inteiro: código de ordem, sem unidade (ver Descrição)'
+    ordem_mapa: 'número inteiro: código de ordem, sem unidade (ver Descrição)'
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-12-09'
@@ -78,27 +82,38 @@ Tabela de domínio dos territórios da cidadania: 120 territórios `ATIVO` (como
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_terrcid` | `CO_TERRCID` | texto | Código do território da cidadania, 3 dígitos; os códigos `9xx` são linhas de apoio (`Outros municípios`) | — | todos |
-| `ds_nome` | `DS_NOME` | texto | Nome do registro | — | todos |
-| `ds_nomepad` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas | — | todos |
-| `co_status` | `CO_STATUS` | texto | Situação do registro: `ATIVO` nos 120 territórios e `OUTROS` nas 28 linhas de apoio `Outros municípios - UF` | ATIVO, OUTROS | todos |
-| `nu_ordmap` | `NU_ORDMAP` | inteiro | Ordem de apresentação do registro nos mapas: `1` nos territórios ativos e `5` nas linhas `OUTROS` | 1, 5 | todos |
+| `codigo_territorio_cidadania` | `CO_TERRCID` | texto | Código do território da cidadania, com 3 dígitos. | — | — |
+| `nome` | `DS_NOME` | texto | Nome do registro. | — | — |
+| `nome_padronizado` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas. | — | — |
+| `situacao` | `CO_STATUS` | texto | Situação do registro (ATIVO nos territórios; OUTROS nas linhas de apoio). | — | — |
+| `ordem_mapa` | `NU_ORDMAP` | inteiro | Ordem de apresentação nos mapas (1 territórios ativos; 5 linhas de apoio). | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-terrcid`, sem partições, com um arquivo Parquet (`tb_terrcid.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_terrcid`, única nas 148 linhas (conferido em 2026-12-09).
-- **Tipos** (5 colunas): texto: 4, inteiro: 1. Os códigos ficam como texto, preservando os zeros à esquerda.
+- **Chave:** `codigo_territorio_cidadania`, única nas 148 linhas (conferido em 2026-12-09).
+- **Tipos** (5 colunas): inteiro: 1, texto: 4. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-terrcid.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
-- Filtre `co_status == "ATIVO"` para ficar só com os territórios; as linhas `OUTROS` são de apoio. `nu_ordmap` é inteiro e só distingue os dois grupos (`1` e `5`).
+- Filtre `co_status == "ATIVO"` para ficar só com os territórios; as linhas `OUTROS` são de apoio. `ordem_mapa` é inteiro e só distingue os dois grupos (`1` e `5`).
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -112,8 +127,8 @@ import polars as pl
 
 (
     pl.scan_parquet("lake/datasus/base-territorial-tb-terrcid/*.parquet")
-    .filter(pl.col("co_status") == "ATIVO")
-    .with_columns(pl.col("ds_nomepad").str.extract(r" - ([A-Z]{2})$").alias("uf"))
+    .filter(pl.col("situacao") == "ATIVO")
+    .with_columns(pl.col("nome_padronizado").str.extract(r" - ([A-Z]{2})$").alias("uf"))
     .group_by("uf")
     .agg(pl.len().alias("territorios"))
     .sort("territorios", descending=True)

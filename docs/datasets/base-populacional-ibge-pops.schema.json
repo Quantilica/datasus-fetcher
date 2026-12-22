@@ -1,18 +1,18 @@
 {
   "fonte": "datasus",
   "dataset": "base-populacional-ibge-pops",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:45:49+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "cod_mun",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "sexo",
@@ -20,7 +20,7 @@
         "string"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "idade",
@@ -28,23 +28,23 @@
         "string"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "pop",
+      "nome": "quantidade_populacao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     },
     {
       "nome": "_origem",
@@ -52,7 +52,7 @@
         "string"
       ],
       "periodo_inicio": "2000",
-      "periodo_fim": "2025"
+      "periodo_fim": "2026"
     }
   ],
   "arquivos": 2

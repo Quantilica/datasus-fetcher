@@ -1,13 +1,13 @@
 {
   "fonte": "datasus",
   "dataset": "base-populacional-ibge-pop",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:45:49+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "munic_res",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ],
@@ -23,7 +23,7 @@
       "periodo_fim": "2012"
     },
     {
-      "nome": "situacao",
+      "nome": "codigo_situacao_domicilio",
       "tipos": [
         "string"
       ],
@@ -31,7 +31,7 @@
       "periodo_fim": "2012"
     },
     {
-      "nome": "fxetaria",
+      "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
       ],
@@ -39,15 +39,15 @@
       "periodo_fim": "2012"
     },
     {
-      "nome": "populacao",
+      "nome": "quantidade_populacao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "1980",
       "periodo_fim": "2012"
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
       ],

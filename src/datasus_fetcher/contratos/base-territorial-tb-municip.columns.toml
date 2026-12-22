@@ -1,0 +1,183 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-municip.
+
+[dataset]
+id = "base-territorial-tb-municip"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge_6"
+nome_na_fonte = ["CO_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município sem o dígito verificador (6 dígitos); nulo no registro de município ignorado nacional (999999 tratado como sentinela)."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNICDV"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município com o dígito verificador (7 dígitos); chave única da tabela."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["CO_STATUS"]
+tipo = "string"
+descricao = "Situação do registro (ATIVO, REG ADM, TRANS, IGNR, EXTIN ou IGNOR)."
+
+[[coluna]]
+nome = "tipo_unidade"
+nome_na_fonte = ["CO_TIPO"]
+tipo = "string"
+descricao = "Tipo da unidade territorial (na versão conferida repete a coluna situacao)."
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome do município, sem acentuação."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação do município."
+
+[[coluna]]
+nome = "codigo_macrorregiao_saude"
+nome_na_fonte = ["MACRORREGI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da macrorregião de saúde do município (não é a macrorregião do IBGE)."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "indicador_observacao"
+nome_na_fonte = ["DS_OBSERV"]
+tipo = "string"
+descricao = "Marcador S ou N com significado não documentado (apesar do nome na fonte, não é texto livre)."
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["CO_REGIAO"]
+tipo = "string"
+descricao = "Código da região do país (1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste; X nos registros IGNOR)."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação (2 dígitos)."
+
+[[coluna]]
+nome = "codigo_alternativo"
+nome_na_fonte = ["CO_ALTER"]
+tipo = "string"
+descricao = "Códigos alternativos usados para o município (vazio na versão conferida)."
+
+[[coluna]]
+nome = "codigo_alternativo_dv"
+nome_na_fonte = ["CO_ALTERDV"]
+tipo = "string"
+descricao = "Códigos alternativos do município com dígito verificador (vazio na versão conferida)."
+
+[[coluna]]
+nome = "capital"
+nome_na_fonte = ["IN_CAPITAL"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o município é capital de unidade da federação."
+
+[[coluna]]
+nome = "amazonia_legal"
+nome_na_fonte = ["IN_AMAZLEG"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o município integra a Amazônia Legal."
+
+[[coluna]]
+nome = "semiarido"
+nome_na_fonte = ["IN_SEMIAR"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o município integra o Semiárido."
+
+[[coluna]]
+nome = "zona_fronteira"
+nome_na_fonte = ["IN_FRONTZN"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indica se o município integra a zona de fronteira."
+
+[[coluna]]
+nome = "ano_instalacao"
+nome_na_fonte = ["DT_INSTAL"]
+tipo = "int32"
+descricao = "Ano de instalação do município (4 dígitos)."
+
+[[coluna]]
+nome = "ano_extincao"
+nome_na_fonte = ["DT_EXTIN"]
+tipo = "int32"
+descricao = "Ano de extinção ou transferência do município (4 dígitos)."
+
+[[coluna]]
+nome = "codigo_municipio_sucessor"
+nome_na_fonte = ["CO_SUCESS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (6 dígitos) do município sucessor do extinto ou transferido."
+
+[[coluna]]
+nome = "ordem"
+nome_na_fonte = ["NU_ORDEM"]
+tipo = "int32"
+descricao = "Ordem de apresentação do registro (vazio na versão conferida)."
+
+[[coluna]]
+nome = "ordem_mapa"
+nome_na_fonte = ["NU_ORDMAP"]
+tipo = "int32"
+descricao = "Ordem de apresentação do registro nos mapas (vazio na versão conferida)."
+
+[[coluna]]
+nome = "latitude"
+nome_na_fonte = ["NU_LATITUD"]
+tipo = "float64"
+separador_decimal = "ambos"
+unidade = "graus"
+descricao = "Latitude da sede do município em graus decimais (WGS84)."
+
+[[coluna]]
+nome = "longitude"
+nome_na_fonte = ["NU_LONGIT"]
+tipo = "float64"
+separador_decimal = "ambos"
+unidade = "graus"
+descricao = "Longitude da sede do município em graus decimais (WGS84)."
+
+[[coluna]]
+nome = "altitude"
+nome_na_fonte = ["NU_ALTITUD"]
+tipo = "int32"
+unidade = "m"
+descricao = "Altitude da sede do município em metros."
+
+[[coluna]]
+nome = "area_km2"
+nome_na_fonte = ["NU_AREA"]
+tipo = "float64"
+separador_decimal = ","
+unidade = "km²"
+descricao = "Área do município em quilômetros quadrados."

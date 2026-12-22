@@ -1,31 +1,31 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-tb-mis",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_mis",
+      "nome": "codigo_macrorregiao_interestadual_saude",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "nome_mis",
+      "nome": "nome_macrorregiao_interestadual_saude",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_munic_i",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "nu_ordem",
+      "nome": "situacao_ordem",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

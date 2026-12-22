@@ -1,0 +1,31 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-regiao.
+
+[dataset]
+id = "base-territorial-tb-regiao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_regiao"
+nome_na_fonte = ["CO_REGIAO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da grande região do país (1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste)."
+
+[[coluna]]
+nome = "nome_regiao"
+nome_na_fonte = ["NO_REGIAO"]
+tipo = "string"
+descricao = "Nome da grande região do país, em maiúsculas."
+
+[[coluna]]
+nome = "sigla_regiao"
+nome_na_fonte = ["SG_REGIAO"]
+tipo = "string"
+descricao = "Sigla da grande região do país (N, NE, SE, S ou CO)."
+
+[[coluna]]
+nome = "situacao_registro"
+nome_na_fonte = ["ST_REGISTR"]
+tipo = "string"
+descricao = "Situação do registro (S nas cinco regiões; significado inferido do nome na fonte)."

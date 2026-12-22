@@ -1,0 +1,32 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-mis.
+
+[dataset]
+id = "base-territorial-tb-mis"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_macrorregiao_interestadual_saude"
+nome_na_fonte = ["CO_MIS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da macrorregião interestadual de saúde (MIS)."
+
+[[coluna]]
+nome = "nome_macrorregiao_interestadual_saude"
+nome_na_fonte = ["NOME_MIS"]
+tipo = "string"
+descricao = "Nome da macrorregião interestadual de saúde (MIS)."
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNIC_I"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (6 dígitos) de um município integrante da MIS."
+
+[[coluna]]
+nome = "situacao_ordem"
+nome_na_fonte = ["NU_ORDEM"]
+tipo = "string"
+descricao = "Campo de situação ou marcador (vale S no arquivo; significado não documentado)."

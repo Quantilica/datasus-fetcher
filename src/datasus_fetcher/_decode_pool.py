@@ -36,7 +36,7 @@ import threading
 import time
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import IO, TYPE_CHECKING, Any, Protocol
 
@@ -546,6 +546,43 @@ def decode_to_parquet(
     return None, collector.records
 
 
+def decode_to_parquet_typed(
+    path: str,
+    dataset_id: str,
+    out: str,
+    memory: bool | None = None,
+    partition_keys: Sequence[str] = (),
+) -> tuple[str | None, list[LogRecord], dict[str, Any]]:
+    """Decodifica ``path`` em ``out`` e aplica o contrato tipado, se houver.
+
+    Mantém :func:`decode_to_parquet` com a assinatura de dois valores para testes
+    e chamadores que esperam apenas o Parquet decodificado.
+    """
+    error, records = decode_to_parquet(path, dataset_id, out, memory=memory)
+    if error is not None:
+        return error, records, {}
+    from datasus_fetcher.lake_contratos import conform_staged_parquet, contrato
+
+    contract = contrato(dataset_id)
+    if contract is None:
+        return None, records, {}
+    try:
+        cast_nulls, cast_report, missing_columns = conform_staged_parquet(
+            Path(out), contract, partition_keys=partition_keys
+        )
+    except Exception as exc:
+        Path(out).unlink(missing_ok=True)
+        return str(exc).strip() or repr(exc), records, {}
+    meta: dict[str, Any] = {}
+    if cast_nulls:
+        meta["cast_nulls"] = cast_nulls
+    if cast_report:
+        meta["cast_report"] = cast_report
+    if missing_columns:
+        meta["missing_columns"] = missing_columns
+    return None, records, meta
+
+
 def worker_main() -> None:
     """Laço de um processo-filho: uma linha JSON de tarefa, uma de resposta.
 
@@ -556,10 +593,25 @@ def worker_main() -> None:
     os.dup2(2, 1)
     for line in sys.stdin:
         task = json.loads(line)
-        error, records = decode_to_parquet(
-            task["path"], task["dataset"], task["out"], task.get("memory")
-        )
-        reply.write(json.dumps({"error": error, "records": records}) + "\n")
+        if task.get("apply_contract"):
+            error, records, meta = decode_to_parquet_typed(
+                task["path"],
+                task["dataset"],
+                task["out"],
+                task.get("memory"),
+                task.get("partition_keys", ()),
+            )
+            payload: dict[str, Any] = {
+                "error": error,
+                "records": records,
+                "meta": meta,
+            }
+        else:
+            error, records = decode_to_parquet(
+                task["path"], task["dataset"], task["out"], task.get("memory")
+            )
+            payload = {"error": error, "records": records}
+        reply.write(json.dumps(payload) + "\n")
         reply.flush()
 
 
@@ -688,19 +740,24 @@ class SubprocessRunner:
         out: Path,
         recycle: bool = False,
         memory: bool = False,
-    ) -> tuple[str | None, list]:
+        *,
+        apply_contract: bool = False,
+        partition_keys: Sequence[str] = (),
+    ) -> tuple[str | None, list] | tuple[str | None, list, dict[str, Any]]:
         worker = self._free.get()
         try:
             if worker.dead:
                 raise WorkerDied("processo de decodificação já havia morrido")
-            message = json.dumps(
-                {
-                    "path": str(path),
-                    "dataset": dataset_id,
-                    "out": str(out),
-                    "memory": memory,
-                }
-            )
+            task: dict[str, Any] = {
+                "path": str(path),
+                "dataset": dataset_id,
+                "out": str(out),
+                "memory": memory,
+            }
+            if apply_contract:
+                task["apply_contract"] = True
+                task["partition_keys"] = list(partition_keys)
+            message = json.dumps(task)
             try:
                 worker.stdin.write(message + "\n")
                 worker.stdin.flush()
@@ -712,6 +769,7 @@ class SubprocessRunner:
                 reply: dict[str, Any] = json.loads(line)
                 error = reply["error"]
                 records = [(int(r[0]), str(r[1]), str(r[2])) for r in reply["records"]]
+                meta = reply.get("meta") if apply_contract else None
             except WorkerDied:
                 worker.stop(kill=True)
                 raise
@@ -731,6 +789,8 @@ class SubprocessRunner:
                     pass
             if error == NEEDS_MEMORY:
                 raise NeedsMemory
+            if apply_contract:
+                return error, records, meta if isinstance(meta, dict) else {}
             return error, records
         finally:
             self._free.put(worker)
@@ -788,6 +848,9 @@ class Outcome:
     error: str | None = None
     retry: bool = False
     memory: bool = False
+    cast_nulls: dict[str, int] = field(default_factory=dict)
+    cast_report: dict[str, Any] = field(default_factory=dict)
+    missing_columns: list[str] = field(default_factory=list)
 
 
 def effective_budget(jobs: Sequence[Job], budget: int | None = None) -> int:
@@ -813,6 +876,8 @@ def run_jobs(
     runner: Runner | None = None,
     headroom: Callable[[], int | None] | None = None,
     margin: int | None = None,
+    apply_contract: bool = False,
+    partition_keys: Sequence[str] = (),
 ) -> dict[Path, Outcome]:
     """Decodifica ``jobs`` em processos, respeitando ``workers`` e o teto de memória.
 
@@ -875,7 +940,10 @@ def run_jobs(
                         gated = True
                         continue
                     pending.pop(index)
-                    extra = {"memory": True} if job.in_memory else {}
+                    extra: dict[str, Any] = {"memory": True} if job.in_memory else {}
+                    if apply_contract and isinstance(procs, SubprocessRunner):
+                        extra["apply_contract"] = True
+                        extra["partition_keys"] = partition_keys
                     future = threads.submit(
                         procs.run,
                         job.path,
@@ -963,7 +1031,12 @@ def _waits_for_room(
 
 def _outcome(future: Future, job: Job) -> Outcome:
     try:
-        error, records = future.result()
+        raw = future.result()
+        if len(raw) == 3:
+            error, records, meta = raw
+        else:
+            error, records = raw
+            meta = {}
     except NeedsMemory:
         job.out.unlink(missing_ok=True)
         return Outcome(memory=True)
@@ -976,4 +1049,8 @@ def _outcome(future: Future, job: Job) -> Outcome:
     if error is not None:
         job.out.unlink(missing_ok=True)
         return Outcome(error=error)
-    return Outcome()
+    return Outcome(
+        cast_nulls=dict(meta.get("cast_nulls", {})),
+        cast_report=dict(meta.get("cast_report", {})),
+        missing_columns=list(meta.get("missing_columns", ())),
+    )

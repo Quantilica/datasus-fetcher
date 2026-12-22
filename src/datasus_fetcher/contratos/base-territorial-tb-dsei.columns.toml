@@ -1,0 +1,32 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-dsei.
+
+[dataset]
+id = "base-territorial-tb-dsei"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_dsei"
+nome_na_fonte = ["CO_DSEI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Distrito Sanitário Especial Indígena (DSEI), com 3 dígitos."
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome do DSEI."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "codigo_municipio_sede"
+nome_na_fonte = ["CO_SEDE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE (6 dígitos) do município-sede do DSEI."

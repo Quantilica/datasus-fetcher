@@ -1,13 +1,13 @@
 {
   "fonte": "datasus",
   "dataset": "base-populacional-ibge-popt",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:45:49+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "munic_res",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
       ],
@@ -15,15 +15,15 @@
       "periodo_fim": "2025"
     },
     {
-      "nome": "populacao",
+      "nome": "quantidade_populacao",
       "tipos": [
-        "int64"
+        "int32"
       ],
       "periodo_inicio": "1992",
       "periodo_fim": "2025"
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
       ],

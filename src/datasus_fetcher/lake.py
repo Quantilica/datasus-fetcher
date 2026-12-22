@@ -34,6 +34,7 @@ try:
         LakeWriter,
     )
     from quantilica.core.lake import (
+        SCHEMA_VERSION,
         DatasetDescriptor,
         file_key,
         partition_dir,
@@ -54,6 +55,7 @@ from datasus_fetcher import (
     meta,
     reader,  # noqa: F401  (``lake.reader`` is part of what the tests patch)
 )
+from datasus_fetcher.lake_contratos import conform_staged_parquet, contrato
 from datasus_fetcher.wrangling import parse_filename_metadata
 
 if TYPE_CHECKING:
@@ -305,6 +307,14 @@ def _lossy_union_message(exc: BaseException, differing: dict[str, list[str]]) ->
     )
 
 
+def _error_detail(exc: BaseException) -> str:
+    """Mensagem completa em falha de cast; primeira linha nos demais erros."""
+    message = str(exc).strip()
+    if "falha de cast" in message.lower():
+        return message
+    return message.splitlines()[0] if message else repr(exc)
+
+
 def _first_line(exc: BaseException) -> str:
     message = str(exc).strip()
     return message.splitlines()[0] if message else repr(exc)
@@ -439,6 +449,8 @@ class LakeConverter:
             revisao = revisao_do_periodo(dataset_id, group)
             writer_key = (dataset_id, revisao)
             if writer_key not in writers:
+                contract = contrato(dataset_id)
+                typed = contract is not None and contract.conformado
                 writers[writer_key] = _novo_writer(
                     lake_dir / SOURCE_ID / dataset_id,
                     DatasetDescriptor(
@@ -447,6 +459,9 @@ class LakeConverter:
                         alias=dataset_id,
                         partition_keys=partition_keys,
                         partition_types=partition_types_for(partition_keys),
+                        contract_id=contract.dataset_id if typed else None,
+                        contract_version=contract.version if typed else None,
+                        schema_version=SCHEMA_VERSION if typed else None,
                     ),
                     revisao,
                     force=force,
@@ -525,7 +540,11 @@ class LakeConverter:
         that is not the group) is an error of the period.
         """
         converter_tag = f"datasus-fetcher {__version__}"
+        contract = contrato(item.dataset_id)
         remaining = list(item.files)
+        conform_keys = tuple(
+            dict.fromkeys([*item.partitions, *(k for _, m in remaining for k in m)])
+        )
         scratch = os.environ.get(LAKE_SCRATCH_ENV)
         if scratch:
             Path(scratch).mkdir(parents=True, exist_ok=True)
@@ -534,6 +553,9 @@ class LakeConverter:
         ) as tmp:
             stage = Path(tmp)
             staged: dict[Path, Path] = {}
+            member_meta: dict[
+                Path, tuple[dict[str, int], dict[str, Any], list[str]]
+            ] = {}
 
             counter = itertools.count()
             asked: list[Path] = []
@@ -545,6 +567,10 @@ class LakeConverter:
                 out = stage / f"{next(counter):06d}.parquet"
                 try:
                     _write_member(path, item.dataset_id, out)
+                    if contract is not None:
+                        member_meta[path] = conform_staged_parquet(
+                            out, contract, partition_keys=conform_keys
+                        )
                 except Exception as exc:
                     out.unlink(missing_ok=True)
                     raise _MemberFailed(path, exc) from exc
@@ -571,13 +597,25 @@ class LakeConverter:
             for path, _member in remaining:
                 try:
                     if not item.writer.is_current_member(
-                        path, group_key=item.group, partitions=item.partitions
+                        path,
+                        group_key=item.group,
+                        partitions=item.partitions,
+                        contract=contract,
                     ):
                         to_decode.append(path)
                 except Exception as exc:
-                    dropped[path] = _first_line(exc)
+                    dropped[path] = _error_detail(exc)
             dropped.update(
-                LakeConverter._decode_members(item, to_decode, stage, staged, decode)
+                LakeConverter._decode_members(
+                    item,
+                    to_decode,
+                    stage,
+                    staged,
+                    decode,
+                    member_meta=member_meta,
+                    apply_contract=contract is not None,
+                    partition_keys=conform_keys,
+                )
             )
             if dropped:
                 for path, _member in list(remaining):
@@ -587,13 +625,39 @@ class LakeConverter:
 
             declared: dict[str, str] | None = None
             differing: dict[str, list[str]] = {}
+            if contract is not None and staged and remaining:
+                writing = [p for p, _m in remaining if p in to_decode]
+                if LakeConverter._typed_columns_differ(
+                    item,
+                    [staged[p] for p, _m in remaining if p in staged],
+                    keep_existing=LakeConverter._file_carries_rows(item, writing),
+                ):
+                    try:
+                        declared, differing = LakeConverter._united_schema(
+                            item,
+                            [staged[p] for p, _m in remaining if p in staged],
+                            keep_existing=LakeConverter._file_carries_rows(
+                                item, writing
+                            ),
+                        )
+                    except Exception as union_exc:
+                        result.errors.append(
+                            f"{item.group}: {_error_detail(union_exc)}"
+                        )
+                        return
             while remaining:
                 # With a declared schema every temporary file is kept until the
                 # period ends (the union was computed from all of them).
                 take = decode if declared is not None else release
                 members = [
                     GroupMember(
-                        path, data=lambda path=path, take=take: take(path), columns=m
+                        path,
+                        data=lambda path=path, take=take: take(path),
+                        columns=m,
+                        contract=contract,
+                        cast_nulls=member_meta.get(path, ({}, {}, []))[0],
+                        cast_report=member_meta.get(path, ({}, {}, []))[1],
+                        missing_columns=member_meta.get(path, ({}, {}, []))[2],
                     )
                     for path, m in remaining
                 ]
@@ -611,7 +675,7 @@ class LakeConverter:
                     # Only a file the up-front pass saw as current but the writer
                     # did not (its member columns changed) can fail here.
                     result.errors.append(
-                        f"{failed.path.name}: {_first_line(failed.cause)}"
+                        f"{failed.path.name}: {_error_detail(failed.cause)}"
                     )
                     remaining = [(p, m) for p, m in remaining if p != failed.path]
                     continue
@@ -624,12 +688,12 @@ class LakeConverter:
                         message = (
                             _lossy_union_message(exc, differing)
                             if lossy
-                            else _first_line(exc)
+                            else _error_detail(exc)
                         )
                         result.errors.append(f"{item.group}: {message}")
                         return
                     if _SCHEMA_HINT not in str(exc):
-                        result.errors.append(f"{item.group}: {_first_line(exc)}")
+                        result.errors.append(f"{item.group}: {_error_detail(exc)}")
                         return
                     logger.warning(
                         "lake: group %s refused (%s); declaring the union of the "
@@ -648,7 +712,14 @@ class LakeConverter:
                     # Not the ones that already failed and left the period.
                     kept = {p for p, _m in remaining}
                     again = LakeConverter._decode_members(
-                        item, [p for p in to_decode if p in kept], stage, staged, decode
+                        item,
+                        [p for p in to_decode if p in kept],
+                        stage,
+                        staged,
+                        decode,
+                        member_meta=member_meta,
+                        apply_contract=contract is not None,
+                        partition_keys=conform_keys,
                     )
                     if again:
                         for path, _member in list(remaining):
@@ -665,11 +736,13 @@ class LakeConverter:
                             ),
                         )
                     except Exception as union_exc:
-                        result.errors.append(f"{item.group}: {_first_line(union_exc)}")
+                        result.errors.append(
+                            f"{item.group}: {_error_detail(union_exc)}"
+                        )
                         return
                     continue
                 except (OSError, pl.exceptions.PolarsError, Exception) as exc:
-                    result.errors.append(f"{item.group}: {_first_line(exc)}")
+                    result.errors.append(f"{item.group}: {_error_detail(exc)}")
                     return
                 done = len(written.written)
                 result.converted += done
@@ -683,6 +756,11 @@ class LakeConverter:
         stage: Path,
         staged: dict[Path, Path],
         decode: Callable[[Path], Path],
+        *,
+        member_meta: dict[Path, tuple[dict[str, int], dict[str, Any], list[str]]]
+        | None = None,
+        apply_contract: bool = False,
+        partition_keys: tuple[str, ...] | None = None,
     ) -> dict[Path, str]:
         """Decode ``paths`` into ``stage`` (through ``decode``); the failures by file.
 
@@ -712,6 +790,12 @@ class LakeConverter:
                     item.dataset_id,
                     workers=min(workers, len(jobs)),
                     budget=_decode_pool.configured_budget(),
+                    apply_contract=apply_contract,
+                    partition_keys=(
+                        tuple(item.partitions)
+                        if partition_keys is None
+                        else partition_keys
+                    ),
                 )
                 retry = []
                 for job in jobs:
@@ -719,15 +803,45 @@ class LakeConverter:
                     if outcome.retry:
                         retry.append(job.path)
                     elif outcome.error is not None:
-                        failed[job.path] = _first_line(RuntimeError(outcome.error))
+                        failed[job.path] = _error_detail(RuntimeError(outcome.error))
                     else:
                         staged[job.path] = job.out
+                        if member_meta is not None:
+                            member_meta[job.path] = (
+                                outcome.cast_nulls,
+                                outcome.cast_report,
+                                outcome.missing_columns,
+                            )
         for path in retry:
             try:
                 decode(path)
             except _MemberFailed as exc:
-                failed[path] = _first_line(exc.cause)
+                failed[path] = _error_detail(exc.cause)
         return failed
+
+    @staticmethod
+    def _typed_columns_differ(
+        item: _Group, parts: list[Path], *, keep_existing: bool = True
+    ) -> bool:
+        """Whether staged typed members (or the existing file) differ in columns."""
+        import pyarrow.parquet as pq
+
+        reserved = {
+            ORIGIN_COLUMN,
+            *item.partitions,
+            *(c for _path, member in item.files for c in member),
+        }
+        col_sets: set[frozenset[str]] = set()
+        if keep_existing:
+            existing = (
+                partition_dir(item.writer.dataset_dir, item.partitions)
+                / f"{item.group}.parquet"
+            )
+            if existing.is_file():
+                col_sets.add(frozenset(pq.read_schema(existing).names) - reserved)
+        for part in parts:
+            col_sets.add(frozenset(pq.read_schema(part).names) - reserved)
+        return len(col_sets) > 1
 
     @staticmethod
     def _file_carries_rows(item: _Group, writing: list[Path]) -> bool:

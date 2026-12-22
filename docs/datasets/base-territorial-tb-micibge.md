@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Microrregiões do IBGE
-  resumo: As microrregiões geográficas do IBGE na Base Territorial do DATASUS, com código de 5 dígitos e nome.
+  resumo: As microrregiões geográficas do IBGE na Base Territorial do DATASUS, com
+    código de 5 dígitos e nome.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,12 +19,13 @@ dataset:
   granularidade:
     espacial: microrregião do IBGE
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_micibge
+    - codigo_microrregiao_ibge
     colunas: 6
   dados_pessoais: nenhum
   eras: []
@@ -76,29 +80,40 @@ Tabela de domínio das microrregiões do IBGE: 558 `S` e 26 `N` (linhas de apoio
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_micibge` | `CO_MICIBGE` | texto | Código da microrregião do IBGE (5 dígitos; os dois primeiros são o código da UF) | — | todos |
-| `co_status` | `CO_STATUS` | texto | `S` nas 558 microrregiões e `N` nas 26 linhas de apoio (`Municipio Ignorado`) | S, N | todos |
-| `ds_nome` | `DS_NOME` | texto | Nome da microrregião, com a sigla da UF (`Porto Velho - RO`) | — | todos |
-| `ds_nomepad` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas | — | todos |
-| `ds_abrev` | `DS_ABREV` | texto | Nome abreviado; os acentos chegam trocados em 99 das 584 linhas (ver Cuidados de uso) | — | todos |
-| `nu_ordem` | `NU_ORDEM` | texto | Código de ordenação do registro: `1` nas microrregiões (`S`) e `8` nas linhas de apoio (`N`) | 1, 8 | todos |
+| `codigo_microrregiao_ibge` | `CO_MICIBGE` | texto | Código da microrregião do IBGE (5 dígitos; os dois primeiros são o código da UF). | — | — |
+| `situacao` | `CO_STATUS` | texto | Situação do registro (S nas microrregiões; N nas linhas de apoio). | — | — |
+| `nome` | `DS_NOME` | texto | Nome da microrregião, com a sigla da UF. | — | — |
+| `nome_padronizado` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas. | — | — |
+| `nome_abreviado` | `DS_ABREV` | texto | Nome abreviado. | — | — |
+| `ordem` | `NU_ORDEM` | inteiro | Código de ordenação do registro (1 microrregiões; 8 linhas de apoio). | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-micibge`, sem partições, com um arquivo Parquet (`tb_micibge.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_micibge`, única nas 584 linhas (conferido em 2026-12-09).
-- **Tipos** (6 colunas): texto: 6. Os códigos ficam como texto, preservando os zeros à esquerda.
+- **Chave:** `codigo_microrregiao_ibge`, única nas 584 linhas (conferido em 2026-12-09).
+- **Tipos** (6 colunas): inteiro: 1, texto: 5. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-micibge.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
 - Filtre `co_status == "S"` para ficar só com as microrregiões; as 26 linhas `N` são de apoio.
-- Os acentos de `ds_abrev` chegam trocados em 99 das 584 linhas (`Guajar\xa0-Mirim - RO`): o DBF desta tabela não declara a página de códigos e traz texto em código DOS, que o conversor lê como Latin-1; o `.csv` do mesmo ZIP, em UTF-8, traz os acentos corretos. `ds_nome` e `ds_nomepad` vêm sem acentos. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- Os acentos de `nome_abreviado` chegam trocados em 99 das 584 linhas (`Guajar\xa0-Mirim - RO`): o DBF desta tabela não declara a página de códigos e traz texto em código DOS, que o conversor lê como Latin-1; o `.csv` do mesmo ZIP, em UTF-8, traz os acentos corretos. `nome` e `nome_padronizado` vêm sem acentos. Conferido em 2026-12-09 contra o ZIP de 2026-06.
 - A tabela de vínculos `base-territorial-rl-municip-micibge` cita códigos que esta tabela não tem (ver a página dela).
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
@@ -113,8 +128,8 @@ import polars as pl
 
 (
     pl.scan_parquet("lake/datasus/base-territorial-tb-micibge/*.parquet")
-    .filter(pl.col("co_status") == "S")
-    .group_by(pl.col("co_micibge").str.slice(0, 2).alias("co_uf"))
+    .filter(pl.col("situacao") == "S")
+    .group_by(pl.col("codigo_microrregiao_ibge").str.slice(0, 2).alias("co_uf"))
     .agg(pl.len().alias("microrregioes"))
     .sort("microrregioes", descending=True)
     .head(5)

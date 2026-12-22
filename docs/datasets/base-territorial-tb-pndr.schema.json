@@ -1,37 +1,37 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-tb-pndr",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_pndr",
+      "nome": "codigo_pndr",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nome",
+      "nome": "nome",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nomepad",
+      "nome": "nome_padronizado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_status",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "nu_ordmap",
+      "nome": "ordem_mapa",
       "tipos": [
-        "int64"
+        "int32"
       ]
     }
   ],

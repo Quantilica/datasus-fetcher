@@ -1,0 +1,20 @@
+# Contrato de colunas do dataset datasus/base-territorial-rl-municip-divadm.
+
+[dataset]
+id = "base-territorial-rl-municip-divadm"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["CO_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município, sem o dígito verificador (6 dígitos)."
+
+[[coluna]]
+nome = "codigo_divisao_administrativa"
+nome_na_fonte = ["CO_DIVADM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da divisão administrativa estadual."

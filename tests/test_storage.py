@@ -98,8 +98,7 @@ class TestGetFilename(unittest.TestCase):
 
     def test_preliminary_flag_adds_suffix(self):
         f = make_remote_file(uf="sp", year=2024, month=1, preliminary=True)
-        self.assertIn("-preliminar", get_filename(f))
-        self.assertTrue(get_filename(f).startswith("sih-rd-preliminar_"))
+        self.assertEqual(get_filename(f), "sih-rd_202401-sp_preliminar@20240115.dbc")
 
     def test_with_version(self):
         f = make_remote_file(uf="sp", year=2008, month=1, version="a")

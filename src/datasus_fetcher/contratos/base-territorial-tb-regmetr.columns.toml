@@ -1,0 +1,49 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-regmetr.
+
+[dataset]
+id = "base-territorial-tb-regmetr"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_regiao_metropolitana"
+nome_na_fonte = ["CO_REGMETR"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da região metropolitana (4 dígitos; os dois primeiros são o código da UF)."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["CO_STATUS"]
+tipo = "string"
+descricao = "Situação do registro (S nas regiões metropolitanas; N nas linhas de apoio)."
+
+[[coluna]]
+nome = "tipo_registro"
+nome_na_fonte = ["CO_TIPO"]
+tipo = "string"
+descricao = "Tipo do registro (na versão conferida repete situacao)."
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome do registro."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "nome_abreviado"
+nome_na_fonte = ["DS_ABREV"]
+tipo = "string"
+descricao = "Nome abreviado."
+
+[[coluna]]
+nome = "ordem"
+nome_na_fonte = ["NU_ORDEM"]
+tipo = "int32"
+descricao = "Código de ordenação do registro (1 regiões metropolitanas; 8 linhas de apoio)."

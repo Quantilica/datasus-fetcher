@@ -1,0 +1,44 @@
+# Contrato de colunas do dataset datasus/base-populacional-ibge-pops.
+
+[dataset]
+id = "base-populacional-ibge-pops"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["COD_MUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município, com 7 dígitos (com dígito verificador)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+descricao = "Ano de referência da estimativa; coincide com a partição ano e não é gravado dentro do arquivo."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo da população estimada (1 masculino; 2 feminino)."
+
+[[coluna]]
+nome = "idade"
+nome_na_fonte = ["IDADE"]
+tipo = "string"
+descricao = "Idade simples em anos completos (000 a 079) e 080 representando a faixa consolidada de 80 anos e mais."
+
+[[coluna]]
+nome = "quantidade_populacao"
+nome_na_fonte = ["POP"]
+tipo = "int32"
+unidade = "pessoas"
+descricao = "População residente estimada para a combinação de município, ano, sexo e idade."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

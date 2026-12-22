@@ -1,0 +1,32 @@
+# Contrato de colunas do dataset datasus/base-populacional-ibge-popt.
+
+[dataset]
+id = "base-populacional-ibge-popt"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["MUNIC_RES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município de residência (6 dígitos nos arquivos mais antigos e 7 dígitos nos mais recentes)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+descricao = "Ano de referência da estimativa; coincide com a partição ano e não é gravado dentro do arquivo."
+
+[[coluna]]
+nome = "quantidade_populacao"
+nome_na_fonte = ["POPULACAO"]
+tipo = "int32"
+unidade = "pessoas"
+descricao = "População residente total estimada para o município em 1º de julho."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

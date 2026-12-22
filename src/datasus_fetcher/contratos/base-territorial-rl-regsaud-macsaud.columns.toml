@@ -1,0 +1,20 @@
+# Contrato de colunas do dataset datasus/base-territorial-rl-regsaud-macsaud.
+
+[dataset]
+id = "base-territorial-rl-regsaud-macsaud"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_regiao_saude"
+nome_na_fonte = ["CO_REGSAUD"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da região de saúde (5 dígitos)."
+
+[[coluna]]
+nome = "codigo_macrorregiao_saude"
+nome_na_fonte = ["CO_MACRORR"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da macrorregião de saúde (4 dígitos; no arquivo o campo vem como CO_MACRORR)."

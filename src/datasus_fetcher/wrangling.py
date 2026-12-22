@@ -39,7 +39,7 @@ _DATASET_PREFIXES = {
 _STORED_NAME = re.compile(
     r"^(?P<dataset>[a-z][a-z0-9]*(?:-[a-z0-9]+)*)_"
     r"(?P<year>(?:19|20)\d{2})(?P<month>0[1-9]|1[0-2])?"
-    r"(?:-(?P<uf>[a-z]{2}))?(?:-[a-z0-9]+)?$"
+    r"(?:-(?P<uf>[a-z]{2}))?(?:-[a-z0-9]+)?(?:_preliminar)?$"
 )
 
 

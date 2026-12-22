@@ -31,8 +31,8 @@ def _raw(tmp_path: Path, extra: dict[str, bytes] | None = None) -> Path:
     _zip(
         raw / ZIP,
         {
-            "tb_regiao.csv": b"co_regiao;ds_nome\n1;Norte\n2;Nordeste\n",
-            "tb_uf.csv": b"co_uf;sg_uf\n12;AC\n",
+            "tb_regiao.csv": b"co_regiao;no_regiao\n1;Norte\n2;Nordeste\n",
+            "tb_uf.csv": b"co_uf;ds_sigla\n12;AC\n",
             "tb_regiao_layout.csv": b"campo;tipo\n",
             **(extra or {}),
         },

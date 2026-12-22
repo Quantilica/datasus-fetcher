@@ -1,31 +1,31 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-tb-regiao",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_regiao",
+      "nome": "codigo_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "no_regiao",
+      "nome": "nome_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "sg_regiao",
+      "nome": "sigla_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "st_registr",
+      "nome": "situacao_registro",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

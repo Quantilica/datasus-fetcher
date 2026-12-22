@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Regiões do país
-  resumo: As cinco grandes regiões do país (Norte, Nordeste, Sudeste, Sul e Centro-Oeste) da Base Territorial do DATASUS.
+  resumo: As cinco grandes regiões do país (Norte, Nordeste, Sudeste, Sul e Centro-Oeste)
+    da Base Territorial do DATASUS.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,12 +19,13 @@ dataset:
   granularidade:
     espacial: região do país
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_regiao
+    - codigo_regiao
     colunas: 4
   dados_pessoais: nenhum
   eras: []
@@ -76,26 +80,37 @@ Tabela de domínio das cinco regiões, com código (1 a 5), nome e sigla. É a m
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_regiao` | `CO_REGIAO` | texto | Código da região do país (1 a 5) | 1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste | todos |
-| `no_regiao` | `NO_REGIAO` | texto | Nome da região do país, em maiúsculas | — | todos |
-| `sg_regiao` | `SG_REGIAO` | texto | Sigla da região do país | N, NE, SE, S, CO | todos |
-| `st_registr` | `ST_REGISTR` | texto | Situação do registro; vale `S` nas cinco regiões (inferido do nome do campo; sem definição na documentação oficial consultada) | S | todos |
+| `codigo_regiao` | `CO_REGIAO` | texto | Código da grande região do país (1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste). | — | — |
+| `nome_regiao` | `NO_REGIAO` | texto | Nome da grande região do país, em maiúsculas. | — | — |
+| `sigla_regiao` | `SG_REGIAO` | texto | Sigla da grande região do país (N, NE, SE, S ou CO). | — | — |
+| `situacao_registro` | `ST_REGISTR` | texto | Situação do registro (S nas cinco regiões; significado inferido do nome na fonte). | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-regiao`, sem partições, com um arquivo Parquet (`tb_regiao.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_regiao`, única nas 5 linhas (conferido em 2026-12-09).
+- **Chave:** `codigo_regiao`, única nas 5 linhas (conferido em 2026-12-09).
 - **Tipos** (4 colunas): texto: 4. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-regiao.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
-- As colunas do arquivo (`no_regiao`, `sg_regiao`, `st_registr`) não são as do layout oficial da tabela (`CO_STATUS`, `DS_NOME`, `DS_NOMEPAD`, `DS_ABREV`, `NU_ORDEM`). Use os nomes do lake, como estão na página. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- As colunas do arquivo (`nome_regiao`, `sigla_regiao`, `situacao_registro`) não são as do layout oficial da tabela (`CO_STATUS`, `DS_NOME`, `DS_NOMEPAD`, `DS_ABREV`, `NU_ORDEM`). Use os nomes do lake, como estão na página. Conferido em 2026-12-09 contra o ZIP de 2026-06.
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -109,8 +124,8 @@ import polars as pl
 
 (
     pl.scan_parquet("lake/datasus/base-territorial-tb-regiao/*.parquet")
-    .select("co_regiao", "no_regiao", "sg_regiao")
-    .sort("co_regiao")
+    .select("codigo_regiao", "nome_regiao", "sigla_regiao")
+    .sort("codigo_regiao")
     .collect()
 )
 ```

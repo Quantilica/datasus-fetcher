@@ -4,24 +4,29 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Unidades da Federação
-  resumo: As 27 unidades da federação (e duas linhas de apoio) da Base Territorial do DATASUS, com código IBGE, sigla e nome.
+  resumo: As 27 unidades da federação (e duas linhas de apoio) da Base Territorial
+    do DATASUS, com código IBGE, sigla e nome.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
     fim: em-curso
-  unidade: uma unidade da federação (27 ativas, mais a linha de ignorado/exterior e a do extinto Território de Fernando de Noronha)
+  unidade: uma unidade da federação (27 ativas, mais a linha de ignorado/exterior
+    e a do extinto Território de Fernando de Noronha)
   granularidade:
     espacial: UF
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_uf
+    - codigo_uf
     colunas: 8
   dados_pessoais: nenhum
   eras: []
@@ -76,30 +81,41 @@ Tabela de domínio das UFs. Tem 29 linhas: as 27 UFs com `co_status` igual a `AT
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_uf` | `CO_UF` | texto | Código da UF (2 dígitos, padrão IBGE); `0` na linha de ignorado/exterior | — | todos |
-| `ds_sigla` | `DS_SIGLA` | texto | Sigla da UF (`IG` na linha de ignorado/exterior, `FN` na de Fernando de Noronha) | — | todos |
-| `co_status` | `CO_STATUS` | texto | Situação do registro: `ATIVO` nas 27 UFs, `EXTINT` no Território Federal de Fernando de Noronha e `IGNOR` na linha de ignorado/exterior | ATIVO, EXTINT, IGNOR | todos |
-| `ds_nome` | `DS_NOME` | texto | Nome do registro | — | todos |
-| `ds_nomepad` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas | — | todos |
-| `co_sucess` | `CO_SUCESS` | texto | Código da região do país a que a UF pertence (conferido contra as UFs de cada região; `0` nas linhas de ignorado e de UF extinta). O nome do campo, herdado do arquivo, não é o do layout oficial, que reserva `CO_SUCESS` ao sucessor da UF | 1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste, 0 sem região | todos |
-| `co_regiao` | `CO_REGIAO` | texto | Valor numérico de significado não documentado (RO 34082366, AC 9222577, CE 31314). Pela posição no layout oficial seria a área (`NU_AREA`), mas não guarda proporção com a área das UFs: não serve como código de região nem como área | — | todos |
-| `nu_area` | `NU_AREA` | texto | Código de ordenação do registro (`1` nas 27 UFs, `6` na UF extinta, `8` no ignorado). O layout oficial chama esse campo `NU_ORDEM`; o arquivo traz o nome `NU_AREA` | 1, 6, 8 | todos |
+| `codigo_uf` | `CO_UF` | texto | Código IBGE da unidade da federação (2 dígitos; 0 na linha de ignorado/exterior). | — | — |
+| `sigla_uf` | `DS_SIGLA` | texto | Sigla da unidade da federação (IG ignorado/exterior; FN Fernando de Noronha). | — | — |
+| `situacao` | `CO_STATUS` | texto | Situação do registro (ATIVO nas 27 UFs, EXTINT em Fernando de Noronha e IGNOR no ignorado/exterior). | — | — |
+| `nome_uf` | `DS_NOME` | texto | Nome da unidade da federação. | — | — |
+| `nome_padronizado` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas. | — | — |
+| `codigo_regiao` | `CO_SUCESS` | texto | Código da região do país a que a UF pertence (0 sem região); no arquivo da fonte o campo traz o nome CO_SUCESS. | — | — |
+| `campo_co_regiao_nao_documentado` | `CO_REGIAO` | texto | Valor numérico de significado não documentado trazido pelo arquivo sob o nome CO_REGIAO (não corresponde a código de região nem à área da UF). | — | — |
+| `ordem` | `NU_AREA` | inteiro | Código de ordenação do registro (1 nas 27 UFs, 6 extinta, 8 ignorado); no arquivo da fonte o campo traz o nome NU_AREA. | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-uf`, sem partições, com um arquivo Parquet (`tb_uf.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_uf`, única nas 29 linhas (conferido em 2026-12-09).
-- **Tipos** (8 colunas): texto: 8. Os códigos ficam como texto, preservando os zeros à esquerda.
+- **Chave:** `codigo_uf`, única nas 29 linhas (conferido em 2026-12-09).
+- **Tipos** (8 colunas): inteiro: 1, texto: 7. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-uf.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
-- Três colunas do arquivo não têm o conteúdo que o nome indica: `co_sucess` traz o código da região do país (1 a 5; conferido contra as UFs de cada região), `co_regiao` traz um número de significado não documentado e `nu_area` traz o código de ordenação (`1`, `6` ou `8`). Para a região da UF, use `co_sucess` ou `base-territorial-tb-regiao`; não use `co_regiao` como região nem como área (RO `34082366`, CE `31314`). O layout oficial (`tb_uf_layout.txt`) lista dez campos, de `CO_SUCESS` a `NU_ORDEM`, e o arquivo traz oito: os três últimos valores correspondem a `CO_REGIAO`, `NU_AREA` e `NU_ORDEM` do layout, mas levam os nomes `co_sucess`, `co_regiao` e `nu_area`. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- Três colunas do arquivo não têm o conteúdo que o nome indica: `codigo_regiao` traz o código da região do país (1 a 5; conferido contra as UFs de cada região), `campo_co_regiao_nao_documentado` traz um número de significado não documentado e `ordem` traz o código de ordenação (`1`, `6` ou `8`). Para a região da UF, use `codigo_regiao` ou `base-territorial-tb-regiao`; não use `campo_co_regiao_nao_documentado` como região nem como área (RO `34082366`, CE `31314`). O layout oficial (`tb_uf_layout.txt`) lista dez campos, de `CO_SUCESS` a `NU_ORDEM`, e o arquivo traz oito: os três últimos valores correspondem a `CO_REGIAO`, `NU_AREA` e `NU_ORDEM` do layout, mas levam os nomes `codigo_regiao`, `campo_co_regiao_nao_documentado` e `ordem`. Conferido em 2026-12-09 contra o ZIP de 2026-06.
 - Para as 27 UFs, filtre `co_status == "ATIVO"`: sem o filtro entram a linha de ignorado/exterior e Fernando de Noronha.
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
@@ -114,9 +130,9 @@ import polars as pl
 
 (
     pl.scan_parquet("lake/datasus/base-territorial-tb-uf/*.parquet")
-    .filter(pl.col("co_status") == "ATIVO")
-    .select("co_uf", "ds_sigla", "ds_nome")
-    .sort("co_uf")
+    .filter(pl.col("situacao") == "ATIVO")
+    .select("codigo_uf", "sigla_uf", "nome_uf")
+    .sort("codigo_uf")
     .collect()
 )
 ```

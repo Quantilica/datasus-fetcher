@@ -117,12 +117,12 @@ def get_filename(remote_file: RemoteFile) -> str:
         str: The generated filename.
     """
     dataset = remote_file.dataset
-    if remote_file.preliminary:
-        dataset += "-preliminar"
     partition = str(remote_file.partition)
+    slug = "preliminar" if remote_file.preliminary else None
     return build_stamped_filename(
         dataset,
         partition,
+        slug,
         ext=remote_file.extension,
         timestamp=remote_file.datetime.date(),
     )

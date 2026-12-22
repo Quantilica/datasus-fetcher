@@ -1,163 +1,163 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-tb-municip",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_municip",
+      "nome": "codigo_municipio_ibge_6",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_municdv",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_status",
+      "nome": "situacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_tipo",
+      "nome": "tipo_unidade",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nome",
+      "nome": "nome",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "macrorregi",
+      "nome": "codigo_macrorregiao_saude",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_nomepad",
+      "nome": "nome_padronizado",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "ds_observ",
+      "nome": "indicador_observacao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_regiao",
+      "nome": "codigo_regiao",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_uf",
+      "nome": "codigo_uf",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_alter",
+      "nome": "codigo_alternativo",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_alterdv",
+      "nome": "codigo_alternativo_dv",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "in_capital",
+      "nome": "capital",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "in_amazleg",
+      "nome": "amazonia_legal",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "in_semiar",
+      "nome": "semiarido",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "in_frontzn",
+      "nome": "zona_fronteira",
       "tipos": [
-        "large_string"
+        "bool"
       ]
     },
     {
-      "nome": "dt_instal",
+      "nome": "ano_instalacao",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "dt_extin",
+      "nome": "ano_extincao",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "co_sucess",
+      "nome": "codigo_municipio_sucessor",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "nu_ordem",
+      "nome": "ordem",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "nu_ordmap",
+      "nome": "ordem_mapa",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "nu_latitud",
+      "nome": "latitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "nu_longit",
+      "nome": "longitude",
       "tipos": [
-        "large_string"
+        "double"
       ]
     },
     {
-      "nome": "nu_altitud",
+      "nome": "altitude",
       "tipos": [
-        "large_string"
+        "int32"
       ]
     },
     {
-      "nome": "nu_area",
+      "nome": "area_km2",
       "tipos": [
-        "large_string"
+        "double"
       ]
     }
   ],

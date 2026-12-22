@@ -1,0 +1,43 @@
+# Contrato de colunas do dataset datasus/base-territorial-conversao.
+
+[dataset]
+id = "base-territorial-conversao"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tabela"
+nome_na_fonte = ["TABELA"]
+tipo = "string"
+descricao = "Nome do arquivo .cnv (tabela de conversão do TabWin) de origem da linha, em minúsculas."
+
+[[coluna]]
+nome = "sequencia"
+nome_na_fonte = ["SEQUENCIA"]
+tipo = "int32"
+descricao = "Número de sequência da categoria dentro do arquivo .cnv."
+
+[[coluna]]
+nome = "nivel"
+nome_na_fonte = ["NIVEL"]
+tipo = "int32"
+descricao = "Nível hierárquico da categoria (indentação do arquivo .cnv dividida por 4; 0 é o nível mais alto)."
+
+[[coluna]]
+nome = "descricao"
+nome_na_fonte = ["DESCRICAO"]
+tipo = "string"
+descricao = "Descrição textual da categoria (por exemplo, nome do município ou da região)."
+
+[[coluna]]
+nome = "codigo"
+nome_na_fonte = ["CODIGO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código pertencente à categoria; há uma linha por código após expansão de faixas."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

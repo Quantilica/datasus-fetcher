@@ -37,6 +37,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
+    # PENDENTE (release): subir piso para suportar schema_version e API de renomeação.
     "quantilica-core>=0.31.0",
 ]
 
@@ -47,6 +48,7 @@ analysis = [
     "pyarrow>=22.0.0; python_version >= '3.14'",
     "fastdbf>=0.5.2",
     "dbfread>=2.0.7",
+    # PENDENTE (release): subir piso para suportar contratos tipados do lake.
     "quantilica-analytics>=0.18.0",
 ]
 
@@ -63,6 +65,9 @@ datasus = "datasus_fetcher.plugin:app"
 
 [project.entry-points."quantilica.lake"]
 datasus = "datasus_fetcher.lake:converter"
+
+[project.entry-points."quantilica.renomeacoes"]
+datasus = "datasus_fetcher.renomeacoes:renomear"
 
 [dependency-groups]
 dev = [

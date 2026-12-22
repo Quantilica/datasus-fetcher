@@ -4,10 +4,13 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Municípios por Região Metropolitana
-  resumo: O vínculo de cada município à sua região metropolitana (ou a `Fora da região metropolitana`) na Base Territorial do DATASUS.
+  resumo: O vínculo de cada município à sua região metropolitana (ou a `Fora da região
+    metropolitana`) na Base Territorial do DATASUS.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
@@ -16,13 +19,14 @@ dataset:
   granularidade:
     espacial: município
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_municip
-    - co_regmet
+    - codigo_municipio_ibge
+    - codigo_regiao_metropolitana
     colunas: 2
   dados_pessoais: nenhum
   eras: []
@@ -77,17 +81,28 @@ Vincula 5.596 municípios (um por linha) a 115 códigos de região metropolitana
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_municip` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito de controle (6 dígitos) | — | todos |
-| `co_regmet` | `CO_REGMET` | texto | Código da região metropolitana (4 dígitos). O arquivo grava o nome do campo sem o último `R` (o layout oficial é `CO_REGMETR`); corresponde a `co_regmetr` de `base-territorial-tb-regmetr` | código de `base-territorial-tb-regmetr` | todos |
+| `codigo_municipio_ibge` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito verificador (6 dígitos). | — | — |
+| `codigo_regiao_metropolitana` | `CO_REGMET` | texto | Código da região metropolitana (4 dígitos; no arquivo o campo vem como CO_REGMET, sem o último R). | — | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-rl-municip-regmetr`, sem partições, com um arquivo Parquet (`rl_municip_regmetr.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_municip`, `co_regmet`, única nas 5.596 linhas (conferido em 2026-12-09).
+- **Chave:** `codigo_municipio_ibge`, `codigo_regiao_metropolitana`, única nas 5.596 linhas (conferido em 2026-12-09).
 - **Tipos** (2 colunas): texto: 2. Os códigos ficam como texto, preservando os zeros à esquerda.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-rl-municip-regmetr.schema.json`, gerado por conversão local do ZIP de 2026-06.
@@ -95,7 +110,7 @@ Descrições do layout oficial do ZIP quando o campo consta dele, do informe `ba
 ## Cuidados de uso
 
 - Filtre `co_status == "S"` na tabela de domínio (`base-territorial-tb-regmetr`) para ficar só com as regiões metropolitanas; sem o filtro, a maioria dos municípios aparece em `Fora da região metropolitana`.
-- O código `5301` (23 municípios de Minas Gerais) não existe em `base-territorial-tb-regmetr`. A coluna se chama `co_regmet` aqui e `co_regmetr` na tabela de domínio. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- O código `5301` (23 municípios de Minas Gerais) não existe em `base-territorial-tb-regmetr`. A coluna se chama `codigo_regiao_metropolitana` aqui e `co_regmetr` na tabela de domínio. Conferido em 2026-12-09 contra o ZIP de 2026-06.
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -113,10 +128,10 @@ import polars as pl
         pl.scan_parquet("lake/datasus/base-territorial-tb-regmetr/*.parquet").filter(
             pl.col("co_status") == "S"
         ),
-        left_on="co_regmet",
+        left_on="codigo_regiao_metropolitana",
         right_on="co_regmetr",
     )
-    .group_by("co_regmet", "ds_nomepad")
+    .group_by("codigo_regiao_metropolitana", "ds_nomepad")
     .agg(pl.len().alias("municipios"))
     .sort("municipios", descending=True)
     .head(5)

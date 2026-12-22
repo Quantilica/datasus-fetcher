@@ -1,19 +1,19 @@
 {
   "fonte": "datasus",
   "dataset": "base-territorial-rl-municip-macsaud",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-22T14:41:15+00:00",
   "particoes": [],
   "colunas": [
     {
-      "nome": "co_municip",
+      "nome": "codigo_municipio_ibge",
       "tipos": [
-        "large_string"
+        "string"
       ]
     },
     {
-      "nome": "co_macsaud",
+      "nome": "codigo_macrorregiao_saude",
       "tipos": [
-        "large_string"
+        "string"
       ]
     }
   ],

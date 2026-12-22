@@ -29,18 +29,22 @@ from typing import Any, cast
 import polars as pl
 from quantilica.analytics.lake import LakeWriter
 from quantilica.core.lake import (
+    SCHEMA_VERSION,
     DatasetDescriptor,
     partition_types_for,
     select_current,
 )
 
 from datasus_fetcher import __version__, reader
+from datasus_fetcher.lake_contratos import contrato
 
 SOURCE_ID = "datasus"
 POPULACIONAL = "base-populacional-ibge-"
 TERRITORIAL = "base-territorial"
 CONVERSAO = "base-territorial-conversao"
 MAPAS = "base-territorial-mapas"
+#: Nome conformado da coluna de membro com a UF do arquivo de origem (datasets tipados).
+MEMBER_UF_TYPED = "sigla_uf_arquivo"
 
 #: Tabelas do ZIP da base territorial que o conversor grava (nome do arquivo, sem
 #: extensão). Lista fixa: não vem do disco nem do ZIP. Cada tabela é o dataset
@@ -93,15 +97,23 @@ _MAX_RANGE = 100_000
 
 
 def group_partitions(
-    dataset_id: str, keys: list[str], values: dict[str, str]
+    dataset_id: str,
+    keys: list[str],
+    values: dict[str, str],
+    *,
+    member_name: str | None = None,
 ) -> tuple[list[str], dict[str, str], dict[str, str], str]:
     """Split ``uf`` out of the partitions: it becomes a column of the period's file.
 
     Returns:
         Partition keys and values without ``uf``, the member columns
-        (``{"uf": "sp"}``) and the period's file key (``sih-rd_202001``).
+        (``{"sigla_uf_arquivo": "sp"}`` when typed, ``{"uf": "sp"}`` otherwise)
+        and the period's file key (``sih-rd_202001``).
     """
-    member = {"uf": values["uf"]} if "uf" in values else {}
+    col_name = member_name or (
+        MEMBER_UF_TYPED if contrato(dataset_id) is not None else "uf"
+    )
+    member = {col_name: values["uf"]} if "uf" in values else {}
     keys = [k for k in keys if k != "uf"]
     values = {k: v for k, v in values.items() if k != "uf"}
     group = "_".join([dataset_id, "".join(values.values())]) if values else dataset_id
@@ -291,8 +303,12 @@ def convert_base_zips(
                 _territorial(path, writer_for, result, converter, territorial_only)
         except Exception as exc:  # noqa: BLE001 - registra e segue
             message = str(exc).strip()
-            first = message.splitlines()[0] if message else repr(exc)
-            result.errors.append(f"{path.name}: {first}")
+            detail = (
+                message
+                if "falha de cast" in message.lower()
+                else (message.splitlines()[0] if message else repr(exc))
+            )
+            result.errors.append(f"{path.name}: {detail}")
 
 
 def _count(written: Any, result: Any) -> None:
@@ -307,7 +323,10 @@ def _populacional(path, dataset_id, partitions, writer_for, result, converter):
         dataset_id, list(partitions), partitions
     )
     writer = writer_for(dataset_id, keys)
-    if writer.is_current_member(path, group_key=group, partitions=partitions):
+    contract = contrato(dataset_id)
+    if writer.is_current_member(
+        path, group_key=group, partitions=partitions, contract=contract
+    ):
         result.skipped += 1
         return
     with zipfile.ZipFile(path) as archive, tempfile.TemporaryDirectory() as tmp:
@@ -327,6 +346,10 @@ def _populacional(path, dataset_id, partitions, writer_for, result, converter):
                 f, dataset=dataset_id, lowercase=True
             ),
         )
+    if contract is not None and member:
+        df = df.with_columns(
+            *(pl.lit(v, dtype=pl.String).alias(k) for k, v in member.items())
+        )
     _count(
         writer.write_member(
             df,
@@ -335,6 +358,7 @@ def _populacional(path, dataset_id, partitions, writer_for, result, converter):
             partitions=partitions,
             member_columns=member,
             converter=converter,
+            contract=contract,
         ),
         result,
     )
@@ -346,7 +370,10 @@ def _conversao(path, writer_for, result, converter):
         CONVERSAO, ["uf"] if match else [], {"uf": match["uf"].lower()} if match else {}
     )
     writer = writer_for(CONVERSAO, keys)
-    if writer.is_current_member(path, group_key=group, partitions=partitions):
+    contract = contrato(CONVERSAO)
+    if writer.is_current_member(
+        path, group_key=group, partitions=partitions, contract=contract
+    ):
         result.skipped += 1
         return
     frames = []
@@ -359,6 +386,10 @@ def _conversao(path, writer_for, result, converter):
     if not frames:
         raise ValueError("ZIP sem .cnv")
     df = pl.concat(frames)
+    if contract is not None and member:
+        df = df.with_columns(
+            *(pl.lit(v, dtype=pl.String).alias(k) for k, v in member.items())
+        )
     _count(
         writer.write_member(
             df,
@@ -367,6 +398,7 @@ def _conversao(path, writer_for, result, converter):
             partitions=partitions,
             member_columns=member,
             converter=converter,
+            contract=contract,
         ),
         result,
     )
@@ -406,8 +438,14 @@ def _territorial_current(path: Path, writer_for, only: set[str] | None = None) -
     tabelas = next(iter(declaracoes))
     pedidas = [s for s in tabelas if only is None or _dataset_da_tabela(s) in only]
     for stem in pedidas:
-        writer = writer_for(_dataset_da_tabela(stem), [])
-        if not writer.is_current(path, file_key_name=stem, origin_outputs=tabelas):
+        dataset_id = _dataset_da_tabela(stem)
+        writer = writer_for(dataset_id, [])
+        if not writer.is_current(
+            path,
+            file_key_name=stem,
+            origin_outputs=tabelas,
+            contract=contrato(dataset_id),
+        ):
             return 0
     return len(pedidas)
 
@@ -439,9 +477,10 @@ def _territorial(path, writer_for, result, converter, only=None):
         # tabelas citadas que não existem (o ZIP é reaberto na rodada seguinte).
         declaradas = sorted(tables)
         for stem, name in sorted(tables.items()):
-            if only is not None and _dataset_da_tabela(stem) not in only:
+            dataset_id = _dataset_da_tabela(stem)
+            if only is not None and dataset_id not in only:
                 continue
-            writer = writer_for(_dataset_da_tabela(stem), [])
+            writer = writer_for(dataset_id, [])
             local = Path(archive.extract(name, tmp))
             if local.suffix.lower() == ".dbf":
                 df = reader.read_dbf(
@@ -456,6 +495,7 @@ def _territorial(path, writer_for, result, converter, only=None):
                 df,
                 path,
                 file_key_name=stem,
+                contract=contrato(dataset_id),
                 converter=converter,
                 origin_outputs=declaradas,
             )
@@ -464,10 +504,15 @@ def _territorial(path, writer_for, result, converter, only=None):
 
 def descriptor(dataset_id: str, keys: list[str]) -> DatasetDescriptor:
     """Descritor de um dataset das bases auxiliares."""
+    contract = contrato(dataset_id)
+    typed = contract is not None and contract.conformado
     return DatasetDescriptor(
         source_id=SOURCE_ID,
         dataset_id=dataset_id,
         alias=dataset_id,
         partition_keys=keys,
         partition_types=partition_types_for(keys),
+        contract_id=contract.dataset_id if typed else None,
+        contract_version=contract.version if typed else None,
+        schema_version=SCHEMA_VERSION if typed else None,
     )

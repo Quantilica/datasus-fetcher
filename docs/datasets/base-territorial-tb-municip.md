@@ -4,30 +4,35 @@ dataset:
   fonte: datasus
   colecao: base-territorial
   titulo: Base Territorial - Municípios
-  resumo: Os municípios brasileiros da Base Territorial do DATASUS, com código IBGE de 6 e 7 dígitos, situação, UF, macrorregião de saúde e coordenadas da sede.
+  resumo: Os municípios brasileiros da Base Territorial do DATASUS, com código IBGE
+    de 6 e 7 dígitos, situação, UF, macrorregião de saúde e coordenadas da sede.
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2023'
     fim: em-curso
-  unidade: 'um município (ou um registro de apoio: município ignorado, região administrativa do DF, município transferido ou extinto)'
+  unidade: 'um município (ou um registro de apoio: município ignorado, região administrativa
+    do DF, município transferido ou extinto)'
   granularidade:
     espacial: município
     temporal: versão (mês de publicação)
-  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor lê o DBF
+  formato_bruto: ZIP mensal com uma tabela em DBF (e em CSV, XML e TXT); o conversor
+    lê o DBF
   lake:
     estado: convertido
     particoes: []
     chave:
-    - co_municdv
+    - codigo_municipio_ibge
     colunas: 26
   unidades_de_medida:
-    nu_latitud: graus decimais (texto, vírgula decimal)
-    nu_longit: graus decimais (texto, vírgula decimal)
-    nu_altitud: m (texto)
-    nu_area: km² (texto, vírgula decimal)
+    latitude: graus decimais
+    longitude: graus decimais
+    altitude: m
+    area_km2: km²
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-12-09'
@@ -81,54 +86,66 @@ Tabela de domínio dos municípios, a maior da coleção (5.725 linhas). Além d
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições do layout oficial do ZIP quando o campo consta dele, do informe `bases_territoriais.pdf` e do que se observa nos valores (conferido em 2026-12-09 contra o ZIP de 2026-06). Quando o nome do campo no arquivo não corresponde ao do layout oficial, a descrição diz o que o campo contém. `Tipo` vem do esquema de referência; `Período` é `todos` porque há uma só versão convertida. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_municip` | `CO_MUNICIP` | texto | Código IBGE do município, sem o dígito verificador (6 dígitos). Nulo em 1 linha: a de município ignorado nacional, cujo código `999999` o conversor trata como valor de preenchimento (`co_municdv` dessa linha é `9999999`) | — | todos |
-| `co_municdv` | `CO_MUNICDV` | texto | Código IBGE do município, com o dígito verificador (7 dígitos). Nas linhas de município ignorado de cada UF repete o código de 6 dígitos (por exemplo, `110000`) | — | todos |
-| `co_status` | `CO_STATUS` | texto | Situação do registro: `ATIVO` (5.571 municípios), `REG ADM` (63, entre elas as regiões administrativas do DF), `TRANS` (60, municípios transferidos), `IGNR` (27, município ignorado de cada UF), `EXTIN` (2) e `IGNOR` (2) | ATIVO, REG ADM, TRANS, IGNR, EXTIN, IGNOR | todos |
-| `co_tipo` | `CO_TIPO` | texto | Tipo da unidade. No ZIP de 2026-06 é igual a `co_status` nas 5.725 linhas (o layout oficial os trata como campos distintos) | igual a `co_status` | todos |
-| `ds_nome` | `DS_NOME` | texto | Nome do município, sem acentuação; os registros de município ignorado vêm em caixa mista (`Municipio Ignorado - Ro`) | — | todos |
-| `uf` | `UF` | texto | Sigla da UF do município | — | todos |
-| `macrorregi` | `MACRORREGI` | texto | Código da macrorregião de saúde do município, o mesmo valor de `co_macsaud` em `base-territorial-rl-municip-macsaud` (conferido nos 5.597 municípios com vínculo); não é a macrorregião do IBGE. Nulo em 3 linhas | código de `base-territorial-tb-macsaud` | todos |
-| `ds_nomepad` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas | — | todos |
-| `ds_observ` | `DS_OBSERV` | texto | `S` ou `N` (5.607 e 118 linhas); apesar do nome, não é texto de observação. O `N` só ocorre em registros que não são município ativo (60 `TRANS`, 2 `EXTIN`, 2 `IGNOR`, 26 `IGNR` e 28 `REG ADM`). Significado não documentado | S, N | todos |
-| `co_regiao` | `CO_REGIAO` | texto | Código da região do país do município; `X` em 2 linhas (os registros `IGNOR`) | 1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste | todos |
-| `co_uf` | `CO_UF` | texto | Código da UF (2 dígitos, padrão IBGE) | — | todos |
-| `co_alter` | `CO_ALTER` | texto | Códigos alternativos usados para o município. Vazio (nulo) nas 5.725 linhas do ZIP de 2026-06 | — | todos |
-| `co_alterdv` | `CO_ALTERDV` | texto | Códigos alternativos com o dígito verificador. Vazio (nulo) nas 5.725 linhas do ZIP de 2026-06 | — | todos |
-| `in_capital` | `IN_CAPITAL` | texto | Indicador de capital de UF (`S` em 27 linhas) | S, N | todos |
-| `in_amazleg` | `IN_AMAZLEG` | texto | Indicador de município da Amazônia Legal; nulo em 2 linhas | S, N | todos |
-| `in_semiar` | `IN_SEMIAR` | texto | Indicador de município do Semiárido; nulo em 9 linhas | S, N | todos |
-| `in_frontzn` | `IN_FRONTZN` | texto | Indicador de município da zona de fronteira; nulo em 2 linhas | S, N | todos |
-| `dt_instal` | `DT_INSTAL` | texto | Ano de instalação do município (4 dígitos); nulo em 114 linhas | ano | todos |
-| `dt_extin` | `DT_EXTIN` | texto | Ano de extinção ou de transferência do município (por exemplo, `1988` nos 60 transferidos); nulo em 5.664 linhas | ano | todos |
-| `co_sucess` | `CO_SUCESS` | texto | Código IBGE (6 dígitos) do município sucessor do extinto ou transferido; nulo em 5.664 linhas | — | todos |
-| `nu_ordem` | `NU_ORDEM` | texto | Ordem de apresentação do registro; vazio (nulo) nas 5.725 linhas do ZIP de 2026-06 | — | todos |
-| `nu_ordmap` | `NU_ORDMAP` | texto | Ordem de apresentação do registro nos mapas; vazio (nulo) nas 5.725 linhas do ZIP de 2026-06 | — | todos |
-| `nu_latitud` | `NU_LATITUD` | texto | Latitude da sede do município, em graus decimais, como texto com vírgula decimal (`-11,9355403047646`); nulo em 93 linhas | graus decimais | todos |
-| `nu_longit` | `NU_LONGIT` | texto | Longitude da sede do município, em graus decimais, como texto com vírgula decimal; nulo em 93 linhas | graus decimais | todos |
-| `nu_altitud` | `NU_ALTITUD` | texto | Altitude da sede do município, em metros, como texto; nulo em 47 linhas | m | todos |
-| `nu_area` | `NU_AREA` | texto | Área do município, em quilômetros quadrados, como texto com vírgula decimal (`7066,702`); nulo em 100 linhas | km² | todos |
+| `codigo_municipio_ibge_6` | `CO_MUNICIP` | texto | Código IBGE do município sem o dígito verificador (6 dígitos); nulo no registro de município ignorado nacional (999999 tratado como sentinela). | — | — |
+| `codigo_municipio_ibge` | `CO_MUNICDV` | texto | Código IBGE do município com o dígito verificador (7 dígitos); chave única da tabela. | — | — |
+| `situacao` | `CO_STATUS` | texto | Situação do registro (ATIVO, REG ADM, TRANS, IGNR, EXTIN ou IGNOR). | — | — |
+| `tipo_unidade` | `CO_TIPO` | texto | Tipo da unidade territorial (na versão conferida repete a coluna situacao). | — | — |
+| `nome` | `DS_NOME` | texto | Nome do município, sem acentuação. | — | — |
+| `sigla_uf` | `UF` | texto | Sigla da unidade da federação do município. | — | — |
+| `codigo_macrorregiao_saude` | `MACRORREGI` | texto | Código da macrorregião de saúde do município (não é a macrorregião do IBGE). | — | — |
+| `nome_padronizado` | `DS_NOMEPAD` | texto | Nome padronizado, sem acentuação e em letras maiúsculas. | — | — |
+| `indicador_observacao` | `DS_OBSERV` | texto | Marcador S ou N com significado não documentado (apesar do nome na fonte, não é texto livre). | — | — |
+| `codigo_regiao` | `CO_REGIAO` | texto | Código da região do país (1 Norte, 2 Nordeste, 3 Sudeste, 4 Sul, 5 Centro-Oeste; X nos registros IGNOR). | — | — |
+| `codigo_uf` | `CO_UF` | texto | Código IBGE da unidade da federação (2 dígitos). | — | — |
+| `codigo_alternativo` | `CO_ALTER` | texto | Códigos alternativos usados para o município (vazio na versão conferida). | — | — |
+| `codigo_alternativo_dv` | `CO_ALTERDV` | texto | Códigos alternativos do município com dígito verificador (vazio na versão conferida). | — | — |
+| `capital` | `IN_CAPITAL` | lógico | Indica se o município é capital de unidade da federação. | — | — |
+| `amazonia_legal` | `IN_AMAZLEG` | lógico | Indica se o município integra a Amazônia Legal. | — | — |
+| `semiarido` | `IN_SEMIAR` | lógico | Indica se o município integra o Semiárido. | — | — |
+| `zona_fronteira` | `IN_FRONTZN` | lógico | Indica se o município integra a zona de fronteira. | — | — |
+| `ano_instalacao` | `DT_INSTAL` | inteiro | Ano de instalação do município (4 dígitos). | — | — |
+| `ano_extincao` | `DT_EXTIN` | inteiro | Ano de extinção ou transferência do município (4 dígitos). | — | — |
+| `codigo_municipio_sucessor` | `CO_SUCESS` | texto | Código IBGE (6 dígitos) do município sucessor do extinto ou transferido. | — | — |
+| `ordem` | `NU_ORDEM` | inteiro | Ordem de apresentação do registro (vazio na versão conferida). | — | — |
+| `ordem_mapa` | `NU_ORDMAP` | inteiro | Ordem de apresentação do registro nos mapas (vazio na versão conferida). | — | — |
+| `latitude` | `NU_LATITUD` | número | Latitude da sede do município em graus decimais (WGS84). | graus | — |
+| `longitude` | `NU_LONGIT` | número | Longitude da sede do município em graus decimais (WGS84). | graus | — |
+| `altitude` | `NU_ALTITUD` | inteiro | Altitude da sede do município em metros. | m | — |
+| `area_km2` | `NU_AREA` | número | Área do município em quilômetros quadrados. | km² | — |
 
 ## No lake
 
 - **Dataset no lake:** `datasus/base-territorial-tb-municip`, sem partições, com um arquivo Parquet (`tb_municip.parquet`) regravado quando chega um ZIP mais novo. O Parquet registra o ZIP de origem.
-- **Chave:** `co_municdv`, única nas 5.725 linhas (conferido em 2026-12-09).
-- **Tipos** (26 colunas): texto: 26. Os campos numéricos do layout (latitude, longitude, altitude, área) vêm como texto, porque o DBF os declara como caractere.
+- **Chave:** `codigo_municipio_ibge`, única nas 5.725 linhas (conferido em 2026-12-09).
+- **Tipos** (26 colunas): booleano: 4, double: 3, inteiro: 5, texto: 14. Os campos numéricos (`latitude`, `longitude`, `altitude`, `area_km2`), indicadores (`capital`, `amazonia_legal`, `semiarido`, `zona_fronteira`) e anos (`ano_instalacao`, `ano_extincao`) são tipados pelo contrato de colunas.
 - **Transformações do conversor:** nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None`, `999999`, `00000000`, conforme `SENTINEL_NULLS`) viram nulo; registros marcados como excluídos no DBF são descartados. A tabela não leva coluna de UF nem `_origem`.
 - **Esquema de referência:** `base-territorial-tb-municip.schema.json`, gerado por conversão local do ZIP de 2026-06.
 
 ## Cuidados de uso
 
 - Filtre `co_status == "ATIVO"` para ficar só com os municípios: sem o filtro entram regiões administrativas, municípios transferidos ou extintos e os de apoio (5.725 linhas contra 5.571).
-- `co_tipo` repete `co_status` nas 5.725 linhas, e `ds_observ` não é texto de observação (vale `S` ou `N`). Os nomes das colunas seguem o arquivo, que difere do layout oficial (`tb_municip_layout.txt`): o arquivo traz `uf` e `macrorregi`, que o layout não lista, e não traz `IN_FRONTFX` nem `IN_POBREZA`, que o layout lista. Conferido em 2026-12-09 contra o ZIP de 2026-06.
-- `macrorregi` é a macrorregião de saúde (igual a `co_macsaud` de `base-territorial-rl-municip-macsaud` nos 5.597 municípios com vínculo), não a macrorregião do IBGE.
-- O município ignorado nacional (`co_municdv` `9999999`) tem `co_municip` nulo: o conversor trata `999999` como valor de preenchimento. Não use `co_municip` como chave sem excluir esse registro; `co_municdv` é único nas 5.725 linhas.
-- Latitude, longitude, altitude e área são texto, com vírgula decimal (`-11,9355403047646`, `7066,702`): troque a vírgula por ponto antes de converter para número. Há nulos (93 sem coordenadas, 100 sem área).
-- Os nomes (`ds_nome`) vêm sem acentuação (`Brazlandia`, `Sao Paulo`); os registros de município ignorado vêm em caixa mista.
-- `co_alter`, `co_alterdv`, `nu_ordem` e `nu_ordmap` estão vazias nas 5.725 linhas do ZIP de 2026-06.
+- `tipo_unidade` repete `situacao` nas 5.725 linhas, e `indicador_observacao` não é texto de observação (vale `S` ou `N`). Os nomes das colunas seguem o arquivo, que difere do layout oficial (`tb_municip_layout.txt`): o arquivo traz `sigla_uf` e `codigo_macrorregiao_saude`, que o layout não lista, e não traz `IN_FRONTFX` nem `IN_POBREZA`, que o layout lista. Conferido em 2026-12-09 contra o ZIP de 2026-06.
+- `codigo_macrorregiao_saude` é a macrorregião de saúde (igual a `co_macsaud` de `base-territorial-rl-municip-macsaud` nos 5.597 municípios com vínculo), não a macrorregião do IBGE.
+- O município ignorado nacional (`codigo_municipio_ibge` `9999999`) tem `codigo_municipio_ibge_6` nulo: o conversor trata `999999` como valor de preenchimento. Não use `codigo_municipio_ibge_6` como chave sem excluir esse registro; `codigo_municipio_ibge` é único nas 5.725 linhas.
+- Latitude, longitude, altitude e área já vêm tipados (`float64` e `int32`) pelo contrato de colunas. Há nulos (93 sem coordenadas, 100 sem área).
+- Os nomes (`nome`) vêm sem acentuação (`Brazlandia`, `Sao Paulo`); os registros de município ignorado vêm em caixa mista.
+- `codigo_alternativo`, `codigo_alternativo_dv`, `ordem` e `ordem_mapa` estão vazias nas 5.725 linhas do ZIP de 2026-06.
 - Só a versão mais recente do ZIP (a de 2026-06, na conferência desta página) está no lake: o dataset reflete o cadastro de um mês, não uma série histórica. Para analisar outra versão, converta o ZIP dela separadamente, e não misture tabelas de versões diferentes.
 
 ## Exemplos
@@ -142,8 +159,8 @@ import polars as pl
 
 (
     pl.scan_parquet("lake/datasus/base-territorial-tb-municip/*.parquet")
-    .filter(pl.col("co_status") == "ATIVO")
-    .group_by("uf")
+    .filter(pl.col("situacao") == "ATIVO")
+    .group_by("sigla_uf")
     .agg(pl.len().alias("municipios"))
     .sort("municipios", descending=True)
     .head(5)

@@ -1,0 +1,50 @@
+# Contrato de colunas do dataset datasus/base-populacional-ibge-pop.
+
+[dataset]
+id = "base-populacional-ibge-pop"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_ibge"
+nome_na_fonte = ["MUNIC_RES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município de residência, com 6 dígitos (sem o dígito verificador)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO"]
+tipo = "int32"
+descricao = "Ano de referência da população; coincide com a partição ano e não é gravado dentro do arquivo."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo da população residente (1 masculino; 2 feminino)."
+
+[[coluna]]
+nome = "codigo_situacao_domicilio"
+nome_na_fonte = ["SITUACAO"]
+tipo = "string"
+descricao = "Situação de domicílio (1 urbano; 2 rural; 3 não levantado)."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["FXETARIA"]
+tipo = "string"
+descricao = "Faixa etária em 4 dígitos (0000 menor de 1 ano, 0101 a 1919 idades simples, grupos quinquenais até 7579, 8099 para 80 anos e mais, I000 ignorada)."
+
+[[coluna]]
+nome = "quantidade_populacao"
+nome_na_fonte = ["POPULACAO"]
+tipo = "int32"
+unidade = "pessoas"
+descricao = "População residente estimada ou recenseada para a combinação de município, ano, sexo, situação e faixa etária."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

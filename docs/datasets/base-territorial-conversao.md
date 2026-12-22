@@ -3,15 +3,19 @@ dataset:
   id: base-territorial-conversao
   fonte: datasus
   titulo: Base Territorial - Conversão
-  resumo: 'Base Territorial - Conversão do DATASUS: um código de uma categoria de conversão do TabWin (arquivo `.cnv`), por UF.'
+  resumo: 'Base Territorial - Conversão do DATASUS: um código de uma categoria de
+    conversão do TabWin (arquivo `.cnv`), por UF.'
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/territorio/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: por versão publicada (sem periodicidade regular)
   cobertura:
     inicio: '2026'
     fim: em-curso
-  unidade: um código de uma categoria de conversão do TabWin (arquivo `.cnv`), por UF
+  unidade: um código de uma categoria de conversão do TabWin (arquivo `.cnv`), por
+    UF
   granularidade:
     espacial: UF e município
     temporal: versão (mês de publicação)
@@ -90,21 +94,31 @@ Os `.cnv` seguem o formato texto indexado do TabWin (tipicamente `chave;descriç
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tabela` | `TABELA` | texto | Nome do arquivo `.cnv` (tabela de conversão do TabWin) de que a linha vem, em minúsculas | — | todos |
-| `sequencia` | `SEQUENCIA` | inteiro | Número de sequência da categoria dentro do `.cnv` | — | todos |
-| `nivel` | `NIVEL` | inteiro | Nível hierárquico da categoria (indentação do `.cnv` dividida por 4; 0 é o nível mais alto) | — | todos |
-| `descricao` | `DESCRICAO` | texto | Descrição da categoria (por exemplo, o nome do município ou da região) | — | todos |
-| `codigo` | `CODIGO` | texto | Código que pertence à categoria; há uma linha por código (faixas do `.cnv` são expandidas) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tabela` | `TABELA` | texto | Nome do arquivo .cnv (tabela de conversão do TabWin) de origem da linha, em minúsculas. | — | — |
+| `sequencia` | `SEQUENCIA` | inteiro | Número de sequência da categoria dentro do arquivo .cnv. | — | — |
+| `nivel` | `NIVEL` | inteiro | Nível hierárquico da categoria (indentação do arquivo .cnv dividida por 4; 0 é o nível mais alto). | — | — |
+| `descricao` | `DESCRICAO` | texto | Descrição textual da categoria (por exemplo, nome do município ou da região). | — | — |
+| `codigo` | `CODIGO` | texto | Código pertencente à categoria; há uma linha por código após expansão de faixas. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/base-territorial-conversao`, particionado por  (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/base-territorial-conversao`, particionado por  (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
 - **Tipos nas amostras** (número de colunas): inteiro: 2, texto: 5.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
@@ -132,7 +146,7 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
     how="diagonal_relaxed",
 )
 
-(dados.group_by("uf").agg(pl.len().alias("linhas")).sort("uf").collect())
+(dados.group_by("sigla_uf_arquivo").agg(pl.len().alias("linhas")).sort("sigla_uf_arquivo").collect())
 ```
 
 O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada sobre a conversão local de amostras de 2026-11-16.

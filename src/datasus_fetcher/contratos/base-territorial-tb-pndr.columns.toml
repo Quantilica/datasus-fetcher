@@ -1,0 +1,37 @@
+# Contrato de colunas do dataset datasus/base-territorial-tb-pndr.
+
+[dataset]
+id = "base-territorial-tb-pndr"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_pndr"
+nome_na_fonte = ["CO_PNDR"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do recorte da Política Nacional de Desenvolvimento Regional (PNDR), com 3 dígitos."
+
+[[coluna]]
+nome = "nome"
+nome_na_fonte = ["DS_NOME"]
+tipo = "string"
+descricao = "Nome do registro."
+
+[[coluna]]
+nome = "nome_padronizado"
+nome_na_fonte = ["DS_NOMEPAD"]
+tipo = "string"
+descricao = "Nome padronizado, sem acentuação e em letras maiúsculas."
+
+[[coluna]]
+nome = "situacao"
+nome_na_fonte = ["CO_STATUS"]
+tipo = "string"
+descricao = "Situação do registro (ATIVO nos recortes da PNDR; OUTROS nas linhas de apoio)."
+
+[[coluna]]
+nome = "ordem_mapa"
+nome_na_fonte = ["NU_ORDMAP"]
+tipo = "int32"
+descricao = "Ordem de apresentação nos mapas (1 recortes ativos; 5 linhas de apoio)."
