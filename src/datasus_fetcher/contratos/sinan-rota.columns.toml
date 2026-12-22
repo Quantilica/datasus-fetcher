@@ -1,0 +1,455 @@
+# Contrato de colunas do dataset datasus/sinan-rota.
+
+[dataset]
+id = "sinan-rota"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "codigo_suspeit"
+nome_na_fonte = ["CS_SUSPEIT"]
+tipo = "string"
+descricao = "Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos)."
+
+[[coluna]]
+nome = "codigo_mening"
+nome_na_fonte = ["CS_MENING"]
+tipo = "string"
+descricao = "Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "vomito"
+nome_na_fonte = ["VOMITO"]
+tipo = "string"
+descricao = "Sinais e sintomas Vômito. o."
+
+[[coluna]]
+nome = "n_vomito"
+nome_na_fonte = ["N_VOMITO"]
+tipo = "string"
+descricao = "Sinais e sintomas Vômito / Número de episódios de vômito. o."
+
+[[coluna]]
+nome = "d_vomito"
+nome_na_fonte = ["D_VOMITO"]
+tipo = "string"
+descricao = "Sinais e sintomas Vômito / Duração de dias com vômito. Duração de dias com vômito."
+
+[[coluna]]
+nome = "febre"
+nome_na_fonte = ["FEBRE"]
+tipo = "string"
+descricao = "Sinais e sintomas Febre. O paciente teve febre."
+
+[[coluna]]
+nome = "t_febre"
+nome_na_fonte = ["T_FEBRE"]
+tipo = "string"
+descricao = "Tipo ou duração da febre (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "diarreia"
+nome_na_fonte = ["DIARREIA"]
+tipo = "string"
+descricao = "Sinais e sintomas. O paciente teve diarreia."
+
+[[coluna]]
+nome = "n_diar"
+nome_na_fonte = ["N_DIAR"]
+tipo = "string"
+descricao = "Sinais e sintomas Diarreia / Número de episódios de diarreia."
+
+[[coluna]]
+nome = "d_diar"
+nome_na_fonte = ["D_DIAR"]
+tipo = "string"
+descricao = "Sinais e sintomas Diarreia / Duração de dias com diarreia. Duração de dias com diarreia."
+
+[[coluna]]
+nome = "sang"
+nome_na_fonte = ["SANG"]
+tipo = "string"
+descricao = "Presença de sangue nas fezes."
+
+[[coluna]]
+nome = "leite"
+nome_na_fonte = ["LEITE"]
+tipo = "string"
+descricao = "Aleitamento Materno."
+
+[[coluna]]
+nome = "tipo_leite"
+nome_na_fonte = ["TIPO_LEITE"]
+tipo = "string"
+descricao = "Tipo de leite consumido pela criança (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "vacina"
+nome_na_fonte = ["VACINA"]
+tipo = "string"
+descricao = "Vacina contra Rotavírus."
+
+[[coluna]]
+nome = "texto_data_1vac"
+nome_na_fonte = ["DT_1VAC"]
+tipo = "string"
+descricao = "Data da aplicação 1ª dose. e_1."
+
+[[coluna]]
+nome = "lote1"
+nome_na_fonte = ["LOTE1"]
+tipo = "string"
+descricao = "Lote da vacina 1ª dose. Número do lote da vacina 1ª dose."
+
+[[coluna]]
+nome = "lab_prod1"
+nome_na_fonte = ["LAB_PROD1"]
+tipo = "string"
+descricao = "Laboratório produtor 1ª dose. se_1."
+
+[[coluna]]
+nome = "texto_data_2vac"
+nome_na_fonte = ["DT_2VAC"]
+tipo = "string"
+descricao = "Data da aplicação 2ª dose. e_2."
+
+[[coluna]]
+nome = "lote2"
+nome_na_fonte = ["LOTE2"]
+tipo = "string"
+descricao = "Lote da vacina 2ª dose. Número do lote da vacina 2ª dose."
+
+[[coluna]]
+nome = "lab_prod2"
+nome_na_fonte = ["LAB_PROD2"]
+tipo = "string"
+descricao = "Laboratório produtor 2ª dose. se_2."
+
+[[coluna]]
+nome = "vop_vorh"
+nome_na_fonte = ["VOP_VORH"]
+tipo = "string"
+descricao = "Vacina oral contra poliomielite/rotavírus humano: registro de doses (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_vop"
+nome_na_fonte = ["DT_VOP"]
+tipo = "string"
+descricao = "Data da última dose de VOP."
+
+[[coluna]]
+nome = "texto_data_fezes"
+nome_na_fonte = ["DT_FEZES"]
+tipo = "string"
+descricao = "Data da coleta da amostra de fezes. Data da coleta de Fezes."
+
+[[coluna]]
+nome = "rota_r"
+nome_na_fonte = ["ROTA_R"]
+tipo = "string"
+descricao = "Resultado do teste para rotavírus (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "genot_g"
+nome_na_fonte = ["GENOT_G"]
+tipo = "string"
+descricao = "Qual o genótipo G:. Nome do genótipo G."
+
+[[coluna]]
+nome = "genot_p"
+nome_na_fonte = ["GENOT_P"]
+tipo = "string"
+descricao = "Qual o genótipo P:. Nome do genótipo P."
+
+[[coluna]]
+nome = "out_virus"
+nome_na_fonte = ["OUT_VIRUS"]
+tipo = "string"
+descricao = "Outros vírus identificados na amostra. Se outros vírus identificados na amostra."
+
+[[coluna]]
+nome = "nome_virus"
+nome_na_fonte = ["NOME_VIRUS"]
+tipo = "string"
+descricao = "Se sim, qual. Nome do vírus identificado na amostra."
+
+[[coluna]]
+nome = "bacteria"
+nome_na_fonte = ["BACTERIA"]
+tipo = "string"
+descricao = "Bactéria identificada na amostra."
+
+[[coluna]]
+nome = "nome_bact"
+nome_na_fonte = ["NOME_BACT"]
+tipo = "string"
+descricao = "Se sim, qual bactéria."
+
+[[coluna]]
+nome = "parasita"
+nome_na_fonte = ["PARASITA"]
+tipo = "string"
+descricao = "Parasita identificado na amostra."
+
+[[coluna]]
+nome = "nome_paras"
+nome_na_fonte = ["NOME_PARAS"]
+tipo = "string"
+descricao = "Se sim, qual parasita."
+
+[[coluna]]
+nome = "medicament"
+nome_na_fonte = ["MEDICAMENT"]
+tipo = "string"
+descricao = "Uso de medicamento antes da coleta."
+
+[[coluna]]
+nome = "out_medic"
+nome_na_fonte = ["OUT_MEDIC"]
+tipo = "string"
+descricao = "Se sim, qual?. Nome de outro medicamento antes da coleta."
+
+[[coluna]]
+nome = "texto_data_envio"
+nome_na_fonte = ["DT_ENVIO"]
+tipo = "string"
+descricao = "Data de envio da amostra ao LACEN. _lacen."
+
+[[coluna]]
+nome = "acondic"
+nome_na_fonte = ["ACONDIC"]
+tipo = "string"
+descricao = "Acondicionamento da amostra. nto_amostra."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação final."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério de Confirmação/ Descarte."
+
+[[coluna]]
+nome = "caso_isola"
+nome_na_fonte = ["CASO_ISOLA"]
+tipo = "string"
+descricao = "Diarreia por Rotavírus/ Caso isolado. o."
+
+[[coluna]]
+nome = "surto"
+nome_na_fonte = ["SURTO"]
+tipo = "string"
+descricao = "Diarreia por Rotavírus/ Surto. Define se o caso faz parte de um surto."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução. Evolução do caso."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do óbito."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do encerramento. Data do encerramento da investigação."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "numero_lote_vertical"
+nome_na_fonte = ["NU_LOTE_V"]
+tipo = "string"
+descricao = "Número do lote vertical. Descrever aqui a estrutura da composição do número do lote."
+
+[[coluna]]
+nome = "numero_lote_horizontal"
+nome_na_fonte = ["NU_LOTE_H"]
+tipo = "string"
+descricao = "Número do lote horizontal."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

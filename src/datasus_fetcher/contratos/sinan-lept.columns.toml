@@ -1,0 +1,1083 @@
+# Contrato de colunas do dataset datasus/sinan-lept.
+
+[dataset]
+id = "sinan-lept"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_escolar"
+nome_na_fonte = ["CS_ESCOLAR"]
+tipo = "string"
+descricao = "Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_idade"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "string"
+descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "id_ev_not"
+nome_na_fonte = ["ID_EV_NOT"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Leptospirose (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "id_dg_not"
+nome_na_fonte = ["ID_DG_NOT"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Leptospirose (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "ant_cb_lim"
+nome_na_fonte = ["ANT_CB_LIM"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Leptospirose (`ANT_CB_LIM`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_cb_car"
+nome_na_fonte = ["ANT_CB_CAR"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Leptospirose (`ANT_CB_CAR`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_cb_cri"
+nome_na_fonte = ["ANT_CB_CRI"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Criação de animais."
+
+[[coluna]]
+nome = "ant_cb_cor"
+nome_na_fonte = ["ANT_CB_COR"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Rio, córrego, lagoa ou represa."
+
+[[coluna]]
+nome = "ant_cb_fos"
+nome_na_fonte = ["ANT_CB_FOS"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Fossa, caixa de gordura ou esgoto."
+
+[[coluna]]
+nome = "ant_cb_lix"
+nome_na_fonte = ["ANT_CB_LIX"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Lixo/Entulho."
+
+[[coluna]]
+nome = "ant_cb_lam"
+nome_na_fonte = ["ANT_CB_LAM"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Água ou lama de enchente."
+
+[[coluna]]
+nome = "ant_cb_lav"
+nome_na_fonte = ["ANT_CB_LAV"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Leptospirose (`ANT_CB_LAV`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_ocupac"
+nome_na_fonte = ["ANT_OCUPAC"]
+tipo = "string"
+descricao = "Ocupação do paciente (antecedente epidemiológico)."
+
+[[coluna]]
+nome = "texto_data_investigacao_anterior"
+nome_na_fonte = ["ANT_DT_INV"]
+tipo = "string"
+descricao = "Data da investigação."
+
+[[coluna]]
+nome = "cli_icteri"
+nome_na_fonte = ["CLI_ICTERI"]
+tipo = "string"
+descricao = "Sinais e sintomas – Icterícia."
+
+[[coluna]]
+nome = "cli_outras"
+nome_na_fonte = ["CLI_OUTRAS"]
+tipo = "string"
+descricao = "Complicações Existiram (Outras). Informa se a complicação foram outras que não as especificadas acima."
+
+[[coluna]]
+nome = "cli_mening"
+nome_na_fonte = ["CLI_MENING"]
+tipo = "string"
+descricao = "Sinais e sintomas – Meningismo."
+
+[[coluna]]
+nome = "cli_hemorr"
+nome_na_fonte = ["CLI_HEMORR"]
+tipo = "string"
+descricao = "Sinais e sintomas – Outras Hemorragias."
+
+[[coluna]]
+nome = "cli_cardia"
+nome_na_fonte = ["CLI_CARDIA"]
+tipo = "string"
+descricao = "Sinais e sintomas – Alterações cardíacas."
+
+[[coluna]]
+nome = "cli_respir"
+nome_na_fonte = ["CLI_RESPIR"]
+tipo = "string"
+descricao = "Sinais e sintomas – Alterações respiratórias."
+
+[[coluna]]
+nome = "texto_data_atendimento_clinico"
+nome_na_fonte = ["CLI_DT_ATE"]
+tipo = "string"
+descricao = "Data de Atendimento."
+
+[[coluna]]
+nome = "ant_animai"
+nome_na_fonte = ["ANT_ANIMAI"]
+tipo = "string"
+descricao = "Casos anteriores de leptospirose no local provável de infecção nos últimos 2 meses Casos Animais."
+
+[[coluna]]
+nome = "ant_humano"
+nome_na_fonte = ["ANT_HUMANO"]
+tipo = "string"
+descricao = "Casos anteriores de leptospirose no local provável de infecção nos últimos 2 meses Casos Humanos."
+
+[[coluna]]
+nome = "ant_cb_out"
+nome_na_fonte = ["ANT_CB_OUT"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Outras."
+
+[[coluna]]
+nome = "ant_cb_roe"
+nome_na_fonte = ["ANT_CB_ROE"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Roedores diretamente."
+
+[[coluna]]
+nome = "ate_munici"
+nome_na_fonte = ["ATE_MUNICI"]
+tipo = "string"
+descricao = "Município do Hospital. Nome completo do município onde o paciente foi internado."
+
+[[coluna]]
+nome = "ate_uf"
+nome_na_fonte = ["ATE_UF"]
+tipo = "string"
+descricao = "UF. Sigla da UF onde o."
+
+[[coluna]]
+nome = "ate_dt_alt"
+nome_na_fonte = ["ATE_DT_ALT"]
+tipo = "string"
+descricao = "Data de Alta. Data alta > ou = Data de internação."
+
+[[coluna]]
+nome = "ate_hosp"
+nome_na_fonte = ["ATE_HOSP"]
+tipo = "string"
+descricao = "Ocorreu Hospitalização. o."
+
+[[coluna]]
+nome = "ate_dt_int"
+nome_na_fonte = ["ATE_DT_INT"]
+tipo = "string"
+descricao = "Data da Internação. Data de internação, caso tenha ocorrido."
+
+[[coluna]]
+nome = "cli_desc_o"
+nome_na_fonte = ["CLI_DESC_O"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Leptospirose (`CLI_DESC_O`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_conges"
+nome_na_fonte = ["CLI_CONGES"]
+tipo = "string"
+descricao = "Sinais e sintomas – Congestão conjuntival."
+
+[[coluna]]
+nome = "cli_vomito"
+nome_na_fonte = ["CLI_VOMITO"]
+tipo = "string"
+descricao = "Sinais e sintomas – Vômito."
+
+[[coluna]]
+nome = "cli_renal"
+nome_na_fonte = ["CLI_RENAL"]
+tipo = "string"
+descricao = "Sinais e sintomas –."
+
+[[coluna]]
+nome = "cli_diarre"
+nome_na_fonte = ["CLI_DIARRE"]
+tipo = "string"
+descricao = "Sinais e sintomas – Diarréia."
+
+[[coluna]]
+nome = "cli_mialgi"
+nome_na_fonte = ["CLI_MIALGI"]
+tipo = "string"
+descricao = "Sinais e sintomas – Mialgia."
+
+[[coluna]]
+nome = "cli_cefale"
+nome_na_fonte = ["CLI_CEFALE"]
+tipo = "string"
+descricao = "Sinais e sintomas – Cefaléia."
+
+[[coluna]]
+nome = "cli_febre"
+nome_na_fonte = ["CLI_FEBRE"]
+tipo = "string"
+descricao = "Sinais e sintomas – Febre."
+
+[[coluna]]
+nome = "lab_s_2"
+nome_na_fonte = ["LAB_S_2"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_S_2`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_s_1"
+nome_na_fonte = ["LAB_S_1"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_S_1`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_dt_2"
+nome_na_fonte = ["LAB_DT_2"]
+tipo = "string"
+descricao = "Data da Coleta – Sorologia IgM – Elisa – 2ª amostra. Deve ser maior que a data da 1ª amostra."
+
+[[coluna]]
+nome = "lab_micro"
+nome_na_fonte = ["LAB_MICRO"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_MICRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_dt_1"
+nome_na_fonte = ["LAB_DT_1"]
+tipo = "string"
+descricao = "Data da Coleta – Sorologia IgM – Elisa – 1ª amostra."
+
+[[coluna]]
+nome = "lab_macro"
+nome_na_fonte = ["LAB_MACRO"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_MACRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_uf"
+nome_na_fonte = ["LAB_UF"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_UF`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_soroag"
+nome_na_fonte = ["LAB_SOROAG"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_SOROAG`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "con_clas_e"
+nome_na_fonte = ["CON_CLAS_E"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_CLAS_E`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_classi"
+nome_na_fonte = ["CON_CLASSI"]
+tipo = "string"
+descricao = "Classificação da forma clínica."
+
+[[coluna]]
+nome = "lab_potass"
+nome_na_fonte = ["LAB_POTASS"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_POTASS`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_plaque"
+nome_na_fonte = ["LAB_PLAQUE"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_PLAQUE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_tgo"
+nome_na_fonte = ["LAB_TGO"]
+tipo = "string"
+descricao = "Resultado A TGO. a_tgo."
+
+[[coluna]]
+nome = "lab_tgp"
+nome_na_fonte = ["LAB_TGP"]
+tipo = "string"
+descricao = "Resultado A TGP. a_tgp."
+
+[[coluna]]
+nome = "lab_bt"
+nome_na_fonte = ["LAB_BT"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_BT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_bd"
+nome_na_fonte = ["LAB_BD"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_BD`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_bi"
+nome_na_fonte = ["LAB_BI"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_BI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_creati"
+nome_na_fonte = ["LAB_CREATI"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_CREATI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_ureia"
+nome_na_fonte = ["LAB_UREIA"]
+tipo = "string"
+descricao = "Resultado A Aumento de Uréia e Creatinina. a_aumento."
+
+[[coluna]]
+nome = "lab_met_d"
+nome_na_fonte = ["LAB_MET_D"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_MET_D`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_metodo"
+nome_na_fonte = ["LAB_METODO"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_METODO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_r_2"
+nome_na_fonte = ["LAB_R_2"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_R_2`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_r_1"
+nome_na_fonte = ["LAB_R_1"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_R_1`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_dt_3"
+nome_na_fonte = ["LAB_DT_3"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_DT_3`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_s_5"
+nome_na_fonte = ["LAB_S_5"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_S_5`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_s_4"
+nome_na_fonte = ["LAB_S_4"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_S_4`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_s_3"
+nome_na_fonte = ["LAB_S_3"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Leptospirose (`LAB_S_3`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "con_criter"
+nome_na_fonte = ["CON_CRITER"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_CRITER`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_ambien"
+nome_na_fonte = ["CON_AMBIEN"]
+tipo = "string"
+descricao = "Característica do local Provável da fonte de infecção Ambiente da infecção."
+
+[[coluna]]
+nome = "con_inf_pa"
+nome_na_fonte = ["CON_INF_PA"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_INF_PA`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_inf_uf"
+nome_na_fonte = ["CON_INF_UF"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_INF_UF`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_inf_mu"
+nome_na_fonte = ["CON_INF_MU"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_INF_MU`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_evoluc"
+nome_na_fonte = ["CON_EVOLUC"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_doenca"
+nome_na_fonte = ["CON_DOENCA"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_esgoto"
+nome_na_fonte = ["CON_ESGOTO"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ESGOTO`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_alimen"
+nome_na_fonte = ["CON_ALIMEN"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ALIMEN`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_animai"
+nome_na_fonte = ["CON_ANIMAI"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ANIMAI`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_rio"
+nome_na_fonte = ["CON_RIO"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_RIO`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_entulh"
+nome_na_fonte = ["CON_ENTULH"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ENTULH`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_terren"
+nome_na_fonte = ["CON_TERREN"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_TERREN`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_enchen"
+nome_na_fonte = ["CON_ENCHEN"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ENCHEN`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_roedor"
+nome_na_fonte = ["CON_ROEDOR"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_ROEDOR`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "texto_data_encerramento_conclusao"
+nome_na_fonte = ["CON_DT_ENC"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "texto_data_obito_conclusao"
+nome_na_fonte = ["CON_DT_OBI"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "nduplic"
+nome_na_fonte = ["NDUPLIC"]
+tipo = "string"
+descricao = "Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "in_vincula"
+nome_na_fonte = ["IN_VINCULA"]
+tipo = "string"
+descricao = "Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado."
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_duplicidade"
+nome_na_fonte = ["NDUPLIC_N"]
+tipo = "string"
+descricao = "Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar)."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "numero_lote_vertical"
+nome_na_fonte = ["NU_LOTE_V"]
+tipo = "string"
+descricao = "Número do lote vertical. Descrever aqui a estrutura da composição do número do lote."
+
+[[coluna]]
+nome = "numero_lote_horizontal"
+nome_na_fonte = ["NU_LOTE_H"]
+tipo = "string"
+descricao = "Número do lote horizontal."
+
+[[coluna]]
+nome = "codigo_flxret"
+nome_na_fonte = ["CS_FLXRET"]
+tipo = "string"
+descricao = "Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência."
+
+[[coluna]]
+nome = "flxrecebi"
+nome_na_fonte = ["FLXRECEBI"]
+tipo = "string"
+descricao = "Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema."
+
+[[coluna]]
+nome = "migrado_w"
+nome_na_fonte = ["MIGRADO_W"]
+tipo = "string"
+descricao = "Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da Investigação. Data em que ocorreu a investigação – informar a data da 1ª visita ao paciente."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/Ramo de Atividade Econômica. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O."
+
+[[coluna]]
+nome = "ant_cb_cai"
+nome_na_fonte = ["ANT_CB_CAI"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Caixa d´água."
+
+[[coluna]]
+nome = "ant_cb_sin"
+nome_na_fonte = ["ANT_CB_SIN"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "ant_cb_pla"
+nome_na_fonte = ["ANT_CB_PLA"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Plantio/colheita (lavoura)."
+
+[[coluna]]
+nome = "ant_cb_gra"
+nome_na_fonte = ["ANT_CB_GRA"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Armazenamento de grãos/alimentos."
+
+[[coluna]]
+nome = "ant_cb_ter"
+nome_na_fonte = ["ANT_CB_TER"]
+tipo = "string"
+descricao = "Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Terreno baldio."
+
+[[coluna]]
+nome = "ant_ou_des"
+nome_na_fonte = ["ANT_OU_DES"]
+tipo = "string"
+descricao = "Situações de risco. Habilitar se campo."
+
+[[coluna]]
+nome = "cli_prost"
+nome_na_fonte = ["CLI_PROST"]
+tipo = "string"
+descricao = "Sinais e sintomas – Prostração."
+
+[[coluna]]
+nome = "cli_pantur"
+nome_na_fonte = ["CLI_PANTUR"]
+tipo = "string"
+descricao = "Sinais e sintomas – Dor na panturrilha."
+
+[[coluna]]
+nome = "cli_hemopu"
+nome_na_fonte = ["CLI_HEMOPU"]
+tipo = "string"
+descricao = "Sinais e sintomas – Hemorragia Pulmonar."
+
+[[coluna]]
+nome = "cli_outros"
+nome_na_fonte = ["CLI_OUTROS"]
+tipo = "string"
+descricao = "Sinais e sintomas – Outros."
+
+[[coluna]]
+nome = "cli_otrdes"
+nome_na_fonte = ["CLI_OTRDES"]
+tipo = "string"
+descricao = "Sinais e sintomas – Outros Se Outras especificar. VARCHAR2(30 )."
+
+[[coluna]]
+nome = "lab_elis_1"
+nome_na_fonte = ["LAB_ELIS_1"]
+tipo = "string"
+descricao = "Resultado 1ª Amostra."
+
+[[coluna]]
+nome = "lab_elis_2"
+nome_na_fonte = ["LAB_ELIS_2"]
+tipo = "string"
+descricao = "Resultado 2ª Amostra."
+
+[[coluna]]
+nome = "dtmicro1"
+nome_na_fonte = ["DTMICRO1"]
+tipo = "string"
+descricao = "Data da Coleta – Micro 1ª amostra. Deve ser maior ou igual à data de Primeiros Sintomas."
+
+[[coluna]]
+nome = "micro1_s1"
+nome_na_fonte = ["MICRO1_S1"]
+tipo = "string"
+descricao = "Micro 1ª Amostra 1º Sorovar."
+
+[[coluna]]
+nome = "micro1_t_1"
+nome_na_fonte = ["MICRO1_T_1"]
+tipo = "string"
+descricao = "Micro 1ª Amostra título."
+
+[[coluna]]
+nome = "micro1_s_2"
+nome_na_fonte = ["MICRO1_S_2"]
+tipo = "string"
+descricao = "Micro 1ª Amostra 2º Sorovar."
+
+[[coluna]]
+nome = "micro1_t_2"
+nome_na_fonte = ["MICRO1_T_2"]
+tipo = "string"
+descricao = "Micro 1ª Amostra título."
+
+[[coluna]]
+nome = "lab_micr_1"
+nome_na_fonte = ["LAB_MICR_1"]
+tipo = "string"
+descricao = "Resultado MICRO aglutinação 1ª amostra."
+
+[[coluna]]
+nome = "dtmicro2"
+nome_na_fonte = ["DTMICRO2"]
+tipo = "string"
+descricao = "Data da Coleta – Micro 2ª amostra. Deve ser maior que a data de coleta – Micro 1ª amostra."
+
+[[coluna]]
+nome = "micro2_s1"
+nome_na_fonte = ["MICRO2_S1"]
+tipo = "string"
+descricao = "Resultado 2ª Amostra 1º Sorovar."
+
+[[coluna]]
+nome = "micro2_t_1"
+nome_na_fonte = ["MICRO2_T_1"]
+tipo = "string"
+descricao = "Micro 2ª Amostra título."
+
+[[coluna]]
+nome = "micro2_s_2"
+nome_na_fonte = ["MICRO2_S_2"]
+tipo = "string"
+descricao = "Resultado 2ª Amostra 2º Sorovar."
+
+[[coluna]]
+nome = "micro2_t_2"
+nome_na_fonte = ["MICRO2_T_2"]
+tipo = "string"
+descricao = "Micro 2ª Amostra título."
+
+[[coluna]]
+nome = "lab_micr_2"
+nome_na_fonte = ["LAB_MICR_2"]
+tipo = "string"
+descricao = "Resultado MICRO aglutinação 2ª amostra."
+
+[[coluna]]
+nome = "dtisola"
+nome_na_fonte = ["DTISOLA"]
+tipo = "string"
+descricao = "Isolamento – Data da Coleta. Data da Coleta deverá ser maior ou igual à Data dos Primeiros Sintomas."
+
+[[coluna]]
+nome = "res_isol"
+nome_na_fonte = ["RES_ISOL"]
+tipo = "string"
+descricao = "Isolamento – Resultado."
+
+[[coluna]]
+nome = "dtimuno"
+nome_na_fonte = ["DTIMUNO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "res_imuno"
+nome_na_fonte = ["RES_IMUNO"]
+tipo = "string"
+descricao = "Imunohistoquímica – Resultado."
+
+[[coluna]]
+nome = "texto_data_pcr"
+nome_na_fonte = ["DT_PCR"]
+tipo = "string"
+descricao = "RT-PCR – Data da Coleta. Data da Coleta deverá ser maior ou igual à Data dos Primeiros Sintomas."
+
+[[coluna]]
+nome = "res_pcr"
+nome_na_fonte = ["RES_PCR"]
+tipo = "string"
+descricao = "RT-PCR – Resultado."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação Final."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério de confirmação ou Descarte."
+
+[[coluna]]
+nome = "codigo_autoctone"
+nome_na_fonte = ["TPAUTOCTO"]
+tipo = "string"
+descricao = "O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência."
+
+[[coluna]]
+nome = "codigo_uf_infeccao"
+nome_na_fonte = ["COUFINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente."
+
+[[coluna]]
+nome = "codigo_pais_infeccao"
+nome_na_fonte = ["COPAISINF"]
+tipo = "string"
+descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
+
+[[coluna]]
+nome = "codigo_municipio_infeccao"
+nome_na_fonte = ["COMUNINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_doenca_trabalho"
+nome_na_fonte = ["DOENCA_TRA"]
+tipo = "string"
+descricao = "Doença relacionada ao trabalho."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do Óbito. Data da ocorrência do óbito."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do Encerramento. Data do encerramento da investigação."
+
+[[coluna]]
+nome = "texto_data_risco1"
+nome_na_fonte = ["DT_RISCO1"]
+tipo = "string"
+descricao = "Informações complementares Data 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "texto_data_risco2"
+nome_na_fonte = ["DT_RISCO2"]
+tipo = "string"
+descricao = "Informações complementares Data 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "texto_data_risco3"
+nome_na_fonte = ["DT_RISCO3"]
+tipo = "string"
+descricao = "Informações complementares Data 3. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "texto_data_risco4"
+nome_na_fonte = ["DT_RISCO4"]
+tipo = "string"
+descricao = "Informações complementares Data 4. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que."
+
+[[coluna]]
+nome = "codigo_mun_r1"
+nome_na_fonte = ["CO_MUN_R1"]
+tipo = "string"
+descricao = "Informações complementares Município 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_mun_r2"
+nome_na_fonte = ["CO_MUN_R2"]
+tipo = "string"
+descricao = "Informações complementares Município 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_mun_r3"
+nome_na_fonte = ["CO_MUN_R3"]
+tipo = "string"
+descricao = "Informações complementares Município 3. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_mun_r4"
+nome_na_fonte = ["CO_MUN_R4"]
+tipo = "string"
+descricao = "Informações complementares Município 4. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_uf_r1"
+nome_na_fonte = ["CO_UF_R1"]
+tipo = "string"
+descricao = "Informações complementares UF 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_uf_r2"
+nome_na_fonte = ["CO_UF_R2"]
+tipo = "string"
+descricao = "Informações complementares UF 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "codigo_uf_r3"
+nome_na_fonte = ["CO_UF_R3"]
+tipo = "string"
+descricao = "Informações complementares. Data e endereço se esteve em situação."
+
+[[coluna]]
+nome = "codigo_uf_r4"
+nome_na_fonte = ["CO_UF_R4"]
+tipo = "string"
+descricao = "Informações complementares UF 4. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas."
+
+[[coluna]]
+nome = "numero_lote_i"
+nome_na_fonte = ["NU_LOTE_I"]
+tipo = "string"
+descricao = "Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote."
+
+[[coluna]]
+nome = "codigo_zona_residencia"
+nome_na_fonte = ["CS_ZONA"]
+tipo = "string"
+descricao = "Campo CS_ZONA do dataset sinan-lept."
+
+[[coluna]]
+nome = "codigo_distrito_residencia"
+nome_na_fonte = ["ID_DT_RESI"]
+tipo = "string"
+descricao = "Campo ID_DT_RESI do dataset sinan-lept."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

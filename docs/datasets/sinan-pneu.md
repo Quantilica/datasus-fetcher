@@ -3,27 +3,32 @@ dataset:
   id: sinan-pneu
   fonte: datasus
   titulo: Pneumoconioses relacionadas ao trabalho
-  resumo: 'Pneumoconioses relacionadas ao trabalho do DATASUS: uma ficha de notificação/investigação de pneumoconioses relacionadas ao trabalho.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Pneumoconioses relacionadas ao trabalho do DATASUS: uma ficha de notificação/investigação
+    de pneumoconioses relacionadas ao trabalho.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2006'
     fim: em-curso
-  unidade: uma ficha de notificação/investigação de pneumoconioses relacionadas ao trabalho
+  unidade: uma ficha de notificação/investigação de pneumoconioses relacionadas ao
+    trabalho
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 83
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -142,99 +147,109 @@ Os nomes de coluna abaixo foram verificados diretamente no cabeçalho do arquivo
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_diag` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador | — | todos |
-| `sem_diag` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Ocupação do indivíduo que sofreu o agravo | — | todos |
-| `sit_trab` | `SIT_TRAB` | texto | Situação no mercado de trabalho. Situação de trabalho do indivíduo que sofreu o agravo | 01. Empregado registrado com carteira assinada 02. Empregado não registrado 03. Autônomo/conta própria 04. Servidor público estatuário 05. Servidor público celetista 06. Aposentado 07. Desempregado 08. Trabalho tempor... | todos |
-| `nutempo` | `NUTEMPO` | texto | Número que compõe o tempo (de exposição ou de ocorrência); a unidade está em `tptempo` (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tptempo` | `TPTEMPO` | texto | Unidade do tempo informado em `nutempo` (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `cnae` | `CNAE` | texto | Código da atividade Econômica(CNAE). Classificação Nacional da Atividade Econômica do Contratante | — | todos |
-| `uf_emp` | `UF_EMP` | texto | UF. Unidade da Federação | — | todos |
-| `mun_emp` | `MUN_EMP` | texto | Município. Código (IBGE) | — | todos |
-| `terceiriza` | `TERCEIRIZA` | texto | O empregador é empresa Terceirizada | 01- sim 02- não 03- não se aplica 09- ignorado | todos |
-| `fluxo_aere` | `FLUXO_AERE` | texto | Agravos associados Limitação crônica ao fluxo aéreo. Condição associada ao agravo – Limitação crônica ao fluxo aéreo | 1- sim 2- não 9- ignorado | todos |
-| `tube` | `TUBE` | texto | Agravos associados Tuberculose. Condição associada ao agravo – Tuberculose | 1- sim 2- não 9- ignorado | todos |
-| `cancer` | `CANCER` | texto | Agravos associados Câncer. Condição associada ao agravo – Câncer | 1- sim 2- não 9- ignorado | todos |
-| `artrite` | `ARTRITE` | texto | Agravos associados Artrite reumatóide. e | 1- sim 2- não 9- ignorado | todos |
-| `tireoidite` | `TIREOIDITE` | texto | Agravos associados Tireoidite. Condição associada ao agravo – Tireoidite | 1- sim 2- não 9- ignorado | todos |
-| `outro_doe` | `OUTRO_DOE` | texto | Agravos associados Outros | — | todos |
-| `nutemporis` | `NUTEMPORIS` | texto | Número que compõe o tempo de exposição ao agente de risco; a unidade está em `tptemporis` (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tptemporis` | `TPTEMPORIS` | texto | Unidade do tempo informado em `nutemporis` (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regime` | `REGIME` | texto | Regime de tratamento | 1- hospitalar 2- ambulatorial | todos |
-| `poeiras` | `POEIRAS` | texto | A exposição a poeiras e minerais ocorreu em um ou mais vínculos distintos da empresa. Se = 2, 9 ou null, pular para campo 51 (Agentes de Exposição) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `silica` | `SILICA` | texto | Agentes de Exposição Sílica. O paciente esteve exposto à Sílica | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `asbesto` | `ASBESTO` | texto | Agentes de Exposição Asbesto. O paciente esteve exposto ao Asbesto | 1 – Sim 2 – Não | todos |
-| `carvao` | `CARVAO` | texto | Agentes de Exposição Poeiras de carvão mineral. O paciente esteve exposto a Poeiras de Carvão Mineral | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `poe_mista` | `POE_MISTA` | texto | Agentes de Exposição Poeira mista (silicato, talco). O paciente esteve exposto a Poeira mista (silicato, talco) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `metal` | `METAL` | texto | Agentes de Exposição metais duros (cobalto,titânio, tungestênio). O paciente esteve exposto a metais duros | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `poe_abrasi` | `POE_ABRASI` | texto | Agentes de Exposição Poeiras de abrasivos. O paciente esteve exposto a Poeiras de abrasivos | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `berilio` | `BERILIO` | texto | Agentes de Exposição berilio. O paciente esteve exposto a berilio | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `poe_organi` | `POE_ORGANI` | texto | Agentes de Exposição Poeiras orgânicas. O paciente esteve exposto a poeira orgânica | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `fuma` | `FUMA` | texto | Hábito de fumar. Hábito do paciente em relação ao fumo | 1 – Sim 2 – Não 3 – Ex-fumante 9 – Ignorado | todos |
-| `tempo_fuma` | `TEMPO_FUMA` | texto | Tempo de tabagismo (número); a unidade está em `tp_temp_fu` (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tp_temp_fu` | `TP_TEMP_FU` | texto | Unidade do tempo de tabagismo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `raiox` | `RAIOX` | texto | Confirmação Diagnóstica Radiografia de tórax. Confirmação de Diagnóstico através de Radiografia de Tórax | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `biopsia` | `BIOPSIA` | texto | Confirmação Diagnóstica Biópsia pulmonar. Confirmação de Diagnóstico através de Biópsia Pulmonar | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `tomografia` | `TOMOGRAFIA` | texto | Confirmação Diagnóstica Tomografia de tórax de alta resolução. Confirmação de Diagnóstico através de Tomografia de tórax de alta resolução | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `out_exame` | `OUT_EXAME` | texto | Confirmação Diagnóstica Outro. Confirmação de Diagnóstico através de outro exame/outra prova | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `diag_esp` | `DIAG_ESP` | texto | Diagnóstico Específico CID 10. Diagnóstico específico – CID 10 | — | todos |
-| `trab_doe` | `TRAB_DOE` | texto | Há ou houve outros trabalhadores com a | 1 – Sim 2 – Não | todos |
-| `stavalia` | `STAVALIA` | texto | Avaliação funcional (prova de função pulmonar) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `stresulta` | `STRESULTA` | texto | Resultado da avaliação funcional | 1- Normal 2- Alterada | todos |
-| `afast_risc` | `AFAST_RISC` | texto | Conduta geral afastamento do agente do risco com mudança de função e/ ou posto de trabalho | 1- Sim 2- Não | todos |
-| `individual` | `INDIVIDUAL` | texto | Conduta geral adoção de proteção individual | 1-Sim 2-Não | todos |
-| `muda_trab` | `MUDA_TRAB` | texto | Conduta geral adoção de mudança na organização do trabalho | 1-Sim 2- Não | todos |
-| `nenhum` | `NENHUM` | texto | Conduta geral nenhum. Atitude tomada em relação ao agravo – nenhuma | 1-Sim 2-Não | todos |
-| `coletiva` | `COLETIVA` | texto | Conduta geral adoção de proteção coletiva. a | 1-Sim 2-Não | todos |
-| `afast_trab` | `AFAST_TRAB` | texto | Conduta geral Afastamento do local de trabalho. Atitude tomada em relação ao agravo – afastamento do local de trabalho | 1-Sim 2-Não | todos |
-| `conduta` | `CONDUTA` | texto | Conduta geral outros. Atitude tomada em relação ao agravo – outros | 1-Sim 2-Não | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução do caso. Como evoluiu a situação do paciente | 1- Cura 2- Cura não confirmada 3- Incapacidade temporária 4- Incapacidade permanente parcial 5- Incapacidade permanente total 6- Óbito por doença relacionada ao trabalho 7- Óbito por outra causa 8- Outro 9- Ignorado | todos |
-| `dt_obito` | `DT_OBITO` | data | Se óbito, data. Data do óbito | — | todos |
-| `cat` | `CAT` | texto | Foi emitida a comunicação de acidente do trabalho | 1- Sim 2- Não 3- Não se aplica 9- Ignorado | todos |
-| `out_doe_de` | `OUT_DOE_DE` | texto | Agravos associados se Outros especificar | — | todos |
-| `vinc_esp` | `VINC_ESP` | texto | Especificar. Habilitar se campo 49 (A exposição a poeiras e minerais ocorreu em um ou mais vínculos distintos da empresa) = 1 | — | todos |
-| `condut_des` | `CONDUT_DES` | texto | Conduta geral Se outros especificar | — | todos |
-| `nu_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `nu_lote_h` | `NU_LOTE_H` | texto | Número do lote horizontal | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
+| `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Ocupação do indivíduo que sofreu o agravo. | — | — |
+| `sit_trab` | `SIT_TRAB` | texto | Situação no mercado de trabalho. Situação de trabalho do indivíduo que sofreu o agravo. | — | — |
+| `nutempo` | `NUTEMPO` | texto | Número que compõe o tempo (de exposição ou de ocorrência); a unidade está em `tptempo` (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tptempo` | `TPTEMPO` | texto | Unidade do tempo informado em `nutempo` (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cnae` | `CNAE` | texto | Código da atividade Econômica(CNAE). Classificação Nacional da Atividade Econômica do Contratante. | — | — |
+| `uf_emp` | `UF_EMP` | texto | UF. Unidade da Federação. | — | — |
+| `mun_emp` | `MUN_EMP` | texto | Município. Código (IBGE). | — | — |
+| `terceiriza` | `TERCEIRIZA` | texto | O empregador é empresa Terceirizada. | — | — |
+| `fluxo_aere` | `FLUXO_AERE` | texto | Agravos associados Limitação crônica ao fluxo aéreo. Condição associada ao agravo – Limitação crônica ao fluxo aéreo. | — | — |
+| `tube` | `TUBE` | texto | Agravos associados Tuberculose. Condição associada ao agravo – Tuberculose. | — | — |
+| `cancer` | `CANCER` | texto | Agravos associados Câncer. Condição associada ao agravo – Câncer. | — | — |
+| `artrite` | `ARTRITE` | texto | Agravos associados Artrite reumatóide. e. | — | — |
+| `tireoidite` | `TIREOIDITE` | texto | Agravos associados Tireoidite. Condição associada ao agravo – Tireoidite. | — | — |
+| `outro_doe` | `OUTRO_DOE` | texto | Agravos associados Outros. | — | — |
+| `nutemporis` | `NUTEMPORIS` | texto | Número que compõe o tempo de exposição ao agente de risco; a unidade está em `tptemporis` (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tptemporis` | `TPTEMPORIS` | texto | Unidade do tempo informado em `nutemporis` (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `regime` | `REGIME` | texto | Regime de tratamento. | — | — |
+| `poeiras` | `POEIRAS` | texto | A exposição a poeiras e minerais ocorreu em um ou mais vínculos distintos da empresa. Se = 2, 9 ou null, pular para campo 51 (Agentes de Exposição). | — | — |
+| `silica` | `SILICA` | texto | Agentes de Exposição Sílica. O paciente esteve exposto à Sílica. | — | — |
+| `asbesto` | `ASBESTO` | texto | Agentes de Exposição Asbesto. O paciente esteve exposto ao Asbesto. | — | — |
+| `carvao` | `CARVAO` | texto | Agentes de Exposição Poeiras de carvão mineral. O paciente esteve exposto a Poeiras de Carvão Mineral. | — | — |
+| `poe_mista` | `POE_MISTA` | texto | Agentes de Exposição Poeira mista (silicato, talco). O paciente esteve exposto a Poeira mista (silicato, talco). | — | — |
+| `metal` | `METAL` | texto | Agentes de Exposição metais duros (cobalto,titânio, tungestênio). O paciente esteve exposto a metais duros. | — | — |
+| `poe_abrasi` | `POE_ABRASI` | texto | Agentes de Exposição Poeiras de abrasivos. O paciente esteve exposto a Poeiras de abrasivos. | — | — |
+| `berilio` | `BERILIO` | texto | Agentes de Exposição berilio. O paciente esteve exposto a berilio. | — | — |
+| `poe_organi` | `POE_ORGANI` | texto | Agentes de Exposição Poeiras orgânicas. O paciente esteve exposto a poeira orgânica. | — | — |
+| `fuma` | `FUMA` | texto | Hábito de fumar. Hábito do paciente em relação ao fumo. | — | — |
+| `tempo_fuma` | `TEMPO_FUMA` | texto | Tempo de tabagismo (número); a unidade está em `tp_temp_fu` (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_temp_fu` | `TP_TEMP_FU` | texto | Unidade do tempo de tabagismo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `raiox` | `RAIOX` | texto | Confirmação Diagnóstica Radiografia de tórax. Confirmação de Diagnóstico através de Radiografia de Tórax. | — | — |
+| `biopsia` | `BIOPSIA` | texto | Confirmação Diagnóstica Biópsia pulmonar. Confirmação de Diagnóstico através de Biópsia Pulmonar. | — | — |
+| `tomografia` | `TOMOGRAFIA` | texto | Confirmação Diagnóstica Tomografia de tórax de alta resolução. Confirmação de Diagnóstico através de Tomografia de tórax de alta resolução. | — | — |
+| `out_exame` | `OUT_EXAME` | texto | Confirmação Diagnóstica Outro. Confirmação de Diagnóstico através de outro exame/outra prova. | — | — |
+| `diag_esp` | `DIAG_ESP` | texto | Diagnóstico Específico CID 10. Diagnóstico específico – CID 10. | — | — |
+| `trab_doe` | `TRAB_DOE` | texto | Há ou houve outros trabalhadores com a. | — | — |
+| `stavalia` | `STAVALIA` | texto | Avaliação funcional (prova de função pulmonar). | — | — |
+| `stresulta` | `STRESULTA` | texto | Resultado da avaliação funcional. | — | — |
+| `afast_risc` | `AFAST_RISC` | texto | Conduta geral afastamento do agente do risco com mudança de função e/ ou posto de trabalho. | — | — |
+| `individual` | `INDIVIDUAL` | texto | Conduta geral adoção de proteção individual. | — | — |
+| `muda_trab` | `MUDA_TRAB` | texto | Conduta geral adoção de mudança na organização do trabalho. | — | — |
+| `nenhum` | `NENHUM` | texto | Conduta geral nenhum. Atitude tomada em relação ao agravo – nenhuma. | — | — |
+| `coletiva` | `COLETIVA` | texto | Conduta geral adoção de proteção coletiva. a. | — | — |
+| `afast_trab` | `AFAST_TRAB` | texto | Conduta geral Afastamento do local de trabalho. Atitude tomada em relação ao agravo – afastamento do local de trabalho. | — | — |
+| `conduta` | `CONDUTA` | texto | Conduta geral outros. Atitude tomada em relação ao agravo – outros. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. Como evoluiu a situação do paciente. | — | — |
+| `data_obito` | `DT_OBITO` | data | Se óbito, data. Data do óbito. | — | — |
+| `cat` | `CAT` | texto | Foi emitida a comunicação de acidente do trabalho. | — | — |
+| `out_doe_de` | `OUT_DOE_DE` | texto | Agravos associados se Outros especificar. | — | — |
+| `vinc_esp` | `VINC_ESP` | texto | Especificar. Habilitar se campo 49 (A exposição a poeiras e minerais ocorreu em um ou mais vínculos distintos da empresa) = 1. | — | — |
+| `condut_des` | `CONDUT_DES` | texto | Conduta geral Se outros especificar. | — | — |
+| `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-pneu`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-pneu`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 10, inteiro: 1, nulo (vazio nas amostras): 4, texto: 72.
+- **Tipos nas amostras** (número de colunas): data: 3, inteiro: 2, texto: 77.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-pneu.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

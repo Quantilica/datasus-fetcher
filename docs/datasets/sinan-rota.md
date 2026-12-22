@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Rotavírus
   resumo: 'Rotavírus do DATASUS: uma ficha de notificação/investigação de rotavírus.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2009'
@@ -15,20 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 74
-  unidades_de_medida:
-    cs_suspeit: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    cs_mening: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    id_unidade: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    dt_transrm: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_lote_h: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -115,90 +113,100 @@ Schema extraído de `ROTABR25.dbc` (73 colunas depois de remover `_deleted`).
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `cs_suspeit` | `CS_SUSPEIT` | inteiro | Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos) | — | todos |
-| `cs_mening` | `CS_MENING` | inteiro | Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | inteiro | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `vomito` | `VOMITO` | texto | Sinais e sintomas Vômito. o | 1. Sim 2. Não 9. Ignorado | todos |
-| `n_vomito` | `N_VOMITO` | texto | Sinais e sintomas Vômito / Número de episódios de vômito. o | — | todos |
-| `d_vomito` | `D_VOMITO` | texto | Sinais e sintomas Vômito / Duração de dias com vômito. Duração de dias com vômito | — | todos |
-| `febre` | `FEBRE` | texto | Sinais e sintomas Febre. O paciente teve febre | 1. Sim 2. Não 9. Ignorado | todos |
-| `t_febre` | `T_FEBRE` | texto | Tipo ou duração da febre (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `diarreia` | `DIARREIA` | texto | Sinais e sintomas. O paciente teve diarreia | 1. Sim | todos |
-| `n_diar` | `N_DIAR` | texto | Sinais e sintomas Diarreia / Número de episódios de diarreia | — | todos |
-| `d_diar` | `D_DIAR` | texto | Sinais e sintomas Diarreia / Duração de dias com diarreia. Duração de dias com diarreia | — | todos |
-| `sang` | `SANG` | texto | Presença de sangue nas fezes | 1. Sim 2. Não 9. Ignorado | todos |
-| `leite` | `LEITE` | texto | Aleitamento Materno | 1. Sim 2. Não | todos |
-| `tipo_leite` | `TIPO_LEITE` | texto | Tipo de leite consumido pela criança (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `vacina` | `VACINA` | texto | Vacina contra Rotavírus | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_1vac` | `DT_1VAC` | data | Data da aplicação 1ª dose. e_1 | — | todos |
-| `lote1` | `LOTE1` | texto | Lote da vacina 1ª dose. Número do lote da vacina 1ª dose | — | todos |
-| `lab_prod1` | `LAB_PROD1` | texto | Laboratório produtor 1ª dose. se_1 | — | todos |
-| `dt_2vac` | `DT_2VAC` | data | Data da aplicação 2ª dose. e_2 | — | todos |
-| `lote2` | `LOTE2` | texto | Lote da vacina 2ª dose. Número do lote da vacina 2ª dose | — | todos |
-| `lab_prod2` | `LAB_PROD2` | texto | Laboratório produtor 2ª dose. se_2 | — | todos |
-| `vop_vorh` | `VOP_VORH` | texto | Vacina oral contra poliomielite/rotavírus humano: registro de doses (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_vop` | `DT_VOP` | data | Data da última dose de VOP | — | todos |
-| `dt_fezes` | `DT_FEZES` | data | Data da coleta da amostra de fezes. Data da coleta de Fezes | — | todos |
-| `rota_r` | `ROTA_R` | texto | Resultado do teste para rotavírus (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `genot_g` | `GENOT_G` | texto | Qual o genótipo G:. Nome do genótipo G | — | todos |
-| `genot_p` | `GENOT_P` | texto | Qual o genótipo P:. Nome do genótipo P | — | todos |
-| `out_virus` | `OUT_VIRUS` | texto | Outros vírus identificados na amostra. Se outros vírus identificados na amostra | 1. Sim 2. Não 9. Ignorado | todos |
-| `nome_virus` | `NOME_VIRUS` | texto | Se sim, qual. Nome do vírus identificado na amostra | — | todos |
-| `bacteria` | `BACTERIA` | texto | Bactéria identificada na amostra | 1. Sim 2. Não 9. Ignorado | todos |
-| `nome_bact` | `NOME_BACT` | texto | Se sim, qual bactéria | — | todos |
-| `parasita` | `PARASITA` | texto | Parasita identificado na amostra | 1. Sim 2. Não 9. Ignorado | todos |
-| `nome_paras` | `NOME_PARAS` | texto | Se sim, qual parasita | — | todos |
-| `medicament` | `MEDICAMENT` | texto | Uso de medicamento antes da coleta | 1. Sim 2. Não 9. Ignorado | todos |
-| `out_medic` | `OUT_MEDIC` | texto | Se sim, qual?. Nome de outro medicamento antes da coleta | — | todos |
-| `dt_envio` | `DT_ENVIO` | data | Data de envio da amostra ao LACEN. _lacen | — | todos |
-| `acondic` | `ACONDIC` | texto | Acondicionamento da amostra. nto_amostra | 1. Sim 2. Não 9. Ignorado | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final | 1. Confirmado 2. Descartado | todos |
-| `criterio` | `CRITERIO` | texto | Critério de Confirmação/ Descarte | 1-Laboratorial 2-Clínico Epidemiológico 3- Clínico | todos |
-| `caso_isola` | `CASO_ISOLA` | texto | Diarreia por Rotavírus/ Caso isolado. o | 1. Sim 2. Não | todos |
-| `surto` | `SURTO` | texto | Diarreia por Rotavírus/ Surto. Define se o caso faz parte de um surto | 1. Sim 2. Não | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução. Evolução do caso | 1. Cura 2. Óbito por Rotavírus 3. Óbito por outras causas 9. Ignorado | todos |
-| `dt_obito` | `DT_OBITO` | data | Data do óbito | — | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | inteiro | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `nu_lote_h` | `NU_LOTE_H` | inteiro | Número do lote horizontal | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `codigo_suspeit` | `CS_SUSPEIT` | texto | Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos). | — | — |
+| `codigo_mening` | `CS_MENING` | texto | Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `vomito` | `VOMITO` | texto | Sinais e sintomas Vômito. o. | — | — |
+| `n_vomito` | `N_VOMITO` | texto | Sinais e sintomas Vômito / Número de episódios de vômito. o. | — | — |
+| `d_vomito` | `D_VOMITO` | texto | Sinais e sintomas Vômito / Duração de dias com vômito. Duração de dias com vômito. | — | — |
+| `febre` | `FEBRE` | texto | Sinais e sintomas Febre. O paciente teve febre. | — | — |
+| `t_febre` | `T_FEBRE` | texto | Tipo ou duração da febre (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `diarreia` | `DIARREIA` | texto | Sinais e sintomas. O paciente teve diarreia. | — | — |
+| `n_diar` | `N_DIAR` | texto | Sinais e sintomas Diarreia / Número de episódios de diarreia. | — | — |
+| `d_diar` | `D_DIAR` | texto | Sinais e sintomas Diarreia / Duração de dias com diarreia. Duração de dias com diarreia. | — | — |
+| `sang` | `SANG` | texto | Presença de sangue nas fezes. | — | — |
+| `leite` | `LEITE` | texto | Aleitamento Materno. | — | — |
+| `tipo_leite` | `TIPO_LEITE` | texto | Tipo de leite consumido pela criança (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `vacina` | `VACINA` | texto | Vacina contra Rotavírus. | — | — |
+| `texto_data_1vac` | `DT_1VAC` | texto | Data da aplicação 1ª dose. e_1. | — | — |
+| `lote1` | `LOTE1` | texto | Lote da vacina 1ª dose. Número do lote da vacina 1ª dose. | — | — |
+| `lab_prod1` | `LAB_PROD1` | texto | Laboratório produtor 1ª dose. se_1. | — | — |
+| `texto_data_2vac` | `DT_2VAC` | texto | Data da aplicação 2ª dose. e_2. | — | — |
+| `lote2` | `LOTE2` | texto | Lote da vacina 2ª dose. Número do lote da vacina 2ª dose. | — | — |
+| `lab_prod2` | `LAB_PROD2` | texto | Laboratório produtor 2ª dose. se_2. | — | — |
+| `vop_vorh` | `VOP_VORH` | texto | Vacina oral contra poliomielite/rotavírus humano: registro de doses (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_vop` | `DT_VOP` | texto | Data da última dose de VOP. | — | — |
+| `texto_data_fezes` | `DT_FEZES` | texto | Data da coleta da amostra de fezes. Data da coleta de Fezes. | — | — |
+| `rota_r` | `ROTA_R` | texto | Resultado do teste para rotavírus (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `genot_g` | `GENOT_G` | texto | Qual o genótipo G:. Nome do genótipo G. | — | — |
+| `genot_p` | `GENOT_P` | texto | Qual o genótipo P:. Nome do genótipo P. | — | — |
+| `out_virus` | `OUT_VIRUS` | texto | Outros vírus identificados na amostra. Se outros vírus identificados na amostra. | — | — |
+| `nome_virus` | `NOME_VIRUS` | texto | Se sim, qual. Nome do vírus identificado na amostra. | — | — |
+| `bacteria` | `BACTERIA` | texto | Bactéria identificada na amostra. | — | — |
+| `nome_bact` | `NOME_BACT` | texto | Se sim, qual bactéria. | — | — |
+| `parasita` | `PARASITA` | texto | Parasita identificado na amostra. | — | — |
+| `nome_paras` | `NOME_PARAS` | texto | Se sim, qual parasita. | — | — |
+| `medicament` | `MEDICAMENT` | texto | Uso de medicamento antes da coleta. | — | — |
+| `out_medic` | `OUT_MEDIC` | texto | Se sim, qual?. Nome de outro medicamento antes da coleta. | — | — |
+| `texto_data_envio` | `DT_ENVIO` | texto | Data de envio da amostra ao LACEN. _lacen. | — | — |
+| `acondic` | `ACONDIC` | texto | Acondicionamento da amostra. nto_amostra. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de Confirmação/ Descarte. | — | — |
+| `caso_isola` | `CASO_ISOLA` | texto | Diarreia por Rotavírus/ Caso isolado. o. | — | — |
+| `surto` | `SURTO` | texto | Diarreia por Rotavírus/ Surto. Define se o caso faz parte de um surto. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução. Evolução do caso. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-rota`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-rota`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 15, inteiro: 6, nulo (vazio nas amostras): 5, texto: 53.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 2, texto: 67.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-rota.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

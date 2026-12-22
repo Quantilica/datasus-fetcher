@@ -1,0 +1,411 @@
+# Contrato de colunas do dataset datasus/sinan-sifc.
+
+[dataset]
+id = "sinan-sifc"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
+
+[[coluna]]
+nome = "semana_epidemiologica_diagnostico"
+nome_na_fonte = ["SEM_DIAG"]
+tipo = "string"
+descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "ant_idade"
+nome_na_fonte = ["ANT_IDADE"]
+tipo = "int64"
+descricao = "Idade da mãe. Idade da mãe, por ocasião da notificação do caso. Permite digitação."
+
+[[coluna]]
+nome = "ant_raca"
+nome_na_fonte = ["ANT_RACA"]
+tipo = "string"
+descricao = "Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1- branca 2- preta 3- amarela ( pessoa que se declarou de raça amarela) 4- parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça)."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/ Ramo de Atividade Econômica. e."
+
+[[coluna]]
+nome = "escolmae"
+nome_na_fonte = ["ESCOLMAE"]
+tipo = "string"
+descricao = "Escolaridade da Mãe."
+
+[[coluna]]
+nome = "ant_pre_na"
+nome_na_fonte = ["ANT_PRE_NA"]
+tipo = "string"
+descricao = "Realizou pré-natal na gestação. Informa se a mãe realizou pré-natal durante a gravidez do caso notificado."
+
+[[coluna]]
+nome = "uf_pre_nat"
+nome_na_fonte = ["UF_PRE_NAT"]
+tipo = "string"
+descricao = "UF do Local da realização do Pré-Natal. Informa a UF do local de realização do pré- natal."
+
+[[coluna]]
+nome = "mun_pre_na"
+nome_na_fonte = ["MUN_PRE_NA"]
+tipo = "string"
+descricao = "Município do Local da realização do Pré-Natal."
+
+[[coluna]]
+nome = "antsifil_n"
+nome_na_fonte = ["ANTSIFIL_N"]
+tipo = "string"
+descricao = "Diagnóstico de sífilis materna."
+
+[[coluna]]
+nome = "lab_parto"
+nome_na_fonte = ["LAB_PARTO"]
+tipo = "string"
+descricao = "Teste não treponêmico no parto/cureta gem. Resultado qualitativo do VDRL materno recomendado na admissão de todas as gestantes para a realização do parto/curetagem."
+
+[[coluna]]
+nome = "lab_titu_2"
+nome_na_fonte = ["LAB_TITU_2"]
+tipo = "int64"
+descricao = "Resultado teste não treponêmi co no parto/cure tagem – Título. Resultado quantitativo do VDRL materno recomendado na admissão de todas as gestantes para a realização do parto/curetagem."
+
+[[coluna]]
+nome = "lab_dt3"
+nome_na_fonte = ["LAB_DT3"]
+tipo = "string"
+descricao = "Data da coleta teste não treponêmi co no parto/cure tagem. Data da coleta do VDRL realizado no momento do parto/curetagem."
+
+[[coluna]]
+nome = "lab_conf"
+nome_na_fonte = ["LAB_CONF"]
+tipo = "string"
+descricao = "Teste confirmatóri o treponêmico no parto /curetagem."
+
+[[coluna]]
+nome = "tra_esquem"
+nome_na_fonte = ["TRA_ESQUEM"]
+tipo = "string"
+descricao = "Esquema de tratamento materno."
+
+[[coluna]]
+nome = "tra_dt"
+nome_na_fonte = ["TRA_DT"]
+tipo = "string"
+descricao = "Data do início do tratamento."
+
+[[coluna]]
+nome = "ant_tratad"
+nome_na_fonte = ["ANT_TRATAD"]
+tipo = "string"
+descricao = "Parceiro (s) tratado(s) concomitant. o."
+
+[[coluna]]
+nome = "ant_uf_cri"
+nome_na_fonte = ["ANT_UF_CRI"]
+tipo = "string"
+descricao = "UF. UF de localização da ocorrência do nascimento, aborto ou óbito da criança."
+
+[[coluna]]
+nome = "ant_muni_c"
+nome_na_fonte = ["ANT_MUNI_C"]
+tipo = "string"
+descricao = "Município do Nascimento/ Aborto/Nati morto."
+
+[[coluna]]
+nome = "labc_sangu"
+nome_na_fonte = ["LABC_SANGU"]
+tipo = "string"
+descricao = "Teste não treponêmi co – Sangue Periférico."
+
+[[coluna]]
+nome = "labc_tit_1"
+nome_na_fonte = ["LABC_TIT_1"]
+tipo = "int64"
+descricao = "Título."
+
+[[coluna]]
+nome = "labc_dt_1"
+nome_na_fonte = ["LABC_DT_1"]
+tipo = "string"
+descricao = "Data."
+
+[[coluna]]
+nome = "labc_igg"
+nome_na_fonte = ["LABC_IGG"]
+tipo = "string"
+descricao = "Teste treponêmi co após 18 meses."
+
+[[coluna]]
+nome = "labc_dt"
+nome_na_fonte = ["LABC_DT"]
+tipo = "string"
+descricao = "Data."
+
+[[coluna]]
+nome = "labc_liquo"
+nome_na_fonte = ["LABC_LIQUO"]
+tipo = "string"
+descricao = "Teste não treponemi co – Líquor. Resultado qualitativo do teste não treponêmico realizado em amostra de líquor do caso notificado."
+
+[[coluna]]
+nome = "labc_tit_2"
+nome_na_fonte = ["LABC_TIT_2"]
+tipo = "int64"
+descricao = "Título. Resultado quantitativo do teste treponêmico realizado em amostra de líquor do caso notificado."
+
+[[coluna]]
+nome = "labc_dt_2"
+nome_na_fonte = ["LABC_DT_2"]
+tipo = "string"
+descricao = "Data. Data da coleta do Teste não treponêmico – Líquor."
+
+[[coluna]]
+nome = "labc_titul"
+nome_na_fonte = ["LABC_TITUL"]
+tipo = "string"
+descricao = "Titulação ascendent e. Titulação ascendente – Refere-se à comparação dos títulos da sorologia não treponêmica da criança após cada teste realizado durante o esquema de seguimento ( VDRL com 1mes, 3, 6 ,12 e 18 meses)."
+
+[[coluna]]
+nome = "labc_evide"
+nome_na_fonte = ["LABC_EVIDE"]
+tipo = "string"
+descricao = "Evidência de T. pallidum."
+
+[[coluna]]
+nome = "labc_liq_1"
+nome_na_fonte = ["LABC_LIQ_1"]
+tipo = "string"
+descricao = "Alteração liquórica."
+
+[[coluna]]
+nome = "tra_diag_t"
+nome_na_fonte = ["TRA_DIAG_T"]
+tipo = "string"
+descricao = "Diagnóstic o radiológic o da criança: Alteração no Exame dos Ossos Longos."
+
+[[coluna]]
+nome = "tra_esqu_1"
+nome_na_fonte = ["TRA_ESQU_1"]
+tipo = "string"
+descricao = "Esquema de Tratament o. Esquema terapêutico utilizado para o tratamento da sífilis congênita do caso notificado, ao nível hospitalar ou ambulatorial. A Penicilina Cristalina é administrada por via intravenosa, e as Penicilinas Procaína e Benzatina administradas por via intramuscular."
+
+[[coluna]]
+nome = "descricao_esquema"
+nome_na_fonte = ["DS_ESQUEMA"]
+tipo = "string"
+descricao = "Esquema de Tratament o – Outro Esquema."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do óbito. Data do óbito da criança."
+
+[[coluna]]
+nome = "evo_diag_n"
+nome_na_fonte = ["EVO_DIAG_N"]
+tipo = "string"
+descricao = "Diagnóstic o Final Campo Interno. Diagnóstico definitivo do caso notificado, segundo o estadiamento do caso.  Sífilis congênita recente: diagnóstico em criança < de 2 anos de idade.  Sífilis congênita tardia: diagnóstico em criança > de 2 anos de idade.  Natimorto com sífilis: perda fetal com mais de 22 semanas de gestação ou >500g de peso;  Aborto por sífilis: perda fetal com <22 semanas de gestação;  Descar..."
+
+[[coluna]]
+nome = "tra_diag_c"
+nome_na_fonte = ["TRA_DIAG_C"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_DIAG_C`)."
+
+[[coluna]]
+nome = "cli_icteri"
+nome_na_fonte = ["CLI_ICTERI"]
+tipo = "string"
+descricao = "Sinais e sintomas – Icterícia."
+
+[[coluna]]
+nome = "cli_rinite"
+nome_na_fonte = ["CLI_RINITE"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Sífilis Congênita (`CLI_RINITE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_anemia"
+nome_na_fonte = ["CLI_ANEMIA"]
+tipo = "string"
+descricao = "Anemia por mais de 30 dias."
+
+[[coluna]]
+nome = "cli_esplen"
+nome_na_fonte = ["CLI_ESPLEN"]
+tipo = "string"
+descricao = "Esplenomegalia."
+
+[[coluna]]
+nome = "hepato"
+nome_na_fonte = ["HEPATO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "cli_osteo"
+nome_na_fonte = ["CLI_OSTEO"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Sífilis Congênita (`CLI_OSTEO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lesoes"
+nome_na_fonte = ["LESOES"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "cli_outro"
+nome_na_fonte = ["CLI_OUTRO"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Sífilis Congênita (`CLI_OUTRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "sin_outr_e"
+nome_na_fonte = ["SIN_OUTR_E"]
+tipo = "string"
+descricao = "Presença de sinais e sintomas Outro Especificar. a_outro."
+
+[[coluna]]
+nome = "cli_pseudo"
+nome_na_fonte = ["CLI_PSEUDO"]
+tipo = "string"
+descricao = "Sinais e Sintomas (Pseudomembrana)."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DT_NASC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Campo DT_NASC do dataset sinan-sifc."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

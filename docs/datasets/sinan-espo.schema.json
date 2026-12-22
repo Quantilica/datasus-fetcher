@@ -10,154 +10,115 @@
       "nome": "id_notific",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "ano_notificacao",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+        "int32"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "dt_digita",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
-    },
-    {
-      "nome": "sg_uf_not",
+      "nome": "codigo_uf_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "codigo_municipio_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "semana_epidemiologica_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "sem_pri",
+      "nome": "semana_epidemiologica_primeiros_sintomas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "dt_ini_epi",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
-    },
-    {
-      "nome": "tp_zn_oco",
+      "nome": "texto_data_ini_epi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "tp_amb_oco",
+      "nome": "tipo_zn_oco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "ds_out_amb",
+      "nome": "tipo_amb_oco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
+    },
+    {
+      "nome": "descricao_out_amb",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "especie",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "g_d",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "g_m",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "c_d",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "c_m",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2022"
+      ]
     }
   ],
   "arquivos": 5

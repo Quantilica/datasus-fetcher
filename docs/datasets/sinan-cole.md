@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Cólera
   resumo: 'Cólera do DATASUS: uma ficha de notificação/investigação de cólera.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,18 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 83
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des1: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des2: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des3: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    colunas: 93
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: dt_nasc
     categoria: data de nascimento
@@ -114,99 +114,119 @@ Schema extraído de `COLEBR24.dbc` (91 colunas depois de remover `_deleted`).
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `dt_nasc` | `DT_NASC` | data | Data de nascimento. Data de nascimento do paciente | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `dt_invest` | `DT_INVEST` | data | Data da investigação. data de início da investigação do caso | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Ocupação do indivíduo que sofreu o agravo | — | todos |
-| `fc_contato` | `FC_CONTATO` | texto | Contato com caso suspeito ou confirmado de cólera (até 10 dias antes do início dos sinais e sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 10 dias, anteriores ao início dos sinais e sintomas | 1. Domicílio 2. Vizinhança 3. Trabalho 4. Creche/escola 5. Posto de saúde/hospital 6. Outro estado/município 7. Outros 8. Sem história de contato 9. Ignorado | todos |
-| `fc_cont_de` | `FC_CONT_DE` | texto | No caso de outros (especificar). Habilitar se campo 33- Contato com caso suspeito ou confirmado de cólera (até 10 dias antes do início dos sinais e sintomas) for = 7-outros | — | todos |
-| `vinculo` | `VINCULO` | texto | Sugestão de vínculo com. varchar(1), | 1- Consumo de água não tratada 2- Exposição à esgoto 3- Alimento 4- Deslocamento 5- Outros 9- Ignorado | todos |
-| `out_vincul` | `OUT_VINCUL` | texto | Se outros especificar. Informar se outras sugestões de vínculo que não as de cima especificadas | — | todos |
-| `cs_assinto` | `CS_ASSINTO` | texto | Outros Sinais e Sintomas Assintomático. O paciente não apresentou sintomas da doença | 1-sim 2-não 9-ignorado | todos |
-| `cs_diarre` | `CS_DIARRE` | texto | Sinais e Sintomas Diarréia. O paciente apresentou diarréia | 1-sim 2-não 9-ignorado | todos |
-| `cs_caimbra` | `CS_CAIMBRA` | texto | Sinais e Sintomas Câimbras. O paciente apresentou câimbras | 1-sim 2-não 9-ignorado | todos |
-| `cs_febre` | `CS_FEBRE` | texto | Sinais e Sintomas Febre. O paciente teve febre | 1-sim 2-não 9-ignorado | todos |
-| `cs_vomitos` | `CS_VOMITOS` | texto | Sinais e Sintomas Vômitos. O paciente teve vômitos | 1-sim 2-não 9-ignorado | todos |
-| `cs_dor` | `CS_DOR` | texto | Sinais e Sintomas Dor Abdominal. O paciente apresentou dor abdominal | 1-sim 2-não 9-ignorado | todos |
-| `cs_choque` | `CS_CHOQUE` | texto | Sinais e Sintomas Choque. O paciente entrou em estado de choque | 1-sim 2-não 9-ignorado | todos |
-| `cs_desit` | `CS_DESIT` | texto | Desidratação. Grau de desidratação do paciente | 1. Não 2. Algum grau 3. Grave 9. Ignorado | todos |
-| `tip_diarre` | `TIP_DIARRE` | texto | Característica da Diarréia. Como apresentava- se a diarréia | 1-aquosa/ amarelada 2- aquosa/ água de arroz 3- pastosa 9- ignorado | todos |
-| `cs_frequen` | `CS_FREQUEN` | texto | Freqüência/ Dia. Quantas evacuações o paciente teve durante 24 horas | 1. até 5 evacuações 2. de 6 a 10 evacuações 3. de 11 a 20 evacuações 4. acima de 20 evacuações | todos |
-| `cs_sangue` | `CS_SANGUE` | texto | Presença de sangue. Se há presença de sangue nas fezes do paciente | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_muco` | `CS_MUCO` | texto | Presença de muco. Se há presença de muco nas fezes do paciente | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_tipo` | `CS_TIPO` | texto | Tipo de atendimento. Tipo de atendimento recebido pelo paciente em decorrência da suspeita de cólera | 1. Hospitalar 2. Ambulatorial 3. Domiciliar 4. Nenhum 9. Ignorado | todos |
-| `dt_atendim` | `DT_ATENDIM` | data | Data do atendimento. Data em que o paciente foi atendido | — | todos |
-| `dt_interna` | `DT_INTERNA` | data | Data da internação. Se hospitalar, Data da internação | — | todos |
-| `uf_hospita` | `UF_HOSPITA` | texto | UF. Sigla da UF onde o paciente foi internado | — | todos |
-| `nm_munic_h` | `NM_MUNIC_H` | texto | Município do hospital. Nome completo do município onde o paciente foi internado | — | todos |
-| `cs_materia` | `CS_MATERIA` | texto | Material colhido - Fezes. Colheu-se fezes para o exame | 1-sim 2-não 9-ignorado | todos |
-| `cs_vomito` | `CS_VOMITO` | texto | Material colhido - Vômito. o | 1-sim 2-não 9-ignorado | todos |
-| `dt_coleta` | `DT_COLETA` | data | Data da coleta. Data da coleta do material para exame | — | todos |
-| `cs_antib` | `CS_ANTIB` | texto | Uso de antibiótico antes da coleta do material. Se o paciente fez uso de antibiótico antes da coleta para exame | 1-sim 2-não 9-ignorado | todos |
-| `nm_antibio` | `NM_ANTIBIO` | texto | Caso afirmativo, qual. Especificar o nome do antibiótico | — | todos |
-| `cs_resulta` | `CS_RESULTA` | texto | Resultado. Informar se o exame foi positivo ou negativo | 1. Positivo 2. Negativo | todos |
-| `cs_positiv` | `CS_POSITIV` | texto | Caso positivo. Informar o sorotipo | 1. Ogawa 2. Inaba 3. Hikojima 4. Outro sorotipo 5. Não vibrio | todos |
-| `cs_neg_esp` | `CS_NEG_ESP` | texto | Caso negativo, especificar. Acrescentar a opção outro agente etiologico | — | todos |
-| `cs_reidrat` | `CS_REIDRAT` | texto | Reidratação. Informar o tipo de tratamento recebido pelo paciente | 1-via oral 2-venosa 3-oral - venosa | todos |
-| `cs_antib_t` | `CS_ANTIB_T` | texto | Utilizou antibióticos. se o paciente foi tratado com antibióticos | 1. Sim 2. Não 9. Ignorado | todos |
-| `antib_des` | `ANTIB_DES` | texto | Caso afirmativo, qual. Em caso afirmativo, | — | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final. Classificação final do caso | 1. Confirmado 2. Descartado | todos |
-| `criterio` | `CRITERIO` | texto | Critério de confirmação/descarte. Define se o caso foi confirmado por laboratório ou clínico - epidemiológico | 1. Laboratorial 2. Clínico- epidemiológico | todos |
-| `tpautocto` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência | 1 – Sim 2 – Não 3 – Indeterminado | todos |
-| `coufinf` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado | — | todos |
-| `copaisinf` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado | — | todos |
-| `comuninf` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios | — | todos |
-| `codisinf` | `CODISINF` | texto | Distrito (provável de infecção). co_distrito_infeccão | — | todos |
-| `doenca_tra` | `DOENCA_TRA` | texto | Doença relacionada ao trabalho. Se o paciente adquiriu a doença | 1. sim 2. não | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução do caso | 1- cura 2- óbito por cólera 3- óbito por outras causas 9- ignorado | todos |
-| `dt_obito` | `DT_OBITO` | data | Data do óbito | — | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento do caso | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_desc1` | `DT_DESC1` | data | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1 | — | todos |
-| `dt_desc2` | `DT_DESC2` | data | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2 | — | todos |
-| `dt_desc3` | `DT_DESC3` | data | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3 | — | todos |
-| `co_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1 | — | todos |
-| `co_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2 | — | todos |
-| `co_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3 | — | todos |
-| `mun_des1` | `MUN_DES1` | texto | Informações complementares e observações Município deslocamento 1. mento_1 | — | todos |
-| `mun_des2` | `MUN_DES2` | texto | Informações complementares e observações Município deslocamento 2. mento_2 | — | todos |
-| `mun_des3` | `MUN_DES3` | texto | Informações complementares e observações Município deslocamento 3. mento_3 | — | todos |
-| `pa_des1` | `PA_DES1` | inteiro | Informações complementares e observações País deslocamento 1. o_1 | — | todos |
-| `pa_des2` | `PA_DES2` | inteiro | Informações complementares e observações País deslocamento 2. o_2 | — | todos |
-| `pa_des3` | `PA_DES3` | inteiro | Informações complementares e observações País deslocamento. o_3 | — | todos |
-| `ds_trans1` | `DS_TRANS1` | texto | Informações complementares e observações Meio de transporte 1. informar o meio de transporte de deslocamento 1 | — | todos |
-| `ds_trans2` | `DS_TRANS2` | texto | Informações complementares e observações Meio de transporte 2. informar o meio de transporte de deslocamento 2 | — | todos |
-| `ds_trans3` | `DS_TRANS3` | texto | Informações complementares e observações Meio de transporte 3. informar o meio de transporte de deslocamento 3 | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `data_nascimento` | `DT_NASC` | data | Data de nascimento. Data de nascimento do paciente. | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da investigação. data de início da investigação do caso. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Ocupação do indivíduo que sofreu o agravo. | — | — |
+| `fc_contato` | `FC_CONTATO` | texto | Contato com caso suspeito ou confirmado de cólera (até 10 dias antes do início dos sinais e sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 10 dias, anteriores ao início dos sinais e sintomas. | — | — |
+| `fc_cont_de` | `FC_CONT_DE` | texto | No caso de outros (especificar). Habilitar se campo 33- Contato com caso suspeito ou confirmado de cólera (até 10 dias antes do início dos sinais e sintomas) for = 7-outros. | — | — |
+| `vinculo` | `VINCULO` | texto | Sugestão de vínculo com. varchar(1),. | — | — |
+| `out_vincul` | `OUT_VINCUL` | texto | Se outros especificar. Informar se outras sugestões de vínculo que não as de cima especificadas. | — | — |
+| `codigo_assinto` | `CS_ASSINTO` | texto | Outros Sinais e Sintomas Assintomático. O paciente não apresentou sintomas da doença. | — | — |
+| `codigo_diarre` | `CS_DIARRE` | texto | Sinais e Sintomas Diarréia. O paciente apresentou diarréia. | — | — |
+| `codigo_caimbra` | `CS_CAIMBRA` | texto | Sinais e Sintomas Câimbras. O paciente apresentou câimbras. | — | — |
+| `codigo_febre` | `CS_FEBRE` | texto | Sinais e Sintomas Febre. O paciente teve febre. | — | — |
+| `codigo_vomitos` | `CS_VOMITOS` | texto | Sinais e Sintomas Vômitos. O paciente teve vômitos. | — | — |
+| `codigo_dor` | `CS_DOR` | texto | Sinais e Sintomas Dor Abdominal. O paciente apresentou dor abdominal. | — | — |
+| `codigo_choque` | `CS_CHOQUE` | texto | Sinais e Sintomas Choque. O paciente entrou em estado de choque. | — | — |
+| `codigo_desit` | `CS_DESIT` | texto | Desidratação. Grau de desidratação do paciente. | — | — |
+| `tip_diarre` | `TIP_DIARRE` | texto | Característica da Diarréia. Como apresentava- se a diarréia. | — | — |
+| `codigo_frequen` | `CS_FREQUEN` | texto | Freqüência/ Dia. Quantas evacuações o paciente teve durante 24 horas. | — | — |
+| `codigo_sangue` | `CS_SANGUE` | texto | Presença de sangue. Se há presença de sangue nas fezes do paciente. | — | — |
+| `codigo_muco` | `CS_MUCO` | texto | Presença de muco. Se há presença de muco nas fezes do paciente. | — | — |
+| `codigo_tipo` | `CS_TIPO` | texto | Tipo de atendimento. Tipo de atendimento recebido pelo paciente em decorrência da suspeita de cólera. | — | — |
+| `texto_data_atendim` | `DT_ATENDIM` | texto | Data do atendimento. Data em que o paciente foi atendido. | — | — |
+| `texto_data_interna` | `DT_INTERNA` | texto | Data da internação. Se hospitalar, Data da internação. | — | — |
+| `uf_hospita` | `UF_HOSPITA` | texto | UF. Sigla da UF onde o paciente foi internado. | — | — |
+| `nome_munic_h` | `NM_MUNIC_H` | texto | Município do hospital. Nome completo do município onde o paciente foi internado. | — | — |
+| `codigo_materia` | `CS_MATERIA` | texto | Material colhido - Fezes. Colheu-se fezes para o exame. | — | — |
+| `codigo_vomito` | `CS_VOMITO` | texto | Material colhido - Vômito. o. | — | — |
+| `texto_data_coleta` | `DT_COLETA` | texto | Data da coleta. Data da coleta do material para exame. | — | — |
+| `codigo_antib` | `CS_ANTIB` | texto | Uso de antibiótico antes da coleta do material. Se o paciente fez uso de antibiótico antes da coleta para exame. | — | — |
+| `nome_antibio` | `NM_ANTIBIO` | texto | Caso afirmativo, qual. Especificar o nome do antibiótico. | — | — |
+| `codigo_resulta` | `CS_RESULTA` | texto | Resultado. Informar se o exame foi positivo ou negativo. | — | — |
+| `codigo_positiv` | `CS_POSITIV` | texto | Caso positivo. Informar o sorotipo. | — | — |
+| `codigo_neg_esp` | `CS_NEG_ESP` | texto | Caso negativo, especificar. Acrescentar a opção outro agente etiologico. | — | — |
+| `codigo_reidrat` | `CS_REIDRAT` | texto | Reidratação. Informar o tipo de tratamento recebido pelo paciente. | — | — |
+| `codigo_antib_t` | `CS_ANTIB_T` | texto | Utilizou antibióticos. se o paciente foi tratado com antibióticos. | — | — |
+| `antib_des` | `ANTIB_DES` | texto | Caso afirmativo, qual. Em caso afirmativo,. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. Classificação final do caso. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de confirmação/descarte. Define se o caso foi confirmado por laboratório ou clínico - epidemiológico. | — | — |
+| `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência. | — | — |
+| `codigo_uf_infeccao` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado. | — | — |
+| `codigo_pais_infeccao` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado. | — | — |
+| `codigo_municipio_infeccao` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios. | — | — |
+| `codigo_distrito_infeccao` | `CODISINF` | texto | Distrito (provável de infecção). co_distrito_infeccão. | — | — |
+| `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença relacionada ao trabalho. Se o paciente adquiriu a doença. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento do caso. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_desc1` | `DT_DESC1` | texto | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
+| `texto_data_desc2` | `DT_DESC2` | texto | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
+| `texto_data_desc3` | `DT_DESC3` | texto | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
+| `codigo_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1. | — | — |
+| `codigo_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2. | — | — |
+| `codigo_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3. | — | — |
+| `mun_des1` | `MUN_DES1` | texto | Informações complementares e observações Município deslocamento 1. mento_1. | — | — |
+| `mun_des2` | `MUN_DES2` | texto | Informações complementares e observações Município deslocamento 2. mento_2. | — | — |
+| `mun_des3` | `MUN_DES3` | texto | Informações complementares e observações Município deslocamento 3. mento_3. | — | — |
+| `pa_des1` | `PA_DES1` | texto | Informações complementares e observações País deslocamento 1. o_1. | — | — |
+| `pa_des2` | `PA_DES2` | texto | Informações complementares e observações País deslocamento 2. o_2. | — | — |
+| `pa_des3` | `PA_DES3` | texto | Informações complementares e observações País deslocamento. o_3. | — | — |
+| `descricao_trans1` | `DS_TRANS1` | texto | Informações complementares e observações Meio de transporte 1. informar o meio de transporte de deslocamento 1. | — | — |
+| `descricao_trans2` | `DS_TRANS2` | texto | Informações complementares e observações Meio de transporte 2. informar o meio de transporte de deslocamento 2. | — | — |
+| `descricao_trans3` | `DS_TRANS3` | texto | Informações complementares e observações Meio de transporte 3. informar o meio de transporte de deslocamento 3. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Campo ANO_NASC do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Campo DT_TRANSDM do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Campo DT_TRANSRM do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Campo DT_TRANSRS do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Campo DT_TRANSSE do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Campo DT_TRANSSM do dataset sinan-cole. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Campo DT_TRANSUS do dataset sinan-cole. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Campo ID_UNIDADE do dataset sinan-cole. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Campo NU_LOTE_H do dataset sinan-cole. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Campo NU_LOTE_V do dataset sinan-cole. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-cole`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-cole`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 13, inteiro: 4, texto: 66.
+- **Tipos nas amostras** (número de colunas): data: 6, inteiro: 2, texto: 84.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-cole.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

@@ -40,6 +40,10 @@ def test_contratos_empacotados_validos_e_sem_orfaos() -> None:
     arquivos = _contratos_empacotados()
     assert arquivos, "nenhum contrato encontrado em datasus_fetcher/contratos"
     conhecidos = set(converter.datasets())
+    assert len(arquivos) == 133 == len(conhecidos), (
+        f"esperava 133 contratos e datasets; "
+        f"contratos={len(arquivos)}, datasets={len(conhecidos)}"
+    )
     for caminho in arquivos:
         dataset_id = caminho.name.removesuffix(".columns.toml")
         assert dataset_id in conhecidos, f"contrato órfão: {caminho.name}"

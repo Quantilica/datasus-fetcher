@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Malária
   resumo: 'Malária do DATASUS: uma ficha de notificação/investigação de malária.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2004'
@@ -15,16 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 104
-  unidades_de_medida:
-    pmm: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -104,120 +106,130 @@ Aplicações analíticas: coeficiente parasitário anual (casos confirmados por 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `nu_idade` | `NU_IDADE` | texto | Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente | — | só em 2004 |
-| `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente | — | só em 2004 |
-| `ant_dt_inv` | `ANT_DT_INV` | data | Data da investigação | — | só em 2004 |
-| `ocupacao` | `OCUPACAO` | texto | Ocupação do paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `transfu` | `TRANSFU` | texto | Antecedente de transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `dttransfu` | `DTTRANSFU` | data | Data da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `utransfu` | `UTRANSFU` | texto | UF da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `uftransfu` | `UFTRANSFU` | texto | UF da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `ptransfu` | `PTRANSFU` | texto | País da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `mtransfu` | `MTRANSFU` | texto | Município da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `pusuario` | `PUSUARIO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `pmalaria` | `PMALARIA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `amalaria` | `AMALARIA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `assintom` | `ASSINTOM` | texto | Paciente assintomático (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `febre` | `FEBRE` | texto | Sinais e sintomas FEBRE PERSISTENTE | 1-sim; 2-não; 9-ignorado | só em 2004 |
-| `calafrio` | `CALAFRIO` | texto | Sintoma: calafrio (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `sudorese` | `SUDORESE` | texto | Sintoma: sudorese (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `cli_outro` | `CLI_OUTRO` | texto | Manifestação clínica registrada na ficha de Malária (`CLI_OUTRO`); o dicionário consultado não define o campo isoladamente | — | só em 2004 |
-| `cd_outro` | `CD_OUTRO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `gestante` | `GESTANTE` | texto | Indica se a paciente está gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `hospital` | `HOSPITAL` | texto | Nome Do Hospital. VARCHAR (8) | — | só em 2004 |
-| `dinterna` | `DINTERNA` | data | Data de internação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `ufinterna` | `UFINTERNA` | texto | UF da internação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `minterna` | `MINTERNA` | texto | Município da internação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `dexame` | `DEXAME` | data | Data do exame. Data em que foi realizado o exame. Permite avaliar se o exame está sendo realizado no prazo previsto | — | todos |
-| `pmm` | `PMM` | inteiro ou texto | Parasitos por mm³. Densidade parasitária por plasmódio em mm3. Permite avaliar o nível de gravidade da doença e atraso no tratamento | — | todos |
-| `pcruz` | `PCRUZ` | texto | Parasitemia em cruzes. Densidade parasitária por plasmódio em cruzes. Permite avaliar o nível de gravidade da doença e atraso no tratamento | 1. menor ½ + (Menor que meia cruz) 2. 1/2 + (Meia cruz) 3. + (Uma cruz) 4. ++ (Duas cruzes) 5. +++ (Três cruzes) 6. ++++ (Quatro cruzes) | todos |
-| `result` | `RESULT` | texto | Resultado do exame. Resultado do exame identificando as espécies e formas parasitárias. Orienta o tratamento e permite a avaliação das espécies parasitárias existentes | 1 – negativo 2 – F 3 – F + FG 4 – V 5 – F+ V 6 – V + FG 7 – FG | todos |
-| `cloroq` | `CLOROQ` | texto | Tratamento com cloroquina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `primaq` | `PRIMAQ` | texto | Tratamento com primaquina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `tetrac` | `TETRAC` | texto | Tratamento com tetraciclina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `mefloq` | `MEFLOQ` | texto | Tratamento com mefloquina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `artesu` | `ARTESU` | texto | Tratamento com artesunato (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `quinino` | `QUININO` | texto | Tratamento com quinina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `artem` | `ARTEM` | texto | Tratamento com arteméter (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `clind` | `CLIND` | texto | Tratamento com clindamicina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `cloroqi` | `CLOROQI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `quininoi` | `QUININOI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `artei` | `ARTEI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `artemi` | `ARTEMI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `clindi` | `CLINDI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `doxoci` | `DOXOCI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `soutros` | `SOUTROS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004 |
-| `dtrata` | `DTRATA` | data | Data do inicio do tratamento. Data em que iniciou o tratamento. Permite avaliar se o tratamento está sendo realizado imediatamente após o diagnóstico | — | todos |
-| `con_classi` | `CON_CLASSI` | texto | Classificação da forma clínica | 1. Forma bubônica 2. Forma pneumônica 3. Forma septicêmica 4 outra | só em 2004 |
-| `con_confir` | `CON_CONFIR` | texto | Dado de conclusão do caso na ficha de Malária (`CON_CONFIR`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_inf_mu` | `CON_INF_MU` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_MU`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_inf_uf` | `CON_INF_UF` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_UF`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_inf_pa` | `CON_INF_PA` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_PA`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Malária (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Malária (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_dt_obi` | `CON_DT_OBI` | data | Dado de conclusão do caso na ficha de Malária (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `con_dt_enc` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Malária (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2004 |
-| `in_vincula` | `IN_VINCULA` | texto | Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado | — | só em 2004 |
-| `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | 2011 a 2026 |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | 2011 a 2026 |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2011 a 2026 |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | 2011 a 2026 |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | 2011 a 2026 |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | 2011 a 2026 |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | 2011 a 2026 |
-| `dt_invest` | `DT_INVEST` | data | Data da investigação. Informe a data do início da investigação | — | 2011 a 2026 |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de Atividade Econômica. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas | — | 2011 a 2026 |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final | 1. Confirmado 2. Descartado | 2011 a 2026 |
-| `at_ativida` | `AT_ATIVIDA` | texto | Principal atividade nos últimos 15 dias. e | 1 – agricultura 2 – Pecuária 3 – Doméstica 4- Turismo 5 – Garimpagem 6 – Exploração vegetal 7- caça/pesca 8 – construtor de estradas / barragens 9 – Mineração 10 – Viajante 11 – Outros 99 - ignorado | 2011 a 2026 |
-| `at_lamina` | `AT_LAMINA` | texto | Tipo de lâmina. Identificar se é um caso novo (BA/BP) ou uma recaída/recrudescência (LVC) | 1 – BP 2 – BA 3 - LVC | 2011 a 2026 |
-| `at_sintoma` | `AT_SINTOMA` | texto | Sintomas. Identificar se o paciente está com ou sem sintomas característicos da malária. Permite avaliar a existência de assintomáticos interferindo na transmissão da doença | 1. Com sintomas 2. Sem sintomas | 2011 a 2026 |
-| `tpautocto` | `TPAUTOCTO` | texto | O caso é Autóctone de residência? | 1 – Sim 2 – Não 3 – Indeterminado | 2011 a 2026 |
-| `coufinf` | `COUFINF` | texto | UF (provável da fonte de infecção) | — | 2011 a 2026 |
-| `copaisinf` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado | — | 2011 a 2026 |
-| `comuninf` | `COMUNINF` | texto | Município (provável da fonte de infecção) | — | 2011 a 2026 |
-| `loc_inf` | `LOC_INF` | texto | Localidade provável de infecção | — | 2011 a 2026 |
-| `tra_esquem` | `TRA_ESQUEM` | texto | Esquema de tratamento utilizado | 1- Infecções por Pv com Cloroquina em 3 dias e Primaquina em 7 dias; 2- Infecções por Pf com Quinina em 3 dias + Doxiciclina em 5 dias + primaquina no 6º dia; 3- Infecções mistas por Pv + Pf com Mefloquina em dose úni... | 2011 a 2026 |
-| `dstraesque` | `DSTRAESQUE` | texto | Esquema de tratamento utilizado - Outro. ento_outro | — | 2011 a 2026 |
-| `nu_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote | — | 2011 a 2026 |
-| `dt_encerra` | `DT_ENCERRA` | data | Data de Encerramento. Data do encerramento da investigação | — | 2011 a 2026 |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | 2011 a 2026 |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | 2011 a 2026 |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | 2011 a 2026 |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | 2011 a 2026 |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | 2011 a 2026 |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | 2011 a 2026 |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | 2011 a 2026 |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | 2011 a 2026 |
-| `nu_lote_h` | `NU_LOTE_H` | texto | Número do lote horizontal | — | 2011 a 2026 |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `numero_idade` | `NU_IDADE` | texto | Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `ocupacao` | `OCUPACAO` | texto | Ocupação do paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `transfu` | `TRANSFU` | texto | Antecedente de transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `dttransfu` | `DTTRANSFU` | texto | Data da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `utransfu` | `UTRANSFU` | texto | UF da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `uftransfu` | `UFTRANSFU` | texto | UF da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `ptransfu` | `PTRANSFU` | texto | País da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `mtransfu` | `MTRANSFU` | texto | Município da transfusão (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `pusuario` | `PUSUARIO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `pmalaria` | `PMALARIA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `amalaria` | `AMALARIA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `assintom` | `ASSINTOM` | texto | Paciente assintomático (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `febre` | `FEBRE` | texto | Sinais e sintomas FEBRE PERSISTENTE. | — | — |
+| `calafrio` | `CALAFRIO` | texto | Sintoma: calafrio (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sudorese` | `SUDORESE` | texto | Sintoma: sudorese (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cli_outro` | `CLI_OUTRO` | texto | Manifestação clínica registrada na ficha de Malária (`CLI_OUTRO`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `codigo_outro` | `CD_OUTRO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `gestante` | `GESTANTE` | texto | Indica se a paciente está gestante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `hospital` | `HOSPITAL` | texto | Nome Do Hospital. VARCHAR (8). | — | — |
+| `dinterna` | `DINTERNA` | texto | Data de internação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `ufinterna` | `UFINTERNA` | texto | UF da internação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `minterna` | `MINTERNA` | texto | Município da internação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `dexame` | `DEXAME` | texto | Data do exame. Data em que foi realizado o exame. Permite avaliar se o exame está sendo realizado no prazo previsto. | — | — |
+| `pmm` | `PMM` | texto | Parasitos por mm³. Densidade parasitária por plasmódio em mm3. Permite avaliar o nível de gravidade da doença e atraso no tratamento. | — | — |
+| `pcruz` | `PCRUZ` | texto | Parasitemia em cruzes. Densidade parasitária por plasmódio em cruzes. Permite avaliar o nível de gravidade da doença e atraso no tratamento. | — | — |
+| `result` | `RESULT` | texto | Resultado do exame. Resultado do exame identificando as espécies e formas parasitárias. Orienta o tratamento e permite a avaliação das espécies parasitárias existentes. | — | — |
+| `cloroq` | `CLOROQ` | texto | Tratamento com cloroquina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `primaq` | `PRIMAQ` | texto | Tratamento com primaquina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tetrac` | `TETRAC` | texto | Tratamento com tetraciclina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `mefloq` | `MEFLOQ` | texto | Tratamento com mefloquina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `artesu` | `ARTESU` | texto | Tratamento com artesunato (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quinino` | `QUININO` | texto | Tratamento com quinina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `artem` | `ARTEM` | texto | Tratamento com arteméter (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `clind` | `CLIND` | texto | Tratamento com clindamicina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cloroqi` | `CLOROQI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `quininoi` | `QUININOI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `artei` | `ARTEI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `artemi` | `ARTEMI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `clindi` | `CLINDI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `doxoci` | `DOXOCI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `soutros` | `SOUTROS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `dtrata` | `DTRATA` | texto | Data do inicio do tratamento. Data em que iniciou o tratamento. Permite avaliar se o tratamento está sendo realizado imediatamente após o diagnóstico. | — | — |
+| `con_classi` | `CON_CLASSI` | texto | Classificação da forma clínica. | — | — |
+| `con_confir` | `CON_CONFIR` | texto | Dado de conclusão do caso na ficha de Malária (`CON_CONFIR`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_inf_mu` | `CON_INF_MU` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_MU`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_inf_uf` | `CON_INF_UF` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_UF`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_inf_pa` | `CON_INF_PA` | texto | Dado de conclusão do caso na ficha de Malária (`CON_INF_PA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Malária (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Malária (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Malária (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Malária (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `in_vincula` | `IN_VINCULA` | texto | Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado. | — | — |
+| `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da investigação. Informe a data do início da investigação. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de Atividade Econômica. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
+| `at_ativida` | `AT_ATIVIDA` | texto | Principal atividade nos últimos 15 dias. e. | — | — |
+| `at_lamina` | `AT_LAMINA` | texto | Tipo de lâmina. Identificar se é um caso novo (BA/BP) ou uma recaída/recrudescência (LVC). | — | — |
+| `at_sintoma` | `AT_SINTOMA` | texto | Sintomas. Identificar se o paciente está com ou sem sintomas característicos da malária. Permite avaliar a existência de assintomáticos interferindo na transmissão da doença. | — | — |
+| `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. | — | — |
+| `codigo_uf_infeccao` | `COUFINF` | texto | UF (provável da fonte de infecção). | — | — |
+| `codigo_pais_infeccao` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado. | — | — |
+| `codigo_municipio_infeccao` | `COMUNINF` | texto | Município (provável da fonte de infecção). | — | — |
+| `loc_inf` | `LOC_INF` | texto | Localidade provável de infecção. | — | — |
+| `tra_esquem` | `TRA_ESQUEM` | texto | Esquema de tratamento utilizado. | — | — |
+| `dstraesque` | `DSTRAESQUE` | texto | Esquema de tratamento utilizado - Outro. ento_outro. | — | — |
+| `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data de Encerramento. Data do encerramento da investigação. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-mala`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-mala`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 18, inteiro: 2, texto: 85.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 2, texto: 97.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-mala.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

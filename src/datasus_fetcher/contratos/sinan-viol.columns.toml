@@ -1,0 +1,977 @@
+# Contrato de colunas do dataset datasus/sinan-viol.
+
+[dataset]
+id = "sinan-viol"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológica da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "texto_data_ocor"
+nome_na_fonte = ["DT_OCOR"]
+tipo = "string"
+descricao = "Data da ocorrência da violência."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o dígito: 1. Hora 2. Dia 3. Mês 4. Ano Ex: 3009 – nove meses, 4018 – dezoito anos."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil). a."
+
+[[coluna]]
+nome = "nduplic"
+nome_na_fonte = ["NDUPLIC"]
+tipo = "string"
+descricao = "Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da investigação. data de início da investigação do caso."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação. Categorias da tabela (Indicar aqui qual a tabela que é utilizado no Sinan NET)."
+
+[[coluna]]
+nome = "sit_conjug"
+nome_na_fonte = ["SIT_CONJUG"]
+tipo = "string"
+descricao = "Situação conjugal."
+
+[[coluna]]
+nome = "def_trans"
+nome_na_fonte = ["DEF_TRANS"]
+tipo = "string"
+descricao = "Possui algum tipo de deficiência/ transtorno."
+
+[[coluna]]
+nome = "def_fisica"
+nome_na_fonte = ["DEF_FISICA"]
+tipo = "string"
+descricao = "Deficiência física."
+
+[[coluna]]
+nome = "def_mental"
+nome_na_fonte = ["DEF_MENTAL"]
+tipo = "string"
+descricao = "Deficiência intelectual."
+
+[[coluna]]
+nome = "def_visual"
+nome_na_fonte = ["DEF_VISUAL"]
+tipo = "string"
+descricao = "Deficiência visual."
+
+[[coluna]]
+nome = "def_auditi"
+nome_na_fonte = ["DEF_AUDITI"]
+tipo = "string"
+descricao = "Deficiência auditiva."
+
+[[coluna]]
+nome = "tran_ment"
+nome_na_fonte = ["TRAN_MENT"]
+tipo = "string"
+descricao = "Transtorno mental."
+
+[[coluna]]
+nome = "tran_comp"
+nome_na_fonte = ["TRAN_COMP"]
+tipo = "string"
+descricao = "Transtorno de. Se o paciente possui algum tipo."
+
+[[coluna]]
+nome = "def_out"
+nome_na_fonte = ["DEF_OUT"]
+tipo = "string"
+descricao = "Outras deficiências/ síndromes."
+
+[[coluna]]
+nome = "def_espec"
+nome_na_fonte = ["DEF_ESPEC"]
+tipo = "string"
+descricao = "Outras deficiências/ síndromes (especificar). Especificar qual o tipo de outras deficiências/síndromes."
+
+[[coluna]]
+nome = "sigla_uf_ocor"
+nome_na_fonte = ["SG_UF_OCOR"]
+tipo = "string"
+descricao = "UF de ocorrência. Sigla da Unidade Federada de ocorrência do evento por ocasião da notificação."
+
+[[coluna]]
+nome = "id_mn_ocor"
+nome_na_fonte = ["ID_MN_OCOR"]
+tipo = "string"
+descricao = "Município de ocorrência. idência."
+
+[[coluna]]
+nome = "texto_hora_ocor"
+nome_na_fonte = ["HORA_OCOR"]
+tipo = "string"
+descricao = "Hora de ocorrência. hora (hh:mm)."
+
+[[coluna]]
+nome = "local_ocor"
+nome_na_fonte = ["LOCAL_OCOR"]
+tipo = "string"
+descricao = "Local de ocorrência."
+
+[[coluna]]
+nome = "local_espe"
+nome_na_fonte = ["LOCAL_ESPE"]
+tipo = "string"
+descricao = "Local de ocorrência - Outro (especificar). Ds_outro_tp_loca l_ocorrencia."
+
+[[coluna]]
+nome = "out_vezes"
+nome_na_fonte = ["OUT_VEZES"]
+tipo = "string"
+descricao = "Ocorreu outras vezes?."
+
+[[coluna]]
+nome = "les_autop"
+nome_na_fonte = ["LES_AUTOP"]
+tipo = "string"
+descricao = "A lesão foi autoprovocada?."
+
+[[coluna]]
+nome = "viol_fisic"
+nome_na_fonte = ["VIOL_FISIC"]
+tipo = "string"
+descricao = "Tipo de Violência - Física. a."
+
+[[coluna]]
+nome = "viol_psico"
+nome_na_fonte = ["VIOL_PSICO"]
+tipo = "string"
+descricao = "Tipo de Violência - psicológica/ moral. o_moral."
+
+[[coluna]]
+nome = "viol_tort"
+nome_na_fonte = ["VIOL_TORT"]
+tipo = "string"
+descricao = "Tipo de Violência - Tortura. Informar se ocorreu tortura."
+
+[[coluna]]
+nome = "viol_sexu"
+nome_na_fonte = ["VIOL_SEXU"]
+tipo = "string"
+descricao = "Tipo de Violência - Sexual."
+
+[[coluna]]
+nome = "viol_traf"
+nome_na_fonte = ["VIOL_TRAF"]
+tipo = "string"
+descricao = "Tipo de Violência - Tráfico de seres humanos."
+
+[[coluna]]
+nome = "viol_finan"
+nome_na_fonte = ["VIOL_FINAN"]
+tipo = "string"
+descricao = "Tipo de Violência -. Informar se ocorreu violência."
+
+[[coluna]]
+nome = "viol_negli"
+nome_na_fonte = ["VIOL_NEGLI"]
+tipo = "string"
+descricao = "Tipo de Violência - Negligencia/ abandono."
+
+[[coluna]]
+nome = "viol_infan"
+nome_na_fonte = ["VIOL_INFAN"]
+tipo = "string"
+descricao = "Tipo de Violência - Trabalho infantil."
+
+[[coluna]]
+nome = "viol_legal"
+nome_na_fonte = ["VIOL_LEGAL"]
+tipo = "string"
+descricao = "Tipo de Violência - Intervenção legal."
+
+[[coluna]]
+nome = "viol_outr"
+nome_na_fonte = ["VIOL_OUTR"]
+tipo = "string"
+descricao = "Tipo de Violência - Outros."
+
+[[coluna]]
+nome = "viol_espec"
+nome_na_fonte = ["VIOL_ESPEC"]
+tipo = "string"
+descricao = "Outros tipos de violência (especificar)."
+
+[[coluna]]
+nome = "ag_forca"
+nome_na_fonte = ["AG_FORCA"]
+tipo = "string"
+descricao = "Meio de Agressão Força corporal/ espancamento. _espancamento."
+
+[[coluna]]
+nome = "ag_enfor"
+nome_na_fonte = ["AG_ENFOR"]
+tipo = "string"
+descricao = "Meio de Agressão Enforcamento. Informar se o meio de agressão foi através de enforcamento."
+
+[[coluna]]
+nome = "ag_objeto"
+nome_na_fonte = ["AG_OBJETO"]
+tipo = "string"
+descricao = "Meio de Agressão Objeto contundente."
+
+[[coluna]]
+nome = "ag_corte"
+nome_na_fonte = ["AG_CORTE"]
+tipo = "string"
+descricao = "Meio de Agressão Objeto perfuro-cortante. _cortante."
+
+[[coluna]]
+nome = "ag_quente"
+nome_na_fonte = ["AG_QUENTE"]
+tipo = "string"
+descricao = "Meio de Agressão Substancia/objeto."
+
+[[coluna]]
+nome = "ag_enven"
+nome_na_fonte = ["AG_ENVEN"]
+tipo = "string"
+descricao = "Meio de Agressão Envenenamento, Intoxicação. o."
+
+[[coluna]]
+nome = "ag_fogo"
+nome_na_fonte = ["AG_FOGO"]
+tipo = "string"
+descricao = "Meio de Agressão Arma de fogo. Informar se o meio de agressão foi através de arma de fogo."
+
+[[coluna]]
+nome = "ag_ameaca"
+nome_na_fonte = ["AG_AMEACA"]
+tipo = "string"
+descricao = "Meio de Agressão Ameaça. Informar se o meio de agressão foi através de ameaça."
+
+[[coluna]]
+nome = "ag_outros"
+nome_na_fonte = ["AG_OUTROS"]
+tipo = "string"
+descricao = "Meio de Agressão Outro."
+
+[[coluna]]
+nome = "ag_espec"
+nome_na_fonte = ["AG_ESPEC"]
+tipo = "string"
+descricao = "Meio de Agressão Outro meio de agressão (especificar)."
+
+[[coluna]]
+nome = "sex_assedi"
+nome_na_fonte = ["SEX_ASSEDI"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Assedio sexual. cia_assedio."
+
+[[coluna]]
+nome = "sex_estupr"
+nome_na_fonte = ["SEX_ESTUPR"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Estupro. cia_estupro."
+
+[[coluna]]
+nome = "sex_pudor"
+nome_na_fonte = ["SEX_PUDOR"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`SEX_PUDOR`)."
+
+[[coluna]]
+nome = "sex_porno"
+nome_na_fonte = ["SEX_PORNO"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Pornografia infantil. cia_porno_inf."
+
+[[coluna]]
+nome = "sex_explo"
+nome_na_fonte = ["SEX_EXPLO"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Exploração sexual. c_exp_sexual."
+
+[[coluna]]
+nome = "sex_outro"
+nome_na_fonte = ["SEX_OUTRO"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Outro. _sexual_outro."
+
+[[coluna]]
+nome = "sex_espec"
+nome_na_fonte = ["SEX_ESPEC"]
+tipo = "string"
+descricao = "Se ocorreu violência sexual, qual tipo? - Outro tipo de violência sexual (especificar). n_sexual_outro."
+
+[[coluna]]
+nome = "pen_oral"
+nome_na_fonte = ["PEN_ORAL"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`PEN_ORAL`)."
+
+[[coluna]]
+nome = "pen_anal"
+nome_na_fonte = ["PEN_ANAL"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`PEN_ANAL`)."
+
+[[coluna]]
+nome = "pen_vagina"
+nome_na_fonte = ["PEN_VAGINA"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`PEN_VAGINA`)."
+
+[[coluna]]
+nome = "proc_dst"
+nome_na_fonte = ["PROC_DST"]
+tipo = "string"
+descricao = "Procedimento realizado – Profilaxia DST. _dst."
+
+[[coluna]]
+nome = "proc_hiv"
+nome_na_fonte = ["PROC_HIV"]
+tipo = "string"
+descricao = "Procedimento realizado – Profilaxia HIV. _hiv."
+
+[[coluna]]
+nome = "proc_hepb"
+nome_na_fonte = ["PROC_HEPB"]
+tipo = "string"
+descricao = "Procedimento realizado – Profilaxia Hepatite B. _hepatite_b."
+
+[[coluna]]
+nome = "proc_sang"
+nome_na_fonte = ["PROC_SANG"]
+tipo = "string"
+descricao = "Procedimento realizado – Coleta de sangue."
+
+[[coluna]]
+nome = "proc_semen"
+nome_na_fonte = ["PROC_SEMEN"]
+tipo = "string"
+descricao = "Procedimento realizado – Coleta de sêmen."
+
+[[coluna]]
+nome = "proc_vagin"
+nome_na_fonte = ["PROC_VAGIN"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`PROC_VAGIN`)."
+
+[[coluna]]
+nome = "proc_contr"
+nome_na_fonte = ["PROC_CONTR"]
+tipo = "string"
+descricao = "Procedimento realizado – Contracepção de emergência. cao_emergenc."
+
+[[coluna]]
+nome = "proc_abort"
+nome_na_fonte = ["PROC_ABORT"]
+tipo = "string"
+descricao = "Procedimento realizado - Aborto previsto em lei. evisto_lei."
+
+[[coluna]]
+nome = "cons_abort"
+nome_na_fonte = ["CONS_ABORT"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_ABORT`)."
+
+[[coluna]]
+nome = "cons_grav"
+nome_na_fonte = ["CONS_GRAV"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_GRAV`)."
+
+[[coluna]]
+nome = "cons_dst"
+nome_na_fonte = ["CONS_DST"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_DST`)."
+
+[[coluna]]
+nome = "cons_suic"
+nome_na_fonte = ["CONS_SUIC"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_SUIC`)."
+
+[[coluna]]
+nome = "cons_ment"
+nome_na_fonte = ["CONS_MENT"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_MENT`)."
+
+[[coluna]]
+nome = "cons_comp"
+nome_na_fonte = ["CONS_COMP"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_COMP`)."
+
+[[coluna]]
+nome = "cons_estre"
+nome_na_fonte = ["CONS_ESTRE"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_ESTRE`)."
+
+[[coluna]]
+nome = "cons_outr"
+nome_na_fonte = ["CONS_OUTR"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_OUTR`)."
+
+[[coluna]]
+nome = "cons_espec"
+nome_na_fonte = ["CONS_ESPEC"]
+tipo = "string"
+descricao = "Consequência identificada da violência (`CONS_ESPEC`)."
+
+[[coluna]]
+nome = "lesao_nat"
+nome_na_fonte = ["LESAO_NAT"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`LESAO_NAT`)."
+
+[[coluna]]
+nome = "lesao_espe"
+nome_na_fonte = ["LESAO_ESPE"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`LESAO_ESPE`)."
+
+[[coluna]]
+nome = "lesao_corp"
+nome_na_fonte = ["LESAO_CORP"]
+tipo = "string"
+descricao = "Característica da violência sexual ou da lesão (`LESAO_CORP`)."
+
+[[coluna]]
+nome = "num_envolv"
+nome_na_fonte = ["NUM_ENVOLV"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "rel_sexual"
+nome_na_fonte = ["REL_SEXUAL"]
+tipo = "string"
+descricao = "Relação da vítima com o provável autor da violência (`REL_SEXUAL`)."
+
+[[coluna]]
+nome = "rel_pai"
+nome_na_fonte = ["REL_PAI"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Pai. _pai."
+
+[[coluna]]
+nome = "rel_mae"
+nome_na_fonte = ["REL_MAE"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Mãe. _mae."
+
+[[coluna]]
+nome = "rel_pad"
+nome_na_fonte = ["REL_PAD"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Padrasto. _padrasto."
+
+[[coluna]]
+nome = "rel_conj"
+nome_na_fonte = ["REL_CONJ"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Cônjuge. _conjuge."
+
+[[coluna]]
+nome = "rel_excon"
+nome_na_fonte = ["REL_EXCON"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Ex- cônjuge. _ex_conjuge."
+
+[[coluna]]
+nome = "rel_namo"
+nome_na_fonte = ["REL_NAMO"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Namorado(a). _namorado."
+
+[[coluna]]
+nome = "rel_exnam"
+nome_na_fonte = ["REL_EXNAM"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Ex- namorado(a). _ex_namorado."
+
+[[coluna]]
+nome = "rel_filho"
+nome_na_fonte = ["REL_FILHO"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Filho (a). _filho."
+
+[[coluna]]
+nome = "rel_desco"
+nome_na_fonte = ["REL_DESCO"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Desconhecido. _desconhecido."
+
+[[coluna]]
+nome = "rel_irmao"
+nome_na_fonte = ["REL_IRMAO"]
+tipo = "string"
+descricao = "Relação da vítima com o provável autor da violência (`REL_IRMAO`)."
+
+[[coluna]]
+nome = "rel_conhec"
+nome_na_fonte = ["REL_CONHEC"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Amigos/conhecidos. _amigo_conhecid o."
+
+[[coluna]]
+nome = "rel_cuida"
+nome_na_fonte = ["REL_CUIDA"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – cuidador. _cuidador."
+
+[[coluna]]
+nome = "rel_patrao"
+nome_na_fonte = ["REL_PATRAO"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – patrão/chefe. _patrao_chefe."
+
+[[coluna]]
+nome = "rel_inst"
+nome_na_fonte = ["REL_INST"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – pessoa com relação institucional. _institucional."
+
+[[coluna]]
+nome = "rel_pol"
+nome_na_fonte = ["REL_POL"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – policial/agente da lei. _agente."
+
+[[coluna]]
+nome = "rel_propri"
+nome_na_fonte = ["REL_PROPRI"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Própria pessoa."
+
+[[coluna]]
+nome = "rel_outros"
+nome_na_fonte = ["REL_OUTROS"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Outros. _outro."
+
+[[coluna]]
+nome = "rel_espec"
+nome_na_fonte = ["REL_ESPEC"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Outros (especificar). r_outro."
+
+[[coluna]]
+nome = "autor_sexo"
+nome_na_fonte = ["AUTOR_SEXO"]
+tipo = "string"
+descricao = "Sexo do provável autor da violência. _autor."
+
+[[coluna]]
+nome = "autor_alco"
+nome_na_fonte = ["AUTOR_ALCO"]
+tipo = "string"
+descricao = "Suspeita de uso de álcool."
+
+[[coluna]]
+nome = "enc_saude"
+nome_na_fonte = ["ENC_SAUDE"]
+tipo = "string"
+descricao = "Encaminhamento - Rede da Saúde. Informar se houve encaminhamento no setor da rede da saúdel."
+
+[[coluna]]
+nome = "enc_tutela"
+nome_na_fonte = ["ENC_TUTELA"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_TUTELA`)."
+
+[[coluna]]
+nome = "enc_vara"
+nome_na_fonte = ["ENC_VARA"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_VARA`)."
+
+[[coluna]]
+nome = "enc_abrigo"
+nome_na_fonte = ["ENC_ABRIGO"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_ABRIGO`)."
+
+[[coluna]]
+nome = "enc_sentin"
+nome_na_fonte = ["ENC_SENTIN"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_SENTIN`)."
+
+[[coluna]]
+nome = "enc_deam"
+nome_na_fonte = ["ENC_DEAM"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_DEAM`)."
+
+[[coluna]]
+nome = "enc_dpca"
+nome_na_fonte = ["ENC_DPCA"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_DPCA`)."
+
+[[coluna]]
+nome = "enc_deleg"
+nome_na_fonte = ["ENC_DELEG"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_DELEG`)."
+
+[[coluna]]
+nome = "enc_mpu"
+nome_na_fonte = ["ENC_MPU"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_MPU`)."
+
+[[coluna]]
+nome = "enc_mulher"
+nome_na_fonte = ["ENC_MULHER"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_MULHER`)."
+
+[[coluna]]
+nome = "enc_creas"
+nome_na_fonte = ["ENC_CREAS"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_CREAS`)."
+
+[[coluna]]
+nome = "enc_iml"
+nome_na_fonte = ["ENC_IML"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_IML`)."
+
+[[coluna]]
+nome = "enc_outr"
+nome_na_fonte = ["ENC_OUTR"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_OUTR`)."
+
+[[coluna]]
+nome = "enc_espec"
+nome_na_fonte = ["ENC_ESPEC"]
+tipo = "string"
+descricao = "Encaminhamento realizado no atendimento da vítima (`ENC_ESPEC`)."
+
+[[coluna]]
+nome = "rel_trab"
+nome_na_fonte = ["REL_TRAB"]
+tipo = "string"
+descricao = "Violência relacionada ao trabalho."
+
+[[coluna]]
+nome = "rel_cat"
+nome_na_fonte = ["REL_CAT"]
+tipo = "string"
+descricao = "Se sim, foi emitida a comunicação de acidente de trabalho (CAT). Informar se foi emitida a CAT, caso a violência seja relacionada ao trabalho."
+
+[[coluna]]
+nome = "circ_lesao"
+nome_na_fonte = ["CIRC_LESAO"]
+tipo = "string"
+descricao = "Circunstância da lesão. Tabela de agravos do sistema com códigos (classificação internacional de doenças - CID 10) e nomes dos agravos."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação final."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso. o."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de óbito."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "rel_mad"
+nome_na_fonte = ["REL_MAD"]
+tipo = "string"
+descricao = "Relação com a pessoa atendida – Madrasta. _madastra."
+
+[[coluna]]
+nome = "tpuninot"
+nome_na_fonte = ["TPUNINOT"]
+tipo = "string"
+descricao = "Tipo da unidade notificadora (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "orient_sex"
+nome_na_fonte = ["ORIENT_SEX"]
+tipo = "string"
+descricao = "Orientação sexual. tp_orientaçao_sex ual."
+
+[[coluna]]
+nome = "ident_gen"
+nome_na_fonte = ["IDENT_GEN"]
+tipo = "string"
+descricao = "Identidade de Gênero. Identidade de gênero do paciente."
+
+[[coluna]]
+nome = "viol_motiv"
+nome_na_fonte = ["VIOL_MOTIV"]
+tipo = "string"
+descricao = "Violência motivada por:."
+
+[[coluna]]
+nome = "cicl_vid"
+nome_na_fonte = ["CICL_VID"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "rede_sau"
+nome_na_fonte = ["REDE_SAU"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "assist_soc"
+nome_na_fonte = ["ASSIST_SOC"]
+tipo = "string"
+descricao = "Encaminhamento - Rede da Assistencia Social."
+
+[[coluna]]
+nome = "rede_educa"
+nome_na_fonte = ["REDE_EDUCA"]
+tipo = "string"
+descricao = "Encaminhamento - Rede de Educação. ção."
+
+[[coluna]]
+nome = "atend_mulh"
+nome_na_fonte = ["ATEND_MULH"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "cons_tutel"
+nome_na_fonte = ["CONS_TUTEL"]
+tipo = "string"
+descricao = "Encaminhamento - Conselho Tutelar."
+
+[[coluna]]
+nome = "cons_ido"
+nome_na_fonte = ["CONS_IDO"]
+tipo = "string"
+descricao = "Encaminhamento - Conselho do Idoso. Informar se houve encaminhamento para o Conselho do Idoso."
+
+[[coluna]]
+nome = "deleg_idos"
+nome_na_fonte = ["DELEG_IDOS"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "dir_human"
+nome_na_fonte = ["DIR_HUMAN"]
+tipo = "string"
+descricao = "Encaminhamento - Centro de Referência dos Direitos Humanos. St_centro_ref_dir eitos_humanos."
+
+[[coluna]]
+nome = "mpu"
+nome_na_fonte = ["MPU"]
+tipo = "string"
+descricao = "Encaminhamento -. Informar se houve."
+
+[[coluna]]
+nome = "deleg_cria"
+nome_na_fonte = ["DELEG_CRIA"]
+tipo = "string"
+descricao = "Encaminhamento - Delegacia Especializada de Proteção à Criança e Adolescente. st_del_proteção_c riança_adolescent e."
+
+[[coluna]]
+nome = "deleg_mulh"
+nome_na_fonte = ["DELEG_MULH"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "deleg"
+nome_na_fonte = ["DELEG"]
+tipo = "string"
+descricao = "Encaminhamento - Outras delegacias. st_ _outra_delegacia."
+
+[[coluna]]
+nome = "infan_juv"
+nome_na_fonte = ["INFAN_JUV"]
+tipo = "string"
+descricao = "Encaminhamento - Justiça da infância e da Juventude. st_justiça_infanci a_juventude."
+
+[[coluna]]
+nome = "defen_publ"
+nome_na_fonte = ["DEFEN_PUBL"]
+tipo = "string"
+descricao = "Encaminhamento - Defensoria pública."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de encerramento. data de encerramento do caso."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

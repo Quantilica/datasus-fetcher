@@ -1,0 +1,1052 @@
+# Contrato de colunas do dataset datasus/sinan-hant.
+
+[dataset]
+id = "sinan-hant"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolar"
+nome_na_fonte = ["CS_ESCOLAR"]
+tipo = "string"
+descricao = "Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_idade"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "string"
+descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "id_dg_not"
+nome_na_fonte = ["ID_DG_NOT"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Hantavirose (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "id_ev_not"
+nome_na_fonte = ["ID_EV_NOT"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Hantavirose (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "texto_data_investigacao_anterior"
+nome_na_fonte = ["ANT_DT_INV"]
+tipo = "string"
+descricao = "Data da investigação."
+
+[[coluna]]
+nome = "ant_ocupac"
+nome_na_fonte = ["ANT_OCUPAC"]
+tipo = "string"
+descricao = "Ocupação do paciente (antecedente epidemiológico)."
+
+[[coluna]]
+nome = "ant_desmat"
+nome_na_fonte = ["ANT_DESMAT"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_DESMAT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_arrumo"
+nome_na_fonte = ["ANT_ARRUMO"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_ARRUMO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_colhei"
+nome_na_fonte = ["ANT_COLHEI"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_COLHEI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_corte"
+nome_na_fonte = ["ANT_CORTE"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_CORTE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_moagem"
+nome_na_fonte = ["ANT_MOAGEM"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_MOAGEM`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_planti"
+nome_na_fonte = ["ANT_PLANTI"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_PLANTI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_aragem"
+nome_na_fonte = ["ANT_ARAGEM"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_ARAGEM`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_lazer"
+nome_na_fonte = ["ANT_LAZER"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_LAZER`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_roedor"
+nome_na_fonte = ["ANT_ROEDOR"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_ROEDOR`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_limpez"
+nome_na_fonte = ["ANT_LIMPEZ"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_LIMPEZ`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_contat"
+nome_na_fonte = ["ANT_CONTAT"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_CONTAT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_exposi"
+nome_na_fonte = ["ANT_EXPOSI"]
+tipo = "int64"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_EXPOSI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "texto_data_atendimento_clinico"
+nome_na_fonte = ["CLI_DT_ATE"]
+tipo = "string"
+descricao = "Data do 1º atendimento. o_1."
+
+[[coluna]]
+nome = "cli_munici"
+nome_na_fonte = ["CLI_MUNICI"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_MUNICI`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_rinorr"
+nome_na_fonte = ["CLI_RINORR"]
+tipo = "int64"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_RINORR`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_vomito"
+nome_na_fonte = ["CLI_VOMITO"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Náusea/vômito. ao_nausea."
+
+[[coluna]]
+nome = "cli_renal"
+nome_na_fonte = ["CLI_RENAL"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência renal. ao_insuf_rena l."
+
+[[coluna]]
+nome = "cli_dispne"
+nome_na_fonte = ["CLI_DISPNE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Dispnéia ( alteração na respiração, dificuldade para respirar). ao_dispneia."
+
+[[coluna]]
+nome = "cli_abdomi"
+nome_na_fonte = ["CLI_ABDOMI"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Dor Abdominal. St_ manifestacao _dor_abdomin a."
+
+[[coluna]]
+nome = "cli_cefale"
+nome_na_fonte = ["CLI_CEFALE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas). ao_cefaleia."
+
+[[coluna]]
+nome = "cli_tontur"
+nome_na_fonte = ["CLI_TONTUR"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Tontura/Vertigem. ao_tontura."
+
+[[coluna]]
+nome = "cli_h"
+nome_na_fonte = ["CLI_H"]
+tipo = "int64"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_H`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_h_desc"
+nome_na_fonte = ["CLI_H_DESC"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas), Outras manifestações Hemorrágicas (especificar). ds_ manifestacao _hemor_outro."
+
+[[coluna]]
+nome = "cli_febre"
+nome_na_fonte = ["CLI_FEBRE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Febre. ao_febre."
+
+[[coluna]]
+nome = "cli_neurol"
+nome_na_fonte = ["CLI_NEUROL"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Sintomas Neurológicos. ao_sintoma_n euro."
+
+[[coluna]]
+nome = "cli_gargan"
+nome_na_fonte = ["CLI_GARGAN"]
+tipo = "int64"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_GARGAN`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_mialgi"
+nome_na_fonte = ["CLI_MIALGI"]
+tipo = "string"
+descricao = "Sinais e sintomas – Mialgia."
+
+[[coluna]]
+nome = "cli_mial_d"
+nome_na_fonte = ["CLI_MIAL_D"]
+tipo = "string"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_MIAL_D`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_tosse"
+nome_na_fonte = ["CLI_TOSSE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Tosse Seca. ao_tosse_sec a."
+
+[[coluna]]
+nome = "cli_angust"
+nome_na_fonte = ["CLI_ANGUST"]
+tipo = "int64"
+descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_ANGUST`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "cli_toraci"
+nome_na_fonte = ["CLI_TORACI"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Dor Torácica. ao_dor_toraci ca."
+
+[[coluna]]
+nome = "cli_outros"
+nome_na_fonte = ["CLI_OUTROS"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) /Outros. ao_outro."
+
+[[coluna]]
+nome = "cli_out_d"
+nome_na_fonte = ["CLI_OUT_D"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas)/ Outros (especificar). cao_outro."
+
+[[coluna]]
+nome = "lab_realiz"
+nome_na_fonte = ["LAB_REALIZ"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_REALIZ`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_igm_r"
+nome_na_fonte = ["LAB_IGM_R"]
+tipo = "string"
+descricao = "Resultado IgM."
+
+[[coluna]]
+nome = "lab_igg_r"
+nome_na_fonte = ["LAB_IGG_R"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_IGG_R`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_outro"
+nome_na_fonte = ["LAB_OUTRO"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_OUTRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_out_d"
+nome_na_fonte = ["LAB_OUT_D"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_OUT_D`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_igm"
+nome_na_fonte = ["LAB_IGM"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_IGM`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_igg"
+nome_na_fonte = ["LAB_IGG"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_IGG`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_l_out"
+nome_na_fonte = ["LAB_L_OUT"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_L_OUT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_out_e"
+nome_na_fonte = ["LAB_OUT_E"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_OUT_E`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_bilate"
+nome_na_fonte = ["LAB_BILATE"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_BILATE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_hemato"
+nome_na_fonte = ["LAB_HEMATO"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_HEMATO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_leuc_n"
+nome_na_fonte = ["LAB_LEUC_N"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_LEUC_N`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_micron"
+nome_na_fonte = ["LAB_MICRON"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_MICRON`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_trombo"
+nome_na_fonte = ["LAB_TROMBO"]
+tipo = "string"
+descricao = "Resultado A Trombocitopenia. a_trombocitop enia."
+
+[[coluna]]
+nome = "lab_l_c_de"
+nome_na_fonte = ["LAB_L_C_DE"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_L_C_DE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_histop"
+nome_na_fonte = ["LAB_HISTOP"]
+tipo = "string"
+descricao = "Histopatologia. Informar o resultado do exame histopatológico."
+
+[[coluna]]
+nome = "lab_ureia"
+nome_na_fonte = ["LAB_UREIA"]
+tipo = "string"
+descricao = "Resultado A Aumento de Uréia e Creatinina. a_aumento."
+
+[[coluna]]
+nome = "lab_l_s_de"
+nome_na_fonte = ["LAB_L_S_DE"]
+tipo = "int64"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_L_S_DE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_atipic"
+nome_na_fonte = ["LAB_ATIPIC"]
+tipo = "string"
+descricao = "Resultado A Linfócitos Atípicos. a_linfocito."
+
+[[coluna]]
+nome = "tra_hosp"
+nome_na_fonte = ["TRA_HOSP"]
+tipo = "string"
+descricao = "Ocorreu Hospitalização."
+
+[[coluna]]
+nome = "texto_data_internacao_tratamento"
+nome_na_fonte = ["TRA_DT_INT"]
+tipo = "string"
+descricao = "Data da internação. Dia, mês e ano da internação, caso tenha ocorrido."
+
+[[coluna]]
+nome = "tra_dt_alt"
+nome_na_fonte = ["TRA_DT_ALT"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_DT_ALT`)."
+
+[[coluna]]
+nome = "tra_uf"
+nome_na_fonte = ["TRA_UF"]
+tipo = "string"
+descricao = "UF. l."
+
+[[coluna]]
+nome = "tra_munici"
+nome_na_fonte = ["TRA_MUNICI"]
+tipo = "string"
+descricao = "Município do hospital."
+
+[[coluna]]
+nome = "tra_mecani"
+nome_na_fonte = ["TRA_MECANI"]
+tipo = "string"
+descricao = "Suporte Terapêutico Ficou no Respirador mecânico. _respirador."
+
+[[coluna]]
+nome = "tra_antivi"
+nome_na_fonte = ["TRA_ANTIVI"]
+tipo = "string"
+descricao = "Suporte Terapêutico Usou."
+
+[[coluna]]
+nome = "tra_tratam"
+nome_na_fonte = ["TRA_TRATAM"]
+tipo = "string"
+descricao = "Suporte Terapêutico Outro tipo de tratamento. _outro."
+
+[[coluna]]
+nome = "tra_especi"
+nome_na_fonte = ["TRA_ESPECI"]
+tipo = "string"
+descricao = "Suporte Terapêutico Outro Tipo de Tratamento (Especificar). o_outro."
+
+[[coluna]]
+nome = "conf_inf_u"
+nome_na_fonte = ["CONF_INF_U"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "con_inf_pa"
+nome_na_fonte = ["CON_INF_PA"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_INF_PA`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "conf_inf_m"
+nome_na_fonte = ["CONF_INF_M"]
+tipo = "int64"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "con_area"
+nome_na_fonte = ["CON_AREA"]
+tipo = "int64"
+descricao = "Característica do local Provável da fonte de infecção Área provável de infecção."
+
+[[coluna]]
+nome = "con_ambien"
+nome_na_fonte = ["CON_AMBIEN"]
+tipo = "string"
+descricao = "Tipo de Ambiente onde provavelmente ocorreu a infecção."
+
+[[coluna]]
+nome = "con_diagno"
+nome_na_fonte = ["CON_DIAGNO"]
+tipo = "int64"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DIAGNO`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_diag_d"
+nome_na_fonte = ["CON_DIAG_D"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DIAG_D`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_criter"
+nome_na_fonte = ["CON_CRITER"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_CRITER`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_evoluc"
+nome_na_fonte = ["CON_EVOLUC"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "texto_data_obito_conclusao"
+nome_na_fonte = ["CON_DT_OBI"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "con_autops"
+nome_na_fonte = ["CON_AUTOPS"]
+tipo = "string"
+descricao = "Se óbito, realizou autopsia."
+
+[[coluna]]
+nome = "con_doenca"
+nome_na_fonte = ["CON_DOENCA"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "texto_data_encerramento_conclusao"
+nome_na_fonte = ["CON_DT_ENC"]
+tipo = "string"
+descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução."
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "codigo_suspeit"
+nome_na_fonte = ["CS_SUSPEIT"]
+tipo = "string"
+descricao = "Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos)."
+
+[[coluna]]
+nome = "in_aids"
+nome_na_fonte = ["IN_AIDS"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Hantavirose (`IN_AIDS`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "codigo_mening"
+nome_na_fonte = ["CS_MENING"]
+tipo = "string"
+descricao = "Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "dtdiasinac"
+nome_na_fonte = ["DTDIASINAC"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da investigação. o."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/Ramo de atividade econômica."
+
+[[coluna]]
+nome = "treina_mil"
+nome_na_fonte = ["TREINA_MIL"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Treinamento militar em parques, área rural ou silvestre."
+
+[[coluna]]
+nome = "desmata_n"
+nome_na_fonte = ["DESMATA_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Desmatamento, aragem de terra, plantio agrícola, e outros semelhantes.. o."
+
+[[coluna]]
+nome = "expo_n"
+nome_na_fonte = ["EXPO_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Exposição e/ou Limpeza de casa abandonada, despensa, galpão, depósitos, sótão, porão, e outros semelhantes."
+
+[[coluna]]
+nome = "moagem_n"
+nome_na_fonte = ["MOAGEM_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Moagem e/ou Armazenamento de grãos, arrumou ou moveu fardos de lenha, capim, ou outros semelhantes."
+
+[[coluna]]
+nome = "dormiu_n"
+nome_na_fonte = ["DORMIU_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Dormiu em barraca, galpão, paiol, e outros locais semelhantes."
+
+[[coluna]]
+nome = "transpo_n"
+nome_na_fonte = ["TRANSPO_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Transporte e/ou carregamento (em veículos motorizados) de cargas em geral."
+
+[[coluna]]
+nome = "pescou_n"
+nome_na_fonte = ["PESCOU_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Pescou, caçou ou participou de atividades de eco turismo ou similares."
+
+[[coluna]]
+nome = "roedor_n"
+nome_na_fonte = ["ROEDOR_N"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Teve contato direto e/ou viu rato vivo ou morto ou suas excretas/vestígios (fezes, urina e/ou cheiro de urina, sangue, saliva, roeduras,pegadas,trilhas, manchas e outros sinais de rato). ontato_rato."
+
+[[coluna]]
+nome = "outra_ativ"
+nome_na_fonte = ["OUTRA_ATIV"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas ( 60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Outras atividades/ exposições."
+
+[[coluna]]
+nome = "outr_ati_d"
+nome_na_fonte = ["OUTR_ATI_D"]
+tipo = "string"
+descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Outras atividades/ exposições (outros animais ou suas instalações / outros casos humanos de hantavírus ou outras), se Outras especificar."
+
+[[coluna]]
+nome = "cli_respi"
+nome_na_fonte = ["CLI_RESPI"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência Respiratória Aguda. ao_insuf_resp ira."
+
+[[coluna]]
+nome = "cli_mial_g"
+nome_na_fonte = ["CLI_MIAL_G"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Mialgia generalizada (dor em todo o corpo). ao_mialgia."
+
+[[coluna]]
+nome = "cli_lombar"
+nome_na_fonte = ["CLI_LOMBAR"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Dor Lombar ( dor na região dos rins). ao_dor_lomba r."
+
+[[coluna]]
+nome = "cli_hipote"
+nome_na_fonte = ["CLI_HIPOTE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Hipotensão. ao_hipotensa o."
+
+[[coluna]]
+nome = "cli_choque"
+nome_na_fonte = ["CLI_CHOQUE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Choque. ao_choque."
+
+[[coluna]]
+nome = "cli_diarre"
+nome_na_fonte = ["CLI_DIARRE"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Diarréia. ao_diarreia."
+
+[[coluna]]
+nome = "cli_cardia"
+nome_na_fonte = ["CLI_CARDIA"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência Cardíaca. ao_insuf_card iaca."
+
+[[coluna]]
+nome = "cli_asteni"
+nome_na_fonte = ["CLI_ASTENI"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Astenia. ao_astenia."
+
+[[coluna]]
+nome = "cli_petequ"
+nome_na_fonte = ["CLI_PETEQU"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas) Petéquias (manchas de sangue sob a pele). ao_petequias."
+
+[[coluna]]
+nome = "cli_hemo"
+nome_na_fonte = ["CLI_HEMO"]
+tipo = "string"
+descricao = "Manifestações clínicas (sinais e sintomas), Outras manifestações Hemorrágicas. st_ manifestacao _hemor_outro."
+
+[[coluna]]
+nome = "am_sangue"
+nome_na_fonte = ["AM_SANGUE"]
+tipo = "string"
+descricao = "Colheu amostra de sangue para exames cllínicos/ bioquímicos."
+
+[[coluna]]
+nome = "lab_hema_n"
+nome_na_fonte = ["LAB_HEMA_N"]
+tipo = "string"
+descricao = "Resultado A Hematócrito > 45%. a_hematocrito."
+
+[[coluna]]
+nome = "lab_tgo"
+nome_na_fonte = ["LAB_TGO"]
+tipo = "string"
+descricao = "Resultado A TGO. a_tgo."
+
+[[coluna]]
+nome = "lab_tgo_d"
+nome_na_fonte = ["LAB_TGO_D"]
+tipo = "string"
+descricao = "Especifique TGO. a_tgo."
+
+[[coluna]]
+nome = "lab_tgp"
+nome_na_fonte = ["LAB_TGP"]
+tipo = "string"
+descricao = "Resultado A TGP. a_tgp."
+
+[[coluna]]
+nome = "lab_tgp_d"
+nome_na_fonte = ["LAB_TGP_D"]
+tipo = "string"
+descricao = "Especifique TGP. a_tgp."
+
+[[coluna]]
+nome = "lab_res_b"
+nome_na_fonte = ["LAB_RES_B"]
+tipo = "string"
+descricao = "Resultado B Leucócitos. b."
+
+[[coluna]]
+nome = "lab_radiol"
+nome_na_fonte = ["LAB_RADIOL"]
+tipo = "string"
+descricao = "Realizou radiografia do Tórax. _torax."
+
+[[coluna]]
+nome = "lab_difuso"
+nome_na_fonte = ["LAB_DIFUSO"]
+tipo = "string"
+descricao = "Se sim, apresentou alguma destas alterações? Infiltrado Pulmonar Difuso. eracao_difuso."
+
+[[coluna]]
+nome = "lab_local"
+nome_na_fonte = ["LAB_LOCAL"]
+tipo = "string"
+descricao = "Se sim, apresentou alguma. Se o exame radiológico."
+
+[[coluna]]
+nome = "lab_derram"
+nome_na_fonte = ["LAB_DERRAM"]
+tipo = "string"
+descricao = "Se sim, apresentou alguma destas alterações? Derrame Pleural. eracao_pleura l."
+
+[[coluna]]
+nome = "lab_colheu"
+nome_na_fonte = ["LAB_COLHEU"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_COLHEU`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "texto_data_col_igm"
+nome_na_fonte = ["DT_COL_IGM"]
+tipo = "string"
+descricao = "Data da coleta do IgM."
+
+[[coluna]]
+nome = "lab_imuno"
+nome_na_fonte = ["LAB_IMUNO"]
+tipo = "string"
+descricao = "Resultado Imunohistoquimica. mica."
+
+[[coluna]]
+nome = "texto_data_rtpcr"
+nome_na_fonte = ["DT_RTPCR"]
+tipo = "string"
+descricao = "Data registrada na ficha de Hantavirose (`DT_RTPCR`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_rtpcr"
+nome_na_fonte = ["LAB_RTPCR"]
+tipo = "string"
+descricao = "Resultado RT-PCR. amostra_rt_pc r."
+
+[[coluna]]
+nome = "tra_cortic"
+nome_na_fonte = ["TRA_CORTIC"]
+tipo = "string"
+descricao = "Suporte Terapêutico Usou corticóide. _corticoide."
+
+[[coluna]]
+nome = "tra_cpap"
+nome_na_fonte = ["TRA_CPAP"]
+tipo = "string"
+descricao = "Suporte Terapêutico CPAP/BIPAP. _cpap."
+
+[[coluna]]
+nome = "tra_vasoat"
+nome_na_fonte = ["TRA_VASOAT"]
+tipo = "string"
+descricao = "Suporte Terapêutico Usou Drogas Vasoativas (dopamina, dobutamina ou similares). _droga."
+
+[[coluna]]
+nome = "tra_antibi"
+nome_na_fonte = ["TRA_ANTIBI"]
+tipo = "string"
+descricao = "Suporte Terapêutico Usou Antibióticos. _antibiotico."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação final. ao_final."
+
+[[coluna]]
+nome = "con_forma"
+nome_na_fonte = ["CON_FORMA"]
+tipo = "string"
+descricao = "Forma clínica."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério Diagnóstico."
+
+[[coluna]]
+nome = "codigo_autoctone"
+nome_na_fonte = ["TPAUTOCTO"]
+tipo = "string"
+descricao = "O caso é Autóctone de residência?."
+
+[[coluna]]
+nome = "codigo_uf_infeccao"
+nome_na_fonte = ["COUFINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF (provável da fonte de infecção). o."
+
+[[coluna]]
+nome = "codigo_pais_infeccao"
+nome_na_fonte = ["COPAISINF"]
+tipo = "string"
+descricao = "País (provável da fonte de infecção)."
+
+[[coluna]]
+nome = "codigo_municipio_infeccao"
+nome_na_fonte = ["COMUNINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município (provável da fonte de infecção)."
+
+[[coluna]]
+nome = "con_amb_de"
+nome_na_fonte = ["CON_AMB_DE"]
+tipo = "string"
+descricao = "Tipo de Ambiente onde provavelmente ocorreu a infecção Outro (Especificar). infeccao_outr o."
+
+[[coluna]]
+nome = "con_locali"
+nome_na_fonte = ["CON_LOCALI"]
+tipo = "string"
+descricao = "Localização do LPI em relação à Sede do Município - Km. o_lpi."
+
+[[coluna]]
+nome = "con_local2"
+nome_na_fonte = ["CON_LOCAL2"]
+tipo = "string"
+descricao = "Localização do LPI em relação à Sede do Município - Direção. _lpi."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso."
+
+[[coluna]]
+nome = "texto_data_evoluc"
+nome_na_fonte = ["DT_EVOLUC"]
+tipo = "string"
+descricao = "Data do óbito ou da alta hospitalar."
+
+[[coluna]]
+nome = "codigo_doenca_trabalho"
+nome_na_fonte = ["DOENCA_TRA"]
+tipo = "string"
+descricao = "Doença relacionada ao Trabalho."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do encerramento."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_trnasrs"
+nome_na_fonte = ["DT_TRNASRS"]
+tipo = "string"
+descricao = "Data de transmissão do registro (nome gravado com erro de grafia na fonte) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "numero_lote_vertical"
+nome_na_fonte = ["NU_LOTE_V"]
+tipo = "string"
+descricao = "Número do lote vertical. Descrever aqui a estrutura da composição do número do lote."
+
+[[coluna]]
+nome = "numero_lote_horizontal"
+nome_na_fonte = ["NU_LOTE_H"]
+tipo = "string"
+descricao = "Número do lote horizontal."
+
+[[coluna]]
+nome = "ano_primeiros_sintomas"
+nome_na_fonte = ["ANO_DT_SIN"]
+tipo = "string"
+descricao = "Campo ANO_DT_SIN do dataset sinan-hant."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

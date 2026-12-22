@@ -1,0 +1,642 @@
+# Contrato de colunas do dataset datasus/sinan-aidc.
+
+[dataset]
+id = "sinan-aidc"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação. Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
+
+[[coluna]]
+nome = "semana_epidemiologica_diagnostico"
+nome_na_fonte = ["SEM_DIAG"]
+tipo = "string"
+descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M – Masculino F – Feminino I – Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1 – 1º Trimestre 2 – 2º Trimestre 3 – 3º Trimestre 4 – Idade gestacional ignorada 5 – Não 6 – Não se aplica 9 – Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. Série e grau que a pessoa está frequentando ou frequentou considerando a última série concluída com aprovação ou grau de instrução do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência. Código do município de residência do caso notificado. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil). País onde residia o paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "idade_mae"
+nome_na_fonte = ["IDADE_MAE"]
+tipo = "int64"
+descricao = "Idade da mãe. Idade da mãe no momento do diagnóstico."
+
+[[coluna]]
+nome = "esc_mae_n"
+nome_na_fonte = ["ESC_MAE_N"]
+tipo = "string"
+descricao = "Escolaridade da mãe. Escolaridade da mãe no momento da notificação do caso."
+
+[[coluna]]
+nome = "raca_mae"
+nome_na_fonte = ["RACA_MAE"]
+tipo = "string"
+descricao = "Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "id_ocup_ma"
+nome_na_fonte = ["ID_OCUP_MA"]
+tipo = "string"
+descricao = "Ocupação da mãe. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
+
+[[coluna]]
+nome = "tipo_inves"
+nome_na_fonte = ["TIPO_INVES"]
+tipo = "string"
+descricao = "Tipo de investigação. Caso de aids em menores de 13 anos de idade."
+
+[[coluna]]
+nome = "ant_perina"
+nome_na_fonte = ["ANT_PERINA"]
+tipo = "string"
+descricao = "Transmissão vertical. Registra se o provável modo de transmissão foi por transmissão vertical."
+
+[[coluna]]
+nome = "ant_rel_n"
+nome_na_fonte = ["ANT_REL_N"]
+tipo = "string"
+descricao = "Transmissão sexual. Registra se o provável modo de transmissão foi sexual."
+
+[[coluna]]
+nome = "ant_droga"
+nome_na_fonte = ["ANT_DROGA"]
+tipo = "string"
+descricao = "Transmissão sanguínea Uso de drogas injetáveis. Registra se o provável modo de transmissão foi o uso de drogas injetáveis."
+
+[[coluna]]
+nome = "ant_t_hemo"
+nome_na_fonte = ["ANT_T_HEMO"]
+tipo = "string"
+descricao = "Transmissão sanguínea Tratamento para hemofilia. Registra se o provável modo de transmissão foi tratamento/hemotransfusão para hemofilia."
+
+[[coluna]]
+nome = "ant_trans"
+nome_na_fonte = ["ANT_TRANS_"]
+tipo = "string"
+descricao = "Transmissão sanguínea Transfusão sanguínea. Registra se o provável modo de transmissão foi transfusão sanguínea."
+
+[[coluna]]
+nome = "ant_aciden"
+nome_na_fonte = ["ANT_ACIDEN"]
+tipo = "string"
+descricao = "Transmissão sanguínea Acidente com material biológico com posterior soroconversão até 6 meses."
+
+[[coluna]]
+nome = "antdttrans"
+nome_na_fonte = ["ANTDTTRANS"]
+tipo = "string"
+descricao = "Data da transfusão / acidente. Data em que ocorreu a transfusão sanguínea ou acidente com material biológico."
+
+[[coluna]]
+nome = "antuftrans"
+nome_na_fonte = ["ANTUFTRANS"]
+tipo = "string"
+descricao = "UF. Unidade Federada em que ocorreu a transfusão sanguínea ou acidente com material biológico."
+
+[[coluna]]
+nome = "antmuntran"
+nome_na_fonte = ["ANTMUNTRAN"]
+tipo = "string"
+descricao = "Município onde ocorreu transfusão / acidente. Município onde ocorreu a transfusão sanguínea ou acidente com material biológico."
+
+[[coluna]]
+nome = "ant_invest"
+nome_na_fonte = ["ANT_INVEST"]
+tipo = "string"
+descricao = "Após investigação realizada conforme algoritmo do PN DST/AIDS, a transfusão/acidente com material biológico foi considerada causa da infecção pelo HIV?. Registrar, após investigação realizada conforme normas técnicas do Ministério da Saúde, se a transfusão ou acidente com material biológico foi a causa da infecção pelo HIV."
+
+[[coluna]]
+nome = "lab_triage"
+nome_na_fonte = ["LAB_TRIAGE"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV Teste de triagem. Resultado do teste de triagem Anti-HIV após os 18 meses de vida."
+
+[[coluna]]
+nome = "texto_data_tria_11"
+nome_na_fonte = ["DT_TRIA_11"]
+tipo = "string"
+descricao = "Data da coleta do Teste de triagem. Informar a data da coleta do Teste de triagem."
+
+[[coluna]]
+nome = "confirma"
+nome_na_fonte = ["CONFIRMA"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV (Teste confirmatório anti- HIV após 18 meses de vida). Resultado do teste confirmatório anti-HIV após 18 meses de vida."
+
+[[coluna]]
+nome = "dtconfirma"
+nome_na_fonte = ["DTCONFIRMA"]
+tipo = "string"
+descricao = "Data da coleta do Teste Confirmatório. Informar a data da coleta do Teste Confirmatório."
+
+[[coluna]]
+nome = "tprapido1"
+nome_na_fonte = ["TPRAPIDO1"]
+tipo = "string"
+descricao = "Teste rápido 1. Registrar o resultado dos testes rápidos que foram realizados segundo algoritmo de testes validado pelo Ministério da Saúde de acordo com a Portaria nº. 34/SVS/MS, de julho de 2005."
+
+[[coluna]]
+nome = "tprapido2"
+nome_na_fonte = ["TPRAPIDO2"]
+tipo = "string"
+descricao = "Teste rápido 2."
+
+[[coluna]]
+nome = "tprapido3"
+nome_na_fonte = ["TPRAPIDO3"]
+tipo = "string"
+descricao = "Teste rápido 3."
+
+[[coluna]]
+nome = "dtrapido1"
+nome_na_fonte = ["DTRAPIDO1"]
+tipo = "string"
+descricao = "Data de realização dos exames. Informar a data de realização do exame."
+
+[[coluna]]
+nome = "lab_pcr_1"
+nome_na_fonte = ["LAB_PCR_1"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV (1º teste de detecção de ácido nucléico)."
+
+[[coluna]]
+nome = "texto_data_pcr_1"
+nome_na_fonte = ["DT_PCR_1"]
+tipo = "string"
+descricao = "Data da coleta do 1° Teste de detecção de ácido nucléico. Informar a data da coleta do 1° Teste de detecção de ácido nucléico."
+
+[[coluna]]
+nome = "lab_pcr_2"
+nome_na_fonte = ["LAB_PCR_2"]
+tipo = "string"
+descricao = "Evidência laboratorial de."
+
+[[coluna]]
+nome = "texto_data_pcr_2"
+nome_na_fonte = ["DT_PCR_2"]
+tipo = "string"
+descricao = "Data da coleta do 2° Teste de detecção de ácido nucléico. Informar a data da coleta do 2° Teste de detecção de ácido nucléico."
+
+[[coluna]]
+nome = "lab_pcr_3"
+nome_na_fonte = ["LAB_PCR_3"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV (3º teste de detecção de ácido nucléico)."
+
+[[coluna]]
+nome = "texto_data_pcr_3"
+nome_na_fonte = ["DT_PCR_3"]
+tipo = "string"
+descricao = "Data da coleta do 3° Teste de detecção de ácido nucléico. Informar a data da coleta do 3° Teste de detecção de ácido nucléico."
+
+[[coluna]]
+nome = "cli_paroti"
+nome_na_fonte = ["CLI_PAROTI"]
+tipo = "string"
+descricao = "Aumento crônico de parótida."
+
+[[coluna]]
+nome = "cli_derma"
+nome_na_fonte = ["CLI_DERMA"]
+tipo = "string"
+descricao = "Dermatite persistente."
+
+[[coluna]]
+nome = "cli_esplen"
+nome_na_fonte = ["CLI_ESPLEN"]
+tipo = "string"
+descricao = "Esplenomegalia."
+
+[[coluna]]
+nome = "cli_hepato"
+nome_na_fonte = ["CLI_HEPATO"]
+tipo = "string"
+descricao = "Hepatomegalia."
+
+[[coluna]]
+nome = "cli_otite"
+nome_na_fonte = ["CLI_OTITE"]
+tipo = "string"
+descricao = "Infecções persistentes ou recorrentes de VAS (Otite ou Sinusite)."
+
+[[coluna]]
+nome = "cli_linfa"
+nome_na_fonte = ["CLI_LINFA"]
+tipo = "string"
+descricao = "Linfadenopatia >= 0.5 cm em mais de 2 sítios."
+
+[[coluna]]
+nome = "cli_anemia"
+nome_na_fonte = ["CLI_ANEMIA"]
+tipo = "string"
+descricao = "Anemia por mais de 30 dias."
+
+[[coluna]]
+nome = "clicdcca_n"
+nome_na_fonte = ["CLICDCCA_N"]
+tipo = "string"
+descricao = "Candidose de esôfago."
+
+[[coluna]]
+nome = "cli_pulmao"
+nome_na_fonte = ["CLI_PULMAO"]
+tipo = "string"
+descricao = "Candidose de traquéia, brônquios ou pulmões."
+
+[[coluna]]
+nome = "cli_candia"
+nome_na_fonte = ["CLI_CANDIA"]
+tipo = "string"
+descricao = "Candidose oral resistente ao tratamento."
+
+[[coluna]]
+nome = "cli_cdc_ci"
+nome_na_fonte = ["CLI_CDC_CI"]
+tipo = "string"
+descricao = "Citomegalovirose (qualquer outro local que não fígado, baço ou linfonodo > 1 mês de idade). Citomegalovirose."
+
+[[coluna]]
+nome = "cli_cdccre"
+nome_na_fonte = ["CLI_CDCCRE"]
+tipo = "string"
+descricao = "Criptococose (extra- pulmonar). Criptococose (extrapulmonar)."
+
+[[coluna]]
+nome = "cli_cdc_cr"
+nome_na_fonte = ["CLI_CDC_CR"]
+tipo = "string"
+descricao = "Criptosporidiose com diarréia. Criptosporidíase."
+
+[[coluna]]
+nome = "cli_cronic"
+nome_na_fonte = ["CLI_CRONIC"]
+tipo = "string"
+descricao = "Diarréia recorrente ou crônica."
+
+[[coluna]]
+nome = "cli_cdc_en"
+nome_na_fonte = ["CLI_CDC_EN"]
+tipo = "string"
+descricao = "Encefalopatia pelo HIV."
+
+[[coluna]]
+nome = "cli_febre"
+nome_na_fonte = ["CLI_FEBRE"]
+tipo = "string"
+descricao = "Febre persistente > 1 mes."
+
+[[coluna]]
+nome = "cli_cdc_ge"
+nome_na_fonte = ["CLI_CDC_GE"]
+tipo = "string"
+descricao = "Gengivo-Estomatite Herpética Recorrente (mais de dois episódios em um ano)."
+
+[[coluna]]
+nome = "cli_hepati"
+nome_na_fonte = ["CLI_HEPATI"]
+tipo = "string"
+descricao = "Hepatite por HIV."
+
+[[coluna]]
+nome = "cli_herpeg"
+nome_na_fonte = ["CLI_HERPEG"]
+tipo = "string"
+descricao = "Herpes zoster (ao menos 2 episódios distintos ou em mais de um dermátomo)."
+
+[[coluna]]
+nome = "cli_cdc_he"
+nome_na_fonte = ["CLI_CDC_HE"]
+tipo = "string"
+descricao = "Herpes Simples muco- cutâneo > 1 mês em crianças > 1 mês."
+
+[[coluna]]
+nome = "cli_herpes"
+nome_na_fonte = ["CLI_HERPES"]
+tipo = "string"
+descricao = "Herpes Simples em brônquios, pulmões ou trato gastrintestinal."
+
+[[coluna]]
+nome = "cli_cdc_hi"
+nome_na_fonte = ["CLI_CDC_HI"]
+tipo = "string"
+descricao = "Histoplasmose Disseminada."
+
+[[coluna]]
+nome = "cli_cdc_in"
+nome_na_fonte = ["CLI_CDC_IN"]
+tipo = "string"
+descricao = "Infecções Bacterianas de Repetição/Múltiplas (pneumonia, abcessos em órgãos internos, infecções osteoarticulares). Infecções bacterianas de repetição/múltiplas (pneumonia, abcessos em orgãos internos, infecções ósteo-articulares)."
+
+[[coluna]]
+nome = "cli_infcit"
+nome_na_fonte = ["CLI_INFCIT"]
+tipo = "string"
+descricao = "Infecção por citomegalovírus < 1 mês de idade."
+
+[[coluna]]
+nome = "cli_cdc_is"
+nome_na_fonte = ["CLI_CDC_IS"]
+tipo = "string"
+descricao = "Isosporidiose intestinal crônica, por um período superior a 1 mês. Isosporídiose intestinal crônica, por um período superior a 1 mês."
+
+[[coluna]]
+nome = "cli_leiomi"
+nome_na_fonte = ["CLI_LEIOMI"]
+tipo = "string"
+descricao = "Leiomiossarcoma."
+
+[[coluna]]
+nome = "cli_cdc_le"
+nome_na_fonte = ["CLI_CDC_LE"]
+tipo = "string"
+descricao = "Leucoencefalopatia Multifocal Progressiva."
+
+[[coluna]]
+nome = "cli_linfo"
+nome_na_fonte = ["CLI_LINFO"]
+tipo = "string"
+descricao = "Linfopenia por mais de 30 dias."
+
+[[coluna]]
+nome = "cli_cdclih"
+nome_na_fonte = ["CLI_CDCLIH"]
+tipo = "string"
+descricao = "Linfoma não Hodgkin e."
+
+[[coluna]]
+nome = "cli_cdc_li"
+nome_na_fonte = ["CLI_CDC_LI"]
+tipo = "string"
+descricao = "Linfoma Primário de Cérebro. Linfoma Primário de cerébro."
+
+[[coluna]]
+nome = "cli_miocar"
+nome_na_fonte = ["CLI_MIOCAR"]
+tipo = "string"
+descricao = "Miocardiopatia."
+
+[[coluna]]
+nome = "cli_cdc_mi"
+nome_na_fonte = ["CLI_CDC_MI"]
+tipo = "string"
+descricao = "Micobacteriose Disseminada (exceto tuberculose e hanseníase)."
+
+[[coluna]]
+nome = "cli_cdc_me"
+nome_na_fonte = ["CLI_CDC_ME"]
+tipo = "string"
+descricao = "Meningite Bacteriana, pneumonia ou Sepse (único episódio). Meningite bacteriana ou sepse (único episódio)."
+
+[[coluna]]
+nome = "cli_nefro"
+nome_na_fonte = ["CLI_NEFRO"]
+tipo = "string"
+descricao = "Nefropatia."
+
+[[coluna]]
+nome = "cli_nocar"
+nome_na_fonte = ["CLI_NOCAR"]
+tipo = "string"
+descricao = "Norcardiose. Norcadiose."
+
+[[coluna]]
+nome = "cli_cdc_pn"
+nome_na_fonte = ["CLI_CDC_PN"]
+tipo = "string"
+descricao = "Pneumonia Linfóide Intersticial."
+
+[[coluna]]
+nome = "cli_cdc_pc"
+nome_na_fonte = ["CLI_CDC_PC"]
+tipo = "string"
+descricao = "Pneumonia por P.carinii. Pneumonia por P. Carinii."
+
+[[coluna]]
+nome = "cli_cdc_sa"
+nome_na_fonte = ["CLI_CDC_SA"]
+tipo = "string"
+descricao = "Salmonelose (sepse ou septicemia recorrente não-tifóide). Salmonelose (Sepse ou septicemia recorrente não- tifóide)."
+
+[[coluna]]
+nome = "cli_cdc_sk"
+nome_na_fonte = ["CLI_CDC_SK"]
+tipo = "string"
+descricao = "Sarcoma de Kaposi."
+
+[[coluna]]
+nome = "cli_cdc_si"
+nome_na_fonte = ["CLI_CDC_SI"]
+tipo = "string"
+descricao = "Síndrome da Emaciação (AIDS Wasting. Síndrome da Emaciação (Aids Wasting Syndrome)."
+
+[[coluna]]
+nome = "cli_cdc_to"
+nome_na_fonte = ["CLI_CDC_TO"]
+tipo = "string"
+descricao = "Toxoplasmose Cerebral em crianças com mais de 1 mês de idade. Toxoplasmose Cerebral."
+
+[[coluna]]
+nome = "cli_tox1m"
+nome_na_fonte = ["CLI_TOX1M"]
+tipo = "string"
+descricao = "Toxoplasmose iniciada antes de 1 mês de idade."
+
+[[coluna]]
+nome = "cli_tupulm"
+nome_na_fonte = ["CLI_TUPULM"]
+tipo = "string"
+descricao = "Trombocitopenia por mais de 30 dias."
+
+[[coluna]]
+nome = "cli_tuberc"
+nome_na_fonte = ["CLI_TUBERC"]
+tipo = "string"
+descricao = "Tuberculose pulmonar."
+
+[[coluna]]
+nome = "cli_dissem"
+nome_na_fonte = ["CLI_DISSEM"]
+tipo = "string"
+descricao = "Tuberculose Disseminada ou Extrapulmonar."
+
+[[coluna]]
+nome = "cli_varice"
+nome_na_fonte = ["CLI_VARICE"]
+tipo = "string"
+descricao = "Varicela disseminada."
+
+[[coluna]]
+nome = "cri_1500"
+nome_na_fonte = ["CRI_1500"]
+tipo = "string"
+descricao = "Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1500 células por mm3 (<25%). < 1500 células por mm3 (<25%)."
+
+[[coluna]]
+nome = "cri_1000"
+nome_na_fonte = ["CRI_1000"]
+tipo = "string"
+descricao = "Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1000 células por mm3 (<25%). Critério CDC < 1000 células por mm3 (<25%."
+
+[[coluna]]
+nome = "cri_500"
+nome_na_fonte = ["CRI_500"]
+tipo = "string"
+descricao = "Achados laboratoriais (contagem de linfócitos T. Critério CDC < 500 células por mm3 (<25%)."
+
+[[coluna]]
+nome = "evo_diag"
+nome_na_fonte = ["EVO_DIAG"]
+tipo = "string"
+descricao = "Critério óbito Declaração de óbito com menção de aids, ou HIV e causa de morte associada a imunodeficiência, sem classificação por outro critério após investigação."
+
+[[coluna]]
+nome = "tra_uf"
+nome_na_fonte = ["TRA_UF"]
+tipo = "string"
+descricao = "UF. Nome da unidade federada onde se realiza o tratamento."
+
+[[coluna]]
+nome = "tra_munici"
+nome_na_fonte = ["TRA_MUNICI"]
+tipo = "string"
+descricao = "Município onde se Realiza o Tratamento. Nome do município onde se realiza o tratamento."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso."
+
+[[coluna]]
+nome = "evo_dt_obi"
+nome_na_fonte = ["EVO_DT_OBI"]
+tipo = "string"
+descricao = "Data do óbito. Data do óbito do paciente."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério de definição de caso."
+
+[[coluna]]
+nome = "ant_cat_ex"
+nome_na_fonte = ["ANT_CAT_EX"]
+tipo = "string"
+descricao = "Categoria de exposição."
+
+[[coluna]]
+nome = "origem"
+nome_na_fonte = ["ORIGEM"]
+tipo = "string"
+descricao = "Sistema de origem dos dados. Sistema de origem do registro dos dados identificados."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

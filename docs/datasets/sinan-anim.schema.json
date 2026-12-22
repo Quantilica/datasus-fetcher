@@ -7,621 +7,466 @@
   ],
   "colunas": [
     {
-      "nome": "tp_not",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "semana_epidemiologica_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_primeiros_sintomas",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "semana_epidemiologica_primeiros_sintomas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "ano_nascimento",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_sin_pri",
+      "nome": "codigo_escolaridade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_uf_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_pais_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_investigacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sem_pri",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "ano_nasc",
-      "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_sexo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_gestant",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_raca",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_escol_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "sg_uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_invest",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_ocupa_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ant_dt_aci",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+        "string"
+      ]
     },
     {
       "nome": "ant_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "ant_munic_",
+      "nome": "ant_munic",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "ant_tempo_",
+      "nome": "ant_tempo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ant_loca_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "mcli_local",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_dor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_edema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_equimo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_necros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cli_local_",
+      "nome": "cli_local",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_loca_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "mcli_sist",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_neuro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_hemorr",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_vagais",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_miolit",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_renal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_outr_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cli_outr_3",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cli_tempo_",
+      "nome": "cli_tempo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tp_acident",
+      "nome": "tipo_acident",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ani_tipo_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ani_serpen",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ani_aranha",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ani_lagart",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "tra_classi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "con_sorote",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampolas",
+      "nome": "numero_ampolas",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_1",
+      "nome": "numero_ampol_1",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_8",
+      "nome": "numero_ampol_8",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_6",
+      "nome": "numero_ampol_6",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_4",
+      "nome": "numero_ampol_4",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampo_7",
+      "nome": "numero_ampo_7",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampo_5",
+      "nome": "numero_ampo_5",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_9",
+      "nome": "numero_ampol_9",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ampol_3",
+      "nome": "numero_ampol_3",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_loc",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_secund",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_necros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_compor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_defict",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_aputac",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_sistem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_renal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_edema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_septic",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "com_choque",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "doenca_tra",
+      "nome": "codigo_doenca_trabalho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "evolucao",
+      "nome": "codigo_evolucao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_obito",
+      "nome": "data_obito",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_encerra",
+      "nome": "data_encerramento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_digita",
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 4

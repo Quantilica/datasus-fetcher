@@ -3,10 +3,14 @@ dataset:
   id: sinan-sdta
   fonte: datasus
   titulo: Surto Doenças Transmitidas por Alimentos
-  resumo: 'Surto Doenças Transmitidas por Alimentos do DATASUS: uma ficha de notificação de surto de doença transmitida por alimentos.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Surto Doenças Transmitidas por Alimentos do DATASUS: uma ficha de notificação
+    de surto de doença transmitida por alimentos.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,72 +19,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 106
-  unidades_de_medida:
-    sem_pri: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    dttransrm: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_entr: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_ent_doe: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_tot: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_tot_hos: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_obito: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_m_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_4_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_5_9_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_10_19_m: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_20_49_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_50_m_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_igra_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_f_tot_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu1_4_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu5_9_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu10_19_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_20_49_f: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_50_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_ig_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_to_f_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_4_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_5_9_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_10_19ig: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_20_49ig: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_50_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_ig_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_tot_ign: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_tot_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_1_4_tot: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_5_9_tot: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_10_19: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_20_49: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_50_tot: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_ign_nu: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_f_tot: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_nause_p: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_vomto_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_diarr_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_cefal_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_abdom_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_neuro_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_outro_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_febre_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_incub_m: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    max_inc: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_inc_me: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_num_3: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_a_num_3: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_a_clini: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_cli_num: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_num_2: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_a_alim: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_a_num_1: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_a_num_2: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    colunas: 107
+  unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
@@ -164,122 +111,133 @@ Schema extraído de `SDTABR24.dbc` (102 colunas depois de remover `_deleted`).
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. 3 | 3 – Notificação de Surto | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de. Sigla da Unidade | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs _ | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos 1ºs sintomas do 1º caso suspeito | — | todos |
-| `sem_pri` | `SEM_PRI` | inteiro | Semana epidemiológic a dos primeiros sintomas do caso índice (campo interno) | — | todos |
-| `qt_total_c` | `QT_TOTAL_C` | texto | N° de casos Suspeitos / Expostos até a data de notificação. o | — | todos |
-| `cs_local` | `CS_LOCAL` | texto | Local inicial de Ocorrência do Surto | 1- Residência 2- Hospital / Unidade de saúde 3- Creche / | todos |
-| `sg_uf` | `SG_UF` | texto | UF de Ocorrência. co_uf_residênci a | — | todos |
-| `id_muni_re` | `ID_MUNI_RE` | texto | Município. Código do | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dttransus` | `DTTRANSUS` | data | Data de transferência da unidade de saúde (campo interno). Data de Transferência da Unidade de Saúde | — | todos |
-| `dttransdm` | `DTTRANSDM` | data | Data de transferência do distrito municipal (campo interno). Data de Transferência do Distrito Municipal | — | todos |
-| `dttransrm` | `DTTRANSRM` | inteiro | Data de transferência da regional municipal (campo interno). Data de Transferência da Regional Municipal | — | todos |
-| `dttranssm` | `DTTRANSSM` | data | Data de transferência da secretaria municipal de saúde (campo interno). Data de Transferência da Secretaria Municipal de Saúde | — | todos |
-| `dttransrs` | `DTTRANSRS` | data | Data de transferência da regional de. Data de Transferência da Regional de Saúde | — | todos |
-| `dttransse` | `DTTRANSSE` | data | Data de transferência da secretaria (campo interno). Data de Transferência da Secretaria Estadual | — | todos |
-| `dt_invest` | `DT_INVEST` | data | Data da investigação | — | todos |
-| `cs_trans` | `CS_TRANS` | texto | Modo provável da transmissão | 1-Direta(pessoa a pessoa) 2-Indireta(veículo comum ou vetor) 9-Ignorado | todos |
-| `tp_indiret` | `TP_INDIRET` | texto | Se indireta, qual o veículo de transmissão provável | 1-Alimento//água 2-Recursos hídricos contaminados(poço, rio, reservatório de água) 3-Vetor 4- Produto(medicament os, agrotóxico, imunobiológicos, sangue, etc) 5-Fômite(faca, lençóis,etc) | todos |
-| `tp_local` | `TP_LOCAL` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Surto Doenças Transmitidas por Alimentos (`TP_LOCAL`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `nu_entr` | `NU_ENTR` | inteiro | Número de Entrevistados. Registrar o total de pessoas entrevistadas (total de doentes e não doentes) pela Vigilância Epidemiológica | — | todos |
-| `nu_ent_doe` | `NU_ENT_DOE` | inteiro | Número de Doentes Entrevistados | — | todos |
-| `nu_tot` | `NU_TOT` | inteiro | Número Total de Doentes | — | todos |
-| `nu_tot_hos` | `NU_TOT_HOS` | inteiro | Número Total de | — | todos |
-| `nu_obito` | `NU_OBITO` | inteiro | Número de Óbitos | — | todos |
-| `nu_1_m_nu` | `NU_1_M_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino < 1 Número. 1_m_nu | — | todos |
-| `nu_1_4_nu` | `NU_1_4_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 1 a 4 Número. m_nu | — | todos |
-| `nu_5_9_nu` | `NU_5_9_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 5 a 9 Número. m_nu | — | todos |
-| `nu_10_19_m` | `NU_10_19_M` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 10 a 19 Número. 9_m_nu | — | todos |
-| `nu_20_49_n` | `NU_20_49_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 20 a 49 Número. 9_m_nu | — | todos |
-| `nu_50_m_nu` | `NU_50_M_NU` | inteiro | Número de. O número total de doentes por | — | todos |
-| `nu_igra_nu` | `NU_IGRA_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino Ignorada - Número. a_m_nu | — | todos |
-| `nu_f_tot_n` | `NU_F_TOT_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino- Total Número. _nu | — | todos |
-| `nu_1_f_nu` | `NU_1_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino < 1 Número. 1_f_nu | — | todos |
-| `nu1_4_f_nu` | `NU1_4_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 1 a 4 Número. f_nu | — | todos |
-| `nu5_9_f_nu` | `NU5_9_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 5 a. f_nu | — | todos |
-| `nu10_19_n` | `NU10_19_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 10 a 19 Número. 9_f_nu | — | todos |
-| `nu_20_49_f` | `NU_20_49_F` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 20 a 49 Número. 9_f_nu | — | todos |
-| `nu_50_f_nu` | `NU_50_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 50 e + Número. mais_f_nu | — | todos |
-| `nu_ig_f_nu` | `NU_IG_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino Ignorada- Número. a_f_nu | — | todos |
-| `nu_to_f_nu` | `NU_TO_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino Total- Número | — | todos |
-| `nu_1_ign` | `NU_1_IGN` | inteiro | Número de Doentes por. 1_ign | — | todos |
-| `nu_1_4_ign` | `NU_1_4_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 1 a 4 | — | todos |
-| `nu_5_9_ign` | `NU_5_9_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 5 a 9 | — | todos |
-| `nu_10_19ig` | `NU_10_19IG` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado10 a 19. 9_ign | — | todos |
-| `nu_20_49ig` | `NU_20_49IG` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 20 a 49. 9_ign | — | todos |
-| `nu_50_ign` | `NU_50_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 50 e +. mais_ign | — | todos |
-| `nu_ig_ign` | `NU_IG_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado Ignorada. a_ign | — | todos |
-| `nu_tot_ign` | `NU_TOT_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado Total. n | — | todos |
-| `nu_1_tot_n` | `NU_1_TOT_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Total <1 Número. 1_tot_nu | — | todos |
-| `nu_1_4_tot` | `NU_1_4_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 1 a 4 Número. tot_nu | — | todos |
-| `nu_5_9_tot` | `NU_5_9_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 5 a 9 Número. tot_nu | — | todos |
-| `nu_10_19` | `NU_10_19` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 10 a 19 Número. 9_tot_nu | — | todos |
-| `nu_20_49` | `NU_20_49` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 20 a 49 Número. 9_tot_nu | — | todos |
-| `nu_50_tot` | `NU_50_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 50. mais_tot_nu | — | todos |
-| `nu_ign_nu` | `NU_IGN_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Total Ignorada Número. a_tot_nu | — | todos |
-| `nu_f_tot` | `NU_F_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total – Total Número. t_nu | — | todos |
-| `nu_nause_p` | `NU_NAUSE_P` | inteiro | Sinais e sintomas Doentes Náuseas Número. a_nu | — | todos |
-| `nu_vomto_n` | `NU_VOMTO_N` | inteiro | Sinais e sintomas Doentes Vômitos Número. _nu | — | todos |
-| `nu_diarr_n` | `NU_DIARR_N` | inteiro | Sinais e sintomas Doentes Diarréia Número. a_nu | — | todos |
-| `nu_cefal_n` | `NU_CEFAL_N` | inteiro | Sinais e sintomas Doentes Cefaléia Número. a_nu | — | todos |
-| `nu_abdom_n` | `NU_ABDOM_N` | inteiro | Sinais e sintomas Doentes Dor Abdominal Número. bdominal_nu | — | todos |
-| `nu_neuro_n` | `NU_NEURO_N` | inteiro | Sinais e sintomas Doentes Neurológicos Percentual. ogico_nu | — | todos |
-| `nu_outro_n` | `NU_OUTRO_N` | inteiro | Sinais e sintomas Doentes Outros Número | — | todos |
-| `nu_febre_n` | `NU_FEBRE_N` | inteiro | Sinais e sintomas Doentes Febre Número | — | todos |
-| `nu_incub_m` | `NU_INCUB_M` | inteiro | Período de Incubação Mínimo (em horas ou dias) – Período | — | todos |
-| `st_incub_m` | `ST_INCUB_M` | texto | Período de Incubação Mínimo (em horas ou dias) – Horas/Dias | — | todos |
-| `max_inc` | `MAX_INC` | inteiro | Período de. Quando o período | — | todos |
-| `max_st_inc` | `MAX_ST_INC` | texto | Período de Incubação Máximo (em horas ou dias) – Horas/Dias | — | todos |
-| `nu_inc_me` | `NU_INC_ME` | inteiro | Mediana do Período de Incubação (em horas ou dias) – Período | — | todos |
-| `st_inc_me` | `ST_INC_ME` | texto | Mediana do Período de Incubação (em horas ou dias) – Horas/Dias | — | todos |
-| `tp_pro_pre` | `TP_PRO_PRE` | texto | Local de Produção / Preparação | 01- Ambulantes 02- Comemoraçõ es 03- Creche / | todos |
-| `st_impro` | `ST_IMPRO` | texto | Fatores Causais Matéria – prima Imprópria. ma_impropria | 1- Sim 2- Não 9- Ignorado | todos |
-| `st_inad` | `ST_INAD` | texto | Fatores Causais Conservação Inadequada. a_inadequada | 1- Sim 2- Não 9- Ignorado | todos |
-| `st_manip` | `ST_MANIP` | texto | Fatores Causais Manipulação / Preparação Inadequada. a_inadequada | 1- Sim 2- Não 9- Ignorado | todos |
-| `st_f_outro` | `ST_F_OUTRO` | texto | Fatores Causais Outros | 1- Sim 2- Não 9- Ignorado | todos |
-| `ds_f_outro` | `DS_F_OUTRO` | texto | Fatores Causais Outros Especificar | — | todos |
-| `st_a_clini` | `ST_A_CLINI` | texto | Coletadas amostras Clínicas. a | 1- Sim 2- Não 9- Ignorado | todos |
-| `nu_num_3` | `NU_NUM_3` | inteiro | N° de. Se o agente for | — | todos |
-| `st_alimen` | `ST_ALIMEN` | texto | Coletadas Amostras de Alimentos | 1- Sim 2- Não 9- Ignorado | todos |
-| `nu_a_num_3` | `NU_A_NUM_3` | inteiro | N° de Positivas. ento_num_3 | — | todos |
-| `agente_eti` | `AGENTE_ETI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2007 a 2021 |
-| `agente_et0` | `AGENTE_ET0` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2007 a 2021 |
-| `agente_et1` | `AGENTE_ET1` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `alimento_c` | `ALIMENTO_C` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `criterio` | `CRITERIO` | texto | Critério confirmação | 1 - Clínico- Epidemiológico 2 - Laboratorial Clínico 3 - Laboratorial Bromatológico 4 - Laboratorial Clínico - Bromatológico 5 - Inconclusivo | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data de encerramento do surto DTA. Data do encerramento | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `nu_a_clini` | `NU_A_CLINI` | inteiro | Se SIM, n° de Amostras | — | só em 2026 |
-| `nu_cli_num` | `NU_CLI_NUM` | inteiro | N° de Positivas. ca_num_1 | — | só em 2026 |
-| `nu_num_2` | `NU_NUM_2` | inteiro | N° de Positivas. ca_num_2 | — | só em 2026 |
-| `nu_resu_3` | `NU_RESU_3` | texto | Resultado 3 (Outro Achado). ca_result_3 | — | só em 2026 |
-| `nu_a_alim` | `NU_A_ALIM` | inteiro | Se SIM, n° de Amostras | — | só em 2026 |
-| `nu_a_num_1` | `NU_A_NUM_1` | inteiro | N° de Positivas. ento_num_1 | — | só em 2026 |
-| `nu_a_num_2` | `NU_A_NUM_2` | inteiro | N° de Positivas. ento_num_2 | — | só em 2026 |
-| `agente_et2` | `AGENTE_ET2` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2026 |
-| `agente_et3` | `AGENTE_ET3` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2026 |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. 3. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de. Sigla da Unidade. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs _. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos 1ºs sintomas do 1º caso suspeito. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas do caso índice (campo interno). | — | — |
+| `contagem_total_c` | `QT_TOTAL_C` | texto | N° de casos Suspeitos / Expostos até a data de notificação. o. | — | — |
+| `codigo_local` | `CS_LOCAL` | texto | Local inicial de Ocorrência do Surto. | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF de Ocorrência. co_uf_residênci a. | — | — |
+| `id_muni_re` | `ID_MUNI_RE` | texto | Município. Código do. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `dttransus` | `DTTRANSUS` | texto | Data de transferência da unidade de saúde (campo interno). Data de Transferência da Unidade de Saúde. | — | — |
+| `dttransdm` | `DTTRANSDM` | texto | Data de transferência do distrito municipal (campo interno). Data de Transferência do Distrito Municipal. | — | — |
+| `dttransrm` | `DTTRANSRM` | inteiro | Data de transferência da regional municipal (campo interno). Data de Transferência da Regional Municipal. | — | — |
+| `dttranssm` | `DTTRANSSM` | texto | Data de transferência da secretaria municipal de saúde (campo interno). Data de Transferência da Secretaria Municipal de Saúde. | — | — |
+| `dttransrs` | `DTTRANSRS` | texto | Data de transferência da regional de. Data de Transferência da Regional de Saúde. | — | — |
+| `dttransse` | `DTTRANSSE` | texto | Data de transferência da secretaria (campo interno). Data de Transferência da Secretaria Estadual. | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da investigação. | — | — |
+| `codigo_trans` | `CS_TRANS` | texto | Modo provável da transmissão. | — | — |
+| `tipo_indiret` | `TP_INDIRET` | texto | Se indireta, qual o veículo de transmissão provável. | — | — |
+| `tipo_local` | `TP_LOCAL` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Surto Doenças Transmitidas por Alimentos (`TP_LOCAL`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `numero_entr` | `NU_ENTR` | inteiro | Número de Entrevistados. Registrar o total de pessoas entrevistadas (total de doentes e não doentes) pela Vigilância Epidemiológica. | — | — |
+| `numero_ent_doe` | `NU_ENT_DOE` | inteiro | Número de Doentes Entrevistados. | — | — |
+| `numero_tot` | `NU_TOT` | inteiro | Número Total de Doentes. | — | — |
+| `numero_tot_hos` | `NU_TOT_HOS` | inteiro | Número Total de. | — | — |
+| `numero_obito` | `NU_OBITO` | inteiro | Número de Óbitos. | — | — |
+| `numero_1_m_nu` | `NU_1_M_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino < 1 Número. 1_m_nu. | — | — |
+| `numero_1_4_nu` | `NU_1_4_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 1 a 4 Número. m_nu. | — | — |
+| `numero_5_9_nu` | `NU_5_9_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 5 a 9 Número. m_nu. | — | — |
+| `numero_10_19_m` | `NU_10_19_M` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 10 a 19 Número. 9_m_nu. | — | — |
+| `numero_20_49_n` | `NU_20_49_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino 20 a 49 Número. 9_m_nu. | — | — |
+| `numero_50_m_nu` | `NU_50_M_NU` | inteiro | Número de. O número total de doentes por. | — | — |
+| `numero_igra_nu` | `NU_IGRA_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino Ignorada - Número. a_m_nu. | — | — |
+| `numero_f_tot_n` | `NU_F_TOT_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Masculino- Total Número. _nu. | — | — |
+| `numero_1_f_nu` | `NU_1_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino < 1 Número. 1_f_nu. | — | — |
+| `nu1_4_f_nu` | `NU1_4_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 1 a 4 Número. f_nu. | — | — |
+| `nu5_9_f_nu` | `NU5_9_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 5 a. f_nu. | — | — |
+| `nu10_19_n` | `NU10_19_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 10 a 19 Número. 9_f_nu. | — | — |
+| `numero_20_49_f` | `NU_20_49_F` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 20 a 49 Número. 9_f_nu. | — | — |
+| `numero_50_f_nu` | `NU_50_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino 50 e + Número. mais_f_nu. | — | — |
+| `numero_ig_f_nu` | `NU_IG_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino Ignorada- Número. a_f_nu. | — | — |
+| `numero_to_f_nu` | `NU_TO_F_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Feminino Total- Número. | — | — |
+| `numero_1_ign` | `NU_1_IGN` | inteiro | Número de Doentes por. 1_ign. | — | — |
+| `numero_1_4_ign` | `NU_1_4_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 1 a 4. | — | — |
+| `numero_5_9_ign` | `NU_5_9_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 5 a 9. | — | — |
+| `numero_10_19ig` | `NU_10_19IG` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado10 a 19. 9_ign. | — | — |
+| `numero_20_49ig` | `NU_20_49IG` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 20 a 49. 9_ign. | — | — |
+| `numero_50_ign` | `NU_50_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado 50 e +. mais_ign. | — | — |
+| `numero_ig_ign` | `NU_IG_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado Ignorada. a_ign. | — | — |
+| `numero_tot_ign` | `NU_TOT_IGN` | inteiro | Número de Doentes por Faixa Etária e Sexo Ignorado Total. n. | — | — |
+| `numero_1_tot_n` | `NU_1_TOT_N` | inteiro | Número de Doentes por Faixa Etária e Sexo Total <1 Número. 1_tot_nu. | — | — |
+| `numero_1_4_tot` | `NU_1_4_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 1 a 4 Número. tot_nu. | — | — |
+| `numero_5_9_tot` | `NU_5_9_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 5 a 9 Número. tot_nu. | — | — |
+| `numero_10_19` | `NU_10_19` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 10 a 19 Número. 9_tot_nu. | — | — |
+| `numero_20_49` | `NU_20_49` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 20 a 49 Número. 9_tot_nu. | — | — |
+| `numero_50_tot` | `NU_50_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total 50. mais_tot_nu. | — | — |
+| `numero_ign_nu` | `NU_IGN_NU` | inteiro | Número de Doentes por Faixa Etária e Sexo Total Ignorada Número. a_tot_nu. | — | — |
+| `numero_f_tot` | `NU_F_TOT` | inteiro | Número de Doentes por Faixa Etária e Sexo Total – Total Número. t_nu. | — | — |
+| `numero_nause_p` | `NU_NAUSE_P` | inteiro | Sinais e sintomas Doentes Náuseas Número. a_nu. | — | — |
+| `numero_vomto_n` | `NU_VOMTO_N` | inteiro | Sinais e sintomas Doentes Vômitos Número. _nu. | — | — |
+| `numero_diarr_n` | `NU_DIARR_N` | inteiro | Sinais e sintomas Doentes Diarréia Número. a_nu. | — | — |
+| `numero_cefal_n` | `NU_CEFAL_N` | inteiro | Sinais e sintomas Doentes Cefaléia Número. a_nu. | — | — |
+| `numero_abdom_n` | `NU_ABDOM_N` | inteiro | Sinais e sintomas Doentes Dor Abdominal Número. bdominal_nu. | — | — |
+| `numero_neuro_n` | `NU_NEURO_N` | inteiro | Sinais e sintomas Doentes Neurológicos Percentual. ogico_nu. | — | — |
+| `numero_outro_n` | `NU_OUTRO_N` | inteiro | Sinais e sintomas Doentes Outros Número. | — | — |
+| `numero_febre_n` | `NU_FEBRE_N` | inteiro | Sinais e sintomas Doentes Febre Número. | — | — |
+| `numero_incub_m` | `NU_INCUB_M` | inteiro | Período de Incubação Mínimo (em horas ou dias) – Período. | — | — |
+| `st_incub_m` | `ST_INCUB_M` | texto | Período de Incubação Mínimo (em horas ou dias) – Horas/Dias. | — | — |
+| `max_inc` | `MAX_INC` | inteiro | Período de. Quando o período. | — | — |
+| `max_st_inc` | `MAX_ST_INC` | texto | Período de Incubação Máximo (em horas ou dias) – Horas/Dias. | — | — |
+| `numero_inc_me` | `NU_INC_ME` | inteiro | Mediana do Período de Incubação (em horas ou dias) – Período. | — | — |
+| `st_inc_me` | `ST_INC_ME` | texto | Mediana do Período de Incubação (em horas ou dias) – Horas/Dias. | — | — |
+| `tipo_pro_pre` | `TP_PRO_PRE` | texto | Local de Produção / Preparação. | — | — |
+| `st_impro` | `ST_IMPRO` | texto | Fatores Causais Matéria – prima Imprópria. ma_impropria. | — | — |
+| `st_inad` | `ST_INAD` | texto | Fatores Causais Conservação Inadequada. a_inadequada. | — | — |
+| `st_manip` | `ST_MANIP` | texto | Fatores Causais Manipulação / Preparação Inadequada. a_inadequada. | — | — |
+| `st_f_outro` | `ST_F_OUTRO` | texto | Fatores Causais Outros. | — | — |
+| `descricao_f_outro` | `DS_F_OUTRO` | texto | Fatores Causais Outros Especificar. | — | — |
+| `st_a_clini` | `ST_A_CLINI` | texto | Coletadas amostras Clínicas. a. | — | — |
+| `numero_num_3` | `NU_NUM_3` | inteiro | N° de. Se o agente for. | — | — |
+| `st_alimen` | `ST_ALIMEN` | texto | Coletadas Amostras de Alimentos. | — | — |
+| `numero_a_num_3` | `NU_A_NUM_3` | inteiro | N° de Positivas. ento_num_3. | — | — |
+| `agente_eti` | `AGENTE_ETI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `agente_et0` | `AGENTE_ET0` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `agente_et1` | `AGENTE_ET1` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `alimento_c` | `ALIMENTO_C` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério confirmação. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data de encerramento do surto DTA. Data do encerramento. | — | — |
+| `numero_a_clini` | `NU_A_CLINI` | inteiro | Se SIM, n° de Amostras. | — | — |
+| `numero_cli_num` | `NU_CLI_NUM` | inteiro | N° de Positivas. ca_num_1. | — | — |
+| `numero_num_2` | `NU_NUM_2` | inteiro | N° de Positivas. ca_num_2. | — | — |
+| `numero_resu_3` | `NU_RESU_3` | texto | Resultado 3 (Outro Achado). ca_result_3. | — | — |
+| `numero_a_alim` | `NU_A_ALIM` | inteiro | Se SIM, n° de Amostras. | — | — |
+| `numero_a_num_1` | `NU_A_NUM_1` | inteiro | N° de Positivas. ento_num_1. | — | — |
+| `numero_a_num_2` | `NU_A_NUM_2` | inteiro | N° de Positivas. ento_num_2. | — | — |
+| `agente_et2` | `AGENTE_ET2` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `agente_et3` | `AGENTE_ET3` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_improcedente` | `ST_IMPRO_` | texto | Campo ST_IMPRO_ do dataset sinan-sdta. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-sdta`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-sdta`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 10, inteiro: 58, nulo (vazio nas amostras): 3, texto: 38.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 58, texto: 44.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-sdta.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

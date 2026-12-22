@@ -7,436 +7,382 @@
   ],
   "colunas": [
     {
-      "nome": "tp_not",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "semana_epidemiologica_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_unidade_notificadora",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_primeiros_sintomas",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "semana_epidemiologica_primeiros_sintomas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "id_unidade",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_sin_pri",
+      "nome": "codigo_uf_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_pais_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_investigacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "sem_pri",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "cs_sexo",
+      "nome": "codigo_risco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "cs_gestant",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "cs_raca",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "cs_escol_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "sg_uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "dt_invest",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "id_ocupa_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
-    },
-    {
-      "nome": "co_risco",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "epi_peste",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "com_pest",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "sin_gang",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "sin_pulm",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "tratado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "criterio",
+      "nome": "codigo_criterio_confirmacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "classi_fin",
+      "nome": "codigo_classificacao_final",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "con_gravid",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "coufinf",
+      "nome": "codigo_uf_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "copaisinf",
+      "nome": "codigo_pais_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "comuninf",
+      "nome": "codigo_municipio_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "doenca_tra",
+      "nome": "codigo_doenca_trabalho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "evolucao",
+      "nome": "codigo_evolucao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_encerra",
+      "nome": "data_encerramento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_digita",
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_obito",
+      "nome": "data_obito",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "con_classi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "lab_esfr",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_s1",
+      "nome": "texto_data_s1",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+        "string"
+      ]
     },
     {
       "nome": "lab_hemo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "dt_s2",
+      "nome": "texto_data_s2",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+        "string"
+      ]
     },
     {
       "nome": "elisa1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "elisa2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "hemo_igm",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "hemo_igg",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "igm_t1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
       "nome": "igg_t2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "co_focal",
+      "nome": "codigo_focal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "tpautocto",
+      "nome": "codigo_autoctone",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "ano_nascimento",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_distrito_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_saude",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_estadual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_lote_horizontal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_lote_vertical",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2016"
+      ]
     }
   ],
   "arquivos": 3

@@ -3,10 +3,14 @@ dataset:
   id: sinan-antr
   fonte: datasus
   titulo: Atendimento Antirrábico
-  resumo: 'Atendimento Antirrábico do DATASUS: uma ficha de notificação/investigação de atendimento Antirrábico.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Atendimento Antirrábico do DATASUS: uma ficha de notificação/investigação
+    de atendimento Antirrábico.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2006'
@@ -15,15 +19,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 90
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -104,106 +108,116 @@ Aplicações analíticas: volume e distribuição de atendimentos antirrábicos 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `id_cns_sus` | `ID_CNS_SUS` | texto | Nº. Cartão SUS. Número do cartão do Sistema Único de Saúde (SUS) do paciente | — | só em 2006 |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade | — | todos |
-| `ant_contat` | `ANT_CONTAT` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CONTAT`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_arranh` | `ANT_ARRANH` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_ARRANH`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_lambed` | `ANT_LAMBED` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_LAMBED`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_morded` | `ANT_MORDED` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MORDED`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_outro_` | `ANT_OUTRO_` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_OUTRO_`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_mucosa` | `ANT_MUCOSA` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MUCOSA`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_cabeca` | `ANT_CABECA` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CABECA`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_maos` | `ANT_MAOS` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MAOS`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_tronco` | `ANT_TRONCO` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_TRONCO`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_membro` | `ANT_MEMBRO` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMBRO`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_memb_1` | `ANT_MEMB_1` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMB_1`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ferimento` | `FERIMENTO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `ant_profun` | `ANT_PROFUN` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_PROFUN`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_superf` | `ANT_SUPERF` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_SUPERF`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_dilace` | `ANT_DILACE` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_DILACE`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `ant_dt_exp` | `ANT_DT_EXP` | data | Data da exposição | — | todos |
-| `pre_expos` | `PRE_EXPOS` | texto | Profilaxia antirrábica pré-exposição (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `pos_expos` | `POS_EXPOS` | texto | Profilaxia antirrábica pós-exposição (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tra_antigo` | `TRA_ANTIGO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_ANTIGO`) | — | todos |
-| `doses` | `DOSES` | texto | Registro de vacinação (`DOSES`) | — | todos |
-| `animal` | `ANIMAL` | texto | Animal envolvido (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `herbiv_des` | `HERBIV_DES` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `outro_des` | `OUTRO_DES` | texto | Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas | — | todos |
-| `condic_ani` | `CONDIC_ANI` | texto | Condição do animal agressor (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `observacao` | `OBSERVACAO` | texto | Observações da ficha (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `trat_atual` | `TRAT_ATUAL` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `lab_vacina` | `LAB_VACINA` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VACINA`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `lab_vac_de` | `LAB_VAC_DE` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VAC_DE`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `lote_vac` | `LOTE_VAC` | texto | Lote da vacina (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_vencim` | `DT_VENCIM` | data | Data de vencimento (do lote da vacina ou do soro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_dose_1` | `DT_DOSE_1` | texto | Registro de vacinação (`DT_DOSE_1`) | — | todos |
-| `dt_dose_2` | `DT_DOSE_2` | texto | Registro de vacinação (`DT_DOSE_2`) | — | todos |
-| `dt_dose_3` | `DT_DOSE_3` | texto | Registro de vacinação (`DT_DOSE_3`) | — | todos |
-| `dt_dose_4` | `DT_DOSE_4` | texto | Registro de vacinação (`DT_DOSE_4`) | — | todos |
-| `dt_dose_5` | `DT_DOSE_5` | texto | Registro de vacinação (`DT_DOSE_5`) | — | todos |
-| `dt_vac_1` | `DT_VAC_1` | data | Registro de vacinação (`DT_VAC_1`) | — | todos |
-| `dt_vac_2` | `DT_VAC_2` | data | Registro de vacinação (`DT_VAC_2`) | — | todos |
-| `dt_vac_3` | `DT_VAC_3` | data | Registro de vacinação (`DT_VAC_3`) | — | todos |
-| `dt_vac_4` | `DT_VAC_4` | data | Registro de vacinação (`DT_VAC_4`) | — | todos |
-| `dt_vac_5` | `DT_VAC_5` | data | Registro de vacinação (`DT_VAC_5`) | — | todos |
-| `fim_animal` | `FIM_ANIMAL` | texto | Situação do animal ao fim da observação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tra_interr` | `TRA_INTERR` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INTERR`) | — | todos |
-| `tra_motivo` | `TRA_MOTIVO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_MOTIVO`) | — | todos |
-| `busca_ativ` | `BUSCA_ATIV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `reacao_vac` | `REACAO_VAC` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_VAC`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `tra_indi_n` | `TRA_INDI_N` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INDI_N`) | — | todos |
-| `tra_peso` | `TRA_PESO` | texto | Peso. Informar o peso do paciente em Kg | — | todos |
-| `tra_qtd_so` | `TRA_QTD_SO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_QTD_SO`) | — | todos |
-| `tip_soro` | `TIP_SORO` | texto | Tipo de soro antirrábico (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tra_infilt` | `TRA_INFILT` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INFILT`) | — | todos |
-| `tra_infi_1` | `TRA_INFI_1` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INFI_1`) | — | todos |
-| `lab_soro` | `LAB_SORO` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SORO`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `lab_sor_de` | `LAB_SOR_DE` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SOR_DE`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `tra_num_pa` | `TRA_NUM_PA` | texto | Dado do inquérito/tratamento de tracoma (`TRA_NUM_PA`) | — | todos |
-| `reacao_sor` | `REACAO_SOR` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_SOR`); o dicionário consultado não define o campo isoladamente | — | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | só em 2006 |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | só em 2006 |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | só em 2006 |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | só em 2006 |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | só em 2006 |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | só em 2006 |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | só em 2006 |
-| `nu_lote_h` | `NU_LOTE_H` | texto | Número do lote horizontal | — | só em 2006 |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `id_cns_sus` | `ID_CNS_SUS` | texto | Nº. Cartão SUS. Número do cartão do Sistema Único de Saúde (SUS) do paciente. | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade. | — | — |
+| `ant_contat` | `ANT_CONTAT` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CONTAT`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_arranh` | `ANT_ARRANH` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_ARRANH`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_lambed` | `ANT_LAMBED` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_LAMBED`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_morded` | `ANT_MORDED` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MORDED`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_outro` | `ANT_OUTRO_` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_OUTRO_`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_mucosa` | `ANT_MUCOSA` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MUCOSA`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_cabeca` | `ANT_CABECA` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CABECA`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_maos` | `ANT_MAOS` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MAOS`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_tronco` | `ANT_TRONCO` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_TRONCO`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_membro` | `ANT_MEMBRO` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMBRO`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_memb_1` | `ANT_MEMB_1` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMB_1`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ferimento` | `FERIMENTO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `ant_profun` | `ANT_PROFUN` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_PROFUN`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_superf` | `ANT_SUPERF` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_SUPERF`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_dilace` | `ANT_DILACE` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_DILACE`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `ant_dt_exp` | `ANT_DT_EXP` | texto | Data da exposição. | — | — |
+| `pre_expos` | `PRE_EXPOS` | texto | Profilaxia antirrábica pré-exposição (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `pos_expos` | `POS_EXPOS` | texto | Profilaxia antirrábica pós-exposição (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tra_antigo` | `TRA_ANTIGO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_ANTIGO`). | — | — |
+| `doses` | `DOSES` | texto | Registro de vacinação (`DOSES`). | — | — |
+| `animal` | `ANIMAL` | texto | Animal envolvido (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `herbiv_des` | `HERBIV_DES` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `outro_des` | `OUTRO_DES` | texto | Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas. | — | — |
+| `condic_ani` | `CONDIC_ANI` | texto | Condição do animal agressor (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `observacao` | `OBSERVACAO` | texto | Observações da ficha (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `trat_atual` | `TRAT_ATUAL` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `lab_vacina` | `LAB_VACINA` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VACINA`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `lab_vac_de` | `LAB_VAC_DE` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VAC_DE`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `lote_vac` | `LOTE_VAC` | texto | Lote da vacina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_vencim` | `DT_VENCIM` | texto | Data de vencimento (do lote da vacina ou do soro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_dose_1` | `DT_DOSE_1` | texto | Registro de vacinação (`DT_DOSE_1`). | — | — |
+| `texto_data_dose_2` | `DT_DOSE_2` | texto | Registro de vacinação (`DT_DOSE_2`). | — | — |
+| `texto_data_dose_3` | `DT_DOSE_3` | texto | Registro de vacinação (`DT_DOSE_3`). | — | — |
+| `texto_data_dose_4` | `DT_DOSE_4` | texto | Registro de vacinação (`DT_DOSE_4`). | — | — |
+| `texto_data_dose_5` | `DT_DOSE_5` | texto | Registro de vacinação (`DT_DOSE_5`). | — | — |
+| `texto_data_vac_1` | `DT_VAC_1` | texto | Registro de vacinação (`DT_VAC_1`). | — | — |
+| `texto_data_vac_2` | `DT_VAC_2` | texto | Registro de vacinação (`DT_VAC_2`). | — | — |
+| `texto_data_vac_3` | `DT_VAC_3` | texto | Registro de vacinação (`DT_VAC_3`). | — | — |
+| `texto_data_vac_4` | `DT_VAC_4` | texto | Registro de vacinação (`DT_VAC_4`). | — | — |
+| `texto_data_vac_5` | `DT_VAC_5` | texto | Registro de vacinação (`DT_VAC_5`). | — | — |
+| `fim_animal` | `FIM_ANIMAL` | texto | Situação do animal ao fim da observação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tra_interr` | `TRA_INTERR` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INTERR`). | — | — |
+| `tra_motivo` | `TRA_MOTIVO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_MOTIVO`). | — | — |
+| `busca_ativ` | `BUSCA_ATIV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `reacao_vac` | `REACAO_VAC` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_VAC`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `tra_indi_n` | `TRA_INDI_N` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INDI_N`). | — | — |
+| `tra_peso` | `TRA_PESO` | texto | Peso. Informar o peso do paciente em Kg. | — | — |
+| `tra_qtd_so` | `TRA_QTD_SO` | texto | Dado do inquérito/tratamento de tracoma (`TRA_QTD_SO`). | — | — |
+| `tip_soro` | `TIP_SORO` | texto | Tipo de soro antirrábico (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tra_infilt` | `TRA_INFILT` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INFILT`). | — | — |
+| `tra_infi_1` | `TRA_INFI_1` | texto | Dado do inquérito/tratamento de tracoma (`TRA_INFI_1`). | — | — |
+| `lab_soro` | `LAB_SORO` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SORO`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `lab_sor_de` | `LAB_SOR_DE` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SOR_DE`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `tra_num_pa` | `TRA_NUM_PA` | texto | Dado do inquérito/tratamento de tracoma (`TRA_NUM_PA`). | — | — |
+| `reacao_sor` | `REACAO_SOR` | texto | Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_SOR`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-antr`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-antr`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 17, inteiro: 1, texto: 72.
+- **Tipos nas amostras** (número de colunas): data: 3, inteiro: 2, texto: 84.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-antr.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

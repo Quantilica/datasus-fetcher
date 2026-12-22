@@ -423,7 +423,7 @@ def _territorial_current(path: Path, writer_for, only: set[str] | None = None) -
     Com ``only`` (pedido de algumas tabelas), só elas precisam estar em dia, e a
     contagem é a delas.
     """
-    root = writer_for(TERRITORIAL, []).dataset_dir.parent
+    root = writer_for(TERRITORIAL_DATASETS[0], []).dataset_dir.parent
     if not root.is_dir():
         return 0
     declaracoes: set[tuple[str, ...]] = set()

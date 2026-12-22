@@ -7,532 +7,406 @@
   ],
   "colunas": [
     {
-      "nome": "tp_not",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "semana_epidemiologica_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_diagnostico",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "semana_epidemiologica_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_diag",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "sem_diag",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "cs_sexo",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_gestant",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_raca",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_escol_n",
+      "nome": "codigo_regional_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sg_uf",
+      "nome": "codigo_pais_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_idade",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_raca",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_ocupa_n",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "escolmae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_pre_na",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "uf_pre_nat",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "mun_pre_na",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "antsifil_n",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "lab_parto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "lab_titu_2",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "lab_dt3",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "lab_conf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tra_esquem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tra_dt",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "ant_tratad",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_uf_cri",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_muni_c",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_sangu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_tit_1",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_dt_1",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "labc_igg",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_dt",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "labc_liquo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_tit_2",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_dt_2",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "labc_titul",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_evide",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "labc_liq_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tra_diag_t",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tra_esqu_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "ds_esquema",
+      "nome": "descricao_esquema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "evolucao",
+      "nome": "codigo_evolucao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_obito",
+      "nome": "data_obito",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "evo_diag_n",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tra_diag_c",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_icteri",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_rinite",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_anemia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_esplen",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "hepato",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_osteo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "lesoes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_outro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "sin_outr_e",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cli_pseudo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "data_nascimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2025"
+      ]
     }
   ],
   "arquivos": 5

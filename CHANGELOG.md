@@ -7,6 +7,21 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `lake`: contratos de colunas tipadas em `src/datasus_fetcher/contratos/` para todos os 133 datasets (`base-*`, `cih-cr`, `ciha`, `pce`, `po`, `resp`, `sisprenatal-pn`, `sinasc`, `sismama`, `siscolo`, `sih`, `sim`, `sia`, `cnes` e `sinan`), com nomes padronizados em português, tipos explícitos, sentinelas medidas no bruto e validação automática (`check_definition`, `verificar_nome` e `tipos_logicos_esperados`).
+- `renomeacoes`: registro das regras de renomeação de arquivos brutos preliminares (`_preliminar`) via entry point `quantilica.renomeacoes`.
+- `docs`: esquemas JSON e tabelas de variáveis das 133 páginas de dados atualizados a partir dos contratos.
+
+### Corrigido
+
+- `lake`: coluna de membro com a UF do arquivo de origem padronizada como `sigla_uf_arquivo` nos datasets tipados.
+- `_decode_pool`: verificação de `SubprocessRunner` passa a usar o atributo `supports_contract` em vez de `isinstance` sobre o símbolo do módulo.
+
+### Alterado
+
+- `lake_contratos`: `contrato(dataset_id)` passa a levantar `FileNotFoundError` quando o arquivo `.columns.toml` não existe.
+
 ## [0.25.3] - 2026-12-19
 
 ### Corrigido

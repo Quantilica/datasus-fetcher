@@ -1,0 +1,476 @@
+# Contrato de colunas do dataset datasus/sinan-hiva.
+
+[dataset]
+id = "sinan-hiva"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação. Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
+
+[[coluna]]
+nome = "semana_epidemiologica_diagnostico"
+nome_na_fonte = ["SEM_DIAG"]
+tipo = "string"
+descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M – Masculino F – Feminino I – Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1 – 1º Trimestre 2 – 2º Trimestre 3 – 3º Trimestre 4 – Idade gestacional ignorada 5 – Não 6 – Não se aplica 9 – Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. Série e grau que a pessoa está frequentando ou frequentou considerando a última série concluída com aprovação ou grau de instrução do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência. Código do município de residência do caso notificado. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil). País onde residia o paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/Ramo de Atividade Econômica. varchar (6)."
+
+[[coluna]]
+nome = "ant_trasmi"
+nome_na_fonte = ["ANT_TRASMI"]
+tipo = "string"
+descricao = "Transmissão Vertical. varchar (1)."
+
+[[coluna]]
+nome = "antrelse_n"
+nome_na_fonte = ["ANTRELSE_N"]
+tipo = "string"
+descricao = "Sexual. Provável modo de transmissão do HIV: sexual."
+
+[[coluna]]
+nome = "ant_droga"
+nome_na_fonte = ["ANT_DROGA"]
+tipo = "string"
+descricao = "Sanguínea Uso de Droga injetável. Provável modo de transmissão do HIV: uso de drogas injetáveis."
+
+[[coluna]]
+nome = "ant_hemolf"
+nome_na_fonte = ["ANT_HEMOLF"]
+tipo = "string"
+descricao = "Sanguínea Tratamento/hemotransfusão para hemofilia. Provável modo de transmissão do HIV: tratamento para hemofilia/hemotransfusão."
+
+[[coluna]]
+nome = "anttrans_m"
+nome_na_fonte = ["ANTTRANS_M"]
+tipo = "string"
+descricao = "Sanguínea Transfusão sanguínea. Provável modo de transmissão: transfusão sanguínea."
+
+[[coluna]]
+nome = "ant_aciden"
+nome_na_fonte = ["ANT_ACIDEN"]
+tipo = "string"
+descricao = "Sanguínea Acidente com material biológico com."
+
+[[coluna]]
+nome = "antdttrans"
+nome_na_fonte = ["ANTDTTRANS"]
+tipo = "string"
+descricao = "Data da transfusão/acidente."
+
+[[coluna]]
+nome = "antuftrans"
+nome_na_fonte = ["ANTUFTRANS"]
+tipo = "string"
+descricao = "UF."
+
+[[coluna]]
+nome = "antmuntran"
+nome_na_fonte = ["ANTMUNTRAN"]
+tipo = "string"
+descricao = "Município onde foi realizada a transfusão/acidente. Município onde foi realizada a transfusão sanguínea/acidente com material biológico do paciente (código IBGE)."
+
+[[coluna]]
+nome = "ant_invest"
+nome_na_fonte = ["ANT_INVEST"]
+tipo = "string"
+descricao = "Após investigação realizada conforme algoritmo do PN DST/AIDS, a transfusão / acidente com material biológico foi considerada causa da infecção pelo HIV. Registrar, após investigação realizada conforme normas técnicas do Ministério da Saúde, se a transfusão ou acidente com material biológico foi a causa da infecção pelo HIV."
+
+[[coluna]]
+nome = "lab_triage"
+nome_na_fonte = ["LAB_TRIAGE"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV (Teste de triagem)."
+
+[[coluna]]
+nome = "dttriagem"
+nome_na_fonte = ["DTTRIAGEM"]
+tipo = "string"
+descricao = "Data da coleta. Informar a data da coleta do teste de triagem."
+
+[[coluna]]
+nome = "lab_confir"
+nome_na_fonte = ["LAB_CONFIR"]
+tipo = "string"
+descricao = "Evidência laboratorial de infecção pelo HIV (Teste confirmatório)."
+
+[[coluna]]
+nome = "texto_data_confirm"
+nome_na_fonte = ["DT_CONFIRM"]
+tipo = "string"
+descricao = "Data de coleta. Informar data de coleta do teste confirmatório."
+
+[[coluna]]
+nome = "tprapido1"
+nome_na_fonte = ["TPRAPIDO1"]
+tipo = "string"
+descricao = "Teste rápido 1."
+
+[[coluna]]
+nome = "tprapido2"
+nome_na_fonte = ["TPRAPIDO2"]
+tipo = "string"
+descricao = "Teste rápido 2."
+
+[[coluna]]
+nome = "tprapido3"
+nome_na_fonte = ["TPRAPIDO3"]
+tipo = "string"
+descricao = "Teste rápido 3."
+
+[[coluna]]
+nome = "texto_data_rapido"
+nome_na_fonte = ["DT_RAPIDO"]
+tipo = "string"
+descricao = "Data da coleta dos exames. Informar data de realização dos testes rápidos."
+
+[[coluna]]
+nome = "ant_sarcom"
+nome_na_fonte = ["ANT_SARCOM"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Sarcoma de Kaposi (10). Sarcoma de Kaposi - Pontuação (10)."
+
+[[coluna]]
+nome = "ant_tuberc"
+nome_na_fonte = ["ANT_TUBERC"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Tuberculose disseminada/ extra-pulmonar/ não cavitária (10). Tuberculose disseminada/extrapulmonar/ não cavitária - Pontuação (10)."
+
+[[coluna]]
+nome = "ant_candid"
+nome_na_fonte = ["ANT_CANDID"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Candidose oral ou leucoplasia pilosa (5). Candidíase Oral ou Leucoplasia Pilosa - Pontuação (5)."
+
+[[coluna]]
+nome = "ant_pulmon"
+nome_na_fonte = ["ANT_PULMON"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Tuberculose pulmonar cavitária ou não especificada (5). Tuberculose pulmonar cavitaria ou não especificada - Pontuação (5)."
+
+[[coluna]]
+nome = "ant_herpes"
+nome_na_fonte = ["ANT_HERPES"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Herpes Zoster em indivíduo. Herpes Zoster em indivíduo menor ou igual a 60 anos - Pontuação (5)."
+
+[[coluna]]
+nome = "ant_disfun"
+nome_na_fonte = ["ANT_DISFUN"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Disfunção do sistema nervoso central (5). Disfunção do sistema nervoso central - Pontuação (5)."
+
+[[coluna]]
+nome = "ant_diarre"
+nome_na_fonte = ["ANT_DIARRE"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Diarréia igual ou maior a 1 mês (2). Diarreia igual ou maior que um 1 mês - Pontuação (2)."
+
+[[coluna]]
+nome = "ant_febre"
+nome_na_fonte = ["ANT_FEBRE"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Febre maior ou igual a 38ºC por tempo maior ou igual a 1 mês (2). Febre maior ou igual 38º C, por tempo maior ou igual a 1 mês - Pontuação (2) Excluída a tuberculose como causa”."
+
+[[coluna]]
+nome = "ant_caquex"
+nome_na_fonte = ["ANT_CAQUEX"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Caquexia ou perda de peso maior que 10% (2). Caquexia ou pedra de peso maior que 10% - Pontuação (2) Excluída a tuberculose como causa”."
+
+[[coluna]]
+nome = "ant_asteri"
+nome_na_fonte = ["ANT_ASTERI"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Astenia maior ou igual a 1 mês (2). Astenia maior ou igual a 1 mês - Pontuação (2) Excluída a tuberculose como causa”."
+
+[[coluna]]
+nome = "ant_dermat"
+nome_na_fonte = ["ANT_DERMAT"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Dermatite persistente (2). Astenia maior ou igual a 1 mês - Pontuação (2)."
+
+[[coluna]]
+nome = "ant_anemia"
+nome_na_fonte = ["ANT_ANEMIA"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Anemia e/ou linfopenia e/ou trombocitopenia (2). Anemia e/ou linfopenia e/ou trombocitopenia - Pontuação (2)."
+
+[[coluna]]
+nome = "ant_tosse"
+nome_na_fonte = ["ANT_TOSSE"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Tosse persistente ou. Tosse persistente ou qualquer pneumonia - Pontuação (2) Excluída a tuberculose como causa”."
+
+[[coluna]]
+nome = "ant_linfo"
+nome_na_fonte = ["ANT_LINFO"]
+tipo = "string"
+descricao = "Critério Rio de Janeiro/Caracas Linfadenopatia Maior ou Igual a 1 cm, Maior ou Igual a 2 sítios extra-inquinais por tempo maior ou igual a 1 mês (2). Linfadenopatia maior ou igual a 1 cm, maior ou igual a 2 sítios extra-inquinais por tempo maior ou igual a 1 mês - Pontuação (2)."
+
+[[coluna]]
+nome = "ant_cancer"
+nome_na_fonte = ["ANT_CANCER"]
+tipo = "string"
+descricao = "Critério CDC adaptado Câncer cervical invasivo. Câncer cervical invasivo."
+
+[[coluna]]
+nome = "ant_esof_n"
+nome_na_fonte = ["ANT_ESOF_N"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Candidose Esôfago. Candidose (esôfago, traquéia, brônquios,pulmão)."
+
+[[coluna]]
+nome = "ant_pulm_n"
+nome_na_fonte = ["ANT_PULM_N"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Candidose Traquéia, Brônquio, Pulmão. Candidose (esôfago, traquéia, brônquios,pulmão)."
+
+[[coluna]]
+nome = "ant_cito"
+nome_na_fonte = ["ANT_CITO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Citomegalovirose (exceto fígado, baço ou linfonodos). Citomegalovirose."
+
+[[coluna]]
+nome = "ant_cripto"
+nome_na_fonte = ["ANT_CRIPTO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Criptococose extrapulmonar. Criptococose (Extra-Pulmonar)."
+
+[[coluna]]
+nome = "ant_crip_1"
+nome_na_fonte = ["ANT_CRIP_1"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Criptosporidiose intestinal crônica >1 mês. Criptosporidíase."
+
+[[coluna]]
+nome = "ant_h_simp"
+nome_na_fonte = ["ANT_H_SIMP"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Herpes Simples mucocutâneo > 1 Mês. Herpes Simples (Muco-Cutâneo > 1 mês, esôfago, brônquios, pulmão)."
+
+[[coluna]]
+nome = "ant_histo"
+nome_na_fonte = ["ANT_HISTO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Histoplasmose Disseminada. Histoplasmose disseminada."
+
+[[coluna]]
+nome = "ant_isopor"
+nome_na_fonte = ["ANT_ISOPOR"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado. Isosporíase."
+
+[[coluna]]
+nome = "ant_leuco"
+nome_na_fonte = ["ANT_LEUCO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Leucoencefalopatia Multifocal Progressiva. Leucoencefalopatia Multifocal Progressiva."
+
+[[coluna]]
+nome = "ant_linfom"
+nome_na_fonte = ["ANT_LINFOM"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Linfoma Não Hodgkin e outros linfomas. Linfoma não Hodgkin."
+
+[[coluna]]
+nome = "ant_linfo_2"
+nome_na_fonte = ["ANT_LINFO_"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Linfoma Primário do Cérebro. Linfoma Primário do Cérebro."
+
+[[coluna]]
+nome = "ant_micro"
+nome_na_fonte = ["ANT_MICRO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Microbacteriose disseminada exceto tuberculose e hanseníase. Micobacteriose Disseminada."
+
+[[coluna]]
+nome = "ant_pneumo"
+nome_na_fonte = ["ANT_PNEUMO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Pneumonia por Pneumocystis carinii. Pneumonia por P. Carinii."
+
+[[coluna]]
+nome = "ant_chagas"
+nome_na_fonte = ["ANT_CHAGAS"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Reativação de doença de Chagas (meningoencefalite e/ou miocardite)."
+
+[[coluna]]
+nome = "ant_salmo"
+nome_na_fonte = ["ANT_SALMO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Salmonelose (Septicemia Recorrente não-tifóide). Salmonelose (sepcemia recorrente)."
+
+[[coluna]]
+nome = "ant_toxo"
+nome_na_fonte = ["ANT_TOXO"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Toxoplasmose Cerebral. Toxoplasmose cerebral."
+
+[[coluna]]
+nome = "ant_contag"
+nome_na_fonte = ["ANT_CONTAG"]
+tipo = "string"
+descricao = "Critério CDC/ adaptado Contagem de linfócitos T CD4+ menor que 350 cel/mm3."
+
+[[coluna]]
+nome = "def_diagno"
+nome_na_fonte = ["DEF_DIAGNO"]
+tipo = "string"
+descricao = "Critério óbito. Critério de definição de caso para fins de."
+
+[[coluna]]
+nome = "tra_uf"
+nome_na_fonte = ["TRA_UF"]
+tipo = "string"
+descricao = "UF. Nome da unidade federada onde se realiza o tratamento."
+
+[[coluna]]
+nome = "tra_munici"
+nome_na_fonte = ["TRA_MUNICI"]
+tipo = "string"
+descricao = "Município Onde se Realiza o Tratamento. Nome do município onde se realiza o tratamento."
+
+[[coluna]]
+nome = "codigo_evolucao"
+nome_na_fonte = ["EVOLUCAO"]
+tipo = "string"
+descricao = "Evolução do caso."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do Óbito. Data do óbito do paciente."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério de definição de caso (Campo interno)."
+
+[[coluna]]
+nome = "ant_rel_ca"
+nome_na_fonte = ["ANT_REL_CA"]
+tipo = "string"
+descricao = "Categoria de exposição (Campo interno). O sistema atribui à categoria de acordo com dados e hierarquia de outros campos relacionados."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

@@ -3,10 +3,14 @@ dataset:
   id: sinan-ltan
   fonte: datasus
   titulo: Leishmaniose Tegumentar Americana
-  resumo: 'Leishmaniose Tegumentar Americana do DATASUS: uma ficha de notificação/investigação de leishmaniose Tegumentar Americana.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Leishmaniose Tegumentar Americana do DATASUS: uma ficha de notificação/investigação
+    de leishmaniose Tegumentar Americana.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2000'
@@ -15,23 +19,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 116
-  unidades_de_medida:
-    tra_peso: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    tra_ampola: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    dt_transrm: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_lote_v: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_lote_h: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des1: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des2: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_des3: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -113,132 +109,142 @@ Aplicações analíticas: coeficiente de detecção anual por 100 mil habitantes
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2000 |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_diag` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | só em 2000 |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2000 a 2018 |
-| `nu_idade` | `NU_IDADE` | texto | Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2000 |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente | — | só em 2000 |
-| `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente | — | só em 2000 |
-| `ant_dt_inv` | `ANT_DT_INV` | data | Data da investigação | — | só em 2000 |
-| `id_ocupaca` | `ID_OCUPACA` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_OCUPACA`); o dicionário consultado não define o campo isoladamente | — | só em 2000 |
-| `cli_cutane` | `CLI_CUTANE` | texto | Presença de lesão Cutânea. Informar o tipo de lesão que o paciente apresenta | 1 – Sim 2 – Não | todos |
-| `cli_mucosa` | `CLI_MUCOSA` | texto | Presença de lesão mucosa. Informar o tipo de lesão que o paciente apresenta | 1 – Sim 2 – Não | todos |
-| `cli_cut_di` | `CLI_CUT_DI` | texto | Manifestação clínica registrada na ficha de Leishmaniose Tegumentar Americana (`CLI_CUT_DI`); o dicionário consultado não define o campo isoladamente | — | só em 2000 |
-| `cli_cicatr` | `CLI_CICATR` | texto | Em caso de presença de lesão Mucosa, há presença de cicatrizes cutâneas. Informar se há presença de cicatriz cutânea em casos de presença de lesão mucosa | 1 – Sim 2 – Não | todos |
-| `lab_parasi` | `LAB_PARASI` | texto | Parasitológico Direto. Informar o resultado do exame do parasitológico direto | 1 – Positivo 2 – Negativo 3 – Não realizado | todos |
-| `lab_irm` | `LAB_IRM` | texto | IRM. Informar o resultado do IRM (Intradermoreação de Montenegro) | 1 – Positivo 2 – Negativo 3 – Não Realizado | todos |
-| `lab_histop` | `LAB_HISTOP` | texto | Histopatologia. Informar o resultado do exame histopatológico | 1 – Encontro do Parasita 2 – Compatível 3 – Não Compatível 4 – Não Realizado | todos |
-| `clas_tipo_` | `CLAS_TIPO_` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2000 |
-| `clas_forma` | `CLAS_FORMA` | texto | Forma Clínica. Informar a forma clínica | 1 – Cutânea 2 – Mucosa 9 - Ignorada | todos |
-| `dt_inic_tr` | `DT_INIC_TR` | data | Data do Início do Tratamento. Informar a data do início do tratamento | — | todos |
-| `tra_droga_` | `TRA_DROGA_` | texto | Droga Inicial Administrada. Informar o medicamento prescrito para o tratamento inicial | 1 – Antimonial Pentavalente 2 – Anfotericina B 3 – Pentamidina 4 – Outras 5 – Não Utilizada | todos |
-| `tra_peso` | `TRA_PESO` | inteiro ou texto | Peso. Informar o peso do paciente em Kg | — | todos |
-| `tra_dose` | `TRA_DOSE` | texto | Dose Prescrita em mg/kg/dia Sb+5. Informar a dose prescrita para o tratamento do paciente | 1 - Menor que 10 2 - Maior ou igual a 10 e menor que 15 3 - Igual a 15 4 - Maior ou igual a 15 e menor que 20 5 Maior ou igual a 20 | todos |
-| `tra_ampola` | `TRA_AMPOLA` | inteiro ou texto | Nº Total de Ampolas Prescritas. Informar o número total de ampolas prescritas no tratamento inicial | — | todos |
-| `tra_outra_` | `TRA_OUTRA_` | texto | Dado do inquérito/tratamento de tracoma (`TRA_OUTRA_`) | — | só em 2000 |
-| `ento_local` | `ENTO_LOCAL` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_LOCAL`) | — | só em 2000 |
-| `ento_exist` | `ENTO_EXIST` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXIST`) | — | só em 2000 |
-| `ento_exi_1` | `ENTO_EXI_1` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_1`) | — | só em 2000 |
-| `ento_exi_2` | `ENTO_EXI_2` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_2`) | — | só em 2000 |
-| `ento_exi_3` | `ENTO_EXI_3` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_3`) | — | só em 2000 |
-| `ento_exi_4` | `ENTO_EXI_4` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_4`) | — | só em 2000 |
-| `ento_proxi` | `ENTO_PROXI` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_PROXI`) | — | só em 2000 |
-| `ento_flebo` | `ENTO_FLEBO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_FLEBO`) | — | só em 2000 |
-| `ento_intra` | `ENTO_INTRA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_INTRA`) | — | só em 2000 |
-| `ento_perid` | `ENTO_PERID` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_PERID`) | — | só em 2000 |
-| `ento_extra` | `ENTO_EXTRA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXTRA`) | — | só em 2000 |
-| `ento_cao` | `ENTO_CAO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_CAO`) | — | só em 2000 |
-| `ento_equin` | `ENTO_EQUIN` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EQUIN`) | — | só em 2000 |
-| `ento_outro` | `ENTO_OUTRO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_OUTRO`) | — | só em 2000 |
-| `ento_anima` | `ENTO_ANIMA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_ANIMA`) | — | só em 2000 |
-| `ento_captu` | `ENTO_CAPTU` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_CAPTU`) | — | só em 2000 |
-| `ento_trans` | `ENTO_TRANS` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_TRANS`) | — | só em 2000 |
-| `ento_inset` | `ENTO_INSET` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_INSET`) | — | só em 2000 |
-| `con_classi` | `CON_CLASSI` | texto | Classificação da forma clínica | 1. Forma bubônica 2. Forma pneumônica 3. Forma septicêmica 4 outra | só em 2000 |
-| `con_criter` | `CON_CRITER` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_CRITER`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_auto_u` | `CON_AUTO_U` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_AUTO_U`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_auto_m` | `CON_AUTO_M` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_AUTO_M`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_import` | `CON_IMPORT` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_IMPORT`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_uf` | `CON_UF` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_UF`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_pais` | `CON_PAIS` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_PAIS`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_munici` | `CON_MUNICI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_MUNICI`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_dt_obi` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `con_dt_enc` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução | — | só em 2000 |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | 2007 a 2025 |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | 2007 a 2025 |
-| `sem_diag` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado | — | 2007 a 2025 |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | 2007 a 2025 |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | 2007 a 2025 |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | 2007 a 2025 |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | 2007 a 2025 |
-| `nduplic_n` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar) | — | 2007 a 2025 |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | 2007 a 2025 |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | 2007 a 2025 |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | 2007 a 2025 |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | 2007 a 2025 |
-| `dt_transrm` | `DT_TRANSRM` | data ou inteiro | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | 2007 a 2025 |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | 2007 a 2025 |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | 2007 a 2025 |
-| `nu_lote_v` | `NU_LOTE_V` | inteiro ou texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | 2007 a 2025 |
-| `nu_lote_h` | `NU_LOTE_H` | inteiro ou texto | Número do lote horizontal | — | 2007 a 2025 |
-| `cs_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência | 0 - Não 1 - habilitado para envio. 2 - enviado | 2007 a 2025 |
-| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema | — | 2007 a 2025 |
-| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows | 1- migrado do Sinan Windows | 2007 a 2025 |
-| `dt_invest` | `DT_INVEST` | data | Data da Investigação. Informe a Data de início da investigação do caso | — | 2007 a 2025 |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Nomes e códigos das ocupações e ramos de atividades da tabela correspondente | — | 2007 a 2025 |
-| `cli_co_hiv` | `CLI_CO_HIV` | texto | Co-infecção HIV. Informar se o paciente apresenta co-infecção LTA/HIV | 1 – Sim 2 – Não 9 - ignorado | 2007 a 2025 |
-| `cla_tipo_n` | `CLA_TIPO_N` | texto | Tipo de Entrada. Informar o tipo de entrada do caso | 1 – Caso Novo 2 – Recidiva 3 – Transferência 9 – Ignorado | 2007 a 2025 |
-| `tra_outr_n` | `TRA_OUTR_N` | texto | Outra Droga Utilizada, na Falência do Tratamento Inicial. Informar qual droga foi utilizada na falência do tratamento inicial | 1 – Anfotericina B 2 – Pentamidina 3 – Outros 4 – Não se aplica | 2007 a 2025 |
-| `criterio` | `CRITERIO` | texto | Critério de confirmação. Informar o critério de confirmação | 1 – Laboratorial 2 – Clínico Epidemiológico | 2007 a 2025 |
-| `con_class_` | `CON_CLASS_` | texto | Classificação epidemiológica | 1 – autóctone 2 – importado 3 - indeterminado | 2007 a 2025 |
-| `tpautocto` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência | 1 – Sim 2 – Não 3 – Indeterminado | 2007 a 2025 |
-| `coufinf` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelment e infectado | — | 2007 a 2025 |
-| `copaisinf` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado | — | 2007 a 2025 |
-| `comuninf` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios | — | 2007 a 2025 |
-| `doenca_tra` | `DOENCA_TRA` | texto | Doença relacionada ao Trabalho. Informar se a doença está relacionada ao ambiente de trabalho do paciente | 1 – Sim 2 – Não 9 – Ignorado | 2007 a 2025 |
-| `evolucao` | `EVOLUCAO` | texto | Evolução do caso. Informar a evolução do caso | 1 – Alta por cura 2 – Abandono 3 – Óbito por LTA 4- Óbito por outras causas 5 Transferência 6 – Mudança de diagnóstico | 2007 a 2025 |
-| `dt_obito` | `DT_OBITO` | data | Data do Óbito. Informar a data do óbito | — | 2007 a 2025 |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do Encerramento. Informar a data do encerramento do caso | — | 2007 a 2025 |
-| `nu_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote | — | 2007 a 2025 |
-| `dt_desc1` | `DT_DESC1` | data | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1 | — | 2007 a 2025 |
-| `dt_desc2` | `DT_DESC2` | data | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2 | — | 2007 a 2025 |
-| `dt_desc3` | `DT_DESC3` | data | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3 | — | 2007 a 2025 |
-| `co_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1 | — | 2007 a 2025 |
-| `co_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2 | — | 2007 a 2025 |
-| `co_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3 | — | 2007 a 2025 |
-| `mun_des1` | `MUN_DES1` | texto | Informações complementares e observações Município deslocamento 1. mento_1 | — | 2007 a 2025 |
-| `mun_des2` | `MUN_DES2` | texto | Informações complementares e observações Município deslocamento 2. mento_2 | — | 2007 a 2025 |
-| `mun_des3` | `MUN_DES3` | texto | Informações complementares e observações Município deslocamento 3. mento_3 | — | 2007 a 2025 |
-| `pa_des1` | `PA_DES1` | inteiro | Informações complementares e observações País deslocamento 1. o_1 | — | 2007 a 2025 |
-| `pa_des2` | `PA_DES2` | inteiro | Informações complementares e observações País deslocamento 2. o_2 | — | 2007 a 2025 |
-| `pa_des3` | `PA_DES3` | inteiro | Informações complementares e observações País deslocamento. o_3 | — | 2007 a 2025 |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_idade` | `NU_IDADE` | texto | Idade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `id_ocupaca` | `ID_OCUPACA` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_OCUPACA`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `cli_cutane` | `CLI_CUTANE` | texto | Presença de lesão Cutânea. Informar o tipo de lesão que o paciente apresenta. | — | — |
+| `cli_mucosa` | `CLI_MUCOSA` | texto | Presença de lesão mucosa. Informar o tipo de lesão que o paciente apresenta. | — | — |
+| `cli_cut_di` | `CLI_CUT_DI` | texto | Manifestação clínica registrada na ficha de Leishmaniose Tegumentar Americana (`CLI_CUT_DI`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `cli_cicatr` | `CLI_CICATR` | texto | Em caso de presença de lesão Mucosa, há presença de cicatrizes cutâneas. Informar se há presença de cicatriz cutânea em casos de presença de lesão mucosa. | — | — |
+| `lab_parasi` | `LAB_PARASI` | texto | Parasitológico Direto. Informar o resultado do exame do parasitológico direto. | — | — |
+| `lab_irm` | `LAB_IRM` | texto | IRM. Informar o resultado do IRM (Intradermoreação de Montenegro). | — | — |
+| `lab_histop` | `LAB_HISTOP` | texto | Histopatologia. Informar o resultado do exame histopatológico. | — | — |
+| `clas_tipo` | `CLAS_TIPO_` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `clas_forma` | `CLAS_FORMA` | texto | Forma Clínica. Informar a forma clínica. | — | — |
+| `texto_data_inic_tr` | `DT_INIC_TR` | texto | Data do Início do Tratamento. Informar a data do início do tratamento. | — | — |
+| `tra_droga` | `TRA_DROGA_` | texto | Droga Inicial Administrada. Informar o medicamento prescrito para o tratamento inicial. | — | — |
+| `tra_peso` | `TRA_PESO` | texto | Peso. Informar o peso do paciente em Kg. | — | — |
+| `tra_dose` | `TRA_DOSE` | texto | Dose Prescrita em mg/kg/dia Sb+5. Informar a dose prescrita para o tratamento do paciente. | — | — |
+| `tra_ampola` | `TRA_AMPOLA` | texto | Nº Total de Ampolas Prescritas. Informar o número total de ampolas prescritas no tratamento inicial. | — | — |
+| `tra_outra` | `TRA_OUTRA_` | texto | Dado do inquérito/tratamento de tracoma (`TRA_OUTRA_`). | — | — |
+| `ento_local` | `ENTO_LOCAL` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_LOCAL`). | — | — |
+| `ento_exist` | `ENTO_EXIST` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXIST`). | — | — |
+| `ento_exi_1` | `ENTO_EXI_1` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_1`). | — | — |
+| `ento_exi_2` | `ENTO_EXI_2` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_2`). | — | — |
+| `ento_exi_3` | `ENTO_EXI_3` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_3`). | — | — |
+| `ento_exi_4` | `ENTO_EXI_4` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXI_4`). | — | — |
+| `ento_proxi` | `ENTO_PROXI` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_PROXI`). | — | — |
+| `ento_flebo` | `ENTO_FLEBO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_FLEBO`). | — | — |
+| `ento_intra` | `ENTO_INTRA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_INTRA`). | — | — |
+| `ento_perid` | `ENTO_PERID` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_PERID`). | — | — |
+| `ento_extra` | `ENTO_EXTRA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EXTRA`). | — | — |
+| `ento_cao` | `ENTO_CAO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_CAO`). | — | — |
+| `ento_equin` | `ENTO_EQUIN` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_EQUIN`). | — | — |
+| `ento_outro` | `ENTO_OUTRO` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_OUTRO`). | — | — |
+| `ento_anima` | `ENTO_ANIMA` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_ANIMA`). | — | — |
+| `ento_captu` | `ENTO_CAPTU` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_CAPTU`). | — | — |
+| `ento_trans` | `ENTO_TRANS` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_TRANS`). | — | — |
+| `ento_inset` | `ENTO_INSET` | texto | Dado da investigação entomológica ou ambiental na ficha de Leishmaniose Tegumentar Americana (`ENTO_INSET`). | — | — |
+| `con_classi` | `CON_CLASSI` | texto | Classificação da forma clínica. | — | — |
+| `con_criter` | `CON_CRITER` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_CRITER`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_auto_u` | `CON_AUTO_U` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_AUTO_U`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_auto_m` | `CON_AUTO_M` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_AUTO_M`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_import` | `CON_IMPORT` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_IMPORT`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_uf` | `CON_UF` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_UF`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_pais` | `CON_PAIS` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_PAIS`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_munici` | `CON_MUNICI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_MUNICI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
+| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
+| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da Investigação. Informe a Data de início da investigação do caso. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Nomes e códigos das ocupações e ramos de atividades da tabela correspondente. | — | — |
+| `cli_co_hiv` | `CLI_CO_HIV` | texto | Co-infecção HIV. Informar se o paciente apresenta co-infecção LTA/HIV. | — | — |
+| `cla_tipo_n` | `CLA_TIPO_N` | texto | Tipo de Entrada. Informar o tipo de entrada do caso. | — | — |
+| `tra_outr_n` | `TRA_OUTR_N` | texto | Outra Droga Utilizada, na Falência do Tratamento Inicial. Informar qual droga foi utilizada na falência do tratamento inicial. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de confirmação. Informar o critério de confirmação. | — | — |
+| `con_class` | `CON_CLASS_` | texto | Classificação epidemiológica. | — | — |
+| `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência. | — | — |
+| `codigo_uf_infeccao` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelment e infectado. | — | — |
+| `codigo_pais_infeccao` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado. | — | — |
+| `codigo_municipio_infeccao` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios. | — | — |
+| `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença relacionada ao Trabalho. Informar se a doença está relacionada ao ambiente de trabalho do paciente. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. Informar a evolução do caso. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do Óbito. Informar a data do óbito. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do Encerramento. Informar a data do encerramento do caso. | — | — |
+| `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `texto_data_desc1` | `DT_DESC1` | texto | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
+| `texto_data_desc2` | `DT_DESC2` | texto | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
+| `texto_data_desc3` | `DT_DESC3` | texto | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
+| `codigo_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1. | — | — |
+| `codigo_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2. | — | — |
+| `codigo_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3. | — | — |
+| `mun_des1` | `MUN_DES1` | texto | Informações complementares e observações Município deslocamento 1. mento_1. | — | — |
+| `mun_des2` | `MUN_DES2` | texto | Informações complementares e observações Município deslocamento 2. mento_2. | — | — |
+| `mun_des3` | `MUN_DES3` | texto | Informações complementares e observações Município deslocamento 3. mento_3. | — | — |
+| `pa_des1` | `PA_DES1` | texto | Informações complementares e observações País deslocamento 1. o_1. | — | — |
+| `pa_des2` | `PA_DES2` | texto | Informações complementares e observações País deslocamento 2. o_2. | — | — |
+| `pa_des3` | `PA_DES3` | texto | Informações complementares e observações País deslocamento. o_3. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-ltan`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-ltan`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 18, inteiro: 9, texto: 94.
+- **Tipos nas amostras** (número de colunas): data: 5, inteiro: 2, texto: 108.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-ltan.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

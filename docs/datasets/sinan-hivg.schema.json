@@ -7,268 +7,202 @@
   ],
   "colunas": [
     {
-      "nome": "tp_not",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_diagnostico",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "semana_epidemiologica_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_diag",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "sem_diag",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "cs_sexo",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "cs_gestant",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "cs_raca",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "cs_escol_n",
+      "nome": "codigo_regional_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "sg_uf",
+      "nome": "codigo_pais_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "ant_evlabo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_prenat",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_ufrel",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_munire",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_antret",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_dt_ret",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+        "string"
+      ]
     },
     {
       "nome": "par_ufpart",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "pre_munipa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "par_dt_par",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+        "string"
+      ]
     },
     {
       "nome": "par_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "par_antidu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "par_evoluc",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "par_inicpr",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007",
-      "periodo_fim": "2024"
+      ]
     }
   ],
   "arquivos": 5

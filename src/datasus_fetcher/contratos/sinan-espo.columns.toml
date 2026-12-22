@@ -1,0 +1,117 @@
+# Contrato de colunas do dataset datasus/sinan-espo.
+
+[dataset]
+id = "sinan-espo"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "id_notific"
+nome_na_fonte = ["ID_NOTIFIC"]
+tipo = "int64"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Esporotricose (Epizootia) (`ID_NOTIFIC`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "texto_data_ini_epi"
+nome_na_fonte = ["DT_INI_EPI"]
+tipo = "string"
+descricao = "Data de início da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tipo_zn_oco"
+nome_na_fonte = ["TP_ZN_OCO"]
+tipo = "string"
+descricao = "Zona de ocorrência da epizootia (urbana, rural ou periurbana) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tipo_amb_oco"
+nome_na_fonte = ["TP_AMB_OCO"]
+tipo = "string"
+descricao = "Ambiente de ocorrência da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "descricao_out_amb"
+nome_na_fonte = ["DS_OUT_AMB"]
+tipo = "string"
+descricao = "Descrição de outro ambiente de ocorrência da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "especie"
+nome_na_fonte = ["ESPECIE"]
+tipo = "int64"
+descricao = "Espécie do animal (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "g_d"
+nome_na_fonte = ["G_D"]
+tipo = "int64"
+descricao = "Número de animais doentes (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "g_m"
+nome_na_fonte = ["G_M"]
+tipo = "int64"
+descricao = "Número de animais mortos (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "c_d"
+nome_na_fonte = ["C_D"]
+tipo = "int64"
+descricao = "Número de animais doentes (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "c_m"
+nome_na_fonte = ["C_M"]
+tipo = "string"
+descricao = "Número de animais mortos (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

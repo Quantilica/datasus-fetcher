@@ -1,0 +1,501 @@
+# Contrato de colunas do dataset datasus/sinan-hepa.
+
+[dataset]
+id = "sinan-hepa"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
+
+[[coluna]]
+nome = "semana_epidemiologica_diagnostico"
+nome_na_fonte = ["SEM_DIAG"]
+tipo = "string"
+descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de investigação. Data em que ocorreu o início da investigação do caso – informar a Data da 1ª visita ao paciente."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado ou aposentado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
+
+[[coluna]]
+nome = "hepatite_n"
+nome_na_fonte = ["HEPATITE_N"]
+tipo = "string"
+descricao = "Suspeita de. Informar de qual tipo de hepatite viral o paciente é suspeito."
+
+[[coluna]]
+nome = "hepatita"
+nome_na_fonte = ["HEPATITA"]
+tipo = "string"
+descricao = "Tomou vacina para Hepatite A. Informar se o paciente tem vacinação contra hepatite A com esquema completo, incompleto ou não vacinado comprovado no cartão de vacinação."
+
+[[coluna]]
+nome = "hepatitb"
+nome_na_fonte = ["HEPATITB"]
+tipo = "string"
+descricao = "Tomou vacina para Hepatite B. Informar se o paciente tem vacinação contra hepatite B com esquema completo, incompleto ou não vacinado comprovado no cartão de vacinação."
+
+[[coluna]]
+nome = "institucio"
+nome_na_fonte = ["INSTITUCIO"]
+tipo = "string"
+descricao = "Institucionalizado em. Informar se paciente é institucionalizado e em que tipo de instituição. Havendo mais de um tipo de instituição considerar o de maior tempo de permanência."
+
+[[coluna]]
+nome = "hiv"
+nome_na_fonte = ["HIV"]
+tipo = "string"
+descricao = "Agravos associados: HIV/AIDS. Informar a presença de outros agravos já diagnosticados no paciente em qualquer momento da vida."
+
+[[coluna]]
+nome = "outra_dst"
+nome_na_fonte = ["OUTRA_DST"]
+tipo = "string"
+descricao = "Agravos associados: Outras DSTs. Informar a presença de outros agravos já diagnosticados no paciente em qualquer momento da vida."
+
+[[coluna]]
+nome = "sexual"
+nome_na_fonte = ["SEXUAL"]
+tipo = "string"
+descricao = "Contato com paciente portador de VHB ou VHC: sexual. Informar se paciente teve contato sexual com paciente com diagnóstico laboratorial específico de portador de VHB ou VHC e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "domicili"
+nome_na_fonte = ["DOMICILI"]
+tipo = "string"
+descricao = "Contato com paciente portador de VHB ou VHC: domiciliar (não sexual). Informar se paciente teve contato domiciliar não sexual com paciente com diagnóstico laboratorial específico de portador de VHB ou VHC e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "ocupacio"
+nome_na_fonte = ["OCUPACIO"]
+tipo = "string"
+descricao = "Contato com paciente portador de VHB ou VHC: ocupacional. Informar se paciente teve exposição ocupacional com paciente com diagnóstico laboratorial específico de portador de VHB ou VHC e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "medicament"
+nome_na_fonte = ["MEDICAMENT"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Medicamentos injetáveis. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro). Inclui-se no item Medicamentos Injetáveis quando o paciente usa ou tenha utilizado medicamentos injetáveis receitado por profissional ou não como energéticos (ex. gluconergan), anabolizantes, anfetaminas, etc."
+
+[[coluna]]
+nome = "tatu_pier"
+nome_na_fonte = ["TATU_PIER"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Tatuagem/ Piercing. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "matbiologi"
+nome_na_fonte = ["MATBIOLOGI"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Acidente com Material Biológico. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "inal_crack"
+nome_na_fonte = ["INAL_CRACK"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Drogas Inaláveis ou Crack.. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro). Inclui-se no ítem Drogas Inaláveis: cocaína inalável."
+
+[[coluna]]
+nome = "acupuntura"
+nome_na_fonte = ["ACUPUNTURA"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Acupuntura. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "transfusao"
+nome_na_fonte = ["TRANSFUSAO"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Transfusão de sangue/derivados. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "injetaveis"
+nome_na_fonte = ["INJETAVEIS"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: drogas injetáveis. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro). Inclui-se no ítem Drogas Injetáveis: silicone industrial, cocaína injetável, etc."
+
+[[coluna]]
+nome = "cirurgico"
+nome_na_fonte = ["CIRURGICO"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Tratamento cirúrgico. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "agua_alime"
+nome_na_fonte = ["AGUA_ALIME"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Água/ Alimento contaminado. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "dentario"
+nome_na_fonte = ["DENTARIO"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Tratamento dentário. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "tresmais"
+nome_na_fonte = ["TRESMAIS"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Três ou mais parceiros sexuais. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "hemodialis"
+nome_na_fonte = ["HEMODIALIS"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Hemodiálise. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "transpla"
+nome_na_fonte = ["TRANSPLA"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Transplante. Informar se o paciente submeteu-se a situação de risco e há quanto tempo (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "outras"
+nome_na_fonte = ["OUTRAS"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Outras. Informar se o paciente submeteu-se outras situações de risco diferentes das existentes no campo, há quanto tempo. Se sim, especificar a situação. (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "texto_data_acident"
+nome_na_fonte = ["DT_ACIDENT"]
+tipo = "string"
+descricao = "Data do Acidente ou Transfusão ou Transplante. Informar data do acidente com material biológico ou data da transfusão de sangue/derivados ou data do transplante."
+
+[[coluna]]
+nome = "codigo_uf_exp"
+nome_na_fonte = ["CO_UF_EXP"]
+tipo = "string"
+descricao = "Local / Município da exposição: UF 1. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu transplante."
+
+[[coluna]]
+nome = "codigo_mun_exp"
+nome_na_fonte = ["CO_MUN_EXP"]
+tipo = "string"
+descricao = "Local / Município da exposição: Município 1. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu trans..."
+
+[[coluna]]
+nome = "codigo_uf_ex2"
+nome_na_fonte = ["CO_UF_EX2"]
+tipo = "string"
+descricao = "Local / Município da exposição: UF 2. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu transplante."
+
+[[coluna]]
+nome = "codigo_mun_ex2"
+nome_na_fonte = ["CO_MUN_EX2"]
+tipo = "string"
+descricao = "Local / Município da exposição: Município 2. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu trans..."
+
+[[coluna]]
+nome = "codigo_uf_ex3"
+nome_na_fonte = ["CO_UF_EX3"]
+tipo = "string"
+descricao = "Local / Município da exposição: UF 3. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu transplante."
+
+[[coluna]]
+nome = "codigo_mun_ex3"
+nome_na_fonte = ["CO_MUN_EX3"]
+tipo = "string"
+descricao = "Local / Município da exposição: Município 3. Informar o Local/ Município de exposição. Atentar para a observação, caso seja suspeita de hepatite A anotar a UF, município, local /nome e telefone da instituição referenciada no campo 35. Caso seja suspeita de hepatite B/C, anotar a UF, município, local /nome e telefone do local onde paciente faz hemodiálise, recebeu transfusão de sangue/hemoderivados ou recebeu trans..."
+
+[[coluna]]
+nome = "bancosangu"
+nome_na_fonte = ["BANCOSANGU"]
+tipo = "string"
+descricao = "Paciente encaminhado de:. Informar se o paciente foi encaminhado à Unidade Notificadora pelo Serviço de Banco de Sangue ou Centro de Testagem e Aconselhamento."
+
+[[coluna]]
+nome = "res_hbsag"
+nome_na_fonte = ["RES_HBSAG"]
+tipo = "string"
+descricao = "Resultado da Sorologia do Banco de Sangue ou CTA: HBsAg. Informar resultado da sorologia (marcador HBsAg) realizada no Banco de Sangue ou Centro de Testagem e Aconselhamento."
+
+[[coluna]]
+nome = "re_antihbc"
+nome_na_fonte = ["RE_ANTIHBC"]
+tipo = "string"
+descricao = "Resultado da Sorologia do Banco de Sangue ou CTA:: Anti-HBc total. Informar resultado da sorologia (marcador Anti-HBc total) realizada no Banco de Sangue ou Centro de Testagem e Aconselhamento."
+
+[[coluna]]
+nome = "re_antihcv"
+nome_na_fonte = ["RE_ANTIHCV"]
+tipo = "string"
+descricao = "Resultado Resultado da Sorologia do Banco de Sangue ou CTA : Anti-HCV. Informar resultado da sorologia (marcador Anti-HCV) realizada no Banco de Sangue ou Centro de Testagem e Aconselhamento."
+
+[[coluna]]
+nome = "texto_data_coleta"
+nome_na_fonte = ["DT_COLETA"]
+tipo = "string"
+descricao = "Data da coleta da amostra realizada em Banco de Sangue ou CTA. Informar a dia, mês e ano da coleta da amostra para sorologia realizada no Banco de Sangue ou Centro de Testagem e Aconselhamento."
+
+[[coluna]]
+nome = "antihavigm"
+nome_na_fonte = ["ANTIHAVIGM"]
+tipo = "string"
+descricao = "Resultados sorológicos/ virológicos: Anti- HAV IgM. Informar resultado da sorologia para marcador Anti -HAV IgM."
+
+[[coluna]]
+nome = "antihbs"
+nome_na_fonte = ["ANTIHBS"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti- HBs. Informar resultado da sorologia para marcador Anti -HBs."
+
+[[coluna]]
+nome = "antihdvigm"
+nome_na_fonte = ["ANTIHDVIGM"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti- HDV IgM. Informar resultado da sorologia para marcador Anti -HDV IgM."
+
+[[coluna]]
+nome = "aghbs"
+nome_na_fonte = ["AGHBS"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: HBsAg. Informar resultado da sorologia para marcador HBsAg."
+
+[[coluna]]
+nome = "aghbe"
+nome_na_fonte = ["AGHBE"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: HBeAg. Informar resultado da sorologia para marcador HBeAg."
+
+[[coluna]]
+nome = "antihevigm"
+nome_na_fonte = ["ANTIHEVIGM"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti- HEV-IgM. Informar resultado da sorologia para marcador Anti - HEV IgM."
+
+[[coluna]]
+nome = "antihbcigm"
+nome_na_fonte = ["ANTIHBCIGM"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti-HBc IgM. Informar resultado da sorologia para marcador Anti - HBc IgM."
+
+[[coluna]]
+nome = "antihbe"
+nome_na_fonte = ["ANTIHBE"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti-HBe. Informar resultado da sorologia para marcador Anti - HBe."
+
+[[coluna]]
+nome = "antihcv"
+nome_na_fonte = ["ANTIHCV"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti-HCV. Informar resultado da sorologia para marcador Anti - HCV."
+
+[[coluna]]
+nome = "hbc_total"
+nome_na_fonte = ["HBC_TOTAL"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti-HBc total. Informar resultado da sorologia para marcador Anti - HBc (total)."
+
+[[coluna]]
+nome = "antihdv"
+nome_na_fonte = ["ANTIHDV"]
+tipo = "string"
+descricao = "Resultados sorológicos / Virológicos: Anti- HDV total. Informar resultado da sorologia para marcador Anti r HDV total."
+
+[[coluna]]
+nome = "tipo_sorohcv"
+nome_na_fonte = ["TP_SOROHCV"]
+tipo = "string"
+descricao = "Marcadores sorológicos / Virológicos: HCV -RNA. Informar resultado de exame de biologia molecular HCV –RNA."
+
+[[coluna]]
+nome = "gen_vhc"
+nome_na_fonte = ["GEN_VHC"]
+tipo = "string"
+descricao = "Genótipo para VHC. Informar o genótipo do VHC."
+
+[[coluna]]
+nome = "coletamarc"
+nome_na_fonte = ["COLETAMARC"]
+tipo = "string"
+descricao = "Data da coleta da sorologia. Informar o dia, mês e ano da coleta da amostra para sorologia realizada na ocasião da investigação."
+
+[[coluna]]
+nome = "fonte"
+nome_na_fonte = ["FONTE"]
+tipo = "string"
+descricao = "Provável Fonte/ Mecanismo de infecção. Informar a provável fonte de infecção ou mecanismo de infecção."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do encerramento. Informar dia, mês e ano da data do encerramento do caso."
+
+[[coluna]]
+nome = "dsfonte"
+nome_na_fonte = ["DSFONTE"]
+tipo = "string"
+descricao = "Provavel Fonte / Mecanismo de Infecção - Outros. Varcahar(30)."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação final."
+
+[[coluna]]
+nome = "forma"
+nome_na_fonte = ["FORMA"]
+tipo = "string"
+descricao = "Especificar forma clínica. Informar no quadrado do campo 43 os CÓDIGOS 1 se a classificação da forma anátomo-clínica for intestinal, 2 se a forma hepato intestinal, 3 se hepato esplênica, 4 se foram aguda 3 5 para outra forma."
+
+[[coluna]]
+nome = "hav"
+nome_na_fonte = ["HAV"]
+tipo = "string"
+descricao = "Resultado do marcador do vírus da hepatite A (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "hbv"
+nome_na_fonte = ["HBV"]
+tipo = "string"
+descricao = "Resultado do marcador do vírus da hepatite B (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "hcv"
+nome_na_fonte = ["HCV"]
+tipo = "string"
+descricao = "Resultado do marcador do vírus da hepatite C (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "hdv"
+nome_na_fonte = ["HDV"]
+tipo = "string"
+descricao = "Resultado do marcador do vírus da hepatite D (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "hev"
+nome_na_fonte = ["HEV"]
+tipo = "string"
+descricao = "Resultado do marcador do vírus da hepatite E (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

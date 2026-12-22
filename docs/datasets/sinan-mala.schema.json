@@ -7,837 +7,628 @@
   ],
   "colunas": [
     {
-      "nome": "id_municip",
+      "nome": "codigo_municipio_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_unidade",
+      "nome": "codigo_unidade_notificadora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolar",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "semana_epidemiologica_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_primeiros_sintomas",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cs_raca",
+      "nome": "semana_epidemiologica_primeiros_sintomas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cs_escolar",
+      "nome": "numero_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_pais_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_sin_pri",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "sem_pri",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "nu_idade",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
-    },
-    {
-      "nome": "cs_sexo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "sg_uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "id_dg_not",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "id_ev_not",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "ant_dt_inv",
+      "nome": "texto_data_investigacao_anterior",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+        "string"
+      ]
     },
     {
       "nome": "ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "transfu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "dttransfu",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+        "string"
+      ]
     },
     {
       "nome": "utransfu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "uftransfu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "ptransfu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "mtransfu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "pusuario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "pmalaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "amalaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "assintom",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "febre",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "calafrio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "sudorese",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "cli_outro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "cd_outro",
+      "nome": "codigo_outro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "hospital",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "dinterna",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+        "string"
+      ]
     },
     {
       "nome": "ufinterna",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "minterna",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "dexame",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+        "string"
+      ]
     },
     {
       "nome": "pmm",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "pcruz",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "result",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "cloroq",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "primaq",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "tetrac",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "mefloq",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "artesu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "quinino",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "artem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "clind",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "cloroqi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "quininoi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "artei",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "artemi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "clindi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "doxoci",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "soutros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "dtrata",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+        "string"
+      ]
     },
     {
       "nome": "con_classi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_confir",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_inf_mu",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_inf_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_inf_pa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_doenca",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "con_evoluc",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "con_dt_obi",
+      "nome": "texto_data_obito_conclusao",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+        "string"
+      ]
     },
     {
-      "nome": "con_dt_enc",
+      "nome": "texto_data_encerramento_conclusao",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+        "string"
+      ]
     },
     {
       "nome": "in_vincula",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
       "nome": "nduplic",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "_origem",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tp_not",
+      "nome": "ano_nascimento",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "ano_nasc",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_gestant",
+      "nome": "codigo_regional_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cs_escol_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_invest",
+      "nome": "data_investigacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_ocupa_n",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "classi_fin",
+      "nome": "codigo_classificacao_final",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "at_ativida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "at_lamina",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "at_sintoma",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tpautocto",
+      "nome": "codigo_autoctone",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coufinf",
+      "nome": "codigo_uf_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "copaisinf",
+      "nome": "codigo_pais_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "comuninf",
+      "nome": "codigo_municipio_infeccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "loc_inf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "tra_esquem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "dstraesque",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_lote_i",
+      "nome": "numero_lote_i",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_encerra",
+      "nome": "data_encerramento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_digita",
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transus",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_transdm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_transsm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_transrm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_transrs",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_transse",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "nu_lote_v",
+      "nome": "texto_data_transferencia_unidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_lote_h",
+      "nome": "texto_data_transferencia_distrito_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011",
-      "periodo_fim": "2026"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_saude",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_estadual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_lote_vertical",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_lote_horizontal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "_origem",
+      "tipos": [
+        "string"
+      ]
     }
   ],
   "arquivos": 5

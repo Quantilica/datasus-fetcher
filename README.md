@@ -10,7 +10,7 @@ Para a documentação completa, consulte **[https://docs.quantilica.com](https:/
 
 - **Descompactação nativa em Rust** — rotinas de alta performance compiladas in-tree com Maturin e PyO3 (`_datasus_dbc`), liberando a GIL e sem dependência de runtime externo
 - **Tratamento e conversão para Parquet** — extra opcional `analysis` (`polars`, `pyarrow`, `fastdbf`, `dbfread`, `quantilica-analytics`) com saneamento de sentinelas nulos (`""`, `"NA"`, `"999999"`, `"00000000"`), preservação de zeros à esquerda em códigos (município, CID-10, CBO, CNES, procedimento) e parsing de datas
-- **113 datasets** cobrindo todos os principais sistemas de informação de saúde do Brasil
+- **133 datasets** cobrindo todos os principais sistemas de informação de saúde do Brasil, todos com contratos tipados de colunas (`src/datasus_fetcher/contratos/`)
 - **320+ GB** de microdados históricos, com séries que remontam a 1979
 - **Downloads multi-thread** — conexões paralelas configuráveis para maior velocidade
 - **Filtros precisos** — recorte por intervalo de datas e/ou UF antes de baixar

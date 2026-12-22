@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Raiva
   resumo: 'Raiva do DATASUS: uma ficha de notificação/investigação de raiva.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,19 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 96
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    num_doses: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    doses_a: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    quantid: quantidade
-    varia_vir: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -108,112 +107,122 @@ Aplicações analíticas: monitor da eliminação da raiva, espécie do animal a
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `nduplic_n` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar) | — | todos |
-| `cs_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência | 0 - Não 1 - habilitado para envio. 2 - enviado | todos |
-| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema | — | todos |
-| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows | 1- migrado do Sinan Windows | todos |
-| `dt_invest` | `DT_INVEST` | data | Data da Investigação. Data em que iniciou a investigação – informar a Data da 1ª visita | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade | — | todos |
-| `arranhao` | `ARRANHAO` | texto | Tipo de exposição ao vírus rábico Arranhão. Forma de exposição ao vírus da raiva | 1. Sim 2. Não 9. Ignorado | todos |
-| `lambedura` | `LAMBEDURA` | texto | Tipo de exposição ao vírus rábico Lambedura. Forma de exposição ao vírus da raiva | 1. Sim 2. Não 9. Ignorado | todos |
-| `mordedura` | `MORDEDURA` | texto | Tipo de exposição ao vírus rábico Mordedura. Forma de exposição ao vírus da raiva | 1. Sim 2. Não 9. Ignorado | todos |
-| `contato` | `CONTATO` | texto | Tipo de exposição ao vírus rábico Contato Indireto | 1. Sim 2. Não 9. Ignorado | todos |
-| `mucosa` | `MUCOSA` | texto | Localização Mucosa. Localização do ferimento | 1. Sim 2. Não | todos |
-| `cabeca` | `CABECA` | texto | Localização Cabeça/Pescoço | 1. Sim 2. Não 9. Ignorado | todos |
-| `maos_n` | `MAOS_N` | texto | Localização Mãos. Localização do ferimento | 1. Sim 2. Não 9. Ignorado | todos |
-| `pes` | `PES` | texto | Localização Pés. Localização do ferimento | 1. Sim 2. Não 9. Ignorado | todos |
-| `tronco` | `TRONCO` | texto | Localização Tronco. Localização do ferimento | 1. Sim 2. Não 9. Ignorado | todos |
-| `superiores` | `SUPERIORES` | texto | Localização Membros Superiores | 1. Sim 2. Não 9. Ignorado | todos |
-| `inferiores` | `INFERIORES` | texto | Localização Membros Inferiores | 1. Sim 2. Não 9. Ignorado | todos |
-| `feriment_n` | `FERIMENT_N` | texto | Ferimento. Quantidade de ferimentos no paciente | 1. único 2. múltiplo 3. sem ferimento 9. ignorado | todos |
-| `profundo` | `PROFUNDO` | texto | Tipo de ferimento – Profundo. Informa se tipo de ferimento Profundo | 1. Sim 2. Não 9. Ignorado | todos |
-| `superficia` | `SUPERFICIA` | texto | Tipo de ferimento – Superficial. Informa se tipo de ferimento Superficial | 1. Sim 2. Não 9. Ignorado | todos |
-| `dilacerant` | `DILACERANT` | texto | Tipo de ferimento – Dilacerante. o | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_expo` | `DT_EXPO` | data | Data da exposição. Data em que | — | todos |
-| `antec_pre` | `ANTEC_PRE` | texto | Tem antecedentes de tratamento anti- rábico ? Pré-exposição | 1-Sim 2-Não 9-Ignorado | todos |
-| `antec_pos` | `ANTEC_POS` | texto | Tem antecedentes de tratamento anti- rábico ? Pós-exposição | 1-Sim 2-Não 9-Ignorado | todos |
-| `num_doses` | `NUM_DOSES` | inteiro | Número de doses aplicadas. Informa nºde doses aplicadas | — | todos |
-| `dt_tr_rab` | `DT_TR_RAB` | data | Data da última dose | — | todos |
-| `especie_n` | `ESPECIE_N` | texto | Espécie do animal agressor | 1. canina 2. felina 3. quiróptera(m orcego) 4. primata (macaco) 5. raposa 6. herbívora 7. outra 9. ignorada | todos |
-| `esp_out` | `ESP_OUT` | texto | Espécie do animal agressor Outra, especificar. o | — | todos |
-| `vacinad` | `VACINAD` | texto | Animal vacinado. Se o animal foi | 1. Sim | todos |
-| `hospitaliz` | `HOSPITALIZ` | texto | Ocorreu hospitalização. Se ocorreu hospitalização do paciente | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_interna` | `DT_INTERNA` | data | Data da internação. Data de internação, caso tenha ocorrido | — | todos |
-| `uf_hospital` | `UF` | texto | UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake) | — | todos |
-| `municipio` | `MUNICIPIO` | texto | Município do hospital. Nome completo do município onde o paciente foi internado | — | todos |
-| `aerofobia` | `AEROFOBIA` | texto | Principais sinais/ sintomas Aerofobia. Se apresentou aerofobia | 1. Sim 2. Não 9. Ignorado | todos |
-| `hidrofobi` | `HIDROFOBI` | texto | Principais sinais/ sintomas Hidrofobia. Se apresentou hidrofobia | 1. Sim 2. Não 9. Ignorado | todos |
-| `disfagia` | `DISFAGIA` | texto | Principais sinais/ sintomas Disfagia. Se apresentou disfagia | 1. Sim 2. Não 9. Ignorado | todos |
-| `parestesi` | `PARESTESI` | texto | Principais sinais/ sintomas Parestesia. Se apresentou parestesia | 1. Sim 2. Não 9. Ignorado | todos |
-| `agressivi` | `AGRESSIVI` | texto | Principais sinais/ sintomas Agressividade. Se apresentou agressividade | 1. Sim 2. Não 9. Ignorado | todos |
-| `paralisia` | `PARALISIA` | texto | Principais sinais/ sintomas Paralisia. Se apresentou paralisia | 1. Sim 2. Não 9. Ignorado | todos |
-| `agitacao` | `AGITACAO` | texto | Principais sinais/ sintomas Agitação Psicomotora. Se apresentou agitação psicomotora | 1. Sim 2. Não 9. Ignorado | todos |
-| `febre` | `FEBRE` | texto | Principais sinais/ sintomas Febre. Se apresentou febre | 1. Sim 2. Não 9. Ignorado | todos |
-| `outro` | `OUTRO` | texto | Principais sinais/ sintomas Outro (s). Se apresentou outros sinais/ sintomas | 1. Sim 2. Não 9. Ignorado | todos |
-| `outro_des` | `OUTRO_DES` | texto | Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas | — | todos |
-| `anti_rab` | `ANTI_RAB` | texto | Aplicação de vacina anti-rábica atualmente. Se o paciente foi submetido a tratamento anti- | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_r_tra` | `DT_R_TRA` | data | Data do início do tratamento | — | todos |
-| `doses_a` | `DOSES_A` | inteiro | Número de doses aplicadas. Número de doses aplicadas no tratamento | — | todos |
-| `dt_vac1` | `DT_VAC1` | data | Data da 1ª dose da vacina. Data da primeira dose aplicada no tratamento | — | todos |
-| `dt_vac_ult` | `DT_VAC_ULT` | data | Data da última dose da vacina. Data da última dose aplicada no tratamento | — | todos |
-| `tra_soro` | `TRA_SORO` | texto | Foi aplicado soro?. Se foi aplicado o soro no tratamento | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_apli_so` | `DT_APLI_SO` | data | Se sim, data da aplicação. Data da aplicação do soro | — | todos |
-| `quantid` | `QUANTID` | inteiro | Quantidade de soro aplicada. Quantidade do soro aplicado em ml | — | todos |
-| `infiltra` | `INFILTRA` | texto | Infiltração de soro no (s) local (ais) do (s) ferimento (s). Informa se houve infiltração no local do ferimento | 1. Sim total 2- Sim parcial 3. Não 9. Ignorado | todos |
-| `imuno_dire` | `IMUNO_DIRE` | texto | Diagnóstico laboratorial – Imunofluorescência direta | 1. Positivo 2. Negativo 3.Inconclusivo 4. Não realizado | todos |
-| `imuno_indi` | `IMUNO_INDI` | texto | Diagnóstico laboratorial – Imunofluorescência indireta. Se foi realizado exame de imunofluorescência indireta | 1. Positivo 2. Negativo 3.Inconclusivo 4. Não realizado | todos |
-| `histolog_n` | `HISTOLOG_N` | texto | Diagnóstico laboratorial – Histológico. Se foi realizado exame histológico | 1. Positivo 2. Negativo 3.Inconclusivo 4. Não realizado | todos |
-| `prova_biol` | `PROVA_BIOL` | texto | Diagnóstico laboratorial – Prova. Informa se foi realizada Prova | 1. Positivo 2. Negativo | todos |
-| `varia_vir` | `VARIA_VIR` | inteiro | Variante. Informa qual variante foi identificada | — | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final | 1. Confirmado 2. Descartado | todos |
-| `criterio` | `CRITERIO` | texto | Critério de confirmação/ descarte. Especifica o tipo de diagnóstico utilizado | 1. Laboratório 2. Óbito com clínica compatível + vínculo epidemiológico 3. Evolução clínica | todos |
-| `tpautocto` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência | 1 – Sim 2 – Não 3 – Indeterminado | todos |
-| `coufinf` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado | — | todos |
-| `copaisinf` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente | — | todos |
-| `comuninf` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios | — | todos |
-| `doenca_tra` | `DOENCA_TRA` | texto | Doença relacionada ao trabalho. Informa se o paciente adquiriu a doença em decorrência das condições/ situação do trabalho | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_obito` | `DT_OBITO` | data | Data do óbito | — | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
+| `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
+| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
+| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da Investigação. Data em que iniciou a investigação – informar a Data da 1ª visita. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade. | — | — |
+| `arranhao` | `ARRANHAO` | texto | Tipo de exposição ao vírus rábico Arranhão. Forma de exposição ao vírus da raiva. | — | — |
+| `lambedura` | `LAMBEDURA` | texto | Tipo de exposição ao vírus rábico Lambedura. Forma de exposição ao vírus da raiva. | — | — |
+| `mordedura` | `MORDEDURA` | texto | Tipo de exposição ao vírus rábico Mordedura. Forma de exposição ao vírus da raiva. | — | — |
+| `contato` | `CONTATO` | texto | Tipo de exposição ao vírus rábico Contato Indireto. | — | — |
+| `mucosa` | `MUCOSA` | texto | Localização Mucosa. Localização do ferimento. | — | — |
+| `cabeca` | `CABECA` | texto | Localização Cabeça/Pescoço. | — | — |
+| `maos_n` | `MAOS_N` | texto | Localização Mãos. Localização do ferimento. | — | — |
+| `pes` | `PES` | texto | Localização Pés. Localização do ferimento. | — | — |
+| `tronco` | `TRONCO` | texto | Localização Tronco. Localização do ferimento. | — | — |
+| `superiores` | `SUPERIORES` | texto | Localização Membros Superiores. | — | — |
+| `inferiores` | `INFERIORES` | texto | Localização Membros Inferiores. | — | — |
+| `feriment_n` | `FERIMENT_N` | texto | Ferimento. Quantidade de ferimentos no paciente. | — | — |
+| `profundo` | `PROFUNDO` | texto | Tipo de ferimento – Profundo. Informa se tipo de ferimento Profundo. | — | — |
+| `superficia` | `SUPERFICIA` | texto | Tipo de ferimento – Superficial. Informa se tipo de ferimento Superficial. | — | — |
+| `dilacerant` | `DILACERANT` | texto | Tipo de ferimento – Dilacerante. o. | — | — |
+| `texto_data_expo` | `DT_EXPO` | texto | Data da exposição. Data em que. | — | — |
+| `antec_pre` | `ANTEC_PRE` | texto | Tem antecedentes de tratamento anti- rábico ? Pré-exposição. | — | — |
+| `antec_pos` | `ANTEC_POS` | texto | Tem antecedentes de tratamento anti- rábico ? Pós-exposição. | — | — |
+| `num_doses` | `NUM_DOSES` | inteiro | Número de doses aplicadas. Informa nºde doses aplicadas. | — | — |
+| `texto_data_tr_rab` | `DT_TR_RAB` | texto | Data da última dose. | — | — |
+| `especie_n` | `ESPECIE_N` | texto | Espécie do animal agressor. | — | — |
+| `esp_out` | `ESP_OUT` | texto | Espécie do animal agressor Outra, especificar. o. | — | — |
+| `vacinad` | `VACINAD` | texto | Animal vacinado. Se o animal foi. | — | — |
+| `hospitaliz` | `HOSPITALIZ` | texto | Ocorreu hospitalização. Se ocorreu hospitalização do paciente. | — | — |
+| `texto_data_interna` | `DT_INTERNA` | texto | Data da internação. Data de internação, caso tenha ocorrido. | — | — |
+| `codigo_uf_hospital` | `UF_HOSPITAL` | texto | UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake). | — | — |
+| `campo_municipio` | `MUNICIPIO` | texto | Município do hospital. Nome completo do município onde o paciente foi internado. | — | — |
+| `aerofobia` | `AEROFOBIA` | texto | Principais sinais/ sintomas Aerofobia. Se apresentou aerofobia. | — | — |
+| `hidrofobi` | `HIDROFOBI` | texto | Principais sinais/ sintomas Hidrofobia. Se apresentou hidrofobia. | — | — |
+| `disfagia` | `DISFAGIA` | texto | Principais sinais/ sintomas Disfagia. Se apresentou disfagia. | — | — |
+| `parestesi` | `PARESTESI` | texto | Principais sinais/ sintomas Parestesia. Se apresentou parestesia. | — | — |
+| `agressivi` | `AGRESSIVI` | texto | Principais sinais/ sintomas Agressividade. Se apresentou agressividade. | — | — |
+| `paralisia` | `PARALISIA` | texto | Principais sinais/ sintomas Paralisia. Se apresentou paralisia. | — | — |
+| `agitacao` | `AGITACAO` | texto | Principais sinais/ sintomas Agitação Psicomotora. Se apresentou agitação psicomotora. | — | — |
+| `febre` | `FEBRE` | texto | Principais sinais/ sintomas Febre. Se apresentou febre. | — | — |
+| `outro` | `OUTRO` | texto | Principais sinais/ sintomas Outro (s). Se apresentou outros sinais/ sintomas. | — | — |
+| `outro_des` | `OUTRO_DES` | texto | Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas. | — | — |
+| `anti_rab` | `ANTI_RAB` | texto | Aplicação de vacina anti-rábica atualmente. Se o paciente foi submetido a tratamento anti-. | — | — |
+| `texto_data_r_tra` | `DT_R_TRA` | texto | Data do início do tratamento. | — | — |
+| `doses_a` | `DOSES_A` | inteiro | Número de doses aplicadas. Número de doses aplicadas no tratamento. | — | — |
+| `texto_data_vac1` | `DT_VAC1` | texto | Data da 1ª dose da vacina. Data da primeira dose aplicada no tratamento. | — | — |
+| `texto_data_vac_ult` | `DT_VAC_ULT` | texto | Data da última dose da vacina. Data da última dose aplicada no tratamento. | — | — |
+| `tra_soro` | `TRA_SORO` | texto | Foi aplicado soro?. Se foi aplicado o soro no tratamento. | — | — |
+| `texto_data_apli_so` | `DT_APLI_SO` | texto | Se sim, data da aplicação. Data da aplicação do soro. | — | — |
+| `quantid` | `QUANTID` | inteiro | Quantidade de soro aplicada. Quantidade do soro aplicado em ml. | — | — |
+| `infiltra` | `INFILTRA` | texto | Infiltração de soro no (s) local (ais) do (s) ferimento (s). Informa se houve infiltração no local do ferimento. | — | — |
+| `imuno_dire` | `IMUNO_DIRE` | texto | Diagnóstico laboratorial – Imunofluorescência direta. | — | — |
+| `imuno_indi` | `IMUNO_INDI` | texto | Diagnóstico laboratorial – Imunofluorescência indireta. Se foi realizado exame de imunofluorescência indireta. | — | — |
+| `histolog_n` | `HISTOLOG_N` | texto | Diagnóstico laboratorial – Histológico. Se foi realizado exame histológico. | — | — |
+| `prova_biol` | `PROVA_BIOL` | texto | Diagnóstico laboratorial – Prova. Informa se foi realizada Prova. | — | — |
+| `varia_vir` | `VARIA_VIR` | inteiro | Variante. Informa qual variante foi identificada. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de confirmação/ descarte. Especifica o tipo de diagnóstico utilizado. | — | — |
+| `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência. | — | — |
+| `codigo_uf_infeccao` | `COUFINF` | texto | UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado. | — | — |
+| `codigo_pais_infeccao` | `COPAISINF` | texto | País (provável da fonte de infecção). País onde o paciente foi provavelmente. | — | — |
+| `codigo_municipio_infeccao` | `COMUNINF` | texto | Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios. | — | — |
+| `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença relacionada ao trabalho. Informa se o paciente adquiriu a doença em decorrência das condições/ situação do trabalho. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-raiv`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-raiv`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 19, inteiro: 5, texto: 72.
+- **Tipos nas amostras** (número de colunas): data: 5, inteiro: 6, texto: 84.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-raiv.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

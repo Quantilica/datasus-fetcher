@@ -1,0 +1,551 @@
+# Contrato de colunas do dataset datasus/sinan-antr.
+
+[dataset]
+id = "sinan-antr"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "id_cns_sus"
+nome_na_fonte = ["ID_CNS_SUS"]
+tipo = "string"
+descricao = "Nº. Cartão SUS. Número do cartão do Sistema Único de Saúde (SUS) do paciente."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade."
+
+[[coluna]]
+nome = "ant_contat"
+nome_na_fonte = ["ANT_CONTAT"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CONTAT`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_arranh"
+nome_na_fonte = ["ANT_ARRANH"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_ARRANH`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_lambed"
+nome_na_fonte = ["ANT_LAMBED"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_LAMBED`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_morded"
+nome_na_fonte = ["ANT_MORDED"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MORDED`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_outro"
+nome_na_fonte = ["ANT_OUTRO_"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_OUTRO_`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_mucosa"
+nome_na_fonte = ["ANT_MUCOSA"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MUCOSA`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_cabeca"
+nome_na_fonte = ["ANT_CABECA"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_CABECA`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_maos"
+nome_na_fonte = ["ANT_MAOS"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MAOS`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_tronco"
+nome_na_fonte = ["ANT_TRONCO"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_TRONCO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_membro"
+nome_na_fonte = ["ANT_MEMBRO"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMBRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_memb_1"
+nome_na_fonte = ["ANT_MEMB_1"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_MEMB_1`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ferimento"
+nome_na_fonte = ["FERIMENTO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "ant_profun"
+nome_na_fonte = ["ANT_PROFUN"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_PROFUN`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_superf"
+nome_na_fonte = ["ANT_SUPERF"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_SUPERF`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_dilace"
+nome_na_fonte = ["ANT_DILACE"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Atendimento Antirrábico (`ANT_DILACE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "ant_dt_exp"
+nome_na_fonte = ["ANT_DT_EXP"]
+tipo = "string"
+descricao = "Data da exposição."
+
+[[coluna]]
+nome = "pre_expos"
+nome_na_fonte = ["PRE_EXPOS"]
+tipo = "string"
+descricao = "Profilaxia antirrábica pré-exposição (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "pos_expos"
+nome_na_fonte = ["POS_EXPOS"]
+tipo = "string"
+descricao = "Profilaxia antirrábica pós-exposição (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tra_antigo"
+nome_na_fonte = ["TRA_ANTIGO"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_ANTIGO`)."
+
+[[coluna]]
+nome = "doses"
+nome_na_fonte = ["DOSES"]
+tipo = "string"
+descricao = "Registro de vacinação (`DOSES`)."
+
+[[coluna]]
+nome = "animal"
+nome_na_fonte = ["ANIMAL"]
+tipo = "string"
+descricao = "Animal envolvido (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "herbiv_des"
+nome_na_fonte = ["HERBIV_DES"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "outro_des"
+nome_na_fonte = ["OUTRO_DES"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas."
+
+[[coluna]]
+nome = "condic_ani"
+nome_na_fonte = ["CONDIC_ANI"]
+tipo = "string"
+descricao = "Condição do animal agressor (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "observacao"
+nome_na_fonte = ["OBSERVACAO"]
+tipo = "string"
+descricao = "Observações da ficha (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "trat_atual"
+nome_na_fonte = ["TRAT_ATUAL"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "lab_vacina"
+nome_na_fonte = ["LAB_VACINA"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VACINA`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_vac_de"
+nome_na_fonte = ["LAB_VAC_DE"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_VAC_DE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lote_vac"
+nome_na_fonte = ["LOTE_VAC"]
+tipo = "string"
+descricao = "Lote da vacina (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_vencim"
+nome_na_fonte = ["DT_VENCIM"]
+tipo = "string"
+descricao = "Data de vencimento (do lote da vacina ou do soro) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "texto_data_dose_1"
+nome_na_fonte = ["DT_DOSE_1"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_DOSE_1`)."
+
+[[coluna]]
+nome = "texto_data_dose_2"
+nome_na_fonte = ["DT_DOSE_2"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_DOSE_2`)."
+
+[[coluna]]
+nome = "texto_data_dose_3"
+nome_na_fonte = ["DT_DOSE_3"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_DOSE_3`)."
+
+[[coluna]]
+nome = "texto_data_dose_4"
+nome_na_fonte = ["DT_DOSE_4"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_DOSE_4`)."
+
+[[coluna]]
+nome = "texto_data_dose_5"
+nome_na_fonte = ["DT_DOSE_5"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_DOSE_5`)."
+
+[[coluna]]
+nome = "texto_data_vac_1"
+nome_na_fonte = ["DT_VAC_1"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_VAC_1`)."
+
+[[coluna]]
+nome = "texto_data_vac_2"
+nome_na_fonte = ["DT_VAC_2"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_VAC_2`)."
+
+[[coluna]]
+nome = "texto_data_vac_3"
+nome_na_fonte = ["DT_VAC_3"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_VAC_3`)."
+
+[[coluna]]
+nome = "texto_data_vac_4"
+nome_na_fonte = ["DT_VAC_4"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_VAC_4`)."
+
+[[coluna]]
+nome = "texto_data_vac_5"
+nome_na_fonte = ["DT_VAC_5"]
+tipo = "string"
+descricao = "Registro de vacinação (`DT_VAC_5`)."
+
+[[coluna]]
+nome = "fim_animal"
+nome_na_fonte = ["FIM_ANIMAL"]
+tipo = "string"
+descricao = "Situação do animal ao fim da observação (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tra_interr"
+nome_na_fonte = ["TRA_INTERR"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_INTERR`)."
+
+[[coluna]]
+nome = "tra_motivo"
+nome_na_fonte = ["TRA_MOTIVO"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_MOTIVO`)."
+
+[[coluna]]
+nome = "busca_ativ"
+nome_na_fonte = ["BUSCA_ATIV"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "reacao_vac"
+nome_na_fonte = ["REACAO_VAC"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_VAC`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "tra_indi_n"
+nome_na_fonte = ["TRA_INDI_N"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_INDI_N`)."
+
+[[coluna]]
+nome = "tra_peso"
+nome_na_fonte = ["TRA_PESO"]
+tipo = "string"
+descricao = "Peso. Informar o peso do paciente em Kg."
+
+[[coluna]]
+nome = "tra_qtd_so"
+nome_na_fonte = ["TRA_QTD_SO"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_QTD_SO`)."
+
+[[coluna]]
+nome = "tip_soro"
+nome_na_fonte = ["TIP_SORO"]
+tipo = "string"
+descricao = "Tipo de soro antirrábico (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tra_infilt"
+nome_na_fonte = ["TRA_INFILT"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_INFILT`)."
+
+[[coluna]]
+nome = "tra_infi_1"
+nome_na_fonte = ["TRA_INFI_1"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_INFI_1`)."
+
+[[coluna]]
+nome = "lab_soro"
+nome_na_fonte = ["LAB_SORO"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SORO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "lab_sor_de"
+nome_na_fonte = ["LAB_SOR_DE"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`LAB_SOR_DE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "tra_num_pa"
+nome_na_fonte = ["TRA_NUM_PA"]
+tipo = "string"
+descricao = "Dado do inquérito/tratamento de tracoma (`TRA_NUM_PA`)."
+
+[[coluna]]
+nome = "reacao_sor"
+nome_na_fonte = ["REACAO_SOR"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Atendimento Antirrábico (`REACAO_SOR`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do encerramento. Data do encerramento da investigação."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "numero_lote_vertical"
+nome_na_fonte = ["NU_LOTE_V"]
+tipo = "string"
+descricao = "Número do lote vertical. Descrever aqui a estrutura da composição do número do lote."
+
+[[coluna]]
+nome = "numero_lote_horizontal"
+nome_na_fonte = ["NU_LOTE_H"]
+tipo = "string"
+descricao = "Número do lote horizontal."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

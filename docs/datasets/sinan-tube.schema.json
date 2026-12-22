@@ -7,796 +7,598 @@
   ],
   "colunas": [
     {
-      "nome": "tp_not",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_agravo",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "texto_data_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regional_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_diagnostico",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "ano_nascimento",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_diag",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "ano_nasc",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "nu_idade_n",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "cs_sexo",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_gestant",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_raca",
+      "nome": "codigo_regional_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "cs_escol_n",
+      "nome": "codigo_pais_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sg_uf",
+      "nome": "codigo_duplicidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_mn_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_rg_resi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "id_pais",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "nduplic_n",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "in_vincula",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_digita",
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_transus",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dt_transdm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dt_transsm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dt_transrm",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dt_transrs",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "dt_transse",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "cs_flxret",
+      "nome": "texto_data_transferencia_unidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_distrito_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_municipal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_regional_saude",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_transferencia_secretaria_estadual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_flxret",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "flxrecebi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "migrado_w",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "id_ocupa_n",
+      "nome": "codigo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "tratamento",
+      "nome": "texto_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "institucio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "raiox_tora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "teste_tube",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "forma",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "extrapu1_n",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "extrapu2_n",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "extrapul_o",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2018"
+      ]
     },
     {
       "nome": "agravaids",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravalcoo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravdiabe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravdoenc",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravoutra",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravoutde",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2018"
+      ]
     },
     {
       "nome": "bacilosc_e",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilos_e2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_o",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cultura_es",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "cultura_ou",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "hiv",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "histopatol",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_inic_tr",
+      "nome": "texto_data_inic_tr",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
       "nome": "rifampicin",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "isoniazida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "etambutol",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "estreptomi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "pirazinami",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "etionamida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "outras",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "outras_des",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2018"
+      ]
     },
     {
       "nome": "trat_super",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "nu_contato",
+      "nome": "numero_contato",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "doenca_tra",
+      "nome": "codigo_doenca_trabalho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "sg_uf_at",
+      "nome": "sigla_uf_at",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "id_munic_a",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_noti_at",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
-    },
-    {
-      "nome": "sg_uf_2",
+      "nome": "texto_data_noti_at",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
+    },
+    {
+      "nome": "sigla_uf_2",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "id_munic_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_3",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_4",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_5",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bacilosc_6",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tratsup_at",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_mudanca",
+      "nome": "texto_data_mudanca",
       "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+        "string"
+      ]
     },
     {
-      "nome": "nu_comu_ex",
+      "nome": "numero_comu_ex",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "situa_9_m",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "situa_12_m",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "situa_ence",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "dt_encerra",
+      "nome": "data_encerramento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "tpuninot",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "pop_liber",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "pop_rua",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "pop_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "pop_imig",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "benef_gov",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravdroga",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "agravtabac",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "test_molec",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "test_sensi",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ant_retro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "bac_apos_6",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "transf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "uf_transf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "mun_transf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2001",
-      "periodo_fim": "2025"
+      ]
     }
   ],
   "arquivos": 5

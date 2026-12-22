@@ -3,27 +3,32 @@ dataset:
   id: sinan-viol
   fonte: datasus
   titulo: Violência doméstica, sexual e/ou outras violências
-  resumo: 'Violência doméstica, sexual e/ou outras violências do DATASUS: uma ficha de notificação/investigação de violência doméstica, sexual e/ou outras violências.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Violência doméstica, sexual e/ou outras violências do DATASUS: uma ficha
+    de notificação/investigação de violência doméstica, sexual e/ou outras violências.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2009'
     fim: em-curso
-  unidade: uma ficha de notificação/investigação de violência doméstica, sexual e/ou outras violências
+  unidade: uma ficha de notificação/investigação de violência doméstica, sexual e/ou
+    outras violências
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 161
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -188,177 +193,187 @@ Os nomes de coluna abaixo foram verificados diretamente no cabeçalho do arquivo
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológica da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `dt_ocor` | `DT_OCOR` | data | Data da ocorrência da violência | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o dígito: 1. Hora 2. Dia 3. Mês 4. Ano Ex: 3009 – nove meses, 4018 – dezoito anos | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil). a | — | todos |
-| `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_invest` | `DT_INVEST` | data | Data da investigação. data de início da investigação do caso | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Categorias da tabela (Indicar aqui qual a tabela que é utilizado no Sinan NET) | — | todos |
-| `sit_conjug` | `SIT_CONJUG` | texto | Situação conjugal | 1. Solteiro 2. Casado/ União consensual 3. Viúvo 4. Separado 8. Não se aplica | todos |
-| `def_trans` | `DEF_TRANS` | texto | Possui algum tipo de deficiência/ transtorno | 1. Sim 2. Não 9. Ignorado | todos |
-| `def_fisica` | `DEF_FISICA` | texto | Deficiência física | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `def_mental` | `DEF_MENTAL` | texto | Deficiência intelectual | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `def_visual` | `DEF_VISUAL` | texto | Deficiência visual | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `def_auditi` | `DEF_AUDITI` | texto | Deficiência auditiva | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `tran_ment` | `TRAN_MENT` | texto | Transtorno mental | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `tran_comp` | `TRAN_COMP` | texto | Transtorno de. Se o paciente possui algum tipo | 1. Sim | todos |
-| `def_out` | `DEF_OUT` | texto | Outras deficiências/ síndromes | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `def_espec` | `DEF_ESPEC` | texto | Outras deficiências/ síndromes (especificar). Especificar qual o tipo de outras deficiências/síndromes | — | todos |
-| `sg_uf_ocor` | `SG_UF_OCOR` | texto | UF de ocorrência. Sigla da Unidade Federada de ocorrência do evento por ocasião da notificação | — | todos |
-| `id_mn_ocor` | `ID_MN_OCOR` | texto | Município de ocorrência. idência | — | todos |
-| `hora_ocor` | `HORA_OCOR` | texto | Hora de ocorrência. hora (hh:mm) | — | todos |
-| `local_ocor` | `LOCAL_OCOR` | texto | Local de ocorrência | 01. Residência 02. Habitação coletiva 03. Escola 04. Local de prática esportiva 05. Bar ou similar 06. Via publica 07. Comércio/Serviços 08. Industrias/ construção 09. Outro 99. Ignorado | todos |
-| `local_espe` | `LOCAL_ESPE` | texto | Local de ocorrência - Outro (especificar). Ds_outro_tp_loca l_ocorrencia | — | todos |
-| `out_vezes` | `OUT_VEZES` | texto | Ocorreu outras vezes? | 1. Sim 2. Não 9. Ignorado | todos |
-| `les_autop` | `LES_AUTOP` | texto | A lesão foi autoprovocada? | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `viol_fisic` | `VIOL_FISIC` | texto | Tipo de Violência - Física. a | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_psico` | `VIOL_PSICO` | texto | Tipo de Violência - psicológica/ moral. o_moral | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_tort` | `VIOL_TORT` | texto | Tipo de Violência - Tortura. Informar se ocorreu tortura | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_sexu` | `VIOL_SEXU` | texto | Tipo de Violência - Sexual | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_traf` | `VIOL_TRAF` | texto | Tipo de Violência - Tráfico de seres humanos | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_finan` | `VIOL_FINAN` | texto | Tipo de Violência -. Informar se ocorreu violência | 1. Sim | todos |
-| `viol_negli` | `VIOL_NEGLI` | texto | Tipo de Violência - Negligencia/ abandono | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_infan` | `VIOL_INFAN` | texto | Tipo de Violência - Trabalho infantil | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_legal` | `VIOL_LEGAL` | texto | Tipo de Violência - Intervenção legal | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_outr` | `VIOL_OUTR` | texto | Tipo de Violência - Outros | 1. Sim 2. Não 9. Ignorado | todos |
-| `viol_espec` | `VIOL_ESPEC` | texto | Outros tipos de violência (especificar) | — | todos |
-| `ag_forca` | `AG_FORCA` | texto | Meio de Agressão Força corporal/ espancamento. _espancamento | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_enfor` | `AG_ENFOR` | texto | Meio de Agressão Enforcamento. Informar se o meio de agressão foi através de enforcamento | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_objeto` | `AG_OBJETO` | texto | Meio de Agressão Objeto contundente | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_corte` | `AG_CORTE` | texto | Meio de Agressão Objeto perfuro-cortante. _cortante | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_quente` | `AG_QUENTE` | texto | Meio de Agressão Substancia/objeto | 1. Sim 2. Não | todos |
-| `ag_enven` | `AG_ENVEN` | texto | Meio de Agressão Envenenamento, Intoxicação. o | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_fogo` | `AG_FOGO` | texto | Meio de Agressão Arma de fogo. Informar se o meio de agressão foi através de arma de fogo | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_ameaca` | `AG_AMEACA` | texto | Meio de Agressão Ameaça. Informar se o meio de agressão foi através de ameaça | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_outros` | `AG_OUTROS` | texto | Meio de Agressão Outro | 1. Sim 2. Não 9. Ignorado | todos |
-| `ag_espec` | `AG_ESPEC` | texto | Meio de Agressão Outro meio de agressão (especificar) | — | todos |
-| `sex_assedi` | `SEX_ASSEDI` | texto | Se ocorreu violência sexual, qual tipo? - Assedio sexual. cia_assedio | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `sex_estupr` | `SEX_ESTUPR` | texto | Se ocorreu violência sexual, qual tipo? - Estupro. cia_estupro | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `sex_pudor` | `SEX_PUDOR` | texto | Característica da violência sexual ou da lesão (`SEX_PUDOR`) | — | todos |
-| `sex_porno` | `SEX_PORNO` | texto | Se ocorreu violência sexual, qual tipo? - Pornografia infantil. cia_porno_inf | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `sex_explo` | `SEX_EXPLO` | texto | Se ocorreu violência sexual, qual tipo? - Exploração sexual. c_exp_sexual | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `sex_outro` | `SEX_OUTRO` | texto | Se ocorreu violência sexual, qual tipo? - Outro. _sexual_outro | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `sex_espec` | `SEX_ESPEC` | texto | Se ocorreu violência sexual, qual tipo? - Outro tipo de violência sexual (especificar). n_sexual_outro | — | todos |
-| `pen_oral` | `PEN_ORAL` | texto | Característica da violência sexual ou da lesão (`PEN_ORAL`) | — | todos |
-| `pen_anal` | `PEN_ANAL` | texto | Característica da violência sexual ou da lesão (`PEN_ANAL`) | — | todos |
-| `pen_vagina` | `PEN_VAGINA` | texto | Característica da violência sexual ou da lesão (`PEN_VAGINA`) | — | todos |
-| `proc_dst` | `PROC_DST` | texto | Procedimento realizado – Profilaxia DST. _dst | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `proc_hiv` | `PROC_HIV` | texto | Procedimento realizado – Profilaxia HIV. _hiv | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `proc_hepb` | `PROC_HEPB` | texto | Procedimento realizado – Profilaxia Hepatite B. _hepatite_b | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `proc_sang` | `PROC_SANG` | texto | Procedimento realizado – Coleta de sangue | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `proc_semen` | `PROC_SEMEN` | texto | Procedimento realizado – Coleta de sêmen | 1. Sim 2. Não 8. Não se aplica | todos |
-| `proc_vagin` | `PROC_VAGIN` | texto | Característica da violência sexual ou da lesão (`PROC_VAGIN`) | — | todos |
-| `proc_contr` | `PROC_CONTR` | texto | Procedimento realizado – Contracepção de emergência. cao_emergenc | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `proc_abort` | `PROC_ABORT` | texto | Procedimento realizado - Aborto previsto em lei. evisto_lei | 1. Sim 2. Não 8. Não se aplica 9. Ignorado | todos |
-| `cons_abort` | `CONS_ABORT` | texto | Consequência identificada da violência (`CONS_ABORT`) | — | todos |
-| `cons_grav` | `CONS_GRAV` | texto | Consequência identificada da violência (`CONS_GRAV`) | — | todos |
-| `cons_dst` | `CONS_DST` | texto | Consequência identificada da violência (`CONS_DST`) | — | todos |
-| `cons_suic` | `CONS_SUIC` | texto | Consequência identificada da violência (`CONS_SUIC`) | — | todos |
-| `cons_ment` | `CONS_MENT` | texto | Consequência identificada da violência (`CONS_MENT`) | — | todos |
-| `cons_comp` | `CONS_COMP` | texto | Consequência identificada da violência (`CONS_COMP`) | — | todos |
-| `cons_estre` | `CONS_ESTRE` | texto | Consequência identificada da violência (`CONS_ESTRE`) | — | todos |
-| `cons_outr` | `CONS_OUTR` | texto | Consequência identificada da violência (`CONS_OUTR`) | — | todos |
-| `cons_espec` | `CONS_ESPEC` | texto | Consequência identificada da violência (`CONS_ESPEC`) | — | todos |
-| `lesao_nat` | `LESAO_NAT` | texto | Característica da violência sexual ou da lesão (`LESAO_NAT`) | — | todos |
-| `lesao_espe` | `LESAO_ESPE` | texto | Característica da violência sexual ou da lesão (`LESAO_ESPE`) | — | todos |
-| `lesao_corp` | `LESAO_CORP` | texto | Característica da violência sexual ou da lesão (`LESAO_CORP`) | — | todos |
-| `num_envolv` | `NUM_ENVOLV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `rel_sexual` | `REL_SEXUAL` | texto | Relação da vítima com o provável autor da violência (`REL_SEXUAL`) | — | todos |
-| `rel_pai` | `REL_PAI` | texto | Relação com a pessoa atendida – Pai. _pai | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_mae` | `REL_MAE` | texto | Relação com a pessoa atendida – Mãe. _mae | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_pad` | `REL_PAD` | texto | Relação com a pessoa atendida – Padrasto. _padrasto | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_conj` | `REL_CONJ` | texto | Relação com a pessoa atendida – Cônjuge. _conjuge | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_excon` | `REL_EXCON` | texto | Relação com a pessoa atendida – Ex- cônjuge. _ex_conjuge | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_namo` | `REL_NAMO` | texto | Relação com a pessoa atendida – Namorado(a). _namorado | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_exnam` | `REL_EXNAM` | texto | Relação com a pessoa atendida – Ex- namorado(a). _ex_namorado | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_filho` | `REL_FILHO` | texto | Relação com a pessoa atendida – Filho (a). _filho | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_desco` | `REL_DESCO` | texto | Relação com a pessoa atendida – Desconhecido. _desconhecido | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_irmao` | `REL_IRMAO` | texto | Relação da vítima com o provável autor da violência (`REL_IRMAO`) | — | todos |
-| `rel_conhec` | `REL_CONHEC` | texto | Relação com a pessoa atendida – Amigos/conhecidos. _amigo_conhecid o | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_cuida` | `REL_CUIDA` | texto | Relação com a pessoa atendida – cuidador. _cuidador | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_patrao` | `REL_PATRAO` | texto | Relação com a pessoa atendida – patrão/chefe. _patrao_chefe | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_inst` | `REL_INST` | texto | Relação com a pessoa atendida – pessoa com relação institucional. _institucional | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_pol` | `REL_POL` | texto | Relação com a pessoa atendida – policial/agente da lei. _agente | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_propri` | `REL_PROPRI` | texto | Relação com a pessoa atendida – Própria pessoa | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_outros` | `REL_OUTROS` | texto | Relação com a pessoa atendida – Outros. _outro | 1. Sim 2. Não 9. Ignorado | todos |
-| `rel_espec` | `REL_ESPEC` | texto | Relação com a pessoa atendida – Outros (especificar). r_outro | — | todos |
-| `autor_sexo` | `AUTOR_SEXO` | texto | Sexo do provável autor da violência. _autor | 1. Masculino 2. Feminino 3. Ambos os sexos 9 .Ignorado | todos |
-| `autor_alco` | `AUTOR_ALCO` | texto | Suspeita de uso de álcool | 1. Sim 2. Não 9. Ignorado | todos |
-| `enc_saude` | `ENC_SAUDE` | texto | Encaminhamento - Rede da Saúde. Informar se houve encaminhamento no setor da rede da saúdel | 1-Sim 2-Não 9-Ignorado | todos |
-| `enc_tutela` | `ENC_TUTELA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_TUTELA`) | — | todos |
-| `enc_vara` | `ENC_VARA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_VARA`) | — | todos |
-| `enc_abrigo` | `ENC_ABRIGO` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_ABRIGO`) | — | todos |
-| `enc_sentin` | `ENC_SENTIN` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_SENTIN`) | — | todos |
-| `enc_deam` | `ENC_DEAM` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DEAM`) | — | todos |
-| `enc_dpca` | `ENC_DPCA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DPCA`) | — | todos |
-| `enc_deleg` | `ENC_DELEG` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DELEG`) | — | todos |
-| `enc_mpu` | `ENC_MPU` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_MPU`) | — | todos |
-| `enc_mulher` | `ENC_MULHER` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_MULHER`) | — | todos |
-| `enc_creas` | `ENC_CREAS` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_CREAS`) | — | todos |
-| `enc_iml` | `ENC_IML` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_IML`) | — | todos |
-| `enc_outr` | `ENC_OUTR` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_OUTR`) | — | todos |
-| `enc_espec` | `ENC_ESPEC` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_ESPEC`) | — | todos |
-| `rel_trab` | `REL_TRAB` | texto | Violência relacionada ao trabalho | 1-Sim 2-Não 9-Ignorado | todos |
-| `rel_cat` | `REL_CAT` | texto | Se sim, foi emitida a comunicação de acidente de trabalho (CAT). Informar se foi emitida a CAT, caso a violência seja relacionada ao trabalho | 1-Sim 2-Não 8-Não se aplica 9-Ignorado | todos |
-| `circ_lesao` | `CIRC_LESAO` | texto | Circunstância da lesão. Tabela de agravos do sistema com códigos (classificação internacional de doenças - CID 10) e nomes dos agravos | — | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final | — | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução do caso. o | — | todos |
-| `dt_obito` | `DT_OBITO` | data | Data de óbito | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `rel_mad` | `REL_MAD` | texto | Relação com a pessoa atendida – Madrasta. _madastra | 1. Sim 2. Não 9. Ignorado | todos |
-| `tpuninot` | `TPUNINOT` | texto | Tipo da unidade notificadora (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `orient_sex` | `ORIENT_SEX` | texto | Orientação sexual. tp_orientaçao_sex ual | 1. Heterossexual 2. Homossexual (gay/lésbica) 3. Bissexual 8. Não se aplica 9. Ignorado | todos |
-| `ident_gen` | `IDENT_GEN` | texto | Identidade de Gênero. Identidade de gênero do paciente | 1. Travesti 2. Transexual Mulher 3. Transexual Homem 8. Não se aplica 9. Ignorado | todos |
-| `viol_motiv` | `VIOL_MOTIV` | texto | Violência motivada por: | 01. Sexismo 02. Homofobia/Lesbofobia Bifobia/Transfobia 03. Racismo 04. Intolerância religiosa 05. Xenofobia 06. Conflito geracional 07. Situação de rua 08. Deficiência 09. Outros 88. Não se aplica 99. Ignorado | todos |
-| `cicl_vid` | `CICL_VID` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `rede_sau` | `REDE_SAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `assist_soc` | `ASSIST_SOC` | texto | Encaminhamento - Rede da Assistencia Social | 1-Sim 2-Não 9-Ignorado | todos |
-| `rede_educa` | `REDE_EDUCA` | texto | Encaminhamento - Rede de Educação. ção | 1-Sim 2-Não 9-Ignorado | todos |
-| `atend_mulh` | `ATEND_MULH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `cons_tutel` | `CONS_TUTEL` | texto | Encaminhamento - Conselho Tutelar | 1-Sim 2-Não 9-Ignorado | todos |
-| `cons_ido` | `CONS_IDO` | texto | Encaminhamento - Conselho do Idoso. Informar se houve encaminhamento para o Conselho do Idoso | 1-Sim 2-Não 9-Ignorado | todos |
-| `deleg_idos` | `DELEG_IDOS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dir_human` | `DIR_HUMAN` | texto | Encaminhamento - Centro de Referência dos Direitos Humanos. St_centro_ref_dir eitos_humanos | 1-Sim 2-Não 9-Ignorado | todos |
-| `mpu` | `MPU` | texto | Encaminhamento -. Informar se houve | 1-Sim | todos |
-| `deleg_cria` | `DELEG_CRIA` | texto | Encaminhamento - Delegacia Especializada de Proteção à Criança e Adolescente. st_del_proteção_c riança_adolescent e | 1-Sim 2-Não 9-Ignorado | todos |
-| `deleg_mulh` | `DELEG_MULH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `deleg` | `DELEG` | texto | Encaminhamento - Outras delegacias. st_ _outra_delegacia | 1-Sim 2-Não 9-Ignorado | todos |
-| `infan_juv` | `INFAN_JUV` | texto | Encaminhamento - Justiça da infância e da Juventude. st_justiça_infanci a_juventude | 1-Sim 2-Não 9-Ignorado | todos |
-| `defen_publ` | `DEFEN_PUBL` | texto | Encaminhamento - Defensoria pública | 1-Sim 2-Não 9-Ignorado | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data de encerramento. data de encerramento do caso | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológica da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `texto_data_ocor` | `DT_OCOR` | texto | Data da ocorrência da violência. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o dígito: 1. Hora 2. Dia 3. Mês 4. Ano Ex: 3009 – nove meses, 4018 – dezoito anos. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). a. | — | — |
+| `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da investigação. data de início da investigação do caso. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Categorias da tabela (Indicar aqui qual a tabela que é utilizado no Sinan NET). | — | — |
+| `sit_conjug` | `SIT_CONJUG` | texto | Situação conjugal. | — | — |
+| `def_trans` | `DEF_TRANS` | texto | Possui algum tipo de deficiência/ transtorno. | — | — |
+| `def_fisica` | `DEF_FISICA` | texto | Deficiência física. | — | — |
+| `def_mental` | `DEF_MENTAL` | texto | Deficiência intelectual. | — | — |
+| `def_visual` | `DEF_VISUAL` | texto | Deficiência visual. | — | — |
+| `def_auditi` | `DEF_AUDITI` | texto | Deficiência auditiva. | — | — |
+| `tran_ment` | `TRAN_MENT` | texto | Transtorno mental. | — | — |
+| `tran_comp` | `TRAN_COMP` | texto | Transtorno de. Se o paciente possui algum tipo. | — | — |
+| `def_out` | `DEF_OUT` | texto | Outras deficiências/ síndromes. | — | — |
+| `def_espec` | `DEF_ESPEC` | texto | Outras deficiências/ síndromes (especificar). Especificar qual o tipo de outras deficiências/síndromes. | — | — |
+| `sigla_uf_ocor` | `SG_UF_OCOR` | texto | UF de ocorrência. Sigla da Unidade Federada de ocorrência do evento por ocasião da notificação. | — | — |
+| `id_mn_ocor` | `ID_MN_OCOR` | texto | Município de ocorrência. idência. | — | — |
+| `texto_hora_ocor` | `HORA_OCOR` | texto | Hora de ocorrência. hora (hh:mm). | — | — |
+| `local_ocor` | `LOCAL_OCOR` | texto | Local de ocorrência. | — | — |
+| `local_espe` | `LOCAL_ESPE` | texto | Local de ocorrência - Outro (especificar). Ds_outro_tp_loca l_ocorrencia. | — | — |
+| `out_vezes` | `OUT_VEZES` | texto | Ocorreu outras vezes?. | — | — |
+| `les_autop` | `LES_AUTOP` | texto | A lesão foi autoprovocada?. | — | — |
+| `viol_fisic` | `VIOL_FISIC` | texto | Tipo de Violência - Física. a. | — | — |
+| `viol_psico` | `VIOL_PSICO` | texto | Tipo de Violência - psicológica/ moral. o_moral. | — | — |
+| `viol_tort` | `VIOL_TORT` | texto | Tipo de Violência - Tortura. Informar se ocorreu tortura. | — | — |
+| `viol_sexu` | `VIOL_SEXU` | texto | Tipo de Violência - Sexual. | — | — |
+| `viol_traf` | `VIOL_TRAF` | texto | Tipo de Violência - Tráfico de seres humanos. | — | — |
+| `viol_finan` | `VIOL_FINAN` | texto | Tipo de Violência -. Informar se ocorreu violência. | — | — |
+| `viol_negli` | `VIOL_NEGLI` | texto | Tipo de Violência - Negligencia/ abandono. | — | — |
+| `viol_infan` | `VIOL_INFAN` | texto | Tipo de Violência - Trabalho infantil. | — | — |
+| `viol_legal` | `VIOL_LEGAL` | texto | Tipo de Violência - Intervenção legal. | — | — |
+| `viol_outr` | `VIOL_OUTR` | texto | Tipo de Violência - Outros. | — | — |
+| `viol_espec` | `VIOL_ESPEC` | texto | Outros tipos de violência (especificar). | — | — |
+| `ag_forca` | `AG_FORCA` | texto | Meio de Agressão Força corporal/ espancamento. _espancamento. | — | — |
+| `ag_enfor` | `AG_ENFOR` | texto | Meio de Agressão Enforcamento. Informar se o meio de agressão foi através de enforcamento. | — | — |
+| `ag_objeto` | `AG_OBJETO` | texto | Meio de Agressão Objeto contundente. | — | — |
+| `ag_corte` | `AG_CORTE` | texto | Meio de Agressão Objeto perfuro-cortante. _cortante. | — | — |
+| `ag_quente` | `AG_QUENTE` | texto | Meio de Agressão Substancia/objeto. | — | — |
+| `ag_enven` | `AG_ENVEN` | texto | Meio de Agressão Envenenamento, Intoxicação. o. | — | — |
+| `ag_fogo` | `AG_FOGO` | texto | Meio de Agressão Arma de fogo. Informar se o meio de agressão foi através de arma de fogo. | — | — |
+| `ag_ameaca` | `AG_AMEACA` | texto | Meio de Agressão Ameaça. Informar se o meio de agressão foi através de ameaça. | — | — |
+| `ag_outros` | `AG_OUTROS` | texto | Meio de Agressão Outro. | — | — |
+| `ag_espec` | `AG_ESPEC` | texto | Meio de Agressão Outro meio de agressão (especificar). | — | — |
+| `sex_assedi` | `SEX_ASSEDI` | texto | Se ocorreu violência sexual, qual tipo? - Assedio sexual. cia_assedio. | — | — |
+| `sex_estupr` | `SEX_ESTUPR` | texto | Se ocorreu violência sexual, qual tipo? - Estupro. cia_estupro. | — | — |
+| `sex_pudor` | `SEX_PUDOR` | texto | Característica da violência sexual ou da lesão (`SEX_PUDOR`). | — | — |
+| `sex_porno` | `SEX_PORNO` | texto | Se ocorreu violência sexual, qual tipo? - Pornografia infantil. cia_porno_inf. | — | — |
+| `sex_explo` | `SEX_EXPLO` | texto | Se ocorreu violência sexual, qual tipo? - Exploração sexual. c_exp_sexual. | — | — |
+| `sex_outro` | `SEX_OUTRO` | texto | Se ocorreu violência sexual, qual tipo? - Outro. _sexual_outro. | — | — |
+| `sex_espec` | `SEX_ESPEC` | texto | Se ocorreu violência sexual, qual tipo? - Outro tipo de violência sexual (especificar). n_sexual_outro. | — | — |
+| `pen_oral` | `PEN_ORAL` | texto | Característica da violência sexual ou da lesão (`PEN_ORAL`). | — | — |
+| `pen_anal` | `PEN_ANAL` | texto | Característica da violência sexual ou da lesão (`PEN_ANAL`). | — | — |
+| `pen_vagina` | `PEN_VAGINA` | texto | Característica da violência sexual ou da lesão (`PEN_VAGINA`). | — | — |
+| `proc_dst` | `PROC_DST` | texto | Procedimento realizado – Profilaxia DST. _dst. | — | — |
+| `proc_hiv` | `PROC_HIV` | texto | Procedimento realizado – Profilaxia HIV. _hiv. | — | — |
+| `proc_hepb` | `PROC_HEPB` | texto | Procedimento realizado – Profilaxia Hepatite B. _hepatite_b. | — | — |
+| `proc_sang` | `PROC_SANG` | texto | Procedimento realizado – Coleta de sangue. | — | — |
+| `proc_semen` | `PROC_SEMEN` | texto | Procedimento realizado – Coleta de sêmen. | — | — |
+| `proc_vagin` | `PROC_VAGIN` | texto | Característica da violência sexual ou da lesão (`PROC_VAGIN`). | — | — |
+| `proc_contr` | `PROC_CONTR` | texto | Procedimento realizado – Contracepção de emergência. cao_emergenc. | — | — |
+| `proc_abort` | `PROC_ABORT` | texto | Procedimento realizado - Aborto previsto em lei. evisto_lei. | — | — |
+| `cons_abort` | `CONS_ABORT` | texto | Consequência identificada da violência (`CONS_ABORT`). | — | — |
+| `cons_grav` | `CONS_GRAV` | texto | Consequência identificada da violência (`CONS_GRAV`). | — | — |
+| `cons_dst` | `CONS_DST` | texto | Consequência identificada da violência (`CONS_DST`). | — | — |
+| `cons_suic` | `CONS_SUIC` | texto | Consequência identificada da violência (`CONS_SUIC`). | — | — |
+| `cons_ment` | `CONS_MENT` | texto | Consequência identificada da violência (`CONS_MENT`). | — | — |
+| `cons_comp` | `CONS_COMP` | texto | Consequência identificada da violência (`CONS_COMP`). | — | — |
+| `cons_estre` | `CONS_ESTRE` | texto | Consequência identificada da violência (`CONS_ESTRE`). | — | — |
+| `cons_outr` | `CONS_OUTR` | texto | Consequência identificada da violência (`CONS_OUTR`). | — | — |
+| `cons_espec` | `CONS_ESPEC` | texto | Consequência identificada da violência (`CONS_ESPEC`). | — | — |
+| `lesao_nat` | `LESAO_NAT` | texto | Característica da violência sexual ou da lesão (`LESAO_NAT`). | — | — |
+| `lesao_espe` | `LESAO_ESPE` | texto | Característica da violência sexual ou da lesão (`LESAO_ESPE`). | — | — |
+| `lesao_corp` | `LESAO_CORP` | texto | Característica da violência sexual ou da lesão (`LESAO_CORP`). | — | — |
+| `num_envolv` | `NUM_ENVOLV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `rel_sexual` | `REL_SEXUAL` | texto | Relação da vítima com o provável autor da violência (`REL_SEXUAL`). | — | — |
+| `rel_pai` | `REL_PAI` | texto | Relação com a pessoa atendida – Pai. _pai. | — | — |
+| `rel_mae` | `REL_MAE` | texto | Relação com a pessoa atendida – Mãe. _mae. | — | — |
+| `rel_pad` | `REL_PAD` | texto | Relação com a pessoa atendida – Padrasto. _padrasto. | — | — |
+| `rel_conj` | `REL_CONJ` | texto | Relação com a pessoa atendida – Cônjuge. _conjuge. | — | — |
+| `rel_excon` | `REL_EXCON` | texto | Relação com a pessoa atendida – Ex- cônjuge. _ex_conjuge. | — | — |
+| `rel_namo` | `REL_NAMO` | texto | Relação com a pessoa atendida – Namorado(a). _namorado. | — | — |
+| `rel_exnam` | `REL_EXNAM` | texto | Relação com a pessoa atendida – Ex- namorado(a). _ex_namorado. | — | — |
+| `rel_filho` | `REL_FILHO` | texto | Relação com a pessoa atendida – Filho (a). _filho. | — | — |
+| `rel_desco` | `REL_DESCO` | texto | Relação com a pessoa atendida – Desconhecido. _desconhecido. | — | — |
+| `rel_irmao` | `REL_IRMAO` | texto | Relação da vítima com o provável autor da violência (`REL_IRMAO`). | — | — |
+| `rel_conhec` | `REL_CONHEC` | texto | Relação com a pessoa atendida – Amigos/conhecidos. _amigo_conhecid o. | — | — |
+| `rel_cuida` | `REL_CUIDA` | texto | Relação com a pessoa atendida – cuidador. _cuidador. | — | — |
+| `rel_patrao` | `REL_PATRAO` | texto | Relação com a pessoa atendida – patrão/chefe. _patrao_chefe. | — | — |
+| `rel_inst` | `REL_INST` | texto | Relação com a pessoa atendida – pessoa com relação institucional. _institucional. | — | — |
+| `rel_pol` | `REL_POL` | texto | Relação com a pessoa atendida – policial/agente da lei. _agente. | — | — |
+| `rel_propri` | `REL_PROPRI` | texto | Relação com a pessoa atendida – Própria pessoa. | — | — |
+| `rel_outros` | `REL_OUTROS` | texto | Relação com a pessoa atendida – Outros. _outro. | — | — |
+| `rel_espec` | `REL_ESPEC` | texto | Relação com a pessoa atendida – Outros (especificar). r_outro. | — | — |
+| `autor_sexo` | `AUTOR_SEXO` | texto | Sexo do provável autor da violência. _autor. | — | — |
+| `autor_alco` | `AUTOR_ALCO` | texto | Suspeita de uso de álcool. | — | — |
+| `enc_saude` | `ENC_SAUDE` | texto | Encaminhamento - Rede da Saúde. Informar se houve encaminhamento no setor da rede da saúdel. | — | — |
+| `enc_tutela` | `ENC_TUTELA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_TUTELA`). | — | — |
+| `enc_vara` | `ENC_VARA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_VARA`). | — | — |
+| `enc_abrigo` | `ENC_ABRIGO` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_ABRIGO`). | — | — |
+| `enc_sentin` | `ENC_SENTIN` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_SENTIN`). | — | — |
+| `enc_deam` | `ENC_DEAM` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DEAM`). | — | — |
+| `enc_dpca` | `ENC_DPCA` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DPCA`). | — | — |
+| `enc_deleg` | `ENC_DELEG` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_DELEG`). | — | — |
+| `enc_mpu` | `ENC_MPU` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_MPU`). | — | — |
+| `enc_mulher` | `ENC_MULHER` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_MULHER`). | — | — |
+| `enc_creas` | `ENC_CREAS` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_CREAS`). | — | — |
+| `enc_iml` | `ENC_IML` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_IML`). | — | — |
+| `enc_outr` | `ENC_OUTR` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_OUTR`). | — | — |
+| `enc_espec` | `ENC_ESPEC` | texto | Encaminhamento realizado no atendimento da vítima (`ENC_ESPEC`). | — | — |
+| `rel_trab` | `REL_TRAB` | texto | Violência relacionada ao trabalho. | — | — |
+| `rel_cat` | `REL_CAT` | texto | Se sim, foi emitida a comunicação de acidente de trabalho (CAT). Informar se foi emitida a CAT, caso a violência seja relacionada ao trabalho. | — | — |
+| `circ_lesao` | `CIRC_LESAO` | texto | Circunstância da lesão. Tabela de agravos do sistema com códigos (classificação internacional de doenças - CID 10) e nomes dos agravos. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. o. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data de óbito. | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `rel_mad` | `REL_MAD` | texto | Relação com a pessoa atendida – Madrasta. _madastra. | — | — |
+| `tpuninot` | `TPUNINOT` | texto | Tipo da unidade notificadora (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `orient_sex` | `ORIENT_SEX` | texto | Orientação sexual. tp_orientaçao_sex ual. | — | — |
+| `ident_gen` | `IDENT_GEN` | texto | Identidade de Gênero. Identidade de gênero do paciente. | — | — |
+| `viol_motiv` | `VIOL_MOTIV` | texto | Violência motivada por:. | — | — |
+| `cicl_vid` | `CICL_VID` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `rede_sau` | `REDE_SAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `assist_soc` | `ASSIST_SOC` | texto | Encaminhamento - Rede da Assistencia Social. | — | — |
+| `rede_educa` | `REDE_EDUCA` | texto | Encaminhamento - Rede de Educação. ção. | — | — |
+| `atend_mulh` | `ATEND_MULH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `cons_tutel` | `CONS_TUTEL` | texto | Encaminhamento - Conselho Tutelar. | — | — |
+| `cons_ido` | `CONS_IDO` | texto | Encaminhamento - Conselho do Idoso. Informar se houve encaminhamento para o Conselho do Idoso. | — | — |
+| `deleg_idos` | `DELEG_IDOS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `dir_human` | `DIR_HUMAN` | texto | Encaminhamento - Centro de Referência dos Direitos Humanos. St_centro_ref_dir eitos_humanos. | — | — |
+| `mpu` | `MPU` | texto | Encaminhamento -. Informar se houve. | — | — |
+| `deleg_cria` | `DELEG_CRIA` | texto | Encaminhamento - Delegacia Especializada de Proteção à Criança e Adolescente. st_del_proteção_c riança_adolescent e. | — | — |
+| `deleg_mulh` | `DELEG_MULH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `deleg` | `DELEG` | texto | Encaminhamento - Outras delegacias. st_ _outra_delegacia. | — | — |
+| `infan_juv` | `INFAN_JUV` | texto | Encaminhamento - Justiça da infância e da Juventude. st_justiça_infanci a_juventude. | — | — |
+| `defen_publ` | `DEFEN_PUBL` | texto | Encaminhamento - Defensoria pública. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data de encerramento. data de encerramento do caso. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-viol`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-viol`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 12, inteiro: 1, texto: 148.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 2, texto: 154.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-viol.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

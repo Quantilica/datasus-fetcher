@@ -7,258 +7,196 @@
   ],
   "colunas": [
     {
-      "nome": "dt_notific",
-      "tipos": [
-        "date32[day]"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_agravo",
+      "nome": "texto_data_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sem_not",
+      "nome": "codigo_agravo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_ano",
+      "nome": "semana_epidemiologica_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sg_uf_not",
+      "nome": "ano_notificacao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_municip",
+      "nome": "codigo_municipio_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_regiona",
+      "nome": "codigo_regional_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_unidade",
+      "nome": "codigo_unidade_notificadora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cs_inqueri",
+      "nome": "codigo_inqueri",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_caso",
+      "nome": "numero_caso",
       "tipos": [
         "int64"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sg_uf",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "id_muni_re",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cs_sexo",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_idade_n",
+      "nome": "codigo_idade",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+        "string"
+      ]
     },
     {
       "nome": "forma_tf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "forma_ti",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "forma_ts",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "forma_tt",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "forma_co",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "encaminha",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_digita",
+      "nome": "data_digitacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transus",
+      "nome": "texto_data_transferencia_unidade",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transdm",
+      "nome": "texto_data_transferencia_distrito_municipal",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transsm",
+      "nome": "texto_data_transferencia_secretaria_municipal",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transrm",
+      "nome": "texto_data_transferencia_regional_municipal",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transrs",
+      "nome": "texto_data_transferencia_regional_saude",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_transse",
+      "nome": "texto_data_transferencia_secretaria_estadual",
       "tipos": [
-        "date32[day]",
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_lote_v",
+      "nome": "numero_lote_vertical",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nu_lote_h",
+      "nome": "numero_lote_horizontal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "numero_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 5

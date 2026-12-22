@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Hanseníase
   resumo: 'Hanseníase do DATASUS: uma ficha de notificação/investigação de hanseníase.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2001'
@@ -15,20 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 65
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nu_lesoes: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    contreg: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    nervosafet: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    dose_receb: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    contexam: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -117,81 +115,91 @@ Schema extraído de `HANSBR23.dbc` (64 colunas depois de remover `_deleted`).
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_diag` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador | — | todos |
-| `sem_diag` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `nduplic_n` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar) | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `nu_lote_h` | `NU_LOTE_H` | texto | Número do lote horizontal | — | todos |
-| `cs_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência | 0 - Não 1 - habilitado para envio. 2 - enviado | todos |
-| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema | — | todos |
-| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows | 11- migrado do Sinan Windows | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Categorias da classificação brasileira de ocupações (CBO) | — | todos |
-| `nu_lesoes` | `NU_LESOES` | inteiro | Nº de lesões cutâneas. Número de lesões dermatológicas apresentadas pelo paciente por ocasião do diagnóstico | — | todos |
-| `formaclini` | `FORMACLINI` | texto | Forma Clínica. Forma clínica inicial por ocasião do diagnóstico, segundo classificação de Madrid | 1- I -Indeterminada 2- T - Tuberculóide 3- D - Dimorfa 4- V - Virchowiana 5- Não classificado | todos |
-| `avalia_n` | `AVALIA_N` | texto | Avaliação do Grau de Incapacidade Física no Diagnóstico | — | todos |
-| `classopera` | `CLASSOPERA` | texto | Classificação Operacional | 1- PB - Paucibacilar 2- MB - Multibacilar | todos |
-| `modoentr` | `MODOENTR` | texto | Modo de entrada. Modo de entrada do paciente no sistema | 1- Caso novo 2- Transferencia do mesmo município (outra unidade) 3- Transferência de outro município (mesma UF) 4- Transferência de outro estado 5- Transferencia de outro país 6- Recidiva 7- Outros reingressos 9- Igno... | todos |
-| `mododetect` | `MODODETECT` | texto | Modo de detecção de caso novo. Modo de detecção do caso novo | 1- Encaminhamento 2- Demanda espontânea 3- Exame de coletividade 4- Exame de contatos 5- Outros modos 9- Ignorado | todos |
-| `baciloscop` | `BACILOSCOP` | texto | Resultado da baciloscopia (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dtinictrat` | `DTINICTRAT` | data | Data do início do tratamento. Data do inicio do tratamento | — | todos |
-| `esq_ini_n` | `ESQ_INI_N` | texto | Esquema terapêutico inicial | 1. PQT/ PB/ 6 doses 2. PQT/ MB/ 12 doses 3. Outros Esquemas Substitutos | todos |
-| `contreg` | `CONTREG` | inteiro | Nº de contatos registrados | — | todos |
-| `nervosafet` | `NERVOSAFET` | inteiro | Nº de nervos afetados. Número de nervos afetados | — | todos |
-| `ufatual` | `UFATUAL` | texto | UF de atendimento atual. Código da UF do cadastro do IBGE | — | todos |
-| `id_muni_at` | `ID_MUNI_AT` | texto | Município de atendimento atual. Código e nome dos municípios do cadastro do IBGE | — | todos |
-| `dt_noti_at` | `DT_NOTI_AT` | data | Data de notificação atual. Data de notificação do caso pela unidade de saúde responsável pelo tratamento atual do caso | — | todos |
-| `id_unid_at` | `ID_UNID_AT` | texto | Unidade de atendimento atual. Códigos e nomes de estabelecimentos de saúde (CNES) | — | todos |
-| `ufresat` | `UFRESAT` | texto | UF de residência atual (*) | — | todos |
-| `muniresat` | `MUNIRESAT` | texto | Município de residência atual (*). encia_atual | — | todos |
-| `dtultcomp` | `DTULTCOMP` | data | Data do último comparecimento | — | todos |
-| `classatual` | `CLASSATUAL` | texto | Classificação operacional atual. ao_atual | 1. PB (Paucibacilar) 2. MB (Multibacilar) | todos |
-| `aval_atu_n` | `AVAL_ATU_N` | texto | Avaliação de incapacidade física no momento da cura. ica_cura | 0. grau zero 1. grau I 2. grau II 3. Não avaliado 9- Ignorado | todos |
-| `esq_atu_n` | `ESQ_ATU_N` | texto | Esquema terapêutico atual. utico_atual | 1- PQT/PB/06 doses 2- PQT/MB/12 doses 3- Outros Esquemas Substitutivos | todos |
-| `dose_receb` | `DOSE_RECEB` | inteiro | Número de doses supervisionadas. Número de doses supervisionadas recebidas sob supervisão | — | todos |
-| `epis_racio` | `EPIS_RACIO` | texto | Episódio Reacional Durante o Tratamento | 1- Reação tipo 1 2- Reação tipo 2 3- Reação tipo 1 e 2 | todos |
-| `dtmudesq` | `DTMUDESQ` | data | Data de mudança do Esquema | — | todos |
-| `contexam` | `CONTEXAM` | inteiro | Número de contatos examinados | — | todos |
-| `dtalta_n` | `DTALTA_N` | data | Data da alta | — | todos |
-| `tpalta_n` | `TPALTA_N` | texto | Tipo de alta (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `in_vincula` | `IN_VINCULA` | texto | Vinculação. Indica se a notificação foi vinculada | 0 - Não Vinculada 1 - Vinculada | todos |
-| `nu_lote_ia` | `NU_LOTE_IA` | texto | Transferência vertical da investigação e do acompanhamento. Identifica o Lote da transferência da investigação e do acompanhamento de um nível do sistema para outro (transferência vertical) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
+| `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
+| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
+| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Categorias da classificação brasileira de ocupações (CBO). | — | — |
+| `numero_lesoes` | `NU_LESOES` | inteiro | Nº de lesões cutâneas. Número de lesões dermatológicas apresentadas pelo paciente por ocasião do diagnóstico. | — | — |
+| `formaclini` | `FORMACLINI` | texto | Forma Clínica. Forma clínica inicial por ocasião do diagnóstico, segundo classificação de Madrid. | — | — |
+| `avalia_n` | `AVALIA_N` | texto | Avaliação do Grau de Incapacidade Física no Diagnóstico. | — | — |
+| `classopera` | `CLASSOPERA` | texto | Classificação Operacional. | — | — |
+| `modoentr` | `MODOENTR` | texto | Modo de entrada. Modo de entrada do paciente no sistema. | — | — |
+| `mododetect` | `MODODETECT` | texto | Modo de detecção de caso novo. Modo de detecção do caso novo. | — | — |
+| `baciloscop` | `BACILOSCOP` | texto | Resultado da baciloscopia (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `dtinictrat` | `DTINICTRAT` | texto | Data do início do tratamento. Data do inicio do tratamento. | — | — |
+| `esq_ini_n` | `ESQ_INI_N` | texto | Esquema terapêutico inicial. | — | — |
+| `contreg` | `CONTREG` | inteiro | Nº de contatos registrados. | — | — |
+| `nervosafet` | `NERVOSAFET` | inteiro | Nº de nervos afetados. Número de nervos afetados. | — | — |
+| `ufatual` | `UFATUAL` | texto | UF de atendimento atual. Código da UF do cadastro do IBGE. | — | — |
+| `id_muni_at` | `ID_MUNI_AT` | texto | Município de atendimento atual. Código e nome dos municípios do cadastro do IBGE. | — | — |
+| `texto_data_noti_at` | `DT_NOTI_AT` | texto | Data de notificação atual. Data de notificação do caso pela unidade de saúde responsável pelo tratamento atual do caso. | — | — |
+| `id_unid_at` | `ID_UNID_AT` | texto | Unidade de atendimento atual. Códigos e nomes de estabelecimentos de saúde (CNES). | — | — |
+| `ufresat` | `UFRESAT` | texto | UF de residência atual (*). | — | — |
+| `muniresat` | `MUNIRESAT` | texto | Município de residência atual (*). encia_atual. | — | — |
+| `dtultcomp` | `DTULTCOMP` | texto | Data do último comparecimento. | — | — |
+| `classatual` | `CLASSATUAL` | texto | Classificação operacional atual. ao_atual. | — | — |
+| `aval_atu_n` | `AVAL_ATU_N` | texto | Avaliação de incapacidade física no momento da cura. ica_cura. | — | — |
+| `esq_atu_n` | `ESQ_ATU_N` | texto | Esquema terapêutico atual. utico_atual. | — | — |
+| `dose_receb` | `DOSE_RECEB` | inteiro | Número de doses supervisionadas. Número de doses supervisionadas recebidas sob supervisão. | — | — |
+| `epis_racio` | `EPIS_RACIO` | texto | Episódio Reacional Durante o Tratamento. | — | — |
+| `dtmudesq` | `DTMUDESQ` | texto | Data de mudança do Esquema. | — | — |
+| `contexam` | `CONTEXAM` | inteiro | Número de contatos examinados. | — | — |
+| `dtalta_n` | `DTALTA_N` | texto | Data da alta. | — | — |
+| `tpalta_n` | `TPALTA_N` | texto | Tipo de alta (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `in_vincula` | `IN_VINCULA` | texto | Vinculação. Indica se a notificação foi vinculada. | — | — |
+| `numero_lote_ia` | `NU_LOTE_IA` | texto | Transferência vertical da investigação e do acompanhamento. Identifica o Lote da transferência da investigação e do acompanhamento de um nível do sistema para outro (transferência vertical). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-hans`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-hans`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 14, inteiro: 6, texto: 45.
+- **Tipos nas amostras** (número de colunas): data: 2, inteiro: 7, texto: 55.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-hans.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

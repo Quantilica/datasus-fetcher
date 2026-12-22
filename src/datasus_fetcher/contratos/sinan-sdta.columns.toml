@@ -1,0 +1,651 @@
+# Contrato de colunas do dataset datasus/sinan-sdta.
+
+[dataset]
+id = "sinan-sdta"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. 3."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de. Sigla da Unidade."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs _."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos 1ºs sintomas do 1º caso suspeito."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas do caso índice (campo interno)."
+
+[[coluna]]
+nome = "contagem_total_c"
+nome_na_fonte = ["QT_TOTAL_C"]
+tipo = "string"
+descricao = "N° de casos Suspeitos / Expostos até a data de notificação. o."
+
+[[coluna]]
+nome = "codigo_local"
+nome_na_fonte = ["CS_LOCAL"]
+tipo = "string"
+descricao = "Local inicial de Ocorrência do Surto."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Ocorrência. co_uf_residênci a."
+
+[[coluna]]
+nome = "id_muni_re"
+nome_na_fonte = ["ID_MUNI_RE"]
+tipo = "string"
+descricao = "Município. Código do."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "Campo com código da regional de saúde da tabela de município do sistema (campo interno). tb_regional_svs."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "dttransus"
+nome_na_fonte = ["DTTRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde (campo interno). Data de Transferência da Unidade de Saúde."
+
+[[coluna]]
+nome = "dttransdm"
+nome_na_fonte = ["DTTRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal (campo interno). Data de Transferência do Distrito Municipal."
+
+[[coluna]]
+nome = "dttransrm"
+nome_na_fonte = ["DTTRANSRM"]
+tipo = "int64"
+descricao = "Data de transferência da regional municipal (campo interno). Data de Transferência da Regional Municipal."
+
+[[coluna]]
+nome = "dttranssm"
+nome_na_fonte = ["DTTRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde (campo interno). Data de Transferência da Secretaria Municipal de Saúde."
+
+[[coluna]]
+nome = "dttransrs"
+nome_na_fonte = ["DTTRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de. Data de Transferência da Regional de Saúde."
+
+[[coluna]]
+nome = "dttransse"
+nome_na_fonte = ["DTTRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria (campo interno). Data de Transferência da Secretaria Estadual."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da investigação."
+
+[[coluna]]
+nome = "codigo_trans"
+nome_na_fonte = ["CS_TRANS"]
+tipo = "string"
+descricao = "Modo provável da transmissão."
+
+[[coluna]]
+nome = "tipo_indiret"
+nome_na_fonte = ["TP_INDIRET"]
+tipo = "string"
+descricao = "Se indireta, qual o veículo de transmissão provável."
+
+[[coluna]]
+nome = "tipo_local"
+nome_na_fonte = ["TP_LOCAL"]
+tipo = "string"
+descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Surto Doenças Transmitidas por Alimentos (`TP_LOCAL`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "numero_entr"
+nome_na_fonte = ["NU_ENTR"]
+tipo = "int64"
+descricao = "Número de Entrevistados. Registrar o total de pessoas entrevistadas (total de doentes e não doentes) pela Vigilância Epidemiológica."
+
+[[coluna]]
+nome = "numero_ent_doe"
+nome_na_fonte = ["NU_ENT_DOE"]
+tipo = "int64"
+descricao = "Número de Doentes Entrevistados."
+
+[[coluna]]
+nome = "numero_tot"
+nome_na_fonte = ["NU_TOT"]
+tipo = "int64"
+descricao = "Número Total de Doentes."
+
+[[coluna]]
+nome = "numero_tot_hos"
+nome_na_fonte = ["NU_TOT_HOS"]
+tipo = "int64"
+descricao = "Número Total de."
+
+[[coluna]]
+nome = "numero_obito"
+nome_na_fonte = ["NU_OBITO"]
+tipo = "int64"
+descricao = "Número de Óbitos."
+
+[[coluna]]
+nome = "numero_1_m_nu"
+nome_na_fonte = ["NU_1_M_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino < 1 Número. 1_m_nu."
+
+[[coluna]]
+nome = "numero_1_4_nu"
+nome_na_fonte = ["NU_1_4_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino 1 a 4 Número. m_nu."
+
+[[coluna]]
+nome = "numero_5_9_nu"
+nome_na_fonte = ["NU_5_9_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino 5 a 9 Número. m_nu."
+
+[[coluna]]
+nome = "numero_10_19_m"
+nome_na_fonte = ["NU_10_19_M"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino 10 a 19 Número. 9_m_nu."
+
+[[coluna]]
+nome = "numero_20_49_n"
+nome_na_fonte = ["NU_20_49_N"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino 20 a 49 Número. 9_m_nu."
+
+[[coluna]]
+nome = "numero_50_m_nu"
+nome_na_fonte = ["NU_50_M_NU"]
+tipo = "int64"
+descricao = "Número de. O número total de doentes por."
+
+[[coluna]]
+nome = "numero_igra_nu"
+nome_na_fonte = ["NU_IGRA_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino Ignorada - Número. a_m_nu."
+
+[[coluna]]
+nome = "numero_f_tot_n"
+nome_na_fonte = ["NU_F_TOT_N"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Masculino- Total Número. _nu."
+
+[[coluna]]
+nome = "numero_1_f_nu"
+nome_na_fonte = ["NU_1_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino < 1 Número. 1_f_nu."
+
+[[coluna]]
+nome = "nu1_4_f_nu"
+nome_na_fonte = ["NU1_4_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino 1 a 4 Número. f_nu."
+
+[[coluna]]
+nome = "nu5_9_f_nu"
+nome_na_fonte = ["NU5_9_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino 5 a. f_nu."
+
+[[coluna]]
+nome = "nu10_19_n"
+nome_na_fonte = ["NU10_19_N"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino 10 a 19 Número. 9_f_nu."
+
+[[coluna]]
+nome = "numero_20_49_f"
+nome_na_fonte = ["NU_20_49_F"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino 20 a 49 Número. 9_f_nu."
+
+[[coluna]]
+nome = "numero_50_f_nu"
+nome_na_fonte = ["NU_50_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino 50 e + Número. mais_f_nu."
+
+[[coluna]]
+nome = "numero_ig_f_nu"
+nome_na_fonte = ["NU_IG_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino Ignorada- Número. a_f_nu."
+
+[[coluna]]
+nome = "numero_to_f_nu"
+nome_na_fonte = ["NU_TO_F_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Feminino Total- Número."
+
+[[coluna]]
+nome = "numero_1_ign"
+nome_na_fonte = ["NU_1_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por. 1_ign."
+
+[[coluna]]
+nome = "numero_1_4_ign"
+nome_na_fonte = ["NU_1_4_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado 1 a 4."
+
+[[coluna]]
+nome = "numero_5_9_ign"
+nome_na_fonte = ["NU_5_9_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado 5 a 9."
+
+[[coluna]]
+nome = "numero_10_19ig"
+nome_na_fonte = ["NU_10_19IG"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado10 a 19. 9_ign."
+
+[[coluna]]
+nome = "numero_20_49ig"
+nome_na_fonte = ["NU_20_49IG"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado 20 a 49. 9_ign."
+
+[[coluna]]
+nome = "numero_50_ign"
+nome_na_fonte = ["NU_50_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado 50 e +. mais_ign."
+
+[[coluna]]
+nome = "numero_ig_ign"
+nome_na_fonte = ["NU_IG_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado Ignorada. a_ign."
+
+[[coluna]]
+nome = "numero_tot_ign"
+nome_na_fonte = ["NU_TOT_IGN"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Ignorado Total. n."
+
+[[coluna]]
+nome = "numero_1_tot_n"
+nome_na_fonte = ["NU_1_TOT_N"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total <1 Número. 1_tot_nu."
+
+[[coluna]]
+nome = "numero_1_4_tot"
+nome_na_fonte = ["NU_1_4_TOT"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total 1 a 4 Número. tot_nu."
+
+[[coluna]]
+nome = "numero_5_9_tot"
+nome_na_fonte = ["NU_5_9_TOT"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total 5 a 9 Número. tot_nu."
+
+[[coluna]]
+nome = "numero_10_19"
+nome_na_fonte = ["NU_10_19"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total 10 a 19 Número. 9_tot_nu."
+
+[[coluna]]
+nome = "numero_20_49"
+nome_na_fonte = ["NU_20_49"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total 20 a 49 Número. 9_tot_nu."
+
+[[coluna]]
+nome = "numero_50_tot"
+nome_na_fonte = ["NU_50_TOT"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total 50. mais_tot_nu."
+
+[[coluna]]
+nome = "numero_ign_nu"
+nome_na_fonte = ["NU_IGN_NU"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total Ignorada Número. a_tot_nu."
+
+[[coluna]]
+nome = "numero_f_tot"
+nome_na_fonte = ["NU_F_TOT"]
+tipo = "int64"
+descricao = "Número de Doentes por Faixa Etária e Sexo Total – Total Número. t_nu."
+
+[[coluna]]
+nome = "numero_nause_p"
+nome_na_fonte = ["NU_NAUSE_P"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Náuseas Número. a_nu."
+
+[[coluna]]
+nome = "numero_vomto_n"
+nome_na_fonte = ["NU_VOMTO_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Vômitos Número. _nu."
+
+[[coluna]]
+nome = "numero_diarr_n"
+nome_na_fonte = ["NU_DIARR_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Diarréia Número. a_nu."
+
+[[coluna]]
+nome = "numero_cefal_n"
+nome_na_fonte = ["NU_CEFAL_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Cefaléia Número. a_nu."
+
+[[coluna]]
+nome = "numero_abdom_n"
+nome_na_fonte = ["NU_ABDOM_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Dor Abdominal Número. bdominal_nu."
+
+[[coluna]]
+nome = "numero_neuro_n"
+nome_na_fonte = ["NU_NEURO_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Neurológicos Percentual. ogico_nu."
+
+[[coluna]]
+nome = "numero_outro_n"
+nome_na_fonte = ["NU_OUTRO_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Outros Número."
+
+[[coluna]]
+nome = "numero_febre_n"
+nome_na_fonte = ["NU_FEBRE_N"]
+tipo = "int64"
+descricao = "Sinais e sintomas Doentes Febre Número."
+
+[[coluna]]
+nome = "numero_incub_m"
+nome_na_fonte = ["NU_INCUB_M"]
+tipo = "int64"
+descricao = "Período de Incubação Mínimo (em horas ou dias) – Período."
+
+[[coluna]]
+nome = "st_incub_m"
+nome_na_fonte = ["ST_INCUB_M"]
+tipo = "string"
+descricao = "Período de Incubação Mínimo (em horas ou dias) – Horas/Dias."
+
+[[coluna]]
+nome = "max_inc"
+nome_na_fonte = ["MAX_INC"]
+tipo = "int64"
+descricao = "Período de. Quando o período."
+
+[[coluna]]
+nome = "max_st_inc"
+nome_na_fonte = ["MAX_ST_INC"]
+tipo = "string"
+descricao = "Período de Incubação Máximo (em horas ou dias) – Horas/Dias."
+
+[[coluna]]
+nome = "numero_inc_me"
+nome_na_fonte = ["NU_INC_ME"]
+tipo = "int64"
+descricao = "Mediana do Período de Incubação (em horas ou dias) – Período."
+
+[[coluna]]
+nome = "st_inc_me"
+nome_na_fonte = ["ST_INC_ME"]
+tipo = "string"
+descricao = "Mediana do Período de Incubação (em horas ou dias) – Horas/Dias."
+
+[[coluna]]
+nome = "tipo_pro_pre"
+nome_na_fonte = ["TP_PRO_PRE"]
+tipo = "string"
+descricao = "Local de Produção / Preparação."
+
+[[coluna]]
+nome = "st_impro"
+nome_na_fonte = ["ST_IMPRO"]
+tipo = "string"
+descricao = "Fatores Causais Matéria – prima Imprópria. ma_impropria."
+
+[[coluna]]
+nome = "st_inad"
+nome_na_fonte = ["ST_INAD"]
+tipo = "string"
+descricao = "Fatores Causais Conservação Inadequada. a_inadequada."
+
+[[coluna]]
+nome = "st_manip"
+nome_na_fonte = ["ST_MANIP"]
+tipo = "string"
+descricao = "Fatores Causais Manipulação / Preparação Inadequada. a_inadequada."
+
+[[coluna]]
+nome = "st_f_outro"
+nome_na_fonte = ["ST_F_OUTRO"]
+tipo = "string"
+descricao = "Fatores Causais Outros."
+
+[[coluna]]
+nome = "descricao_f_outro"
+nome_na_fonte = ["DS_F_OUTRO"]
+tipo = "string"
+descricao = "Fatores Causais Outros Especificar."
+
+[[coluna]]
+nome = "st_a_clini"
+nome_na_fonte = ["ST_A_CLINI"]
+tipo = "string"
+descricao = "Coletadas amostras Clínicas. a."
+
+[[coluna]]
+nome = "numero_num_3"
+nome_na_fonte = ["NU_NUM_3"]
+tipo = "int64"
+descricao = "N° de. Se o agente for."
+
+[[coluna]]
+nome = "st_alimen"
+nome_na_fonte = ["ST_ALIMEN"]
+tipo = "string"
+descricao = "Coletadas Amostras de Alimentos."
+
+[[coluna]]
+nome = "numero_a_num_3"
+nome_na_fonte = ["NU_A_NUM_3"]
+tipo = "int64"
+descricao = "N° de Positivas. ento_num_3."
+
+[[coluna]]
+nome = "agente_eti"
+nome_na_fonte = ["AGENTE_ETI"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "agente_et0"
+nome_na_fonte = ["AGENTE_ET0"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "agente_et1"
+nome_na_fonte = ["AGENTE_ET1"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "alimento_c"
+nome_na_fonte = ["ALIMENTO_C"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério confirmação."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de encerramento do surto DTA. Data do encerramento."
+
+[[coluna]]
+nome = "numero_a_clini"
+nome_na_fonte = ["NU_A_CLINI"]
+tipo = "int64"
+descricao = "Se SIM, n° de Amostras."
+
+[[coluna]]
+nome = "numero_cli_num"
+nome_na_fonte = ["NU_CLI_NUM"]
+tipo = "int64"
+descricao = "N° de Positivas. ca_num_1."
+
+[[coluna]]
+nome = "numero_num_2"
+nome_na_fonte = ["NU_NUM_2"]
+tipo = "int64"
+descricao = "N° de Positivas. ca_num_2."
+
+[[coluna]]
+nome = "numero_resu_3"
+nome_na_fonte = ["NU_RESU_3"]
+tipo = "string"
+descricao = "Resultado 3 (Outro Achado). ca_result_3."
+
+[[coluna]]
+nome = "numero_a_alim"
+nome_na_fonte = ["NU_A_ALIM"]
+tipo = "int64"
+descricao = "Se SIM, n° de Amostras."
+
+[[coluna]]
+nome = "numero_a_num_1"
+nome_na_fonte = ["NU_A_NUM_1"]
+tipo = "int64"
+descricao = "N° de Positivas. ento_num_1."
+
+[[coluna]]
+nome = "numero_a_num_2"
+nome_na_fonte = ["NU_A_NUM_2"]
+tipo = "int64"
+descricao = "N° de Positivas. ento_num_2."
+
+[[coluna]]
+nome = "agente_et2"
+nome_na_fonte = ["AGENTE_ET2"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "agente_et3"
+nome_na_fonte = ["AGENTE_ET3"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_improcedente"
+nome_na_fonte = ["ST_IMPRO_"]
+tipo = "string"
+descricao = "Campo ST_IMPRO_ do dataset sinan-sdta."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

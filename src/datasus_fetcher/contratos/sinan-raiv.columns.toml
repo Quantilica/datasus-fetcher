@@ -1,0 +1,591 @@
+# Contrato de colunas do dataset datasus/sinan-raiv.
+
+[dataset]
+id = "sinan-raiv"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "semana_epidemiologica_notificacao"
+nome_na_fonte = ["SEM_NOT"]
+tipo = "string"
+descricao = "Semana epidemiológic a da notificação (campo interno)."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "codigo_unidade_notificadora"
+nome_na_fonte = ["ID_UNIDADE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_primeiros_sintomas"
+nome_na_fonte = ["DT_SIN_PRI"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico."
+
+[[coluna]]
+nome = "semana_epidemiologica_primeiros_sintomas"
+nome_na_fonte = ["SEM_PRI"]
+tipo = "string"
+descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "codigo_duplicidade"
+nome_na_fonte = ["NDUPLIC_N"]
+tipo = "string"
+descricao = "Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar)."
+
+[[coluna]]
+nome = "codigo_flxret"
+nome_na_fonte = ["CS_FLXRET"]
+tipo = "string"
+descricao = "Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência."
+
+[[coluna]]
+nome = "flxrecebi"
+nome_na_fonte = ["FLXRECEBI"]
+tipo = "string"
+descricao = "Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema."
+
+[[coluna]]
+nome = "migrado_w"
+nome_na_fonte = ["MIGRADO_W"]
+tipo = "string"
+descricao = "Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows."
+
+[[coluna]]
+nome = "data_investigacao"
+nome_na_fonte = ["DT_INVEST"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da Investigação. Data em que iniciou a investigação – informar a Data da 1ª visita."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação/ Ramo de atividade. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade."
+
+[[coluna]]
+nome = "arranhao"
+nome_na_fonte = ["ARRANHAO"]
+tipo = "string"
+descricao = "Tipo de exposição ao vírus rábico Arranhão. Forma de exposição ao vírus da raiva."
+
+[[coluna]]
+nome = "lambedura"
+nome_na_fonte = ["LAMBEDURA"]
+tipo = "string"
+descricao = "Tipo de exposição ao vírus rábico Lambedura. Forma de exposição ao vírus da raiva."
+
+[[coluna]]
+nome = "mordedura"
+nome_na_fonte = ["MORDEDURA"]
+tipo = "string"
+descricao = "Tipo de exposição ao vírus rábico Mordedura. Forma de exposição ao vírus da raiva."
+
+[[coluna]]
+nome = "contato"
+nome_na_fonte = ["CONTATO"]
+tipo = "string"
+descricao = "Tipo de exposição ao vírus rábico Contato Indireto."
+
+[[coluna]]
+nome = "mucosa"
+nome_na_fonte = ["MUCOSA"]
+tipo = "string"
+descricao = "Localização Mucosa. Localização do ferimento."
+
+[[coluna]]
+nome = "cabeca"
+nome_na_fonte = ["CABECA"]
+tipo = "string"
+descricao = "Localização Cabeça/Pescoço."
+
+[[coluna]]
+nome = "maos_n"
+nome_na_fonte = ["MAOS_N"]
+tipo = "string"
+descricao = "Localização Mãos. Localização do ferimento."
+
+[[coluna]]
+nome = "pes"
+nome_na_fonte = ["PES"]
+tipo = "string"
+descricao = "Localização Pés. Localização do ferimento."
+
+[[coluna]]
+nome = "tronco"
+nome_na_fonte = ["TRONCO"]
+tipo = "string"
+descricao = "Localização Tronco. Localização do ferimento."
+
+[[coluna]]
+nome = "superiores"
+nome_na_fonte = ["SUPERIORES"]
+tipo = "string"
+descricao = "Localização Membros Superiores."
+
+[[coluna]]
+nome = "inferiores"
+nome_na_fonte = ["INFERIORES"]
+tipo = "string"
+descricao = "Localização Membros Inferiores."
+
+[[coluna]]
+nome = "feriment_n"
+nome_na_fonte = ["FERIMENT_N"]
+tipo = "string"
+descricao = "Ferimento. Quantidade de ferimentos no paciente."
+
+[[coluna]]
+nome = "profundo"
+nome_na_fonte = ["PROFUNDO"]
+tipo = "string"
+descricao = "Tipo de ferimento – Profundo. Informa se tipo de ferimento Profundo."
+
+[[coluna]]
+nome = "superficia"
+nome_na_fonte = ["SUPERFICIA"]
+tipo = "string"
+descricao = "Tipo de ferimento – Superficial. Informa se tipo de ferimento Superficial."
+
+[[coluna]]
+nome = "dilacerant"
+nome_na_fonte = ["DILACERANT"]
+tipo = "string"
+descricao = "Tipo de ferimento – Dilacerante. o."
+
+[[coluna]]
+nome = "texto_data_expo"
+nome_na_fonte = ["DT_EXPO"]
+tipo = "string"
+descricao = "Data da exposição. Data em que."
+
+[[coluna]]
+nome = "antec_pre"
+nome_na_fonte = ["ANTEC_PRE"]
+tipo = "string"
+descricao = "Tem antecedentes de tratamento anti- rábico ? Pré-exposição."
+
+[[coluna]]
+nome = "antec_pos"
+nome_na_fonte = ["ANTEC_POS"]
+tipo = "string"
+descricao = "Tem antecedentes de tratamento anti- rábico ? Pós-exposição."
+
+[[coluna]]
+nome = "num_doses"
+nome_na_fonte = ["NUM_DOSES"]
+tipo = "int64"
+descricao = "Número de doses aplicadas. Informa nºde doses aplicadas."
+
+[[coluna]]
+nome = "texto_data_tr_rab"
+nome_na_fonte = ["DT_TR_RAB"]
+tipo = "string"
+descricao = "Data da última dose."
+
+[[coluna]]
+nome = "especie_n"
+nome_na_fonte = ["ESPECIE_N"]
+tipo = "string"
+descricao = "Espécie do animal agressor."
+
+[[coluna]]
+nome = "esp_out"
+nome_na_fonte = ["ESP_OUT"]
+tipo = "string"
+descricao = "Espécie do animal agressor Outra, especificar. o."
+
+[[coluna]]
+nome = "vacinad"
+nome_na_fonte = ["VACINAD"]
+tipo = "string"
+descricao = "Animal vacinado. Se o animal foi."
+
+[[coluna]]
+nome = "hospitaliz"
+nome_na_fonte = ["HOSPITALIZ"]
+tipo = "string"
+descricao = "Ocorreu hospitalização. Se ocorreu hospitalização do paciente."
+
+[[coluna]]
+nome = "texto_data_interna"
+nome_na_fonte = ["DT_INTERNA"]
+tipo = "string"
+descricao = "Data da internação. Data de internação, caso tenha ocorrido."
+
+[[coluna]]
+nome = "codigo_uf_hospital"
+nome_na_fonte = ["UF_HOSPITAL"]
+tipo = "string"
+descricao = "UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake)."
+
+[[coluna]]
+nome = "campo_municipio"
+nome_na_fonte = ["MUNICIPIO"]
+tipo = "string"
+descricao = "Município do hospital. Nome completo do município onde o paciente foi internado."
+
+[[coluna]]
+nome = "aerofobia"
+nome_na_fonte = ["AEROFOBIA"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Aerofobia. Se apresentou aerofobia."
+
+[[coluna]]
+nome = "hidrofobi"
+nome_na_fonte = ["HIDROFOBI"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Hidrofobia. Se apresentou hidrofobia."
+
+[[coluna]]
+nome = "disfagia"
+nome_na_fonte = ["DISFAGIA"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Disfagia. Se apresentou disfagia."
+
+[[coluna]]
+nome = "parestesi"
+nome_na_fonte = ["PARESTESI"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Parestesia. Se apresentou parestesia."
+
+[[coluna]]
+nome = "agressivi"
+nome_na_fonte = ["AGRESSIVI"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Agressividade. Se apresentou agressividade."
+
+[[coluna]]
+nome = "paralisia"
+nome_na_fonte = ["PARALISIA"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Paralisia. Se apresentou paralisia."
+
+[[coluna]]
+nome = "agitacao"
+nome_na_fonte = ["AGITACAO"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Agitação Psicomotora. Se apresentou agitação psicomotora."
+
+[[coluna]]
+nome = "febre"
+nome_na_fonte = ["FEBRE"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Febre. Se apresentou febre."
+
+[[coluna]]
+nome = "outro"
+nome_na_fonte = ["OUTRO"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Outro (s). Se apresentou outros sinais/ sintomas."
+
+[[coluna]]
+nome = "outro_des"
+nome_na_fonte = ["OUTRO_DES"]
+tipo = "string"
+descricao = "Principais sinais/ sintomas Se Outro (s) especificar. Informa se apresentou outros sinais e sintomas."
+
+[[coluna]]
+nome = "anti_rab"
+nome_na_fonte = ["ANTI_RAB"]
+tipo = "string"
+descricao = "Aplicação de vacina anti-rábica atualmente. Se o paciente foi submetido a tratamento anti-."
+
+[[coluna]]
+nome = "texto_data_r_tra"
+nome_na_fonte = ["DT_R_TRA"]
+tipo = "string"
+descricao = "Data do início do tratamento."
+
+[[coluna]]
+nome = "doses_a"
+nome_na_fonte = ["DOSES_A"]
+tipo = "int64"
+descricao = "Número de doses aplicadas. Número de doses aplicadas no tratamento."
+
+[[coluna]]
+nome = "texto_data_vac1"
+nome_na_fonte = ["DT_VAC1"]
+tipo = "string"
+descricao = "Data da 1ª dose da vacina. Data da primeira dose aplicada no tratamento."
+
+[[coluna]]
+nome = "texto_data_vac_ult"
+nome_na_fonte = ["DT_VAC_ULT"]
+tipo = "string"
+descricao = "Data da última dose da vacina. Data da última dose aplicada no tratamento."
+
+[[coluna]]
+nome = "tra_soro"
+nome_na_fonte = ["TRA_SORO"]
+tipo = "string"
+descricao = "Foi aplicado soro?. Se foi aplicado o soro no tratamento."
+
+[[coluna]]
+nome = "texto_data_apli_so"
+nome_na_fonte = ["DT_APLI_SO"]
+tipo = "string"
+descricao = "Se sim, data da aplicação. Data da aplicação do soro."
+
+[[coluna]]
+nome = "quantid"
+nome_na_fonte = ["QUANTID"]
+tipo = "int64"
+descricao = "Quantidade de soro aplicada. Quantidade do soro aplicado em ml."
+
+[[coluna]]
+nome = "infiltra"
+nome_na_fonte = ["INFILTRA"]
+tipo = "string"
+descricao = "Infiltração de soro no (s) local (ais) do (s) ferimento (s). Informa se houve infiltração no local do ferimento."
+
+[[coluna]]
+nome = "imuno_dire"
+nome_na_fonte = ["IMUNO_DIRE"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial – Imunofluorescência direta."
+
+[[coluna]]
+nome = "imuno_indi"
+nome_na_fonte = ["IMUNO_INDI"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial – Imunofluorescência indireta. Se foi realizado exame de imunofluorescência indireta."
+
+[[coluna]]
+nome = "histolog_n"
+nome_na_fonte = ["HISTOLOG_N"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial – Histológico. Se foi realizado exame histológico."
+
+[[coluna]]
+nome = "prova_biol"
+nome_na_fonte = ["PROVA_BIOL"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial – Prova. Informa se foi realizada Prova."
+
+[[coluna]]
+nome = "varia_vir"
+nome_na_fonte = ["VARIA_VIR"]
+tipo = "int64"
+descricao = "Variante. Informa qual variante foi identificada."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSI_FIN"]
+tipo = "string"
+descricao = "Classificação final."
+
+[[coluna]]
+nome = "codigo_criterio_confirmacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Critério de confirmação/ descarte. Especifica o tipo de diagnóstico utilizado."
+
+[[coluna]]
+nome = "codigo_autoctone"
+nome_na_fonte = ["TPAUTOCTO"]
+tipo = "string"
+descricao = "O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência."
+
+[[coluna]]
+nome = "codigo_uf_infeccao"
+nome_na_fonte = ["COUFINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado."
+
+[[coluna]]
+nome = "codigo_pais_infeccao"
+nome_na_fonte = ["COPAISINF"]
+tipo = "string"
+descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente."
+
+[[coluna]]
+nome = "codigo_municipio_infeccao"
+nome_na_fonte = ["COMUNINF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios."
+
+[[coluna]]
+nome = "codigo_doenca_trabalho"
+nome_na_fonte = ["DOENCA_TRA"]
+tipo = "string"
+descricao = "Doença relacionada ao trabalho. Informa se o paciente adquiriu a doença em decorrência das condições/ situação do trabalho."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do óbito."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do encerramento. Data do encerramento da investigação."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

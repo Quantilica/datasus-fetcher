@@ -4,9 +4,12 @@ dataset:
   fonte: datasus
   titulo: Coqueluche
   resumo: 'Coqueluche do DATASUS: uma ficha de notificação/investigação de coqueluche.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,18 +18,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 84
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    med_quan_c: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    quan_comun: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    quan_posit: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
     categoria: ano de nascimento
@@ -111,100 +111,110 @@ Schema extraído de `COQUBR25.dbc` (83 colunas depois de remover `_deleted`).
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `sem_not` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno) | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `id_unidade` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_sin_pri` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico | — | todos |
-| `sem_pri` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno) | — | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `nduplic_n` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar) | — | todos |
-| `dt_digita` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema | — | todos |
-| `dt_transus` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema | — | todos |
-| `dt_transdm` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema | — | todos |
-| `dt_transsm` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema | — | todos |
-| `dt_transrm` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema | — | todos |
-| `dt_transrs` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema | — | todos |
-| `dt_transse` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema | — | todos |
-| `nu_lote_v` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `nu_lote_h` | `NU_LOTE_H` | texto | Número do lote horizontal | — | todos |
-| `cs_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência | 0 - Não 1 - habilitado para envio. 2 - enviado | todos |
-| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema | — | todos |
-| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows | 1- migrado do Sinan Windows | todos |
-| `dt_invest` | `DT_INVEST` | data | Data da investigação. Data completa do inicio da investigação iniciada (Data da primeira ação desenvolvida após o conhecimento do caso) | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Exportar o código da CBO e não o código sequencial | — | todos |
-| `ant_sentin` | `ANT_SENTIN` | texto | A Unidade Notificante É Sentinela?. Informa se a unidade de saúde que notificou o caso é considerada sentinela | 1- Sim 2- Não 9 - Ignorado | todos |
-| `fc_contato` | `FC_CONTATO` | texto | Contato Com Caso Suspeito Ou Confirmado De Coqueluche (Até 14 Dias Antes Do Início Dos Sinais E Sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 14 dias, anterior ao início dos Sintomas | 1. Domicílio 2. Vizinhança 3. Trabalho 4. Creche/escola 5. Posto de saúde/hospital 6. Outro Estado/ Município 7. Outro 8. Sem história de contato 9. Ignorado | todos |
-| `out_contat` | `OUT_CONTAT` | texto | Se Outro Contato, Especificar. Outro local de contato além dos referidos no campo LO_CONTATO | — | todos |
-| `cs_vac_n` | `CS_VAC_N` | texto | N º de doses de vacina tríplice (dpt) ou tetravalente (dtp + hib). Número de doses da vacina que o paciente recebeu. (informação em cartão de vacina) | 1. Uma 2. Duas 3. Três 4. Três + 1 Reforço 5. Três + 2 Reforços 6. Nunca Vacinado 9. Ignorado | todos |
-| `dt_ult_dos` | `DT_ULT_DOS` | data | Data Da Ultima Dose. Data da última dose da vacina tríplice (DTP) que o paciente recebeu. Não deve ser menor ou igual a data de nascimento | — | todos |
-| `dt_catarra` | `DT_CATARRA` | data | Data do Inicio da Tosse. Data do início da tosse. Essa data deverá ser inferior a 14 dias a data de notificação | — | todos |
-| `cs_tosse_e` | `CS_TOSSE_E` | texto | Sinais e Sintomas (Tosse). Informa se o paciente apresentou tosse | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_tosse_p` | `CS_TOSSE_P` | texto | Sinais e Sintomas (Tosse Paroxística). Informa se o paciente apresentou tosse paroxísitica(tosse súbita incontrolável com tossidas rápidas e curtas(5 a 10) em uma única expiração | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_crise` | `CS_CRISE` | texto | Sinais e Sintomas Respiração Ruidosa Ao Final Da Crise De Tosse (Guincho). Informa se o paciente apresentou respiração ruidosa ao final da crise de tosse (guincho) | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_cianose` | `CS_CIANOSE` | texto | Sinais e Sintomas (Cianose). Informa se o paciente apresentou Cianose | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_vomitos` | `CS_VOMITOS` | texto | SinaiseE Sintomas (Vômitos). Informa se o paciente apresentou vômitos pós- tosse | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_apneia` | `CS_APNEIA` | texto | Sinais e Sintomas (Apnéia). Informa se o paciente apresentou Apnéia | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_temp37` | `CS_TEMP37` | texto | Sinais e Sintomas (Temperatura < 38ºc). _38 | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_temp_38` | `CS_TEMP_38` | texto | Sinais e Sintomas (Temperatura > Ou = 38ºc). 38 | 1- Sim 2- Não 9 - Ignorado | todos |
-| `cs_out_sin` | `CS_OUT_SIN` | texto | Sinais e Sintomas (Outros). Informa se o paciente apresentou outros sintomas que não os descritos anteriormente | 1- Sim 2- Não 9 - Ignorado | todos |
-| `nm_out_sin` | `NM_OUT_SIN` | texto | Outros Sinais e Sintomas (Especificar). descreve outro sinal ou sintoma não referido nos campos anteriores | — | todos |
-| `cs_pneumon` | `CS_PNEUMON` | texto | Complicações (penumonia ou broncopneumonia). Informa se o paciente apresentou Pneumonia ou Broncopneumonia | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_encefal` | `CS_ENCEFAL` | texto | Complicações (Encefalopatia (Convulsões)). Informa se o paciente apresentou Encefalopatia (convulsões) | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_desitra` | `CS_DESITRA` | texto | Complicações (Desidratação). Informa se o paciente apresentou Desidratação | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_otite` | `CS_OTITE` | texto | Complicações (Otite). Informa se o paciente apresentou Otite | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_desnutr` | `CS_DESNUTR` | texto | Complicações (Desnutrição). Informa se o paciente apresentou Desnutrição | 1. Sim 2. Não 9. Ignorado | todos |
-| `cs_out_com` | `CS_OUT_COM` | texto | Complicações (Outras). Informa se o paciente apresentou outras complicações que não as listadas anteriormente | 1. Sim 2. Não 9. Ignorado | todos |
-| `nm_out_com` | `NM_OUT_COM` | texto | Outras Complicações (Especificar). Especifica outras complicações, além das referidas | — | todos |
-| `cs_hospita` | `CS_HOSPITA` | texto | Ocorreu Hospitalização. Informa se o paciente foi hospitalizado | 1- Sim 2- Não 9 - Ignorado | todos |
-| `dt_interna` | `DT_INTERNA` | data | Data Da Internação. data de internação, caso tenha ocorrido | — | todos |
-| `cod_uf_hos` | `COD_UF_HOS` | texto | Uf. sigla da UF onde o paciente foi internado | — | todos |
-| `cod_mun_ho` | `COD_MUN_HO` | texto | Município Do Hospital. Códigos dos municípios do IBGE | — | todos |
-| `cs_antibio` | `CS_ANTIBIO` | texto | Utilizou Antibiótico. Informa se o paciente fez uso de Antibióticos/antimicrobian os no tratamento | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_adm_ant` | `DT_ADM_ANT` | data | Data De Adm. Do Antibiótico. Data da administração do antibiótico/antimicrobiano | — | todos |
-| `cs_coleta` | `CS_COLETA` | texto | Coleta De Material Da Nasofaringe. Informa se foi realizada a coleta de material da nasofaringe | 1. Sim 2. Não 9. Ignorado | todos |
-| `dt_coleta` | `DT_COLETA` | data | Data Da Coleta Do Material. Data da coleta do material da nasofaringe | — | todos |
-| `cs_cultura` | `CS_CULTURA` | texto | Resultado Da Cultura. resultado da cultura do material da nasofaringe(Bordetella pertussis) | 1. Positiva 2. Negativa 3. Não realizada 9. Ignorado | todos |
-| `med_iden_c` | `MED_IDEN_C` | texto | Realizada Identificação Dos Comunicantes Íntimos. Informar se foram identificados comunicantes íntimos (os comunicantes podem ser identificados na residência, creche, escola, orfanatos, quartéis e outros locais que possibilitam o contato íntimo com o caso) | 1- Sim 2- Não 9. Ignorado | todos |
-| `med_quan_c` | `MED_QUAN_C` | inteiro | Se Sim, Quantos?. Número de comunicantes íntimos | — | todos |
-| `med_caso_s` | `MED_CASO_S` | texto | Quantos Casos Secundários Foram Confirmados Entre Os. Nº de casos secundários identificados entre os comunicantes | 0. Nenhum 1. Um 2. Dois ou mais | todos |
-| `colet_comu` | `COLET_COMU` | texto | Realizada Coleta de Material da Nasofaringe dos Comunicantes | 1. Sim 2. Não 9. Ignorado | todos |
-| `quan_comun` | `QUAN_COMUN` | inteiro | Se Sim, em Quantos?. número de comunicantes em que foi coletado o material | — | todos |
-| `quan_posit` | `QUAN_POSIT` | inteiro | Em Quantos Comunicantes o Resultado da Cultura Foi Positivo?. número de comunicantes com resultado da cultura positivo | — | todos |
-| `med_bloque` | `MED_BLOQUE` | texto | Medidas de Prevenção/ Controle. Informa se foi realizado bloqueio e qual tipo do bloqueio | 1. Bloqueio vacinal 2. Quimioprofilaxi a 3. Ambos 4. Não 9. Ignorado | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação Final. Classificação final do caso | 1. Confirmado 2. Descartado | todos |
-| `criterio` | `CRITERIO` | texto | Critério de Confirmação/Descarte. critério utilizado para confirmação do caso ou descarte do suspeito | 1. Laboratorial 2. Vínculo Epidemiológico | todos |
-| `doenca_tra` | `DOENCA_TRA` | texto | Doença Relacionada ao Trabalho. varchar(1) TB_NOTIFIC ACAO | 1. Sim 2. Não 9. Ignorado | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução. Evolução do caso | 1. Cura 2. Óbito por coqueluche 3. Óbito por outras causas 9.Ignorado | todos |
-| `dt_obito` | `DT_OBITO` | data | Data do Óbito | — | todos |
-| `dt_encerra` | `DT_ENCERRA` | data | Data do Encerramento. Data do encerramento do caso | — | todos |
-| `nu_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
+| `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
+| `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
+| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
+| `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
+| `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
+| `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
+| `data_investigacao` | `DT_INVEST` | data | Data da investigação. Data completa do inicio da investigação iniciada (Data da primeira ação desenvolvida após o conhecimento do caso). | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Exportar o código da CBO e não o código sequencial. | — | — |
+| `ant_sentin` | `ANT_SENTIN` | texto | A Unidade Notificante É Sentinela?. Informa se a unidade de saúde que notificou o caso é considerada sentinela. | — | — |
+| `fc_contato` | `FC_CONTATO` | texto | Contato Com Caso Suspeito Ou Confirmado De Coqueluche (Até 14 Dias Antes Do Início Dos Sinais E Sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 14 dias, anterior ao início dos Sintomas. | — | — |
+| `out_contat` | `OUT_CONTAT` | texto | Se Outro Contato, Especificar. Outro local de contato além dos referidos no campo LO_CONTATO. | — | — |
+| `codigo_vac_n` | `CS_VAC_N` | texto | N º de doses de vacina tríplice (dpt) ou tetravalente (dtp + hib). Número de doses da vacina que o paciente recebeu. (informação em cartão de vacina). | — | — |
+| `texto_data_ult_dos` | `DT_ULT_DOS` | texto | Data Da Ultima Dose. Data da última dose da vacina tríplice (DTP) que o paciente recebeu. Não deve ser menor ou igual a data de nascimento. | — | — |
+| `texto_data_catarra` | `DT_CATARRA` | texto | Data do Inicio da Tosse. Data do início da tosse. Essa data deverá ser inferior a 14 dias a data de notificação. | — | — |
+| `codigo_tosse_e` | `CS_TOSSE_E` | texto | Sinais e Sintomas (Tosse). Informa se o paciente apresentou tosse. | — | — |
+| `codigo_tosse_p` | `CS_TOSSE_P` | texto | Sinais e Sintomas (Tosse Paroxística). Informa se o paciente apresentou tosse paroxísitica(tosse súbita incontrolável com tossidas rápidas e curtas(5 a 10) em uma única expiração. | — | — |
+| `codigo_crise` | `CS_CRISE` | texto | Sinais e Sintomas Respiração Ruidosa Ao Final Da Crise De Tosse (Guincho). Informa se o paciente apresentou respiração ruidosa ao final da crise de tosse (guincho). | — | — |
+| `codigo_cianose` | `CS_CIANOSE` | texto | Sinais e Sintomas (Cianose). Informa se o paciente apresentou Cianose. | — | — |
+| `codigo_vomitos` | `CS_VOMITOS` | texto | SinaiseE Sintomas (Vômitos). Informa se o paciente apresentou vômitos pós- tosse. | — | — |
+| `codigo_apneia` | `CS_APNEIA` | texto | Sinais e Sintomas (Apnéia). Informa se o paciente apresentou Apnéia. | — | — |
+| `codigo_temp37` | `CS_TEMP37` | texto | Sinais e Sintomas (Temperatura < 38ºc). _38. | — | — |
+| `codigo_temp_38` | `CS_TEMP_38` | texto | Sinais e Sintomas (Temperatura > Ou = 38ºc). 38. | — | — |
+| `codigo_out_sin` | `CS_OUT_SIN` | texto | Sinais e Sintomas (Outros). Informa se o paciente apresentou outros sintomas que não os descritos anteriormente. | — | — |
+| `nome_out_sin` | `NM_OUT_SIN` | texto | Outros Sinais e Sintomas (Especificar). descreve outro sinal ou sintoma não referido nos campos anteriores. | — | — |
+| `codigo_pneumon` | `CS_PNEUMON` | texto | Complicações (penumonia ou broncopneumonia). Informa se o paciente apresentou Pneumonia ou Broncopneumonia. | — | — |
+| `codigo_encefal` | `CS_ENCEFAL` | texto | Complicações (Encefalopatia (Convulsões)). Informa se o paciente apresentou Encefalopatia (convulsões). | — | — |
+| `codigo_desitra` | `CS_DESITRA` | texto | Complicações (Desidratação). Informa se o paciente apresentou Desidratação. | — | — |
+| `codigo_otite` | `CS_OTITE` | texto | Complicações (Otite). Informa se o paciente apresentou Otite. | — | — |
+| `codigo_desnutr` | `CS_DESNUTR` | texto | Complicações (Desnutrição). Informa se o paciente apresentou Desnutrição. | — | — |
+| `codigo_out_com` | `CS_OUT_COM` | texto | Complicações (Outras). Informa se o paciente apresentou outras complicações que não as listadas anteriormente. | — | — |
+| `nome_out_com` | `NM_OUT_COM` | texto | Outras Complicações (Especificar). Especifica outras complicações, além das referidas. | — | — |
+| `codigo_hospita` | `CS_HOSPITA` | texto | Ocorreu Hospitalização. Informa se o paciente foi hospitalizado. | — | — |
+| `texto_data_interna` | `DT_INTERNA` | texto | Data Da Internação. data de internação, caso tenha ocorrido. | — | — |
+| `cod_uf_hos` | `COD_UF_HOS` | texto | Uf. sigla da UF onde o paciente foi internado. | — | — |
+| `cod_mun_ho` | `COD_MUN_HO` | texto | Município Do Hospital. Códigos dos municípios do IBGE. | — | — |
+| `codigo_antibio` | `CS_ANTIBIO` | texto | Utilizou Antibiótico. Informa se o paciente fez uso de Antibióticos/antimicrobian os no tratamento. | — | — |
+| `texto_data_adm_ant` | `DT_ADM_ANT` | texto | Data De Adm. Do Antibiótico. Data da administração do antibiótico/antimicrobiano. | — | — |
+| `codigo_coleta` | `CS_COLETA` | texto | Coleta De Material Da Nasofaringe. Informa se foi realizada a coleta de material da nasofaringe. | — | — |
+| `texto_data_coleta` | `DT_COLETA` | texto | Data Da Coleta Do Material. Data da coleta do material da nasofaringe. | — | — |
+| `codigo_cultura` | `CS_CULTURA` | texto | Resultado Da Cultura. resultado da cultura do material da nasofaringe(Bordetella pertussis). | — | — |
+| `med_iden_c` | `MED_IDEN_C` | texto | Realizada Identificação Dos Comunicantes Íntimos. Informar se foram identificados comunicantes íntimos (os comunicantes podem ser identificados na residência, creche, escola, orfanatos, quartéis e outros locais que possibilitam o contato íntimo com o caso). | — | — |
+| `med_quan_c` | `MED_QUAN_C` | inteiro | Se Sim, Quantos?. Número de comunicantes íntimos. | — | — |
+| `med_caso_s` | `MED_CASO_S` | texto | Quantos Casos Secundários Foram Confirmados Entre Os. Nº de casos secundários identificados entre os comunicantes. | — | — |
+| `colet_comu` | `COLET_COMU` | texto | Realizada Coleta de Material da Nasofaringe dos Comunicantes. | — | — |
+| `quan_comun` | `QUAN_COMUN` | inteiro | Se Sim, em Quantos?. número de comunicantes em que foi coletado o material. | — | — |
+| `quan_posit` | `QUAN_POSIT` | inteiro | Em Quantos Comunicantes o Resultado da Cultura Foi Positivo?. número de comunicantes com resultado da cultura positivo. | — | — |
+| `med_bloque` | `MED_BLOQUE` | texto | Medidas de Prevenção/ Controle. Informa se foi realizado bloqueio e qual tipo do bloqueio. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação Final. Classificação final do caso. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de Confirmação/Descarte. critério utilizado para confirmação do caso ou descarte do suspeito. | — | — |
+| `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença Relacionada ao Trabalho. varchar(1) TB_NOTIFIC ACAO. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução. Evolução do caso. | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do Óbito. | — | — |
+| `data_encerramento` | `DT_ENCERRA` | data | Data do Encerramento. Data do encerramento do caso. | — | — |
+| `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-coqu`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-coqu`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 17, inteiro: 4, nulo (vazio nas amostras): 1, texto: 63.
+- **Tipos nas amostras** (número de colunas): data: 5, inteiro: 5, texto: 73.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-coqu.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

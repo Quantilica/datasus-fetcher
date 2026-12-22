@@ -3,10 +3,14 @@ dataset:
   id: sinan-aidc
   fonte: datasus
   titulo: AIDS em crianças
-  resumo: 'AIDS em crianças do DATASUS: uma ficha de notificação/investigação de aIDS em crianças.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'AIDS em crianças do DATASUS: uma ficha de notificação/investigação de aIDS
+    em crianças.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,16 +19,15 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
     colunas: 106
-  unidades_de_medida:
-    nu_idade_n: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    idade_mae: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
@@ -134,122 +137,132 @@ Os nomes de coluna abaixo foram verificados diretamente no cabeçalho do arquivo
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação. Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. O nome está associado ao código na tabela de municípios | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_diag` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador | — | todos |
-| `sem_diag` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | inteiro | Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M – Masculino F – Feminino I – Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1 – 1º Trimestre 2 – 2º Trimestre 3 – 3º Trimestre 4 – Idade gestacional ignorada 5 – Não 6 – Não se aplica 9 – Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia) | 1 – Branca 2 – Preta 3 – Amarela 4 – Parda 5 – Indígena 9 – Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. Série e grau que a pessoa está frequentando ou frequentou considerando a última série concluída com aprovação ou grau de instrução do paciente por ocasião da notificação | 0 – Analfabeto 1 – 1ª a 4ª série incompleta do EF 2 – 4ª série completa do EF (antigo 1° grau) 3 – 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4 – Ensino fundamental completo (antigo ginásio ou 1° grau)... | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência. Código do município de residência do caso notificado. O nome está associado ao código na tabela de municípios | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil). País onde residia o paciente por ocasião da notificação | — | todos |
-| `idade_mae` | `IDADE_MAE` | inteiro | Idade da mãe. Idade da mãe no momento do diagnóstico | — | todos |
-| `esc_mae_n` | `ESC_MAE_N` | texto | Escolaridade da mãe. Escolaridade da mãe no momento da notificação do caso | 0 – Analfabeto 1 –Até 4ª série incompleta do EF 2 – Até 4ª série completa do EF 3 – 5 a 8ª série incompleta do EF 4 – Ensino fundamental completo 5 – Ensino médio incompleto 6 – Ensino médio completo 7 – Educação supe... | todos |
-| `raca_mae` | `RACA_MAE` | texto | Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia) | 1 – Branca 2 – Preta 3 – Amarela 4 – Parda 5 – Indígena 9 – Ignorado | todos |
-| `id_ocup_ma` | `ID_OCUP_MA` | texto | Ocupação da mãe. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio) | — | todos |
-| `tipo_inves` | `TIPO_INVES` | texto | Tipo de investigação. Caso de aids em menores de 13 anos de idade | 2 – Aids em menores de 13 anos | todos |
-| `ant_perina` | `ANT_PERINA` | texto | Transmissão vertical. Registra se o provável modo de transmissão foi por transmissão vertical | 1 – Sim 2 – Não foi transmissão vertical 9 – Ignorado | todos |
-| `ant_rel_n` | `ANT_REL_N` | texto | Transmissão sexual. Registra se o provável modo de transmissão foi sexual | 1 – Relações sexuais só com homens 2 – Relações sexuais só com mulheres | todos |
-| `ant_droga` | `ANT_DROGA` | texto | Transmissão sanguínea Uso de drogas injetáveis. Registra se o provável modo de transmissão foi o uso de drogas injetáveis | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `ant_t_hemo` | `ANT_T_HEMO` | texto | Transmissão sanguínea Tratamento para hemofilia. Registra se o provável modo de transmissão foi tratamento/hemotransfusão para hemofilia | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `ant_trans_` | `ANT_TRANS_` | texto | Transmissão sanguínea Transfusão sanguínea. Registra se o provável modo de transmissão foi transfusão sanguínea | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `ant_aciden` | `ANT_ACIDEN` | texto | Transmissão sanguínea Acidente com material biológico com posterior soroconversão até 6 meses | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `antdttrans` | `ANTDTTRANS` | data | Data da transfusão / acidente. Data em que ocorreu a transfusão sanguínea ou acidente com material biológico | — | todos |
-| `antuftrans` | `ANTUFTRANS` | texto | UF. Unidade Federada em que ocorreu a transfusão sanguínea ou acidente com material biológico | — | todos |
-| `antmuntran` | `ANTMUNTRAN` | texto | Município onde ocorreu transfusão / acidente. Município onde ocorreu a transfusão sanguínea ou acidente com material biológico | — | todos |
-| `ant_invest` | `ANT_INVEST` | texto | Após investigação realizada conforme algoritmo do PN DST/AIDS, a transfusão/acidente com material biológico foi considerada causa da infecção pelo HIV?. Registrar, após investigação realizada conforme normas técnicas do Ministério da Saúde, se a transfusão ou acidente com material biológico foi a causa da infecção pelo HIV | 1 – Sim 2 – Não 3 – Não se aplica | todos |
-| `lab_triage` | `LAB_TRIAGE` | texto | Evidência laboratorial de infecção pelo HIV Teste de triagem. Resultado do teste de triagem Anti-HIV após os 18 meses de vida | 1 – Positivo/reagente 2 – Negativo/não reagente 3 – Inconclusivo 4 – Não realizado | todos |
-| `dt_tria_11` | `DT_TRIA_11` | data | Data da coleta do Teste de triagem. Informar a data da coleta do Teste de triagem | — | todos |
-| `confirma` | `CONFIRMA` | texto | Evidência laboratorial de infecção pelo HIV (Teste confirmatório anti- HIV após 18 meses de vida). Resultado do teste confirmatório anti-HIV após 18 meses de vida | 1 – Positivo/reagente 2 – Negativo/não reagente 3 – Inconclusivo 4 – Não realizado 9 – Ignorado | todos |
-| `dtconfirma` | `DTCONFIRMA` | data | Data da coleta do Teste Confirmatório. Informar a data da coleta do Teste Confirmatório | — | todos |
-| `tprapido1` | `TPRAPIDO1` | texto | Teste rápido 1. Registrar o resultado dos testes rápidos que foram realizados segundo algoritmo de testes validado pelo Ministério da Saúde de acordo com a Portaria nº. 34/SVS/MS, de julho de 2005 | 1 – Positivo/reagente 2 – Negativo/não reagente 3 – Inconclusivo 4 – Não realizado 9 – Ignorado | todos |
-| `tprapido2` | `TPRAPIDO2` | texto | Teste rápido 2 | 1 – Positivo/reagente 2 – Negativo/não reagente 3 – Inconclusivo 4 – Não realizado 9 – Ignorado | todos |
-| `tprapido3` | `TPRAPIDO3` | texto | Teste rápido 3 | 1 – Positivo/reagente 2 – Negativo/não reagente 3 – Inconclusivo 4 – Não realizado 9 – Ignorado | todos |
-| `dtrapido1` | `DTRAPIDO1` | data | Data de realização dos exames. Informar a data de realização do exame | — | todos |
-| `lab_pcr_1` | `LAB_PCR_1` | texto | Evidência laboratorial de infecção pelo HIV (1º teste de detecção de ácido nucléico) | 6 – Detectável 7 – Indetectável 4 – Não realizado 9 – Ignorado | todos |
-| `dt_pcr_1` | `DT_PCR_1` | data | Data da coleta do 1° Teste de detecção de ácido nucléico. Informar a data da coleta do 1° Teste de detecção de ácido nucléico | — | todos |
-| `lab_pcr_2` | `LAB_PCR_2` | texto | Evidência laboratorial de | 6 – Detectável | todos |
-| `dt_pcr_2` | `DT_PCR_2` | data | Data da coleta do 2° Teste de detecção de ácido nucléico. Informar a data da coleta do 2° Teste de detecção de ácido nucléico | — | todos |
-| `lab_pcr_3` | `LAB_PCR_3` | texto | Evidência laboratorial de infecção pelo HIV (3º teste de detecção de ácido nucléico) | 6 – Detectável 7 – Indetectável 4 – Não realizado 9 – Ignorado | todos |
-| `dt_pcr_3` | `DT_PCR_3` | data | Data da coleta do 3° Teste de detecção de ácido nucléico. Informar a data da coleta do 3° Teste de detecção de ácido nucléico | — | todos |
-| `cli_paroti` | `CLI_PAROTI` | texto | Aumento crônico de parótida | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_derma` | `CLI_DERMA` | texto | Dermatite persistente | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_esplen` | `CLI_ESPLEN` | texto | Esplenomegalia | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_hepato` | `CLI_HEPATO` | texto | Hepatomegalia | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_otite` | `CLI_OTITE` | texto | Infecções persistentes ou recorrentes de VAS (Otite ou Sinusite) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_linfa` | `CLI_LINFA` | texto | Linfadenopatia >= 0.5 cm em mais de 2 sítios | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_anemia` | `CLI_ANEMIA` | texto | Anemia por mais de 30 dias | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `clicdcca_n` | `CLICDCCA_N` | texto | Candidose de esôfago | 1 – Sim | todos |
-| `cli_pulmao` | `CLI_PULMAO` | texto | Candidose de traquéia, brônquios ou pulmões | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_candia` | `CLI_CANDIA` | texto | Candidose oral resistente ao tratamento | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_ci` | `CLI_CDC_CI` | texto | Citomegalovirose (qualquer outro local que não fígado, baço ou linfonodo > 1 mês de idade). Citomegalovirose | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdccre` | `CLI_CDCCRE` | texto | Criptococose (extra- pulmonar). Criptococose (extrapulmonar) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_cr` | `CLI_CDC_CR` | texto | Criptosporidiose com diarréia. Criptosporidíase | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cronic` | `CLI_CRONIC` | texto | Diarréia recorrente ou crônica | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_en` | `CLI_CDC_EN` | texto | Encefalopatia pelo HIV | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_febre` | `CLI_FEBRE` | texto | Febre persistente > 1 mes | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_ge` | `CLI_CDC_GE` | texto | Gengivo-Estomatite Herpética Recorrente (mais de dois episódios em um ano) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_hepati` | `CLI_HEPATI` | texto | Hepatite por HIV | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_herpeg` | `CLI_HERPEG` | texto | Herpes zoster (ao menos 2 episódios distintos ou em mais de um dermátomo) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_he` | `CLI_CDC_HE` | texto | Herpes Simples muco- cutâneo > 1 mês em crianças > 1 mês | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_herpes` | `CLI_HERPES` | texto | Herpes Simples em brônquios, pulmões ou trato gastrintestinal | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_hi` | `CLI_CDC_HI` | texto | Histoplasmose Disseminada | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_in` | `CLI_CDC_IN` | texto | Infecções Bacterianas de Repetição/Múltiplas (pneumonia, abcessos em órgãos internos, infecções osteoarticulares). Infecções bacterianas de repetição/múltiplas (pneumonia, abcessos em orgãos internos, infecções ósteo-articulares) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_infcit` | `CLI_INFCIT` | texto | Infecção por citomegalovírus < 1 mês de idade | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_is` | `CLI_CDC_IS` | texto | Isosporidiose intestinal crônica, por um período superior a 1 mês. Isosporídiose intestinal crônica, por um período superior a 1 mês | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_leiomi` | `CLI_LEIOMI` | texto | Leiomiossarcoma | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_le` | `CLI_CDC_LE` | texto | Leucoencefalopatia Multifocal Progressiva | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_linfo` | `CLI_LINFO` | texto | Linfopenia por mais de 30 dias | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdclih` | `CLI_CDCLIH` | texto | Linfoma não Hodgkin e | 1 – Sim | todos |
-| `cli_cdc_li` | `CLI_CDC_LI` | texto | Linfoma Primário de Cérebro. Linfoma Primário de cerébro | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_miocar` | `CLI_MIOCAR` | texto | Miocardiopatia | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_mi` | `CLI_CDC_MI` | texto | Micobacteriose Disseminada (exceto tuberculose e hanseníase) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_me` | `CLI_CDC_ME` | texto | Meningite Bacteriana, pneumonia ou Sepse (único episódio). Meningite bacteriana ou sepse (único episódio) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_nefro` | `CLI_NEFRO` | texto | Nefropatia | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_nocar` | `CLI_NOCAR` | texto | Norcardiose. Norcadiose | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_pn` | `CLI_CDC_PN` | texto | Pneumonia Linfóide Intersticial | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_pc` | `CLI_CDC_PC` | texto | Pneumonia por P.carinii. Pneumonia por P. Carinii | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_sa` | `CLI_CDC_SA` | texto | Salmonelose (sepse ou septicemia recorrente não-tifóide). Salmonelose (Sepse ou septicemia recorrente não- tifóide) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_sk` | `CLI_CDC_SK` | texto | Sarcoma de Kaposi | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_cdc_si` | `CLI_CDC_SI` | texto | Síndrome da Emaciação (AIDS Wasting. Síndrome da Emaciação (Aids Wasting Syndrome) | 1 – Sim 2 – Não | todos |
-| `cli_cdc_to` | `CLI_CDC_TO` | texto | Toxoplasmose Cerebral em crianças com mais de 1 mês de idade. Toxoplasmose Cerebral | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_tox1m` | `CLI_TOX1M` | texto | Toxoplasmose iniciada antes de 1 mês de idade | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_tupulm` | `CLI_TUPULM` | texto | Trombocitopenia por mais de 30 dias | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_tuberc` | `CLI_TUBERC` | texto | Tuberculose pulmonar | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_dissem` | `CLI_DISSEM` | texto | Tuberculose Disseminada ou Extrapulmonar | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cli_varice` | `CLI_VARICE` | texto | Varicela disseminada | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cri_1500` | `CRI_1500` | texto | Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1500 células por mm3 (<25%). < 1500 células por mm3 (<25%) | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cri_1000` | `CRI_1000` | texto | Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1000 células por mm3 (<25%). Critério CDC < 1000 células por mm3 (<25% | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `cri_500` | `CRI_500` | texto | Achados laboratoriais (contagem de linfócitos T. Critério CDC < 500 células por mm3 (<25%) | 1 – Sim 2 – Não | todos |
-| `evo_diag` | `EVO_DIAG` | texto | Critério óbito Declaração de óbito com menção de aids, ou HIV e causa de morte associada a imunodeficiência, sem classificação por outro critério após investigação | 1 – Sim 2 – Não 9 – Ignorado | todos |
-| `tra_uf` | `TRA_UF` | texto | UF. Nome da unidade federada onde se realiza o tratamento | — | todos |
-| `tra_munici` | `TRA_MUNICI` | texto | Município onde se Realiza o Tratamento. Nome do município onde se realiza o tratamento | — | todos |
-| `evolucao` | `EVOLUCAO` | texto | Evolução do caso | 1 – Vivo 2 – Óbito por Aids 3 – Óbito por outras causas 9 – Ignorado | todos |
-| `evo_dt_obi` | `EVO_DT_OBI` | data | Data do óbito. Data do óbito do paciente | — | todos |
-| `criterio` | `CRITERIO` | texto | Critério de definição de caso | 100 – CDC adaptado 600 – Critério óbito 900 – Descartado 901 – HIV+ | todos |
-| `ant_cat_ex` | `ANT_CAT_EX` | texto | Categoria de exposição | 10 – Homossexual 11 – Homo/Drogas 12 – Homo/Hemofilico 13 – Homo/transfusão 14 – Homo/Droga/Hemof 15 – Homo/Droga/Transf 20 – Bissexual 21 – Bi/Drogas | todos |
-| `origem` | `ORIGEM` | texto | Sistema de origem dos dados. Sistema de origem do registro dos dados identificados | 1 – Sinan 2 – SIM 3 – Siscel/Siclom | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. O nome está associado ao código na tabela de municípios. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
+| `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M – Masculino F – Feminino I – Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1 – 1º Trimestre 2 – 2º Trimestre 3 – 3º Trimestre 4 – Idade gestacional ignorada 5 – Não 6 – Não se aplica 9 – Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. Série e grau que a pessoa está frequentando ou frequentou considerando a última série concluída com aprovação ou grau de instrução do paciente por ocasião da notificação. | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. Código do município de residência do caso notificado. O nome está associado ao código na tabela de municípios. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). País onde residia o paciente por ocasião da notificação. | — | — |
+| `idade_mae` | `IDADE_MAE` | inteiro | Idade da mãe. Idade da mãe no momento do diagnóstico. | — | — |
+| `esc_mae_n` | `ESC_MAE_N` | texto | Escolaridade da mãe. Escolaridade da mãe no momento da notificação do caso. | — | — |
+| `raca_mae` | `RACA_MAE` | texto | Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `id_ocup_ma` | `ID_OCUP_MA` | texto | Ocupação da mãe. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio). | — | — |
+| `tipo_inves` | `TIPO_INVES` | texto | Tipo de investigação. Caso de aids em menores de 13 anos de idade. | — | — |
+| `ant_perina` | `ANT_PERINA` | texto | Transmissão vertical. Registra se o provável modo de transmissão foi por transmissão vertical. | — | — |
+| `ant_rel_n` | `ANT_REL_N` | texto | Transmissão sexual. Registra se o provável modo de transmissão foi sexual. | — | — |
+| `ant_droga` | `ANT_DROGA` | texto | Transmissão sanguínea Uso de drogas injetáveis. Registra se o provável modo de transmissão foi o uso de drogas injetáveis. | — | — |
+| `ant_t_hemo` | `ANT_T_HEMO` | texto | Transmissão sanguínea Tratamento para hemofilia. Registra se o provável modo de transmissão foi tratamento/hemotransfusão para hemofilia. | — | — |
+| `ant_trans` | `ANT_TRANS_` | texto | Transmissão sanguínea Transfusão sanguínea. Registra se o provável modo de transmissão foi transfusão sanguínea. | — | — |
+| `ant_aciden` | `ANT_ACIDEN` | texto | Transmissão sanguínea Acidente com material biológico com posterior soroconversão até 6 meses. | — | — |
+| `antdttrans` | `ANTDTTRANS` | texto | Data da transfusão / acidente. Data em que ocorreu a transfusão sanguínea ou acidente com material biológico. | — | — |
+| `antuftrans` | `ANTUFTRANS` | texto | UF. Unidade Federada em que ocorreu a transfusão sanguínea ou acidente com material biológico. | — | — |
+| `antmuntran` | `ANTMUNTRAN` | texto | Município onde ocorreu transfusão / acidente. Município onde ocorreu a transfusão sanguínea ou acidente com material biológico. | — | — |
+| `ant_invest` | `ANT_INVEST` | texto | Após investigação realizada conforme algoritmo do PN DST/AIDS, a transfusão/acidente com material biológico foi considerada causa da infecção pelo HIV?. Registrar, após investigação realizada conforme normas técnicas do Ministério da Saúde, se a transfusão ou acidente com material biológico foi a causa da infecção pelo HIV. | — | — |
+| `lab_triage` | `LAB_TRIAGE` | texto | Evidência laboratorial de infecção pelo HIV Teste de triagem. Resultado do teste de triagem Anti-HIV após os 18 meses de vida. | — | — |
+| `texto_data_tria_11` | `DT_TRIA_11` | texto | Data da coleta do Teste de triagem. Informar a data da coleta do Teste de triagem. | — | — |
+| `confirma` | `CONFIRMA` | texto | Evidência laboratorial de infecção pelo HIV (Teste confirmatório anti- HIV após 18 meses de vida). Resultado do teste confirmatório anti-HIV após 18 meses de vida. | — | — |
+| `dtconfirma` | `DTCONFIRMA` | texto | Data da coleta do Teste Confirmatório. Informar a data da coleta do Teste Confirmatório. | — | — |
+| `tprapido1` | `TPRAPIDO1` | texto | Teste rápido 1. Registrar o resultado dos testes rápidos que foram realizados segundo algoritmo de testes validado pelo Ministério da Saúde de acordo com a Portaria nº. 34/SVS/MS, de julho de 2005. | — | — |
+| `tprapido2` | `TPRAPIDO2` | texto | Teste rápido 2. | — | — |
+| `tprapido3` | `TPRAPIDO3` | texto | Teste rápido 3. | — | — |
+| `dtrapido1` | `DTRAPIDO1` | texto | Data de realização dos exames. Informar a data de realização do exame. | — | — |
+| `lab_pcr_1` | `LAB_PCR_1` | texto | Evidência laboratorial de infecção pelo HIV (1º teste de detecção de ácido nucléico). | — | — |
+| `texto_data_pcr_1` | `DT_PCR_1` | texto | Data da coleta do 1° Teste de detecção de ácido nucléico. Informar a data da coleta do 1° Teste de detecção de ácido nucléico. | — | — |
+| `lab_pcr_2` | `LAB_PCR_2` | texto | Evidência laboratorial de. | — | — |
+| `texto_data_pcr_2` | `DT_PCR_2` | texto | Data da coleta do 2° Teste de detecção de ácido nucléico. Informar a data da coleta do 2° Teste de detecção de ácido nucléico. | — | — |
+| `lab_pcr_3` | `LAB_PCR_3` | texto | Evidência laboratorial de infecção pelo HIV (3º teste de detecção de ácido nucléico). | — | — |
+| `texto_data_pcr_3` | `DT_PCR_3` | texto | Data da coleta do 3° Teste de detecção de ácido nucléico. Informar a data da coleta do 3° Teste de detecção de ácido nucléico. | — | — |
+| `cli_paroti` | `CLI_PAROTI` | texto | Aumento crônico de parótida. | — | — |
+| `cli_derma` | `CLI_DERMA` | texto | Dermatite persistente. | — | — |
+| `cli_esplen` | `CLI_ESPLEN` | texto | Esplenomegalia. | — | — |
+| `cli_hepato` | `CLI_HEPATO` | texto | Hepatomegalia. | — | — |
+| `cli_otite` | `CLI_OTITE` | texto | Infecções persistentes ou recorrentes de VAS (Otite ou Sinusite). | — | — |
+| `cli_linfa` | `CLI_LINFA` | texto | Linfadenopatia >= 0.5 cm em mais de 2 sítios. | — | — |
+| `cli_anemia` | `CLI_ANEMIA` | texto | Anemia por mais de 30 dias. | — | — |
+| `clicdcca_n` | `CLICDCCA_N` | texto | Candidose de esôfago. | — | — |
+| `cli_pulmao` | `CLI_PULMAO` | texto | Candidose de traquéia, brônquios ou pulmões. | — | — |
+| `cli_candia` | `CLI_CANDIA` | texto | Candidose oral resistente ao tratamento. | — | — |
+| `cli_cdc_ci` | `CLI_CDC_CI` | texto | Citomegalovirose (qualquer outro local que não fígado, baço ou linfonodo > 1 mês de idade). Citomegalovirose. | — | — |
+| `cli_cdccre` | `CLI_CDCCRE` | texto | Criptococose (extra- pulmonar). Criptococose (extrapulmonar). | — | — |
+| `cli_cdc_cr` | `CLI_CDC_CR` | texto | Criptosporidiose com diarréia. Criptosporidíase. | — | — |
+| `cli_cronic` | `CLI_CRONIC` | texto | Diarréia recorrente ou crônica. | — | — |
+| `cli_cdc_en` | `CLI_CDC_EN` | texto | Encefalopatia pelo HIV. | — | — |
+| `cli_febre` | `CLI_FEBRE` | texto | Febre persistente > 1 mes. | — | — |
+| `cli_cdc_ge` | `CLI_CDC_GE` | texto | Gengivo-Estomatite Herpética Recorrente (mais de dois episódios em um ano). | — | — |
+| `cli_hepati` | `CLI_HEPATI` | texto | Hepatite por HIV. | — | — |
+| `cli_herpeg` | `CLI_HERPEG` | texto | Herpes zoster (ao menos 2 episódios distintos ou em mais de um dermátomo). | — | — |
+| `cli_cdc_he` | `CLI_CDC_HE` | texto | Herpes Simples muco- cutâneo > 1 mês em crianças > 1 mês. | — | — |
+| `cli_herpes` | `CLI_HERPES` | texto | Herpes Simples em brônquios, pulmões ou trato gastrintestinal. | — | — |
+| `cli_cdc_hi` | `CLI_CDC_HI` | texto | Histoplasmose Disseminada. | — | — |
+| `cli_cdc_in` | `CLI_CDC_IN` | texto | Infecções Bacterianas de Repetição/Múltiplas (pneumonia, abcessos em órgãos internos, infecções osteoarticulares). Infecções bacterianas de repetição/múltiplas (pneumonia, abcessos em orgãos internos, infecções ósteo-articulares). | — | — |
+| `cli_infcit` | `CLI_INFCIT` | texto | Infecção por citomegalovírus < 1 mês de idade. | — | — |
+| `cli_cdc_is` | `CLI_CDC_IS` | texto | Isosporidiose intestinal crônica, por um período superior a 1 mês. Isosporídiose intestinal crônica, por um período superior a 1 mês. | — | — |
+| `cli_leiomi` | `CLI_LEIOMI` | texto | Leiomiossarcoma. | — | — |
+| `cli_cdc_le` | `CLI_CDC_LE` | texto | Leucoencefalopatia Multifocal Progressiva. | — | — |
+| `cli_linfo` | `CLI_LINFO` | texto | Linfopenia por mais de 30 dias. | — | — |
+| `cli_cdclih` | `CLI_CDCLIH` | texto | Linfoma não Hodgkin e. | — | — |
+| `cli_cdc_li` | `CLI_CDC_LI` | texto | Linfoma Primário de Cérebro. Linfoma Primário de cerébro. | — | — |
+| `cli_miocar` | `CLI_MIOCAR` | texto | Miocardiopatia. | — | — |
+| `cli_cdc_mi` | `CLI_CDC_MI` | texto | Micobacteriose Disseminada (exceto tuberculose e hanseníase). | — | — |
+| `cli_cdc_me` | `CLI_CDC_ME` | texto | Meningite Bacteriana, pneumonia ou Sepse (único episódio). Meningite bacteriana ou sepse (único episódio). | — | — |
+| `cli_nefro` | `CLI_NEFRO` | texto | Nefropatia. | — | — |
+| `cli_nocar` | `CLI_NOCAR` | texto | Norcardiose. Norcadiose. | — | — |
+| `cli_cdc_pn` | `CLI_CDC_PN` | texto | Pneumonia Linfóide Intersticial. | — | — |
+| `cli_cdc_pc` | `CLI_CDC_PC` | texto | Pneumonia por P.carinii. Pneumonia por P. Carinii. | — | — |
+| `cli_cdc_sa` | `CLI_CDC_SA` | texto | Salmonelose (sepse ou septicemia recorrente não-tifóide). Salmonelose (Sepse ou septicemia recorrente não- tifóide). | — | — |
+| `cli_cdc_sk` | `CLI_CDC_SK` | texto | Sarcoma de Kaposi. | — | — |
+| `cli_cdc_si` | `CLI_CDC_SI` | texto | Síndrome da Emaciação (AIDS Wasting. Síndrome da Emaciação (Aids Wasting Syndrome). | — | — |
+| `cli_cdc_to` | `CLI_CDC_TO` | texto | Toxoplasmose Cerebral em crianças com mais de 1 mês de idade. Toxoplasmose Cerebral. | — | — |
+| `cli_tox1m` | `CLI_TOX1M` | texto | Toxoplasmose iniciada antes de 1 mês de idade. | — | — |
+| `cli_tupulm` | `CLI_TUPULM` | texto | Trombocitopenia por mais de 30 dias. | — | — |
+| `cli_tuberc` | `CLI_TUBERC` | texto | Tuberculose pulmonar. | — | — |
+| `cli_dissem` | `CLI_DISSEM` | texto | Tuberculose Disseminada ou Extrapulmonar. | — | — |
+| `cli_varice` | `CLI_VARICE` | texto | Varicela disseminada. | — | — |
+| `cri_1500` | `CRI_1500` | texto | Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1500 células por mm3 (<25%). < 1500 células por mm3 (<25%). | — | — |
+| `cri_1000` | `CRI_1000` | texto | Achados laboratoriais (contagem de linfócitos T DC4 + definidora de imunodeficiência de acordo com a idade) < 1000 células por mm3 (<25%). Critério CDC < 1000 células por mm3 (<25%. | — | — |
+| `cri_500` | `CRI_500` | texto | Achados laboratoriais (contagem de linfócitos T. Critério CDC < 500 células por mm3 (<25%). | — | — |
+| `evo_diag` | `EVO_DIAG` | texto | Critério óbito Declaração de óbito com menção de aids, ou HIV e causa de morte associada a imunodeficiência, sem classificação por outro critério após investigação. | — | — |
+| `tra_uf` | `TRA_UF` | texto | UF. Nome da unidade federada onde se realiza o tratamento. | — | — |
+| `tra_munici` | `TRA_MUNICI` | texto | Município onde se Realiza o Tratamento. Nome do município onde se realiza o tratamento. | — | — |
+| `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. | — | — |
+| `evo_dt_obi` | `EVO_DT_OBI` | texto | Data do óbito. Data do óbito do paciente. | — | — |
+| `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de definição de caso. | — | — |
+| `ant_cat_ex` | `ANT_CAT_EX` | texto | Categoria de exposição. | — | — |
+| `origem` | `ORIGEM` | texto | Sistema de origem dos dados. Sistema de origem do registro dos dados identificados. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-aidc`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-aidc`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 10, inteiro: 2, nulo (vazio nas amostras): 9, texto: 94.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 2, texto: 102.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-aidc.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

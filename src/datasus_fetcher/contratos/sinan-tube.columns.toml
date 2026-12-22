@@ -1,0 +1,604 @@
+# Contrato de colunas do dataset datasus/sinan-tube.
+
+[dataset]
+id = "sinan-tube"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOT"]
+tipo = "string"
+descricao = "Tipo de Notificação. Identifica o tipo da notificação."
+
+[[coluna]]
+nome = "codigo_agravo"
+nome_na_fonte = ["ID_AGRAVO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
+
+[[coluna]]
+nome = "texto_data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "string"
+descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["NU_ANO"]
+tipo = "int32"
+descricao = "(campo interno). Ano da notificação."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["SG_UF_NOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["ID_MUNICIP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de Notificação."
+
+[[coluna]]
+nome = "codigo_regional_notificacao"
+nome_na_fonte = ["ID_REGIONA"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+sentinelas = ["0:00"]
+descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["NU_IDADE_N"]
+tipo = "string"
+descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CS_SEXO"]
+tipo = "string"
+descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CS_GESTANT"]
+tipo = "string"
+descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CS_RACA"]
+tipo = "string"
+descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CS_ESCOL_N"]
+tipo = "string"
+descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência."
+
+[[coluna]]
+nome = "codigo_regional_residencia"
+nome_na_fonte = ["ID_RG_RESI"]
+tipo = "string"
+descricao = "(campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["ID_PAIS"]
+tipo = "string"
+descricao = "País (se residente fora do Brasil)."
+
+[[coluna]]
+nome = "codigo_duplicidade"
+nome_na_fonte = ["NDUPLIC_N"]
+tipo = "string"
+descricao = "Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar)."
+
+[[coluna]]
+nome = "in_vincula"
+nome_na_fonte = ["IN_VINCULA"]
+tipo = "string"
+descricao = "Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado."
+
+[[coluna]]
+nome = "data_digitacao"
+nome_na_fonte = ["DT_DIGITA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_unidade"
+nome_na_fonte = ["DT_TRANSUS"]
+tipo = "string"
+descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_distrito_municipal"
+nome_na_fonte = ["DT_TRANSDM"]
+tipo = "string"
+descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_municipal"
+nome_na_fonte = ["DT_TRANSSM"]
+tipo = "string"
+descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_municipal"
+nome_na_fonte = ["DT_TRANSRM"]
+tipo = "string"
+descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_regional_saude"
+nome_na_fonte = ["DT_TRANSRS"]
+tipo = "string"
+descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
+
+[[coluna]]
+nome = "texto_data_transferencia_secretaria_estadual"
+nome_na_fonte = ["DT_TRANSSE"]
+tipo = "string"
+descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
+
+[[coluna]]
+nome = "codigo_flxret"
+nome_na_fonte = ["CS_FLXRET"]
+tipo = "string"
+descricao = "Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência."
+
+[[coluna]]
+nome = "flxrecebi"
+nome_na_fonte = ["FLXRECEBI"]
+tipo = "string"
+descricao = "Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema."
+
+[[coluna]]
+nome = "migrado_w"
+nome_na_fonte = ["MIGRADO_W"]
+tipo = "string"
+descricao = "Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows."
+
+[[coluna]]
+nome = "codigo_ocupacao"
+nome_na_fonte = ["ID_OCUPA_N"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Ocupação. Ocupação do indivíduo que sofreu o agravo."
+
+[[coluna]]
+nome = "texto_tratamento"
+nome_na_fonte = ["TRATAMENTO"]
+tipo = "string"
+descricao = "Tipo de Entrada. Preencher com o código correspondente ao tipo de entrada do paciente na unidade de saúde. O “caso novo” é todo paciente que nunca se submeteu ao tratamento de."
+
+[[coluna]]
+nome = "institucio"
+nome_na_fonte = ["INSTITUCIO"]
+tipo = "string"
+descricao = "Institucionalizado em. Informar se paciente é institucionalizado e em que tipo de instituição. Havendo mais de um tipo de instituição considerar o de maior tempo de permanência."
+
+[[coluna]]
+nome = "raiox_tora"
+nome_na_fonte = ["RAIOX_TORA"]
+tipo = "string"
+descricao = "Radiografia do tórax. Resultado da radiografia do tórax por ocasião da notificação (a opção 3 diz respeito a outras alterações não compatíveis com a tuberculose)."
+
+[[coluna]]
+nome = "teste_tube"
+nome_na_fonte = ["TESTE_TUBE"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Tuberculose (`TESTE_TUBE`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "forma"
+nome_na_fonte = ["FORMA"]
+tipo = "string"
+descricao = "Forma. Forma clínica da tuberculose, por ocasião da notificação, segundo a sua localização."
+
+[[coluna]]
+nome = "extrapu1_n"
+nome_na_fonte = ["EXTRAPU1_N"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "extrapu2_n"
+nome_na_fonte = ["EXTRAPU2_N"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "extrapul_o"
+nome_na_fonte = ["EXTRAPUL_O"]
+tipo = "string"
+descricao = "Se extrapulmonar Outras especificar. Se extrapulmonar outro tipo que não os listados especificar."
+
+[[coluna]]
+nome = "agravaids"
+nome_na_fonte = ["AGRAVAIDS"]
+tipo = "string"
+descricao = "Doenças e. Informar se existem."
+
+[[coluna]]
+nome = "agravalcoo"
+nome_na_fonte = ["AGRAVALCOO"]
+tipo = "string"
+descricao = "Doenças e agravos associados Alcoolismo. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "agravdiabe"
+nome_na_fonte = ["AGRAVDIABE"]
+tipo = "string"
+descricao = "Doenças e agravos associados Diabetes. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "agravdoenc"
+nome_na_fonte = ["AGRAVDOENC"]
+tipo = "string"
+descricao = "Doenças e agravos associados Doença Mental. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "agravoutra"
+nome_na_fonte = ["AGRAVOUTRA"]
+tipo = "string"
+descricao = "Doenças e agravos associados Outras. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "agravoutde"
+nome_na_fonte = ["AGRAVOUTDE"]
+tipo = "string"
+descricao = "Doenças e agravos associados. Especificar qual outros agravos associados."
+
+[[coluna]]
+nome = "bacilosc_e"
+nome_na_fonte = ["BACILOSC_E"]
+tipo = "string"
+descricao = "Baciloscopia de escarro (diagnóstico). Resultado da baciloscopia de escarro para BAAR (Bacilo álcool ácido resistente) realizada em 1ª e 2ª amostras para diagnóstico O resultado positivo em qualquer das baciloscopia de diagnóstico deve ser informado. Usa-se o a opção 4=Não se aplica para os casos cujo campo 35 (Forma) = 2 (Extrapulmonar)."
+
+[[coluna]]
+nome = "bacilos_e2"
+nome_na_fonte = ["BACILOS_E2"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "bacilosc_o"
+nome_na_fonte = ["BACILOSC_O"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "cultura_es"
+nome_na_fonte = ["CULTURA_ES"]
+tipo = "string"
+descricao = "Cultura. Resultado da cultura."
+
+[[coluna]]
+nome = "cultura_ou"
+nome_na_fonte = ["CULTURA_OU"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Tuberculose (`CULTURA_OU`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "hiv"
+nome_na_fonte = ["HIV"]
+tipo = "string"
+descricao = "HIV. Resultado da sorologia para o vírus da imunodeficiência adquirida, realizado anterior ou posteriormente a."
+
+[[coluna]]
+nome = "histopatol"
+nome_na_fonte = ["HISTOPATOL"]
+tipo = "string"
+descricao = "Histopatologia. Resultado do exame histopatólogico para diagnóstico de TB."
+
+[[coluna]]
+nome = "texto_data_inic_tr"
+nome_na_fonte = ["DT_INIC_TR"]
+tipo = "string"
+descricao = "Data de início do tratamento atual. Data em que o paciente iniciou o tratamento atual. Em situações de transferência essa data deverá ser igual a data de início do tratamento onde o paciente diagnosticou e iniciou o tratamento."
+
+[[coluna]]
+nome = "rifampicin"
+nome_na_fonte = ["RIFAMPICIN"]
+tipo = "string"
+descricao = "Medicamento do esquema: rifampicina (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "isoniazida"
+nome_na_fonte = ["ISONIAZIDA"]
+tipo = "string"
+descricao = "Medicamento do esquema: isoniazida (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "etambutol"
+nome_na_fonte = ["ETAMBUTOL"]
+tipo = "string"
+descricao = "Medicamento do esquema: etambutol (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "estreptomi"
+nome_na_fonte = ["ESTREPTOMI"]
+tipo = "string"
+descricao = "Medicamento do esquema: estreptomicina (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "pirazinami"
+nome_na_fonte = ["PIRAZINAMI"]
+tipo = "string"
+descricao = "Medicamento do esquema: pirazinamida (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "etionamida"
+nome_na_fonte = ["ETIONAMIDA"]
+tipo = "string"
+descricao = "Medicamento do esquema: etionamida (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "outras"
+nome_na_fonte = ["OUTRAS"]
+tipo = "string"
+descricao = "O paciente foi submetido ou exposto à: Outras. Informar se o paciente submeteu-se outras situações de risco diferentes das existentes no campo, há quanto tempo. Se sim, especificar a situação. (considerar a data da investigação como parâmetro)."
+
+[[coluna]]
+nome = "outras_des"
+nome_na_fonte = ["OUTRAS_DES"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "trat_super"
+nome_na_fonte = ["TRAT_SUPER"]
+tipo = "string"
+descricao = "Tratamento diretamente observado (supervisionado) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_contato"
+nome_na_fonte = ["NU_CONTATO"]
+tipo = "int64"
+descricao = "Número de contatos registrados (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_doenca_trabalho"
+nome_na_fonte = ["DOENCA_TRA"]
+tipo = "string"
+descricao = "Doença relacionada ao trabalho."
+
+[[coluna]]
+nome = "sigla_uf_at"
+nome_na_fonte = ["SG_UF_AT"]
+tipo = "string"
+descricao = "UF do atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "id_munic_a"
+nome_na_fonte = ["ID_MUNIC_A"]
+tipo = "string"
+descricao = "Município de notificação atual. Código e nome dos municípios do cadastro do IBGE."
+
+[[coluna]]
+nome = "texto_data_noti_at"
+nome_na_fonte = ["DT_NOTI_AT"]
+tipo = "string"
+descricao = "Data de notificação atual. Data da Notificação Atual."
+
+[[coluna]]
+nome = "sigla_uf_2"
+nome_na_fonte = ["SG_UF_2"]
+tipo = "string"
+descricao = "UF de residência atual. Sigla da UF de residência atual."
+
+[[coluna]]
+nome = "id_munic_2"
+nome_na_fonte = ["ID_MUNIC_2"]
+tipo = "string"
+descricao = "Município de residência atual. Identificação do município de residência atual."
+
+[[coluna]]
+nome = "bacilosc_1"
+nome_na_fonte = ["BACILOSC_1"]
+tipo = "string"
+descricao = "Baciloscopia no 1º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 1º mês de tratamento."
+
+[[coluna]]
+nome = "bacilosc_2"
+nome_na_fonte = ["BACILOSC_2"]
+tipo = "string"
+descricao = "Baciloscopia no 2º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 2º mês de tratamento."
+
+[[coluna]]
+nome = "bacilosc_3"
+nome_na_fonte = ["BACILOSC_3"]
+tipo = "string"
+descricao = "Baciloscopia no 3º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao."
+
+[[coluna]]
+nome = "bacilosc_4"
+nome_na_fonte = ["BACILOSC_4"]
+tipo = "string"
+descricao = "Baciloscopia no 4º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 4º mês de tratamento."
+
+[[coluna]]
+nome = "bacilosc_5"
+nome_na_fonte = ["BACILOSC_5"]
+tipo = "string"
+descricao = "Baciloscopia no 5º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 5º mês de tratamento."
+
+[[coluna]]
+nome = "bacilosc_6"
+nome_na_fonte = ["BACILOSC_6"]
+tipo = "string"
+descricao = "Baciloscopia no 6º mês. Resultado das baciloscopias de escarro para BAAR (Bacilo Alcóol- Resistentes) realizadas em amostras colhidas no 6º mês de tratamento."
+
+[[coluna]]
+nome = "tratsup_at"
+nome_na_fonte = ["TRATSUP_AT"]
+tipo = "string"
+descricao = "Tratamento Diretamente Observado (TDO) realizado."
+
+[[coluna]]
+nome = "texto_data_mudanca"
+nome_na_fonte = ["DT_MUDANCA"]
+tipo = "string"
+descricao = "Data registrada na ficha de Tuberculose (`DT_MUDANCA`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "numero_comu_ex"
+nome_na_fonte = ["NU_COMU_EX"]
+tipo = "int64"
+descricao = "Número de comunicantes examinados (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "situa_9_m"
+nome_na_fonte = ["SITUA_9_M"]
+tipo = "string"
+descricao = "Situação de encerramento aos 9 meses de tratamento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "situa_12_m"
+nome_na_fonte = ["SITUA_12_M"]
+tipo = "string"
+descricao = "Situação de encerramento aos 12 meses de tratamento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "situa_ence"
+nome_na_fonte = ["SITUA_ENCE"]
+tipo = "string"
+descricao = "Situação de encerramento. Situação de encerramento do caso notificado."
+
+[[coluna]]
+nome = "data_encerramento"
+nome_na_fonte = ["DT_ENCERRA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de encerramento. Date."
+
+[[coluna]]
+nome = "tpuninot"
+nome_na_fonte = ["TPUNINOT"]
+tipo = "string"
+descricao = "Tipo da unidade notificadora (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "pop_liber"
+nome_na_fonte = ["POP_LIBER"]
+tipo = "string"
+descricao = "Populações Especiais População privada de liberdade. Informar situação do paciente quanto à condição de vulnerabilidade. Sendo considerada População Privada de Liberdade a população prisional segundo a."
+
+[[coluna]]
+nome = "pop_rua"
+nome_na_fonte = ["POP_RUA"]
+tipo = "string"
+descricao = "Populações Especiais População em situação de rua. Informar situação do paciente quanto à condição de vulnerabilidade."
+
+[[coluna]]
+nome = "pop_saude"
+nome_na_fonte = ["POP_SAUDE"]
+tipo = "string"
+descricao = "Populações Especiais Profissional de saúde. tp_pop_saúde."
+
+[[coluna]]
+nome = "pop_imig"
+nome_na_fonte = ["POP_IMIG"]
+tipo = "string"
+descricao = "Populações Especiais Imigrante. Informar situação do paciente quanto à condição de vulnerabilidade. Sendo considerado Imigrante, o estrangeiro residente no Brasil por menos de 2 anos."
+
+[[coluna]]
+nome = "benef_gov"
+nome_na_fonte = ["BENEF_GOV"]
+tipo = "string"
+descricao = "Beneficiário de programa de transferência de renda do governo. tp-benef_gov."
+
+[[coluna]]
+nome = "agravdroga"
+nome_na_fonte = ["AGRAVDROGA"]
+tipo = "string"
+descricao = "Doenças e agravos associados Uso de drogas ilícitas. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "agravtabac"
+nome_na_fonte = ["AGRAVTABAC"]
+tipo = "string"
+descricao = "Doenças e agravos associados Tabagismo. Informar se existem agravos associados à tuberculose por ocasião da notificação."
+
+[[coluna]]
+nome = "test_molec"
+nome_na_fonte = ["TEST_MOLEC"]
+tipo = "string"
+descricao = "Dado de exame laboratorial registrado na ficha de Tuberculose (`TEST_MOLEC`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "test_sensi"
+nome_na_fonte = ["TEST_SENSI"]
+tipo = "string"
+descricao = "Teste de Sensibilidade. Resultado do teste de sensibilidade do paciente para conhecimento oportuno do padrão de resistência às drogas do esquema básico."
+
+[[coluna]]
+nome = "ant_retro"
+nome_na_fonte = ["ANT_RETRO"]
+tipo = "string"
+descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Tuberculose (`ANT_RETRO`); o dicionário consultado não define o campo isoladamente."
+
+[[coluna]]
+nome = "bac_apos_6"
+nome_na_fonte = ["BAC_APOS_6"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "transf"
+nome_na_fonte = ["TRANSF"]
+tipo = "string"
+descricao = "Se transferência. Preencher com o código correspondente se a situação de encerramento for por “transferência”."
+
+[[coluna]]
+nome = "uf_transf"
+nome_na_fonte = ["UF_TRANSF"]
+tipo = "string"
+descricao = "UF de transferência (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "mun_transf"
+nome_na_fonte = ["MUN_TRANSF"]
+tipo = "string"
+descricao = "Município de Transferência (destino do paciente). Município para onde o paciente foi transferido (TABELA DO SISTEMA)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

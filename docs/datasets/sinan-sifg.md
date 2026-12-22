@@ -3,10 +3,14 @@ dataset:
   id: sinan-sifg
   fonte: datasus
   titulo: Sífilis em Gestante
-  resumo: 'Sífilis em Gestante do DATASUS: uma ficha de notificação/investigação de sífilis em Gestante.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), GT-SINAN
+  resumo: 'Sífilis em Gestante do DATASUS: uma ficha de notificação/investigação de
+    sífilis em Gestante.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    GT-SINAN
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINAN/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2007'
@@ -15,7 +19,8 @@ dataset:
   granularidade:
     espacial: município de notificação e de residência do paciente; arquivo nacional
     temporal: data da notificação e de início dos sintomas; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional (`BR`) por ano; o ano corrente fica em diretório de preliminares
   lake:
     estado: convertido
     particoes:
@@ -26,6 +31,7 @@ dataset:
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Sífilis em Gestante (`sinan-sifg`)
@@ -125,50 +131,60 @@ Os nomes de coluna abaixo foram verificados diretamente no cabeçalho do arquivo
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `tp_not` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação | 1 – Negativa 2 – Individual 3 – Surto 4 – Agregado | todos |
-| `id_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta; | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação | — | todos |
-| `nu_ano` | `NU_ANO` | texto | (campo interno). Ano da notificação | — | todos |
-| `sg_uf_not` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_municip` | `ID_MUNICIP` | texto | Município de Notificação | — | todos |
-| `id_regiona` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora | — | todos |
-| `dt_diag` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador | — | todos |
-| `sem_diag` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado | — | todos |
-| `nu_idade_n` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o | — | todos |
-| `cs_sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado | — | todos |
-| `cs_gestant` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado | — | todos |
-| `cs_raca` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia) | 1- branca 2- preta 3- amarela 4- parda 5- indígena 9 Ignorado | todos |
-| `cs_escol_n` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | todos |
-| `sg_uf` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela | — | todos |
-| `id_mn_resi` | `ID_MN_RESI` | texto | Município de residência | — | todos |
-| `id_rg_resi` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação | — | todos |
-| `id_pais` | `ID_PAIS` | texto | País (se residente fora do Brasil) | — | todos |
-| `id_ocupa_n` | `ID_OCUPA_N` | texto | Ocupação. Variável Essencial Tabela de ocupação padronizada do Sinan | — | todos |
-| `pre_ufrel` | `PRE_UFREL` | texto | UF. Sigla da Unidade federada do local da realização do pré -natal | — | todos |
-| `pre_munire` | `PRE_MUNIRE` | texto | Município de realização do pré-natal. l | — | todos |
-| `tpevidenci` | `TPEVIDENCI` | texto | Classificação Clinica. Classificação clínica da sífilis na gestação 1 - sífilis primária - cancro duro; 2 - sífilis secundária – lesões cutâneo-mucosas (roséolas, sifílides papulosas, condiloma plano, alopécia); 3 - sífilis terciária – lesões cutâneo- mucosas (tubérculos ou gomas); alterações neurológicas (tabes dorsalis, demência); alterações cardiovasculares (aortite sifilítica, aneurisma aórtico); alterações ar... | 1 - Primária 2 - Secundária 3 - Terciária 4 - Latente 9 - Ignorado | todos |
-| `tpteste1` | `TPTESTE1` | texto | treponêmico no pré-natal. do teste não treponêmico preconizado para a primeira consulta de pré- natal. Entende-se como teste não treponêmicos o VDRL e o RPR; | 2 - Não reagente 3 - Não realizado 9 - Ignorado | todos |
-| `dstitulo1` | `DSTITULO1` | texto | Título. Resultado da titulação do VDRL/RPR | — | todos |
-| `dtteste1` | `DTTESTE1` | data | Data. Data da realização do teste não treponêmico no pré-natal | — | todos |
-| `tpconfirma` | `TPCONFIRMA` | texto | Teste treponêmico no pré-natal | 1 - Reagente 2 - Não reagente 3 - Não realizado 9 - Ignorado | todos |
-| `tpesquema` | `TPESQUEMA` | texto | Esquema de tratamento. Esquema de tratamento preconizado pelo Ministério da Saúde e disponível no Manual de Diretrizes para o Controle da Sífilis Congênita | 1 - Penicilina G benzatina 2.400.000UI 2 - Penicilina G benzatina 4.800.000UI 3 - Penicilina G benzatina 7.200..000UI 4 - Outro esquema 5 - Não realizado 9 - Ignorado | todos |
-| `dsmotivo` | `DSMOTIVO` | texto | Outro motivo. Descreve o outro motivo pelo qual o parceiro não foi tratado | — | todos |
-| `tpmotparc` | `TPMOTPARC` | texto | Motivo para o não tratamento. Relata o motivo pelo qual o parceiro não foi tratado | 1 - parceiro não teve mais contato com a | todos |
-| `tpesqpar` | `TPESQPAR` | texto | Esquema de tratamento prescrito ao parceiro. o | 1 - penicilina g benzatina 2.400.000ui 2 - penicilina g benzatina 4.800.000ui 3 - penicilina g benzatina 7.200..000ui 4 - outro esquema 5 - não realizado 9 - ignorado | todos |
-| `tratparc` | `TRATPARC` | texto | Parceiro tratado concomitantem ente à gestante. Verifica se o parceiro foi tratado concomitantemente à gestante | 1 - sim 2 - não 9 - ignorado | todos |
-| `classi_fin` | `CLASSI_FIN` | texto | Classificação final | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
+| `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
+| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
+| `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
+| `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
+| `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
+| `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
+| `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
+| `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
+| `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
+| `codigo_uf_residencia` | `SG_UF` | texto | UF. Sigla da Unidade Federada de residência do paciente por ocasião da notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
+| `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
+| `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
+| `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
+| `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Variável Essencial Tabela de ocupação padronizada do Sinan. | — | — |
+| `pre_ufrel` | `PRE_UFREL` | texto | UF. Sigla da Unidade federada do local da realização do pré -natal. | — | — |
+| `pre_munire` | `PRE_MUNIRE` | texto | Município de realização do pré-natal. l. | — | — |
+| `tpevidenci` | `TPEVIDENCI` | texto | Classificação Clinica. Classificação clínica da sífilis na gestação 1 - sífilis primária - cancro duro; 2 - sífilis secundária – lesões cutâneo-mucosas (roséolas, sifílides papulosas, condiloma plano, alopécia); 3 - sífilis terciária – lesões cutâneo- mucosas (tubérculos ou gomas); alterações neurológicas (tabes dorsalis, demência); alterações cardiovasculares (aortite sifilítica, aneurisma aórtico); alterações ar... | — | — |
+| `tpteste1` | `TPTESTE1` | texto | treponêmico no pré-natal. do teste não treponêmico preconizado para a primeira consulta de pré- natal. Entende-se como teste não treponêmicos o VDRL e o RPR;. | — | — |
+| `dstitulo1` | `DSTITULO1` | texto | Título. Resultado da titulação do VDRL/RPR. | — | — |
+| `dtteste1` | `DTTESTE1` | texto | Data. Data da realização do teste não treponêmico no pré-natal. | — | — |
+| `tpconfirma` | `TPCONFIRMA` | texto | Teste treponêmico no pré-natal. | — | — |
+| `tpesquema` | `TPESQUEMA` | texto | Esquema de tratamento. Esquema de tratamento preconizado pelo Ministério da Saúde e disponível no Manual de Diretrizes para o Controle da Sífilis Congênita. | — | — |
+| `dsmotivo` | `DSMOTIVO` | texto | Outro motivo. Descreve o outro motivo pelo qual o parceiro não foi tratado. | — | — |
+| `tpmotparc` | `TPMOTPARC` | texto | Motivo para o não tratamento. Relata o motivo pelo qual o parceiro não foi tratado. | — | — |
+| `tpesqpar` | `TPESQPAR` | texto | Esquema de tratamento prescrito ao parceiro. o. | — | — |
+| `tratparc` | `TRATPARC` | texto | Parceiro tratado concomitantem ente à gestante. Verifica se o parceiro foi tratado concomitantemente à gestante. | — | — |
+| `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinan-sifg`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinan-sifg`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 3, texto: 31.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 1, texto: 31.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Colunas renomeadas por colidir com partição** (SINAN): `UF` vira `uf_hospital`.
 - **Esquema de referência:** `sinan-sifg.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.

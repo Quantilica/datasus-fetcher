@@ -16,13 +16,15 @@ CONTRATOS_PKG = "datasus_fetcher.contratos"
 
 
 @cache
-def contrato(dataset_id: str) -> DataContract | None:
-    """Contrato tipado empacotado de ``dataset_id``, ou ``None`` se ausente."""
+def contrato(dataset_id: str) -> DataContract:
+    """Contrato tipado empacotado de ``dataset_id``."""
     resource = files("datasus_fetcher").joinpath(
         "contratos", f"{dataset_id}.columns.toml"
     )
     if not resource.is_file():
-        return None
+        raise FileNotFoundError(
+            f"contrato de colunas ausente para {dataset_id!r}: {resource}"
+        )
     return DataContract.from_toml(resource.read_text(encoding="utf-8"))
 
 
