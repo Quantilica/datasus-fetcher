@@ -8,340 +8,262 @@
   ],
   "colunas": [
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "codufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "regsaude",
+      "nome": "codigo_regiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "micr_reg",
+      "nome": "codigo_microrregiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "distrsan",
+      "nome": "codigo_distrito_sanitario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "distradm",
+      "nome": "codigo_distrito_administrativo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tpgestao",
+      "nome": "tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pf_pj",
+      "nome": "codigo_pessoa_fisica_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cpf_cnpj",
+      "nome": "cpf_cnpj_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "niv_dep",
+      "nome": "codigo_grau_dependencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cnpj_man",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "esfera_a",
+      "nome": "codigo_esfera_administrativa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "atividad",
+      "nome": "codigo_atividade_ensino",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "retencao",
+      "nome": "codigo_retencao_tributos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "natureza",
+      "nome": "codigo_natureza_organizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "clientel",
+      "nome": "codigo_fluxo_clientela",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tp_unid",
+      "nome": "tipo_unidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "turno_at",
+      "nome": "codigo_turno_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "niv_hier",
+      "nome": "codigo_nivel_hierarquia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "terceiro",
+      "nome": "codigo_estabelecimento_terceiro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cpf_prof",
+      "nome": "cpf_profissional",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cbo",
+      "nome": "codigo_cbo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cbounico",
+      "nome": "codigo_cbo_unico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nomeprof",
+      "nome": "nome_profissional",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cns_prof",
+      "nome": "cns_profissional",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "conselho",
+      "nome": "codigo_conselho_classe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "registro",
+      "nome": "numero_registro_conselho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "vinculac",
+      "nome": "codigo_vinculacao_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "vincul_c",
+      "nome": "indicador_vinculo_contratado_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "vincul_a",
+      "nome": "indicador_vinculo_autonomo_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "vincul_n",
+      "nome": "indicador_vinculo_nao_identificado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "horaoutr",
+      "nome": "carga_horaria_outras",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+        "int32"
+      ]
     },
     {
-      "nome": "horahosp",
+      "nome": "carga_horaria_hospitalar",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+        "int32"
+      ]
     },
     {
-      "nome": "hora_amb",
+      "nome": "carga_horaria_ambulatorial",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+        "int32"
+      ]
     },
     {
-      "nome": "competen",
+      "nome": "competencia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_profissional_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "prof_sus",
+      "nome": "codigo_profissional_nao_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "profnsus",
+      "nome": "indicador_cpf_unico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cpfunico",
+      "nome": "codigo_municipio_residencia_profissional",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ufmunres",
+      "nome": "codigo_natureza_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_cpf_unico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2005-08",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "nat_jur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2016-01",
-      "periodo_fim": "2026-02"
+      ]
     }
   ],
   "arquivos": 5

@@ -8,624 +8,466 @@
   ],
   "colunas": [
     {
-      "nome": "pa_condic",
+      "nome": "sigla_tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_gestao",
+      "nome": "codigo_municipio_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_coduni",
+      "nome": "codigo_cnes_executante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_datref",
+      "nome": "texto_competencia_referencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_codpro",
+      "nome": "codigo_procedimento_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_codesp",
+      "nome": "codigo_especialidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_tippro",
+      "nome": "tipo_procedimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_tipate",
+      "nome": "tipo_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_qtdpro",
+      "nome": "quantidade_produzida",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+        "int64"
+      ]
     },
     {
-      "nome": "pa_qtdapr",
+      "nome": "quantidade_aprovada",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+        "int64"
+      ]
     },
     {
-      "nome": "pa_indica",
+      "nome": "codigo_situacao_producao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_tippre",
+      "nome": "codigo_tipo_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_datpr",
+      "nome": "texto_competencia_processamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_valpro",
+      "nome": "valor_produzido",
       "tipos": [
-        "decimal128(10, 2)",
         "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_valapr",
+      "nome": "valor_aprovado",
       "tipos": [
-        "decimal128(10, 2)",
         "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_ufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_munat",
+      "nome": "codigo_municipio_atendimento_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_numapa",
+      "nome": "numero_apac_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2004-08"
+      ]
     },
     {
-      "nome": "pa_codoco",
+      "nome": "codigo_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "pa_docorig",
+      "nome": "codigo_instrumento_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
+      ]
+    },
+    {
+      "nome": "cid_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_morfologia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj_cessao_credito",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_rcb",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_rcbdf",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_nh",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regra_contratual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_incremento_outros",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_incremento_urgencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_tipo_estabelecimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_mantida_individual",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj_estabelecimento_executante",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cnpj_mantenedora",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "competencia_movimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "competencia_realizacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_procedimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_tipo_financiamento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_subtipo_financiamento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_complexidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_autorizacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cns_profissional",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_cbo_profissional",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_motivo_saida",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_obito",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_encerramento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_permanencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_alta",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_transferencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_causas_associadas",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_carater_atendimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_paciente_texto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_minima_texto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_maxima_texto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_compatibilidade_idade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sexo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_residencia_paciente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_uf_diferente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_municipio_diferente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_diferenca_unitario",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "valor_unitario_vpa",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "valor_unitario_sigtap",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "indicador_erro_quantidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_erro_corpo_apac",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_etnia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_complemento_federal",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "valor_complemento_local",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "valor_incremento",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "codigo_servico_classificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_ine_equipe",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_natureza_juridica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_fonte_orcamentaria",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_credito",
+      "tipos": [
+        "decimal128(20, 2)"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994-12",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_fxetar",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2004-08"
-    },
-    {
-      "nome": "pa_cidpri",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cidsec",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_morfol",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2004-08"
-    },
-    {
-      "nome": "pa_cnpj_cc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_rcb",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2004-08"
-    },
-    {
-      "nome": "pa_rcbdf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2004-08"
-    },
-    {
-      "nome": "pa_nh",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004-08",
-      "periodo_fim": "2004-08"
-    },
-    {
-      "nome": "pa_regct",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_incout",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_incurg",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_tpups",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_mn_ind",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cnpjcpf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cnpjmnt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_mvm",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cmp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_proc_id",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_tpfin",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_subfin",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_nivcpl",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_autoriz",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cnsmed",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cbocod",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_motsai",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_obito",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_encerr",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_perman",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_alta",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_transf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_cidcas",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_catend",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_idade",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "idademin",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "idademax",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_flidade",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_sexo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_racacor",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_munpcn",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_ufdif",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_mndif",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_dif_val",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "nu_vpa_tot",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "nu_pa_tot",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_flqt",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_fler",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_etnia",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010-01",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_vl_cf",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_vl_cl",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_vl_inc",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_srv_c",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_ine",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_nat_jur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017-11",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_fntorc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026-04",
-      "periodo_fim": "2026-04"
-    },
-    {
-      "nome": "pa_vl_crd",
-      "tipos": [
-        "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2026-04",
-      "periodo_fim": "2026-04"
+      ]
     }
   ],
   "arquivos": 5

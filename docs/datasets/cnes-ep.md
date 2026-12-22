@@ -3,10 +3,14 @@ dataset:
   id: cnes-ep
   fonte: datasus
   titulo: Equipes
-  resumo: 'Equipes do DATASUS: uma equipe de saúde vinculada a um estabelecimento, em uma competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'Equipes do DATASUS: uma equipe de saúde vinculada a um estabelecimento,
+    em uma competência.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2007-04
@@ -15,7 +19,8 @@ dataset:
   granularidade:
     espacial: estabelecimento de saúde (CNES) e município; um arquivo por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
@@ -27,10 +32,12 @@ dataset:
   - coluna: cod_cep
     categoria: CEP
   - coluna: cpf_cnpj
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Equipes (`cnes-ep`)
@@ -98,126 +105,136 @@ Aplicações analíticas típicas: cobertura populacional estimada da atenção 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde | — | todos |
-| `codufmun` | `CODUFMUN` | texto | Código do município do estabelecimento: UF + MUNIC (sem dígito) | — | todos |
-| `cod_cep` | `COD_CEP` | texto | Código do CEP do estabelecimento | — | todos |
-| `cpf_cnpj` | `CPF_CNPJ` | texto | CPF do estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica | — | todos |
-| `pf_pj` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica | — | todos |
-| `niv_dep` | `NIV_DEP` | texto | Grau de dependência, onde: 1-Individual 3-Mantida | — | todos |
-| `cnpj_man` | `CNPJ_MAN` | texto | CNPJ da mantenedora do estabelecimento. | — | todos |
-| `cod_ir` | `COD_IR` | texto | Indica o tipo de retenção de tributos da mantenedora | — | todos |
-| `regsaude` | `REGSAUDE` | texto | Código da região de saúde NOAS | — | todos |
-| `micr_reg` | `MICR_REG` | texto | Código da micro-região de saúde NOAS | — | todos |
-| `distrsan` | `DISTRSAN` | texto | Código do distrito sanitário | — | todos |
-| `distradm` | `DISTRADM` | texto | Inicialmente chamado Distrito Administrativo, atualmente Código do Módulo Assistencial conforme tabela local, em conformidade com o Plano Diretor de Regionalização do Estado/Município. | — | todos |
-| `vinc_sus` | `VINC_SUS` | texto | Vínculo com SUS: 1-Sim 0-Não | — | todos |
-| `tpgestao` | `TPGESTAO` | texto | Gestão de saúde | — | todos |
-| `esfera_a` | `ESFERA_A` | texto | Código da esfera administrativa | — | todos |
-| `retencao` | `RETENCAO` | texto | Código de retenção de tributos | — | todos |
-| `atividad` | `ATIVIDAD` | texto | Código da atividade de ensino/pesquisa | — | todos |
-| `natureza` | `NATUREZA` | texto | Código da natureza da organização | — | todos |
-| `clientel` | `CLIENTEL` | texto | Código de FLUXO da clientela | — | todos |
-| `tp_unid` | `TP_UNID` | texto | Tipo de unidade (estabelecimento) | — | todos |
-| `turno_at` | `TURNO_AT` | texto | Código de turno de atendimento | — | todos |
-| `niv_hier` | `NIV_HIER` | texto | Código do nível de hierarquia | — | todos |
-| `terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não | — | todos |
-| `tp_prest` | `TP_PREST` | texto | Tipo de Prestador | — | todos |
-| `gesprg1e` | `GESPRG1E` | texto | Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg1m` | `GESPRG1M` | texto | Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `gesprg2e` | `GESPRG2E` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg2m` | `GESPRG2M` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `gesprg4e` | `GESPRG4E` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg4m` | `GESPRG4M` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `nivate_a` | `NIVATE_A` | texto | Indica a existência de Nível de Atenção AMBULATORIAL, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não | — | todos |
-| `gesprg3e` | `GESPRG3E` | texto | Indicador se a gestão do programa é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg3m` | `GESPRG3M` | texto | Indicador se a gestão do programa é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `gesprg5e` | `GESPRG5E` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg5m` | `GESPRG5M` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `gesprg6e` | `GESPRG6E` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não | — | todos |
-| `gesprg6m` | `GESPRG6M` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não | — | todos |
-| `nivate_h` | `NIVATE_H` | texto | Indica a existência de Nível de Atenção HOSPITALAR, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não | — | todos |
-| `ap01cv01` | `AP01CV01` | texto | Atendimento prestado INTERNAÇÃO/ Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap01cv02` | `AP01CV02` | texto | Atendimento prestado INTERNAÇÃO/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap01cv05` | `AP01CV05` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap01cv06` | `AP01CV06` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap01cv03` | `AP01CV03` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap01cv04` | `AP01CV04` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap02cv01` | `AP02CV01` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap02cv02` | `AP02CV02` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap02cv05` | `AP02CV05` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap02cv06` | `AP02CV06` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap02cv03` | `AP02CV03` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap02cv04` | `AP02CV04` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap03cv01` | `AP03CV01` | texto | Atendimento prestado SADT/Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap03cv02` | `AP03CV02` | texto | Atendimento prestado SADT/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap03cv05` | `AP03CV05` | texto | Atendimento prestado SADT/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap03cv06` | `AP03CV06` | texto | Atendimento prestado SADT/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap03cv03` | `AP03CV03` | texto | Atendimento prestado SADT/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap03cv04` | `AP03CV04` | texto | Atendimento prestado SADT/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap04cv01` | `AP04CV01` | texto | Atendimento prestado URGENCIA/Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap04cv02` | `AP04CV02` | texto | Atendimento prestado URGENCIA/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap04cv05` | `AP04CV05` | texto | Atendimento prestado URGENCIA/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap04cv06` | `AP04CV06` | texto | Atendimento prestado URGENCIA/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap04cv03` | `AP04CV03` | texto | Atendimento prestado URGENCIA/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap04cv04` | `AP04CV04` | texto | Atendimento prestado URGENCIA/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap05cv01` | `AP05CV01` | texto | Atendimento prestado OUTROS/Convenio SUS,onde: 1-sim 0-não | — | todos |
-| `ap05cv02` | `AP05CV02` | texto | Atendimento prestado OUTROS/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap05cv05` | `AP05CV05` | texto | Atendimento prestado OUTROS/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap05cv06` | `AP05CV06` | texto | Atendimento prestado OUTROS/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap05cv03` | `AP05CV03` | texto | Atendimento prestado OUTROS/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap05cv04` | `AP05CV04` | texto | Atendimento prestado OUTROS/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap06cv01` | `AP06CV01` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap06cv02` | `AP06CV02` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap06cv05` | `AP06CV05` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap06cv06` | `AP06CV06` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap06cv03` | `AP06CV03` | texto | Atendimento prestado VIGILANCIA EM SAUDE/ Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap06cv04` | `AP06CV04` | texto | Atendimento prestado VIGILANCIA EM SAUDE/ Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `ap07cv01` | `AP07CV01` | texto | Atendimento prestado REGULACAO/Convenio SUS, onde: 1-sim 0-não | — | todos |
-| `ap07cv02` | `AP07CV02` | texto | Atendimento prestado REGULACAO/Convenio PARTICULAR, onde: 1-sim 0-não | — | todos |
-| `ap07cv05` | `AP07CV05` | texto | Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não | — | todos |
-| `ap07cv06` | `AP07CV06` | texto | Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não | — | todos |
-| `ap07cv03` | `AP07CV03` | texto | Atendimento prestado REGULACAO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não | — | todos |
-| `ap07cv04` | `AP07CV04` | texto | Atendimento prestado REGULACAO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não | — | todos |
-| `atend_pr` | `ATEND_PR` | texto | Indica a existência de algum atendimento prestado para este CNES, onde: 1-sim / 0-não | — | todos |
-| `idequipe` | `IDEQUIPE` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `tipo_eqp` | `TIPO_EQP` | texto | Tipo de Equipe | — | todos |
-| `nome_eqp` | `NOME_EQP` | texto | Nome da Equipe | — | todos |
-| `id_area` | `ID_AREA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `nomearea` | `NOMEAREA` | texto | Nome da Área | — | todos |
-| `id_segm` | `ID_SEGM` | texto | Código do Segmento | — | todos |
-| `descsegm` | `DESCSEGM` | texto | Descrição do Segmento | — | todos |
-| `tiposegm` | `TIPOSEGM` | texto | Tipo do Segmento: 1–Urbano 2–Rural | — | todos |
-| `dt_ativa` | `DT_ATIVA` | texto | Ano e Mês da Data de ATIVAÇÃO da Equipe | — | todos |
-| `dt_desat` | `DT_DESAT` | texto | Ano e Mês da Data de DESATIVAÇÃO da Equipe | — | todos |
-| `quilombo` | `QUILOMBO` | texto | Atende População Assistida Quilombolas: 1-Sim 0-Não | — | todos |
-| `assentad` | `ASSENTAD` | texto | Atende População Assistida Assentados: 1– Sim 0-Não | — | todos |
-| `popgeral` | `POPGERAL` | texto | Atende População Assistida Geral: 1-Sim 0-Não | — | todos |
-| `escola` | `ESCOLA` | texto | Atende População Assistida Escolares: 1-Sim 0-Não | — | todos |
-| `indigena` | `INDIGENA` | texto | Atende População Assistida PRONASCI: 1-Sim 0-Não | — | todos |
-| `pronasci` | `PRONASCI` | texto | Atende População Assistida Geral: 1-Sim 0-Não | — | todos |
-| `motdesat` | `MOTDESAT` | texto | Código do Motivo de Desativação da Equipe Código do Tipo de Desativação da Equipe | — | todos |
-| `tp_desat` | `TP_DESAT` | texto | Código do Tipo de Desativação da Equipe | — | todos |
-| `competen` | `COMPETEN` | texto | 1 – Temporário 2 - Definitivo Ano e Mês de competência da informação (AAAAMM) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `nat_jur` | `NAT_JUR` | texto | Natureza Jurídica de Habilitações - Nomenclatura (HB*.dbf ) | — | 2013-12 a 2026-02 |
-| `ap01cv07` | `AP01CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap02cv07` | `AP02CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap03cv07` | `AP03CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap04cv07` | `AP04CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap05cv07` | `AP05CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap06cv07` | `AP06CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
-| `ap07cv07` | `AP07CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2021-02 a 2026-02 |
+| `codigo_cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde. | — | — |
+| `codigo_municipio_estabelecimento` | `CODUFMUN` | texto | Código do município do estabelecimento: UF + MUNIC (sem dígito). | — | — |
+| `cep` | `COD_CEP` | texto | Código do CEP do estabelecimento. | — | — |
+| `cpf_cnpj_estabelecimento` | `CPF_CNPJ` | texto | CPF do estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica. | — | — |
+| `codigo_pessoa_fisica_juridica` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica. | — | — |
+| `codigo_grau_dependencia` | `NIV_DEP` | texto | Grau de dependência, onde: 1-Individual 3-Mantida. | — | — |
+| `cnpj_mantenedora` | `CNPJ_MAN` | texto | CNPJ da mantenedora do estabelecimento. | — | — |
+| `codigo_retencao_tributos_mantenedora` | `COD_IR` | texto | Indica o tipo de retenção de tributos da mantenedora. | — | — |
+| `codigo_regiao_saude` | `REGSAUDE` | texto | Código da região de saúde NOAS. | — | — |
+| `codigo_microrregiao_saude` | `MICR_REG` | texto | Código da micro-região de saúde NOAS. | — | — |
+| `codigo_distrito_sanitario` | `DISTRSAN` | texto | Código do distrito sanitário. | — | — |
+| `codigo_distrito_administrativo` | `DISTRADM` | texto | Inicialmente chamado Distrito Administrativo, atualmente Código do Módulo Assistencial conforme tabela local, em conformidade com o Plano Diretor de Regionalização do Estado/Município. | — | — |
+| `codigo_vinculo_sus` | `VINC_SUS` | texto | Vínculo com SUS: 1-Sim 0-Não. | — | — |
+| `tipo_gestao` | `TPGESTAO` | texto | Gestão de saúde. | — | — |
+| `codigo_esfera_administrativa` | `ESFERA_A` | texto | Código da esfera administrativa. | — | — |
+| `codigo_retencao_tributos` | `RETENCAO` | texto | Código de retenção de tributos. | — | — |
+| `codigo_atividade_ensino` | `ATIVIDAD` | texto | Código da atividade de ensino/pesquisa. | — | — |
+| `codigo_natureza_organizacao` | `NATUREZA` | texto | Código da natureza da organização. | — | — |
+| `codigo_fluxo_clientela` | `CLIENTEL` | texto | Código de FLUXO da clientela. | — | — |
+| `tipo_unidade` | `TP_UNID` | texto | Tipo de unidade (estabelecimento). | — | — |
+| `codigo_turno_atendimento` | `TURNO_AT` | texto | Código de turno de atendimento. | — | — |
+| `codigo_nivel_hierarquia` | `NIV_HIER` | texto | Código do nível de hierarquia. | — | — |
+| `codigo_estabelecimento_terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não. | — | — |
+| `tipo_prestador` | `TP_PREST` | texto | Tipo de Prestador. | — | — |
+| `indicador_gestao_programa_1_estadual` | `GESPRG1E` | texto | Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_1_municipal` | `GESPRG1M` | texto | Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_2_estadual` | `GESPRG2E` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_2_municipal` | `GESPRG2M` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_4_estadual` | `GESPRG4E` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_4_municipal` | `GESPRG4M` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_nivel_atencao_ambulatorial` | `NIVATE_A` | texto | Indica a existência de Nível de Atenção AMBULATORIAL, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_3_estadual` | `GESPRG3E` | texto | Indicador se a gestão do programa é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_3_municipal` | `GESPRG3M` | texto | Indicador se a gestão do programa é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_5_estadual` | `GESPRG5E` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_5_municipal` | `GESPRG5M` | texto | Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_6_estadual` | `GESPRG6E` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não. | — | — |
+| `indicador_gestao_programa_6_municipal` | `GESPRG6M` | texto | Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não. | — | — |
+| `indicador_nivel_atencao_hospitalar` | `NIVATE_H` | texto | Indica a existência de Nível de Atenção HOSPITALAR, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_01` | `AP01CV01` | texto | Atendimento prestado INTERNAÇÃO/ Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_02` | `AP01CV02` | texto | Atendimento prestado INTERNAÇÃO/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_05` | `AP01CV05` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_06` | `AP01CV06` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_03` | `AP01CV03` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_01_convenio_04` | `AP01CV04` | texto | Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_01` | `AP02CV01` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_02` | `AP02CV02` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_05` | `AP02CV05` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_06` | `AP02CV06` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_03` | `AP02CV03` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_02_convenio_04` | `AP02CV04` | texto | Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_01` | `AP03CV01` | texto | Atendimento prestado SADT/Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_02` | `AP03CV02` | texto | Atendimento prestado SADT/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_05` | `AP03CV05` | texto | Atendimento prestado SADT/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_06` | `AP03CV06` | texto | Atendimento prestado SADT/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_03` | `AP03CV03` | texto | Atendimento prestado SADT/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_03_convenio_04` | `AP03CV04` | texto | Atendimento prestado SADT/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_01` | `AP04CV01` | texto | Atendimento prestado URGENCIA/Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_02` | `AP04CV02` | texto | Atendimento prestado URGENCIA/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_05` | `AP04CV05` | texto | Atendimento prestado URGENCIA/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_06` | `AP04CV06` | texto | Atendimento prestado URGENCIA/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_03` | `AP04CV03` | texto | Atendimento prestado URGENCIA/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_04_convenio_04` | `AP04CV04` | texto | Atendimento prestado URGENCIA/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_01` | `AP05CV01` | texto | Atendimento prestado OUTROS/Convenio SUS,onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_02` | `AP05CV02` | texto | Atendimento prestado OUTROS/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_05` | `AP05CV05` | texto | Atendimento prestado OUTROS/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_06` | `AP05CV06` | texto | Atendimento prestado OUTROS/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_03` | `AP05CV03` | texto | Atendimento prestado OUTROS/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_05_convenio_04` | `AP05CV04` | texto | Atendimento prestado OUTROS/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_01` | `AP06CV01` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_02` | `AP06CV02` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_05` | `AP06CV05` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_06` | `AP06CV06` | texto | Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_03` | `AP06CV03` | texto | Atendimento prestado VIGILANCIA EM SAUDE/ Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_06_convenio_04` | `AP06CV04` | texto | Atendimento prestado VIGILANCIA EM SAUDE/ Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_01` | `AP07CV01` | texto | Atendimento prestado REGULACAO/Convenio SUS, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_02` | `AP07CV02` | texto | Atendimento prestado REGULACAO/Convenio PARTICULAR, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_05` | `AP07CV05` | texto | Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_06` | `AP07CV06` | texto | Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_03` | `AP07CV03` | texto | Atendimento prestado REGULACAO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_07_convenio_04` | `AP07CV04` | texto | Atendimento prestado REGULACAO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não. | — | — |
+| `indicador_atendimento_prestado` | `ATEND_PR` | texto | Indica a existência de algum atendimento prestado para este CNES, onde: 1-sim / 0-não. | — | — |
+| `codigo_equipe` | `IDEQUIPE` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `tipo_equipe` | `TIPO_EQP` | texto | Tipo de Equipe. | — | — |
+| `nome_equipe` | `NOME_EQP` | texto | Nome da Equipe. | — | — |
+| `codigo_area` | `ID_AREA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `nome_area` | `NOMEAREA` | texto | Nome da Área. | — | — |
+| `codigo_segmento` | `ID_SEGM` | texto | Código do Segmento. | — | — |
+| `descricao_segmento` | `DESCSEGM` | texto | Descrição do Segmento. | — | — |
+| `tipo_segmento` | `TIPOSEGM` | texto | Tipo do Segmento: 1–Urbano 2–Rural. | — | — |
+| `texto_competencia_ativacao` | `DT_ATIVA` | texto | Ano e Mês da Data de ATIVAÇÃO da Equipe. | — | — |
+| `texto_competencia_desativacao` | `DT_DESAT` | texto | Ano e Mês da Data de DESATIVAÇÃO da Equipe. | — | — |
+| `indicador_atende_quilombolas` | `QUILOMBO` | texto | Atende População Assistida Quilombolas: 1-Sim 0-Não. | — | — |
+| `indicador_atende_assentados` | `ASSENTAD` | texto | Atende População Assistida Assentados: 1– Sim 0-Não. | — | — |
+| `indicador_atende_populacao_geral` | `POPGERAL` | texto | Atende População Assistida Geral: 1-Sim 0-Não. | — | — |
+| `indicador_atende_escolares` | `ESCOLA` | texto | Atende População Assistida Escolares: 1-Sim 0-Não. | — | — |
+| `indicador_atende_indigenas` | `INDIGENA` | texto | Atende População Assistida PRONASCI: 1-Sim 0-Não. | — | — |
+| `indicador_atende_pronasci` | `PRONASCI` | texto | Atende População Assistida Geral: 1-Sim 0-Não. | — | — |
+| `codigo_motivo_desativacao` | `MOTDESAT` | texto | Código do Motivo de Desativação da Equipe Código do Tipo de Desativação da Equipe. | — | — |
+| `tipo_desativacao_equipe` | `TP_DESAT` | texto | Código do Tipo de Desativação da Equipe. | — | — |
+| `competencia` | `COMPETEN` | data | 1 – Temporário 2 - Definitivo Ano e Mês de competência da informação (AAAAMM). | — | — |
+| `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza Jurídica de Habilitações - Nomenclatura (HB*.dbf ). | — | — |
+| `indicador_atendimento_01_convenio_07` | `AP01CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_02_convenio_07` | `AP02CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_03_convenio_07` | `AP03CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_04_convenio_07` | `AP04CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_05_convenio_07` | `AP05CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_06_convenio_07` | `AP06CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `indicador_atendimento_07_convenio_07` | `AP07CV07` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/cnes-ep`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/cnes-ep`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): texto: 110.
+- **Tipos nas amostras** (número de colunas): data: 1, texto: 108.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `cnes-ep.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -245,9 +262,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

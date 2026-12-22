@@ -1,0 +1,300 @@
+# Contrato de colunas do dataset datasus/sia-sad.
+
+[dataset]
+id = "sia-sad"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_cnes_executante"
+nome_na_fonte = ["CNES_EXEC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do SCNES do Estabelecimento de Saúde."
+
+[[coluna]]
+nome = "codigo_municipio_gestao"
+nome_na_fonte = ["GESTAO"]
+tipo = "string"
+descricao = "Código da Unidade da Federação + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual."
+
+[[coluna]]
+nome = "sigla_tipo_gestao"
+nome_na_fonte = ["CONDIC"]
+tipo = "string"
+descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["UFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade da Federação + Código do Município onde está localizado o estabelecimento."
+
+[[coluna]]
+nome = "codigo_tipo_estabelecimento"
+nome_na_fonte = ["TPUPS"]
+tipo = "string"
+descricao = "Tipo de do Estabelecimento."
+
+[[coluna]]
+nome = "codigo_mantida_individual"
+nome_na_fonte = ["MN_IND"]
+tipo = "string"
+descricao = "Estabelecimento Mantido / Individual."
+
+[[coluna]]
+nome = "cnpj_estabelecimento_executante"
+nome_na_fonte = ["CNPJCPF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ do Estabelecimento executante."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["CNPJMNT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da Mantenedora do Estabelecimento ou zeros, caso não a tenha."
+
+[[coluna]]
+nome = "competencia_processamento"
+nome_na_fonte = ["DT_PROCESS"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e mês de Processamento da produção (AAAAMM)."
+
+[[coluna]]
+nome = "competencia_atendimento"
+nome_na_fonte = ["DT_ATEND"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e mês do Atendimento (AAAAMM)."
+
+[[coluna]]
+nome = "cns_paciente"
+nome_na_fonte = ["CNS_PAC"]
+tipo = "string"
+descricao = "Número do CNS (Cartão Nacional de Saúde) do paciente (criptografia)."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DTNASC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de nascimento do paciente."
+
+[[coluna]]
+nome = "codigo_unidade_idade"
+nome_na_fonte = ["TPIDADEPAC"]
+tipo = "string"
+descricao = "Tipo da Idade do paciente em anos, meses ou dias. Calculado a partir da data de nascimento."
+
+[[coluna]]
+nome = "idade_paciente_texto"
+nome_na_fonte = ["IDADEPAC"]
+tipo = "string"
+descricao = "Idade do paciente."
+
+[[coluna]]
+nome = "codigo_nacionalidade_paciente"
+nome_na_fonte = ["NACION_PAC"]
+tipo = "string"
+descricao = "Nacionalidade do paciente."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXOPAC"]
+tipo = "string"
+descricao = "Sexo do paciente."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["RACACOR"]
+tipo = "string"
+descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
+
+[[coluna]]
+nome = "codigo_etnia"
+nome_na_fonte = ["ETNIA"]
+tipo = "string"
+descricao = "Conteúdo definido conforme Portaria SAS Nº 508, de 28 de Setembro de 2010. Anexo I. Preencher somente se o campo RACACOR for 05 - Indígena. A partir da competência Out/2010."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["MUNPAC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade da Federação + Código do Município de residência do paciente ou do estabelecimento, caso não se tenha a identificação do paciente, o que ocorre no (BPA)."
+
+[[coluna]]
+nome = "codigo_motivo_saida"
+nome_na_fonte = ["MOT_COB"]
+tipo = "string"
+descricao = "Motivo de Saída/Permanência."
+
+[[coluna]]
+nome = "data_motivo_saida"
+nome_na_fonte = ["DT_MOTCOB"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da ocorrência no caso de alta, transferência ou óbito."
+
+[[coluna]]
+nome = "codigo_carater_atendimento"
+nome_na_fonte = ["CATEND"]
+tipo = "string"
+descricao = "Caráter de Atendimento."
+
+[[coluna]]
+nome = "cid_principal"
+nome_na_fonte = ["CIDPRI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Principal."
+
+[[coluna]]
+nome = "cid_causas_associadas"
+nome_na_fonte = ["CIDASSOC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Causas Associadas."
+
+[[coluna]]
+nome = "codigo_origem_paciente"
+nome_na_fonte = ["ORIGEM_PAC"]
+tipo = "string"
+descricao = "Origem do paciente."
+
+[[coluna]]
+nome = "data_inicio_atendimento"
+nome_na_fonte = ["DT_INICIO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Início do Atendimento (DDMMAAAA)."
+
+[[coluna]]
+nome = "data_fim_atendimento"
+nome_na_fonte = ["DT_FIM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Fim do Atendimento (DDMMAAAA)."
+
+[[coluna]]
+nome = "indicador_cobertura_esf"
+nome_na_fonte = ["COB_ESF"]
+tipo = "string"
+descricao = "Indica se a região de atendimento do paciente tem cobertura de Estratégia Saúde da Família."
+
+[[coluna]]
+nome = "codigo_cnes_esf"
+nome_na_fonte = ["CNES_ESF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do SCNES do Estabelecimento de Saúde Unidade da Saúde da Família da região."
+
+[[coluna]]
+nome = "codigo_destino_paciente"
+nome_na_fonte = ["DESTINOPAC"]
+tipo = "string"
+descricao = "Destino do paciente."
+
+[[coluna]]
+nome = "codigo_procedimento"
+nome_na_fonte = ["PA_PROC_ID"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Procedimento Ambulatorial."
+
+[[coluna]]
+nome = "quantidade_produzida"
+nome_na_fonte = ["PA_QTDPRO"]
+tipo = "int64"
+descricao = "Quantidade Produzida (APRESENTADA)."
+
+[[coluna]]
+nome = "quantidade_aprovada"
+nome_na_fonte = ["PA_QTDAPR"]
+tipo = "int64"
+descricao = "Quantidade Aprovada do procedimento."
+
+[[coluna]]
+nome = "codigo_servico_especializado"
+nome_na_fonte = ["PA_SRV"]
+tipo = "string"
+descricao = "Serviço Especializado."
+
+[[coluna]]
+nome = "codigo_classificacao_servico"
+nome_na_fonte = ["PA_CLASS_S"]
+tipo = "string"
+descricao = "Código da classificação do serviço especializado (CNES), no formato serviço+classificação (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_equipe"
+nome_na_fonte = ["PA_EQUIPE"]
+tipo = "string"
+descricao = "Código da Equipe (somente para o Instrumento de registro RAAS)."
+
+[[coluna]]
+nome = "tipo_equipe"
+nome_na_fonte = ["PA_TP_EQP"]
+tipo = "string"
+descricao = "Tipo de Equipe (somente para o Instrumento de registro RAAS)."
+
+[[coluna]]
+nome = "cid_procedimento"
+nome_na_fonte = ["PA_CID"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID do Procedimento."
+
+[[coluna]]
+nome = "data_inicio_periodo"
+nome_na_fonte = ["INICIO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Início do Atendimento (DDMMAAAA)."
+
+[[coluna]]
+nome = "data_fim_periodo"
+nome_na_fonte = ["FIM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Fim do Atendimento (DDMMAAAA)."
+
+[[coluna]]
+nome = "codigo_permanencia"
+nome_na_fonte = ["PERMANEN"]
+tipo = "string"
+descricao = "Permanência em Atendimento."
+
+[[coluna]]
+nome = "quantidade_atendimentos"
+nome_na_fonte = ["QTDATE"]
+tipo = "int64"
+descricao = "Quantidade de Atendimentos."
+
+[[coluna]]
+nome = "quantidade_pacientes"
+nome_na_fonte = ["QTDPCN"]
+tipo = "int64"
+descricao = "Quantidade de pacientes."
+
+[[coluna]]
+nome = "codigo_ine_equipe"
+nome_na_fonte = ["CO_INE"]
+tipo = "string"
+descricao = "Código INE (Identificador Nacional de Equipes) da equipe que prestou o atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["NAT_JUR"]
+tipo = "string"
+descricao = "Código da Natureza Jurídica."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

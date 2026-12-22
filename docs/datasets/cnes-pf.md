@@ -3,10 +3,14 @@ dataset:
   id: cnes-pf
   fonte: datasus
   titulo: Profissional
-  resumo: 'Profissional do DATASUS: um vínculo profissional–estabelecimento–ocupação (CBO), em uma competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'Profissional do DATASUS: um vínculo profissional–estabelecimento–ocupação
+    (CBO), em uma competência.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2005-08
@@ -15,21 +19,20 @@ dataset:
   granularidade:
     espacial: estabelecimento de saúde (CNES) e município; um arquivo por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 42
-  unidades_de_medida:
-    horaoutr: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    horahosp: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    hora_amb: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    colunas: 43
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: cpf_cnpj
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   - coluna: cpf_prof
     categoria: CPF
   - coluna: nomeprof
@@ -108,58 +111,69 @@ Aplicações analíticas típicas: número de médicos, enfermeiros, técnicos e
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde | — | todos |
-| `codufmun` | `CODUFMUN` | texto | Código do município do estabelecimento UF+ MUNIC (sem dígito) | — | todos |
-| `regsaude` | `REGSAUDE` | texto | Código da região de saúde | — | todos |
-| `micr_reg` | `MICR_REG` | texto | Código da micro-região de saúde | — | todos |
-| `distrsan` | `DISTRSAN` | texto | Código do distrito sanitário | — | todos |
-| `distradm` | `DISTRADM` | texto | Código do distrito administrativo | — | todos |
-| `tpgestao` | `TPGESTAO` | texto | Gestão de saúde | — | todos |
-| `pf_pj` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica | — | todos |
-| `cpf_cnpj` | `CPF_CNPJ` | texto | CPF do Estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica | — | todos |
-| `niv_dep` | `NIV_DEP` | texto | Grau de dependência, onde: 1-Individual 3-Mantida | — | todos |
-| `cnpj_man` | `CNPJ_MAN` | texto | CNPJ da mantenedora do estabelecimento | — | todos |
-| `esfera_a` | `ESFERA_A` | texto | Código da esfera administrativa | — | todos |
-| `atividad` | `ATIVIDAD` | texto | Código da atividade de ensino | — | todos |
-| `retencao` | `RETENCAO` | texto | Código de retenção de tributos | — | todos |
-| `natureza` | `NATUREZA` | texto | Código da natureza da organização | — | todos |
-| `clientel` | `CLIENTEL` | texto | Código de fluxo da clientela | — | todos |
-| `tp_unid` | `TP_UNID` | texto | Tipo de unidade (estabelecimento) | — | todos |
-| `turno_at` | `TURNO_AT` | texto | Código de turno de atendimento | — | todos |
-| `niv_hier` | `NIV_HIER` | texto | Código do nível de hierarquia | — | todos |
-| `terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não 2-não | — | todos |
-| `cpf_prof` | `CPF_PROF` | texto | CPF do Profissional ou caso “99999999999” caso não seja preenchido. Contador de CPF ÚNICO do Profissional | — | todos |
-| `cbo` | `CBO` | texto | deve ser “1”. Código da especialidade do profissional | — | todos |
-| `cbounico` | `CBOUNICO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `nomeprof` | `NOMEPROF` | texto | Nome do profissional | — | todos |
-| `cns_prof` | `CNS_PROF` | texto | CNS do profissional ou “999999999999999” caso não seja preenchido. | — | todos |
-| `conselho` | `CONSELHO` | texto | Código do conselho de classe | — | todos |
-| `registro` | `REGISTRO` | texto | Número do registro no conselho de classe | — | todos |
-| `vinculac` | `VINCULAC` | texto | Vínculo empregatício com o estabelecimento: | — | todos |
-| `vincul_c` | `VINCUL_C` | texto | Vínculo empregatício com o estabelecimento: Contratado SUS | — | todos |
-| `vincul_a` | `VINCUL_A` | texto | Vínculo empregatício com o estabelecimento: Autônomo SUS | — | todos |
-| `vincul_n` | `VINCUL_N` | texto | Vínculo empregatício com o estabelecimento: Vínculo não identificado (registros de profissionais não SUS e outras situações anômalas) | — | todos |
-| `horaoutr` | `HORAOUTR` | inteiro | Carga horária não ambulatorial, nem hospitalar | — | todos |
-| `horahosp` | `HORAHOSP` | inteiro | Carga horária HOSPITALAR | — | todos |
-| `hora_amb` | `HORA_AMB` | inteiro | Carga horária AMBULATORIAL | — | todos |
-| `competen` | `COMPETEN` | texto | Ano e Mês de competência da informação (AAAAMM) | — | todos |
-| `prof_sus` | `PROF_SUS` | texto | Caracterização do PROFISSIONAL que realiza ATENDIMENTO SUS | — | todos |
-| `profnsus` | `PROFNSUS` | texto | Caracterização do PROFISSIONAL que realiza ATENDIMENTO NÃO SUS | — | todos |
-| `cpfunico` | `CPFUNICO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `ufmunres` | `UFMUNRES` | texto | Código da UF + município de residência do profissional (sem dígito) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `nat_jur` | `NAT_JUR` | texto | Natureza Jurídica de Leitos - Nomenclatura (LT*.dbf) | — | 2016-01 a 2026-02 |
+| `codigo_cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde. | — | — |
+| `codigo_municipio_estabelecimento` | `CODUFMUN` | texto | Código do município do estabelecimento UF+ MUNIC (sem dígito). | — | — |
+| `codigo_regiao_saude` | `REGSAUDE` | texto | Código da região de saúde. | — | — |
+| `codigo_microrregiao_saude` | `MICR_REG` | texto | Código da micro-região de saúde. | — | — |
+| `codigo_distrito_sanitario` | `DISTRSAN` | texto | Código do distrito sanitário. | — | — |
+| `codigo_distrito_administrativo` | `DISTRADM` | texto | Código do distrito administrativo. | — | — |
+| `tipo_gestao` | `TPGESTAO` | texto | Gestão de saúde. | — | — |
+| `codigo_pessoa_fisica_juridica` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica. | — | — |
+| `cpf_cnpj_estabelecimento` | `CPF_CNPJ` | texto | CPF do Estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica. | — | — |
+| `codigo_grau_dependencia` | `NIV_DEP` | texto | Grau de dependência, onde: 1-Individual 3-Mantida. | — | — |
+| `cnpj_mantenedora` | `CNPJ_MAN` | texto | CNPJ da mantenedora do estabelecimento. | — | — |
+| `codigo_esfera_administrativa` | `ESFERA_A` | texto | Código da esfera administrativa. | — | — |
+| `codigo_atividade_ensino` | `ATIVIDAD` | texto | Código da atividade de ensino. | — | — |
+| `codigo_retencao_tributos` | `RETENCAO` | texto | Código de retenção de tributos. | — | — |
+| `codigo_natureza_organizacao` | `NATUREZA` | texto | Código da natureza da organização. | — | — |
+| `codigo_fluxo_clientela` | `CLIENTEL` | texto | Código de fluxo da clientela. | — | — |
+| `tipo_unidade` | `TP_UNID` | texto | Tipo de unidade (estabelecimento). | — | — |
+| `codigo_turno_atendimento` | `TURNO_AT` | texto | Código de turno de atendimento. | — | — |
+| `codigo_nivel_hierarquia` | `NIV_HIER` | texto | Código do nível de hierarquia. | — | — |
+| `codigo_estabelecimento_terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não 2-não. | — | — |
+| `cpf_profissional` | `CPF_PROF` | texto | CPF do Profissional ou caso “99999999999” caso não seja preenchido. Contador de CPF ÚNICO do Profissional. | — | — |
+| `codigo_cbo` | `CBO` | texto | deve ser “1”. Código da especialidade do profissional. | — | — |
+| `codigo_cbo_unico` | `CBOUNICO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `nome_profissional` | `NOMEPROF` | texto | Nome do profissional. | — | — |
+| `cns_profissional` | `CNS_PROF` | texto | CNS do profissional ou “999999999999999” caso não seja preenchido. | — | — |
+| `codigo_conselho_classe` | `CONSELHO` | texto | Código do conselho de classe. | — | — |
+| `numero_registro_conselho` | `REGISTRO` | texto | Número do registro no conselho de classe. | — | — |
+| `codigo_vinculacao_estabelecimento` | `VINCULAC` | texto | Vínculo empregatício com o estabelecimento:. | — | — |
+| `indicador_vinculo_contratado_sus` | `VINCUL_C` | texto | Vínculo empregatício com o estabelecimento: Contratado SUS. | — | — |
+| `indicador_vinculo_autonomo_sus` | `VINCUL_A` | texto | Vínculo empregatício com o estabelecimento: Autônomo SUS. | — | — |
+| `indicador_vinculo_nao_identificado` | `VINCUL_N` | texto | Vínculo empregatício com o estabelecimento: Vínculo não identificado (registros de profissionais não SUS e outras situações anômalas). | — | — |
+| `carga_horaria_outras` | `HORAOUTR` | inteiro | Carga horária não ambulatorial, nem hospitalar. | — | — |
+| `carga_horaria_hospitalar` | `HORAHOSP` | inteiro | Carga horária HOSPITALAR. | — | — |
+| `carga_horaria_ambulatorial` | `HORA_AMB` | inteiro | Carga horária AMBULATORIAL. | — | — |
+| `competencia` | `COMPETEN` | data | Ano e Mês de competência da informação (AAAAMM). | — | — |
+| `codigo_profissional_sus` | `PROF_SUS` | texto | Caracterização do PROFISSIONAL que realiza ATENDIMENTO SUS. | — | — |
+| `codigo_profissional_nao_sus` | `PROFNSUS` | texto | Caracterização do PROFISSIONAL que realiza ATENDIMENTO NÃO SUS. | — | — |
+| `indicador_cpf_unico` | `CPFUNICO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_municipio_residencia_profissional` | `UFMUNRES` | texto | Código da UF + município de residência do profissional (sem dígito). | — | — |
+| `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza Jurídica de Leitos - Nomenclatura (LT*.dbf). | — | — |
+| `codigo_cpf_unico` | `CPF_UNICO` | texto | Indicador ou CPF único do profissional no leiaute histórico. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/cnes-pf`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/cnes-pf`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): inteiro: 3, texto: 39.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 3, texto: 38.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `cnes-pf.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -187,9 +201,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

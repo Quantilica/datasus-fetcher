@@ -1,0 +1,1268 @@
+# Contrato de colunas do dataset datasus/cnes-st.
+
+[dataset]
+id = "cnes-st"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número nacional do estabelecimento de saúde."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["CODUFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município do estabelecimento: UF + MUNIC (sem dígito)."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["COD_CEP"]
+tipo = "string"
+descricao = "Código do CEP do estabelecimento."
+
+[[coluna]]
+nome = "cpf_cnpj_estabelecimento"
+nome_na_fonte = ["CPF_CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CPF do estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica."
+
+[[coluna]]
+nome = "codigo_pessoa_fisica_juridica"
+nome_na_fonte = ["PF_PJ"]
+tipo = "string"
+descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
+
+[[coluna]]
+nome = "codigo_grau_dependencia"
+nome_na_fonte = ["NIV_DEP"]
+tipo = "string"
+descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["CNPJ_MAN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da mantenedora do estabelecimento."
+
+[[coluna]]
+nome = "codigo_retencao_tributos_mantenedora"
+nome_na_fonte = ["COD_IR"]
+tipo = "string"
+descricao = "Indica o tipo de retenção de tributos da mantenedora."
+
+[[coluna]]
+nome = "codigo_regiao_saude"
+nome_na_fonte = ["REGSAUDE"]
+tipo = "string"
+descricao = "Código da região de saúde NOAS."
+
+[[coluna]]
+nome = "codigo_microrregiao_saude"
+nome_na_fonte = ["MICR_REG"]
+tipo = "string"
+descricao = "Código da micro-região de saúde NOAS."
+
+[[coluna]]
+nome = "codigo_distrito_sanitario"
+nome_na_fonte = ["DISTRSAN"]
+tipo = "string"
+descricao = "Código do distrito sanitário."
+
+[[coluna]]
+nome = "codigo_distrito_administrativo"
+nome_na_fonte = ["DISTRADM"]
+tipo = "string"
+descricao = "Inicialmente chamado Distrito Administrativo, atualmente Código do Módulo Assistencial conforme tabela local, em conformidade com o Plano Diretor de Regionalização do Estado/Município."
+
+[[coluna]]
+nome = "codigo_vinculo_sus"
+nome_na_fonte = ["VINC_SUS"]
+tipo = "string"
+descricao = "Vínculo com SUS: 1-Sim 0-Não."
+
+[[coluna]]
+nome = "tipo_gestao"
+nome_na_fonte = ["TPGESTAO"]
+tipo = "string"
+descricao = "Gestão de saúde."
+
+[[coluna]]
+nome = "codigo_esfera_administrativa"
+nome_na_fonte = ["ESFERA_A"]
+tipo = "string"
+descricao = "Código da esfera administrativa."
+
+[[coluna]]
+nome = "codigo_retencao_tributos"
+nome_na_fonte = ["RETENCAO"]
+tipo = "string"
+descricao = "Código de retenção de tributos."
+
+[[coluna]]
+nome = "codigo_atividade_ensino"
+nome_na_fonte = ["ATIVIDAD"]
+tipo = "string"
+descricao = "Código da atividade de ensino/pesquisa."
+
+[[coluna]]
+nome = "codigo_natureza_organizacao"
+nome_na_fonte = ["NATUREZA"]
+tipo = "string"
+descricao = "Código da natureza da organização."
+
+[[coluna]]
+nome = "codigo_fluxo_clientela"
+nome_na_fonte = ["CLIENTEL"]
+tipo = "string"
+descricao = "Código de FLUXO da clientela."
+
+[[coluna]]
+nome = "tipo_unidade"
+nome_na_fonte = ["TP_UNID"]
+tipo = "string"
+descricao = "Tipo de unidade (estabelecimento)."
+
+[[coluna]]
+nome = "codigo_turno_atendimento"
+nome_na_fonte = ["TURNO_AT"]
+tipo = "string"
+descricao = "Código de turno de atendimento."
+
+[[coluna]]
+nome = "codigo_nivel_hierarquia"
+nome_na_fonte = ["NIV_HIER"]
+tipo = "string"
+descricao = "Código do nível de hierarquia."
+
+[[coluna]]
+nome = "tipo_prestador"
+nome_na_fonte = ["TP_PREST"]
+tipo = "string"
+descricao = "Tipo de Prestador."
+
+[[coluna]]
+nome = "codigo_banco"
+nome_na_fonte = ["CO_BANCO"]
+tipo = "string"
+descricao = "Código do Banco do Estabelecimento."
+
+[[coluna]]
+nome = "codigo_agencia"
+nome_na_fonte = ["CO_AGENC"]
+tipo = "string"
+descricao = "Código da Agência do Estabelecimento."
+
+[[coluna]]
+nome = "numero_conta_corrente"
+nome_na_fonte = ["C_CORREN"]
+tipo = "string"
+descricao = "Código da Conta Corrente do Estabelecimento."
+
+[[coluna]]
+nome = "numero_contrato_municipal"
+nome_na_fonte = ["CONTRATM"]
+tipo = "string"
+descricao = "Número do contrato/convênio MUNICIPAL do vínculo com o SUS."
+
+[[coluna]]
+nome = "texto_competencia_publicacao_municipal"
+nome_na_fonte = ["DT_PUBLM"]
+tipo = "string"
+descricao = "Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM)."
+
+[[coluna]]
+nome = "numero_contrato_estadual"
+nome_na_fonte = ["CONTRATE"]
+tipo = "string"
+descricao = "Número do contrato/convênio ESTADUAL do vínculo com o SUS."
+
+[[coluna]]
+nome = "texto_competencia_publicacao_estadual"
+nome_na_fonte = ["DT_PUBLE"]
+tipo = "string"
+descricao = "Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM)."
+
+[[coluna]]
+nome = "numero_alvara"
+nome_na_fonte = ["ALVARA"]
+tipo = "string"
+descricao = "Número do alvará."
+
+[[coluna]]
+nome = "data_expedicao_alvara"
+nome_na_fonte = ["DT_EXPED"]
+tipo = "date"
+formato = "ymd"
+descricao = "Ano e Mês de da expedição do alvará (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_orgao_expedidor_alvara"
+nome_na_fonte = ["ORGEXPED"]
+tipo = "string"
+descricao = "Órgão expedidor do alvará, onde: 1-SES 2-SMS."
+
+[[coluna]]
+nome = "indicador_avaliado_acreditacao"
+nome_na_fonte = ["AV_ACRED"]
+tipo = "string"
+descricao = "Indica se o estabelecimento foi avaliado segundo o Manual de Acreditação Hospitalar do MS, onde: 1-Sim 2-Não."
+
+[[coluna]]
+nome = "codigo_classificacao_avaliacao"
+nome_na_fonte = ["CLASAVAL"]
+tipo = "string"
+descricao = "Classificação da avaliação do estabelecimento segundo o Manual de Acreditação Hospitalar do MS."
+
+[[coluna]]
+nome = "texto_competencia_acreditacao"
+nome_na_fonte = ["DT_ACRED"]
+tipo = "string"
+descricao = "Ano e Mês da Acreditação (AAAAMM)."
+
+[[coluna]]
+nome = "indicador_avaliado_pnass"
+nome_na_fonte = ["AV_PNASS"]
+tipo = "string"
+descricao = "Indica se o estabelecimento foi avaliado segundo o Programa Nacional de Serviços de Saúde - PNASS, onde: 1-Sim 2-Não."
+
+[[coluna]]
+nome = "competencia_avaliacao_pnass"
+nome_na_fonte = ["DT_PNASS"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e Mês da Avaliação PNASS (AAAAMM)."
+
+[[coluna]]
+nome = "indicador_gestao_programa_1_estadual"
+nome_na_fonte = ["GESPRG1E"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_1_municipal"
+nome_na_fonte = ["GESPRG1M"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_2_estadual"
+nome_na_fonte = ["GESPRG2E"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_2_municipal"
+nome_na_fonte = ["GESPRG2M"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_4_estadual"
+nome_na_fonte = ["GESPRG4E"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_4_municipal"
+nome_na_fonte = ["GESPRG4M"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção AMBULATORIAL é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_nivel_atencao_ambulatorial"
+nome_na_fonte = ["NIVATE_A"]
+tipo = "string"
+descricao = "Indica a existência de Nível de Atenção AMBULATORIAL, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_3_estadual"
+nome_na_fonte = ["GESPRG3E"]
+tipo = "string"
+descricao = "Indicador se a gestão do programa cód. 03 é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_3_municipal"
+nome_na_fonte = ["GESPRG3M"]
+tipo = "string"
+descricao = "Indicador se a gestão do programa cód. 03 é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_5_estadual"
+nome_na_fonte = ["GESPRG5E"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_5_municipal"
+nome_na_fonte = ["GESPRG5M"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade MÉDIA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_6_estadual"
+nome_na_fonte = ["GESPRG6E"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é ESTADUAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_gestao_programa_6_municipal"
+nome_na_fonte = ["GESPRG6M"]
+tipo = "string"
+descricao = "Indicador se a gestão da atividade ALTA COMPLEXIDADE do Nível de Atenção HOSPITALAR é MUNICIPAL, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_nivel_atencao_hospitalar"
+nome_na_fonte = ["NIVATE_H"]
+tipo = "string"
+descricao = "Indica a existência de Nível de Atenção HOSPITALAR, de gestão Municipal/Estadual, para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_leitos_tipo_1_cirurgico"
+nome_na_fonte = ["QTLEITP1"]
+tipo = "int32"
+descricao = "Quantidade de leitos tipo 1 (cirúrgico) existentes."
+
+[[coluna]]
+nome = "quantidade_leitos_tipo_2_clinico"
+nome_na_fonte = ["QTLEITP2"]
+tipo = "int32"
+descricao = "Quantidade de leitos tipo 2 (clínico) existentes."
+
+[[coluna]]
+nome = "quantidade_leitos_tipo_3_complementar"
+nome_na_fonte = ["QTLEITP3"]
+tipo = "int32"
+descricao = "Quantidade de leitos tipo 3 (complem.) existentes."
+
+[[coluna]]
+nome = "indicador_leitos_hospitalares"
+nome_na_fonte = ["LEITHOSP"]
+tipo = "string"
+descricao = "Indica a existência de LEITOS HOSPITALARES-CIRPURGICOS, CLÍNICOS E COMPLEMENTARES para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_instalacao_01"
+nome_na_fonte = ["QTINST01"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_02"
+nome_na_fonte = ["QTINST02"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_03"
+nome_na_fonte = ["QTINST03"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_04"
+nome_na_fonte = ["QTINST04"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_05"
+nome_na_fonte = ["QTINST05"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_06"
+nome_na_fonte = ["QTINST06"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_07"
+nome_na_fonte = ["QTINST07"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_08"
+nome_na_fonte = ["QTINST08"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_09"
+nome_na_fonte = ["QTINST09"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_10"
+nome_na_fonte = ["QTINST10"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_11"
+nome_na_fonte = ["QTINST11"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_12"
+nome_na_fonte = ["QTINST12"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_13"
+nome_na_fonte = ["QTINST13"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_14"
+nome_na_fonte = ["QTINST14"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "indicador_urgencia_emergencia"
+nome_na_fonte = ["URGEMERG"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de URGÊNCIA/EMERGÊNCIA para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_instalacao_15"
+nome_na_fonte = ["QTINST15"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_16"
+nome_na_fonte = ["QTINST16"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_17"
+nome_na_fonte = ["QTINST17"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_18"
+nome_na_fonte = ["QTINST18"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_19"
+nome_na_fonte = ["QTINST19"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_20"
+nome_na_fonte = ["QTINST20"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 20)."
+
+[[coluna]]
+nome = "quantidade_instalacao_21"
+nome_na_fonte = ["QTINST21"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 21)."
+
+[[coluna]]
+nome = "quantidade_instalacao_22"
+nome_na_fonte = ["QTINST22"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_23"
+nome_na_fonte = ["QTINST23"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 23)."
+
+[[coluna]]
+nome = "quantidade_instalacao_24"
+nome_na_fonte = ["QTINST24"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 24)."
+
+[[coluna]]
+nome = "quantidade_instalacao_25"
+nome_na_fonte = ["QTINST25"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 25)."
+
+[[coluna]]
+nome = "quantidade_instalacao_26"
+nome_na_fonte = ["QTINST26"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 26)."
+
+[[coluna]]
+nome = "quantidade_instalacao_27"
+nome_na_fonte = ["QTINST27"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 27)."
+
+[[coluna]]
+nome = "quantidade_instalacao_28"
+nome_na_fonte = ["QTINST28"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 28)."
+
+[[coluna]]
+nome = "quantidade_instalacao_29"
+nome_na_fonte = ["QTINST29"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 29)."
+
+[[coluna]]
+nome = "quantidade_instalacao_30"
+nome_na_fonte = ["QTINST30"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios (instalação 30)."
+
+[[coluna]]
+nome = "indicador_instalacao_ambulatorial"
+nome_na_fonte = ["ATENDAMB"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de ATENDIMENTO AMBULATORIAL para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_instalacao_31"
+nome_na_fonte = ["QTINST31"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_32"
+nome_na_fonte = ["QTINST32"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_33"
+nome_na_fonte = ["QTINST33"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "indicador_centro_cirurgico"
+nome_na_fonte = ["CENTRCIR"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de ATENDIMENTO HOSPITALAR- CENTRO CIRÚRGICO para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_instalacao_34"
+nome_na_fonte = ["QTINST34"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_35"
+nome_na_fonte = ["QTINST35"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_36"
+nome_na_fonte = ["QTINST36"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "quantidade_instalacao_37"
+nome_na_fonte = ["QTINST37"]
+tipo = "int32"
+descricao = "Quantidade de salas/consultórios."
+
+[[coluna]]
+nome = "indicador_centro_obstetrico"
+nome_na_fonte = ["CENTROBS"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de ATENDIMENTO HOSPITALAR- CENTRO OBSTÉTRICO para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "quantidade_leito_05"
+nome_na_fonte = ["QTLEIT05"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_06"
+nome_na_fonte = ["QTLEIT06"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_07"
+nome_na_fonte = ["QTLEIT07"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_08"
+nome_na_fonte = ["QTLEIT08"]
+tipo = "int32"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "quantidade_leito_09"
+nome_na_fonte = ["QTLEIT09"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_19"
+nome_na_fonte = ["QTLEIT19"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_20"
+nome_na_fonte = ["QTLEIT20"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_21"
+nome_na_fonte = ["QTLEIT21"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_22"
+nome_na_fonte = ["QTLEIT22"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_23"
+nome_na_fonte = ["QTLEIT23"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_32"
+nome_na_fonte = ["QTLEIT32"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_34"
+nome_na_fonte = ["QTLEIT34"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_38"
+nome_na_fonte = ["QTLEIT38"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_39"
+nome_na_fonte = ["QTLEIT39"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "quantidade_leito_40"
+nome_na_fonte = ["QTLEIT40"]
+tipo = "int32"
+descricao = "Quantidade de leitos/equipos."
+
+[[coluna]]
+nome = "indicador_centro_neonatal"
+nome_na_fonte = ["CENTRNEO"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de ATENDIMENTO HOSPITALAR- UNIDADE NEONATAL para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_instalacao_hospitalar"
+nome_na_fonte = ["ATENDHOS"]
+tipo = "string"
+descricao = "Indica a existência de INSTALAÇÃO FÍSICA de ATENDIMENTO HOSPITALAR para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_01_proprio"
+nome_na_fonte = ["SERAP01P"]
+tipo = "string"
+descricao = "Serviço de apoio S.A.M.E. ou S.P.P. próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_01_terceirizado"
+nome_na_fonte = ["SERAP01T"]
+tipo = "string"
+descricao = "Serviço de apoio S.A.M.E. ou S.P.P. terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_02_proprio"
+nome_na_fonte = ["SERAP02P"]
+tipo = "string"
+descricao = "Serviço de apoio Serviço Social próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_02_terceirizado"
+nome_na_fonte = ["SERAP02T"]
+tipo = "string"
+descricao = "Serviço de apoio Serviço Social terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_03_proprio"
+nome_na_fonte = ["SERAP03P"]
+tipo = "string"
+descricao = "Serviço de apoio Farmácia próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_03_terceirizado"
+nome_na_fonte = ["SERAP03T"]
+tipo = "string"
+descricao = "Serviço de apoio Farmácia terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_04_proprio"
+nome_na_fonte = ["SERAP04P"]
+tipo = "string"
+descricao = "Serviço de apoio Esterilização de Materiais próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_04_terceirizado"
+nome_na_fonte = ["SERAP04T"]
+tipo = "string"
+descricao = "Serviço de apoio Esterilização de Materiais terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_05_proprio"
+nome_na_fonte = ["SERAP05P"]
+tipo = "string"
+descricao = "Serviço de apoio Nutrição/Dietética (S.N.D.) próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_05_terceirizado"
+nome_na_fonte = ["SERAP05T"]
+tipo = "string"
+descricao = "Serviço de apoio Nutrição/Dietética (S.N.D.) terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_06_proprio"
+nome_na_fonte = ["SERAP06P"]
+tipo = "string"
+descricao = "Serviço de apoio Lactário próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_06_terceirizado"
+nome_na_fonte = ["SERAP06T"]
+tipo = "string"
+descricao = "Serviço de apoio Lactário terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_07_proprio"
+nome_na_fonte = ["SERAP07P"]
+tipo = "string"
+descricao = "Serviço de apoio Banco De Leite próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_07_terceirizado"
+nome_na_fonte = ["SERAP07T"]
+tipo = "string"
+descricao = "Serviço de apoio Banco De Leite terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_08_proprio"
+nome_na_fonte = ["SERAP08P"]
+tipo = "string"
+descricao = "Serviço de apoio Lavanderia próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_08_terceirizado"
+nome_na_fonte = ["SERAP08T"]
+tipo = "string"
+descricao = "Serviço de apoio Lavanderia terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_09_proprio"
+nome_na_fonte = ["SERAP09P"]
+tipo = "string"
+descricao = "Serviço de apoio Manutenção de Equipamento próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_09_terceirizado"
+nome_na_fonte = ["SERAP09T"]
+tipo = "string"
+descricao = "Serviço de apoio Manutenção de Equipamento terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_10_proprio"
+nome_na_fonte = ["SERAP10P"]
+tipo = "string"
+descricao = "Serviço de apoio Ambulância próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_10_terceirizado"
+nome_na_fonte = ["SERAP10T"]
+tipo = "string"
+descricao = "Serviço de apoio Ambulância terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_11_proprio"
+nome_na_fonte = ["SERAP11P"]
+tipo = "string"
+descricao = "Serviço de apoio Necrotério próprio, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio_11_terceirizado"
+nome_na_fonte = ["SERAP11T"]
+tipo = "string"
+descricao = "Serviço de apoio Necrotério terceirizado, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_servico_apoio"
+nome_na_fonte = ["SERAPOIO"]
+tipo = "string"
+descricao = "Indica a existência de algum serviço de apoio para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_residuo_biologico"
+nome_na_fonte = ["RES_BIOL"]
+tipo = "string"
+descricao = "Existe coleta de resíduo biológico, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_residuo_quimico"
+nome_na_fonte = ["RES_QUIM"]
+tipo = "string"
+descricao = "Existe coleta de resíduo químico, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_residuo_radioativo"
+nome_na_fonte = ["RES_RADI"]
+tipo = "string"
+descricao = "Existe coleta de rejeitos radioativos, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_residuo_comum"
+nome_na_fonte = ["RES_COMU"]
+tipo = "string"
+descricao = "Existe coleta de resíduos comuns, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_coleta_residuos"
+nome_na_fonte = ["COLETRES"]
+tipo = "string"
+descricao = "Indica a existência de alguma coleta de resíduo para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_01"
+nome_na_fonte = ["COMISS01"]
+tipo = "string"
+descricao = "Existe comissão de ETICA MEDICA, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_02"
+nome_na_fonte = ["COMISS02"]
+tipo = "string"
+descricao = "Existe comissão de ETICA DE ENFERMAGEM, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_03"
+nome_na_fonte = ["COMISS03"]
+tipo = "string"
+descricao = "Existe comissão de FARMÁCIA E TERAPÊUTICA, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_04"
+nome_na_fonte = ["COMISS04"]
+tipo = "string"
+descricao = "Existe comissão de CONTROLE DE INFECÇÃO HOSPITALAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_05"
+nome_na_fonte = ["COMISS05"]
+tipo = "string"
+descricao = "Existe comissão de APROPRIAÇÃO DE CUSTOS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_06"
+nome_na_fonte = ["COMISS06"]
+tipo = "string"
+descricao = "Existe comissão de CIPA, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_07"
+nome_na_fonte = ["COMISS07"]
+tipo = "string"
+descricao = "Existe comissão de REVISÃO DE PRONTUÁRIOS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_08"
+nome_na_fonte = ["COMISS08"]
+tipo = "string"
+descricao = "Existe comissão de REVISAO DE DOCUMENTACAO MEDICA E ESTATISTICA, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_09"
+nome_na_fonte = ["COMISS09"]
+tipo = "string"
+descricao = "Existe comissão de ANALISE DE OBITOS E BIOPISIAS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_10"
+nome_na_fonte = ["COMISS10"]
+tipo = "string"
+descricao = "Existe comissão de INVESTIGACAO EPIDEMIOLOGICA, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao_11"
+nome_na_fonte = ["COMISS11"]
+tipo = "string"
+descricao = "Existe comissão de NOTIFICACAO DE DOENCAS, onde:."
+
+[[coluna]]
+nome = "indicador_comissao_12"
+nome_na_fonte = ["COMISS12"]
+tipo = "string"
+descricao = "1-sim 0-não Existe comissão de CONTROLE DE ZOONOSES E VETORES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_comissao"
+nome_na_fonte = ["COMISSAO"]
+tipo = "string"
+descricao = "Indica a existência de alguma comissão para este CNES, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_01"
+nome_na_fonte = ["AP01CV01"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/Convenio SUS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_02"
+nome_na_fonte = ["AP01CV02"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_05"
+nome_na_fonte = ["AP01CV05"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/ Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_06"
+nome_na_fonte = ["AP01CV06"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_03"
+nome_na_fonte = ["AP01CV03"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_04"
+nome_na_fonte = ["AP01CV04"]
+tipo = "string"
+descricao = "Atendimento prestado INTERNAÇÃO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_01"
+nome_na_fonte = ["AP02CV01"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio SUS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_02"
+nome_na_fonte = ["AP02CV02"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_05"
+nome_na_fonte = ["AP02CV05"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_06"
+nome_na_fonte = ["AP02CV06"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_03"
+nome_na_fonte = ["AP02CV03"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_04"
+nome_na_fonte = ["AP02CV04"]
+tipo = "string"
+descricao = "Atendimento prestado ATENDIMENTO AMBULATORIAL/Convenio PLANO- SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_01"
+nome_na_fonte = ["AP03CV01"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio SUS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_02"
+nome_na_fonte = ["AP03CV02"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_05"
+nome_na_fonte = ["AP03CV05"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_06"
+nome_na_fonte = ["AP03CV06"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_03"
+nome_na_fonte = ["AP03CV03"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_04"
+nome_na_fonte = ["AP03CV04"]
+tipo = "string"
+descricao = "Atendimento prestado SADT/ Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_01"
+nome_na_fonte = ["AP04CV01"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/ Convenio SUS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_02"
+nome_na_fonte = ["AP04CV02"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/ Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_05"
+nome_na_fonte = ["AP04CV05"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/ Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_06"
+nome_na_fonte = ["AP04CV06"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_03"
+nome_na_fonte = ["AP04CV03"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/ Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_04"
+nome_na_fonte = ["AP04CV04"]
+tipo = "string"
+descricao = "Atendimento prestado URGENCIA/ Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_01"
+nome_na_fonte = ["AP05CV01"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/ Convenio SUS,onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_02"
+nome_na_fonte = ["AP05CV02"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_05"
+nome_na_fonte = ["AP05CV05"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_06"
+nome_na_fonte = ["AP05CV06"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_03"
+nome_na_fonte = ["AP05CV03"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_04"
+nome_na_fonte = ["AP05CV04"]
+tipo = "string"
+descricao = "Atendimento prestado OUTROS/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_01"
+nome_na_fonte = ["AP06CV01"]
+tipo = "string"
+descricao = "Atendimento prestado VIGILANCIA EM SAUDE/Convenio SUS, onde: 1-sim 0-não Atendimento prestado VIGILANCIA EM SAUDE/Convenio PARTICULAR, onde:."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_02"
+nome_na_fonte = ["AP06CV02"]
+tipo = "string"
+descricao = "Atendimento prestado VIGILANCIA EM SAUDE/Convenio PARTICULAR, onde: 1-Sim 0-Não."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_05"
+nome_na_fonte = ["AP06CV05"]
+tipo = "string"
+descricao = "1-sim 0-não Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_06"
+nome_na_fonte = ["AP06CV06"]
+tipo = "string"
+descricao = "Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_03"
+nome_na_fonte = ["AP06CV03"]
+tipo = "string"
+descricao = "Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_04"
+nome_na_fonte = ["AP06CV04"]
+tipo = "string"
+descricao = "Atendimento prestado VIGILANCIA EM SAUDE/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_01"
+nome_na_fonte = ["AP07CV01"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio SUS, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_02"
+nome_na_fonte = ["AP07CV02"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio PARTICULAR, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_05"
+nome_na_fonte = ["AP07CV05"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PUBLICO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_06"
+nome_na_fonte = ["AP07CV06"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio PLANO de SAUDE PRIVADO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_03"
+nome_na_fonte = ["AP07CV03"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio PLANO-SEGURO PROPRIO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_04"
+nome_na_fonte = ["AP07CV04"]
+tipo = "string"
+descricao = "Atendimento prestado REGULACAO/Convenio PLANO-SEGURO TERCEIRO, onde: 1-sim 0-não."
+
+[[coluna]]
+nome = "indicador_atendimento_prestado"
+nome_na_fonte = ["ATEND_PR"]
+tipo = "string"
+descricao = "Indica a existência de algum atendimento prestado para este CNES, onde: 1-sim / 0-não."
+
+[[coluna]]
+nome = "competencia_ultima_atualizacao"
+nome_na_fonte = ["DT_ATUAL"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência da última atualização informada pelo estabelecimento (AAAAMM)."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["COMPETEN"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e Mês de competência da informação (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["NAT_JUR"]
+tipo = "string"
+descricao = "Natureza Jurídica."
+
+[[coluna]]
+nome = "indicador_atendimento_01_convenio_07"
+nome_na_fonte = ["AP01CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_02_convenio_07"
+nome_na_fonte = ["AP02CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_03_convenio_07"
+nome_na_fonte = ["AP03CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_04_convenio_07"
+nome_na_fonte = ["AP04CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_05_convenio_07"
+nome_na_fonte = ["AP05CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_06_convenio_07"
+nome_na_fonte = ["AP06CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "indicador_atendimento_07_convenio_07"
+nome_na_fonte = ["AP07CV07"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

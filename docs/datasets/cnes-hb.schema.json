@@ -8,276 +8,208 @@
   ],
   "colunas": [
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "codufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "regsaude",
+      "nome": "codigo_regiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "micr_reg",
+      "nome": "codigo_microrregiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "distrsan",
+      "nome": "codigo_distrito_sanitario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "distradm",
+      "nome": "codigo_distrito_administrativo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "tpgestao",
+      "nome": "tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "pf_pj",
+      "nome": "codigo_pessoa_fisica_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "cpf_cnpj",
+      "nome": "cpf_cnpj_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "niv_dep",
+      "nome": "codigo_grau_dependencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "cnpj_man",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "esfera_a",
+      "nome": "codigo_esfera_administrativa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "retencao",
+      "nome": "codigo_retencao_tributos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "atividad",
+      "nome": "codigo_atividade_ensino",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "natureza",
+      "nome": "codigo_natureza_organizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "clientel",
+      "nome": "codigo_fluxo_clientela",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "tp_unid",
+      "nome": "tipo_unidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "turno_at",
+      "nome": "codigo_turno_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "niv_hier",
+      "nome": "codigo_nivel_hierarquia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "terceiro",
+      "nome": "codigo_estabelecimento_terceiro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "cod_cep",
+      "nome": "cep",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "vinc_sus",
+      "nome": "codigo_vinculo_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "tp_prest",
+      "nome": "tipo_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "sgruphab",
+      "nome": "codigo_habilitacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "cmpt_ini",
+      "nome": "competencia_inicial",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "competencia_final",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "texto_data_portaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "cmpt_fim",
+      "nome": "texto_portaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "dtportar",
+      "nome": "texto_mes_ano_portaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "portaria",
+      "nome": "quantidade_leitos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "competencia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_natureza_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
-      "nome": "maportar",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
-    },
-    {
-      "nome": "nuleitos",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
-    },
-    {
-      "nome": "competen",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
-    },
-    {
-      "nome": "uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-11",
-      "periodo_fim": "2026-01"
-    },
-    {
-      "nome": "nat_jur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013-01",
-      "periodo_fim": "2026-01"
+      ]
     }
   ],
   "arquivos": 5

@@ -3,19 +3,26 @@ dataset:
   id: sia-abo
   fonte: datasus
   titulo: APAC Acompanhamento Pós Cirurgia Bariátrica
-  resumo: 'APAC Acompanhamento Pós Cirurgia Bariátrica do DATASUS: uma APAC de acompanhamento pós-cirurgia bariátrica, por competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'APAC Acompanhamento Pós Cirurgia Bariátrica do DATASUS: uma APAC de acompanhamento
+    pós-cirurgia bariátrica, por competência.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2014-01
     fim: em-curso
   unidade: uma APAC de acompanhamento pós-cirurgia bariátrica, por competência
   granularidade:
-    espacial: estabelecimento (CNES) e município de atendimento e de residência; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de atendimento e de residência; um
+      arquivo por UF
     temporal: competência (mês) e data do atendimento
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em partes com sufixo de letra)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em
+    partes com sufixo de letra)
   lake:
     estado: convertido
     particoes:
@@ -24,10 +31,11 @@ dataset:
     chave: []
     colunas: 80
   unidades_de_medida:
-    ap_vl_ap: R$ (reais)
+    valor_apac_aprovado: R$
   dados_pessoais:
   - coluna: ap_cnpjcpf
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   - coluna: ap_cnspcn
     categoria: Cartão Nacional de Saúde (CNS)
   - coluna: ap_ceppcn
@@ -111,96 +119,107 @@ Aplicações: monitoramento da adesão ao seguimento pós-bariátrico, uso de po
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `ap_mvm` | `AP_MVM` | texto | Data de Processamento / Movimento (AAAAMM) | — | todos |
-| `ap_condic` | `AP_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado | — | todos |
-| `ap_gestao` | `AP_GESTAO` | texto | Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual | — | todos |
-| `ap_coduni` | `AP_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde) | — | todos |
-| `ap_autoriz` | `AP_AUTORIZ` | texto | Número da APAC. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito | — | todos |
-| `ap_cmp` | `AP_CMP` | texto | Data de Atendimento ao paciente / Competência (AAAAMM) | — | todos |
-| `ap_pripal` | `AP_PRIPAL` | texto | Procedimento Principal da APAC | — | todos |
-| `ap_vl_ap` | `AP_VL_AP` | decimal(20,2) | Valor Total da APAC Aprovado | — | todos |
-| `ap_ufmun` | `AP_UFMUN` | texto | Código da Unidade da Federação + Código do Município do Estabelecimento | — | todos |
-| `ap_tpups` | `AP_TPUPS` | texto | Tipo de Estabelecimento | — | todos |
-| `ap_tppre` | `AP_TPPRE` | texto | Tipo de prestador do estabelecimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_mn_ind` | `AP_MN_IND` | texto | Estabelecimento Mantido / Individual | — | todos |
-| `ap_cnpjcpf` | `AP_CNPJCPF` | texto | CNPJ do Estabelecimento executante | — | todos |
-| `ap_cnpjmnt` | `AP_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha | — | todos |
-| `ap_cnspcn` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente | — | todos |
-| `ap_coidade` | `AP_COIDADE` | texto | Código da Idade do paciente | — | todos |
-| `ap_nuidade` | `AP_NUIDADE` | texto | Número da Idade | — | todos |
-| `ap_sexo` | `AP_SEXO` | texto | Sexo do paciente | — | todos |
-| `ap_racacor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação | — | todos |
-| `ap_munpcn` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente | — | todos |
-| `ap_ufnacio` | `AP_UFNACIO` | texto | Código da Nacionalidade do paciente | — | todos |
-| `ap_ceppcn` | `AP_CEPPCN` | texto | CEP do endereço do paciente | — | todos |
-| `ap_ufdif` | `AP_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente | — | todos |
-| `ap_mndif` | `AP_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente | — | todos |
-| `ap_dtinic` | `AP_DTINIC` | texto | Data de INÍCIO validade (AAAAMMDD) | — | todos |
-| `ap_dtfim` | `AP_DTFIM` | texto | Data de FIM validade (AAAAMMDD) | — | todos |
-| `ap_tpatend` | `AP_TPATEND` | texto | Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_tpapac` | `AP_TPAPAC` | texto | Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única | — | todos |
-| `ap_motsai` | `AP_MOTSAI` | texto | Motivo de Saída e Permanência | — | todos |
-| `ap_obito` | `AP_OBITO` | texto | Indicador de Óbito | — | todos |
-| `ap_encerr` | `AP_ENCERR` | texto | Indicador de Encerramento | — | todos |
-| `ap_perman` | `AP_PERMAN` | texto | Indicador de Permanência | — | todos |
-| `ap_alta` | `AP_ALTA` | texto | Indicador de Alta | — | todos |
-| `ap_transf` | `AP_TRANSF` | texto | Indicador de Transferência | — | todos |
-| `ap_dtoocor` | `AP_DTOOCOR` | texto | Data da ocorrência (APAC) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_codemi` | `AP_CODEMI` | texto | Código do Órgão emissor | — | todos |
-| `ap_catend` | `AP_CATEND` | texto | Caráter do Atendimento | — | todos |
-| `ap_apacan` | `AP_APACAN` | texto | Número da APAC anterior (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_unisol` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde) | — | todos |
-| `ap_dtsolic` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD) | — | todos |
-| `ap_dtaut` | `AP_DTAUT` | texto | Data da Autorização (AAAAMMDD) | — | todos |
-| `ap_cidcas` | `AP_CIDCAS` | texto | CID Causas Associadas | — | todos |
-| `co_cidprim` | `CO_CIDPRIM` | texto | CID-10 da doença principal (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_cidsec` | `CO_CIDSEC` | texto | CID-10 da doença secundária (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_etnia` | `AP_ETNIA` | texto | Etnia do paciente | — | todos |
-| `ab_imc` | `AB_IMC` | texto | IMC do paciente | — | todos |
-| `ab_procaih` | `AB_PROCAIH` | texto | Procedimento do AIH | — | todos |
-| `ab_dtcirur` | `AB_DTCIRUR` | texto | Data da Cirurgia | — | todos |
-| `ab_numaih` | `AB_NUMAIH` | texto | Número da AIH | — | todos |
-| `ab_prcaih2` | `AB_PRCAIH2` | texto | Procedimento do AIH | — | todos |
-| `ab_t_prc2` | `AB_T_PRC2` | texto | Procedimento da cirurgia bariátrica (2º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_prcaih3` | `AB_PRCAIH3` | texto | Procedimento do AIH | — | todos |
-| `ab_t_prc3` | `AB_T_PRC3` | texto | Procedimento da cirurgia bariátrica (3º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_prcaih4` | `AB_PRCAIH4` | texto | Procedimento da AIH da cirurgia (4º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_t_prc4` | `AB_T_PRC4` | texto | Procedimento da cirurgia bariátrica (4º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_prcaih5` | `AB_PRCAIH5` | texto | Procedimento da AIH da cirurgia (5º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_t_prc5` | `AB_T_PRC5` | texto | Procedimento da cirurgia bariátrica (5º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_prcaih6` | `AB_PRCAIH6` | texto | Procedimento da AIH da cirurgia (6º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_t_prc6` | `AB_T_PRC6` | texto | Procedimento da cirurgia bariátrica (6º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ab_numaih2` | `AB_NUMAIH2` | texto | Número da AIH | — | todos |
-| `ab_dtcirg2` | `AB_DTCIRG2` | texto | Data da Cirurgia | — | todos |
-| `ab_mesacom` | `AB_MESACOM` | texto | Número em MESES de Acompanhamento | — | todos |
-| `ab_anoacom` | `AB_ANOACOM` | texto | Ano de Acompanhamento | — | todos |
-| `ab_pontbar` | `AB_PONTBAR` | texto | Pontuação de Baros12 | — | todos |
-| `ab_tabbarr` | `AB_TABBARR` | texto | Tabela de Baros | — | todos |
-| `ap_comorb` | `AP_COMORB` | texto | Presença de comorbidades (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_c1` | `AP_CID_C1` | texto | CID-10 da comorbidade 1 (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_c2` | `AP_CID_C2` | texto | CID-10 da comorbidade 2 (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_c3` | `AP_CID_C3` | texto | CID-10 da comorbidade 3 (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_c4` | `AP_CID_C4` | texto | CID-10 da comorbidade 4 (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_c5` | `AP_CID_C5` | texto | CID-10 da comorbidade 5 (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_cid_co` | `AP_CID_CO` | texto | CID-10 da comorbidade (campo consolidado) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_medicam` | `AP_MEDICAM` | texto | Uso de medicamentos no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_polivit` | `AP_POLIVIT` | texto | Uso de polivitamínico no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_atv_fis` | `AP_ATV_FIS` | texto | Prática de atividade física no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_reg_pes` | `AP_REG_PES` | texto | Registro do peso no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ap_adesao` | `AP_ADESAO` | texto | Adesão do paciente ao seguimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `ap_natjur` | `AP_NATJUR` | texto | Código da Natureza Jurídica | — | 2018-10 a 2026-01 |
+| `competencia_movimento` | `AP_MVM` | data | Data de Processamento / Movimento (AAAAMM). | — | — |
+| `sigla_tipo_gestao` | `AP_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado. | — | — |
+| `codigo_municipio_gestao` | `AP_GESTAO` | texto | Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual. | — | — |
+| `codigo_cnes_executante` | `AP_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
+| `numero_apac` | `AP_AUTORIZ` | texto | Número da APAC. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito. | — | — |
+| `competencia_atendimento` | `AP_CMP` | data | Data de Atendimento ao paciente / Competência (AAAAMM). | — | — |
+| `codigo_procedimento_principal` | `AP_PRIPAL` | texto | Procedimento Principal da APAC. | — | — |
+| `valor_apac_aprovado` | `AP_VL_AP` | decimal | Valor Total da APAC Aprovado. | R$ | — |
+| `codigo_municipio_estabelecimento` | `AP_UFMUN` | texto | Código da Unidade da Federação + Código do Município do Estabelecimento. | — | — |
+| `codigo_tipo_estabelecimento` | `AP_TPUPS` | texto | Tipo de Estabelecimento. | — | — |
+| `tipo_prestador_legado` | `AP_TPPRE` | texto | Tipo de prestador do estabelecimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_mantida_individual` | `AP_MN_IND` | texto | Estabelecimento Mantido / Individual. | — | — |
+| `cnpj_estabelecimento_executante` | `AP_CNPJCPF` | texto | CNPJ do Estabelecimento executante. | — | — |
+| `cnpj_mantenedora` | `AP_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha. | — | — |
+| `cns_paciente` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente. | — | — |
+| `codigo_unidade_idade` | `AP_COIDADE` | texto | Código da Idade do paciente. | — | — |
+| `idade_valor_texto` | `AP_NUIDADE` | texto | Número da Idade. | — | — |
+| `sexo` | `AP_SEXO` | texto | Sexo do paciente. | — | — |
+| `codigo_raca_cor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
+| `codigo_municipio_residencia_paciente` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente. | — | — |
+| `codigo_nacionalidade` | `AP_UFNACIO` | texto | Código da Nacionalidade do paciente. | — | — |
+| `cep_paciente` | `AP_CEPPCN` | texto | CEP do endereço do paciente. | — | — |
+| `indicador_uf_diferente` | `AP_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente. | — | — |
+| `indicador_municipio_diferente` | `AP_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente. | — | — |
+| `data_inicio_validade` | `AP_DTINIC` | data | Data de INÍCIO validade (AAAAMMDD). | — | — |
+| `data_fim_validade` | `AP_DTFIM` | data | Data de FIM validade (AAAAMMDD). | — | — |
+| `tipo_atendimento_legado` | `AP_TPATEND` | texto | Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_apac` | `AP_TPAPAC` | texto | Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única. | — | — |
+| `codigo_motivo_saida` | `AP_MOTSAI` | texto | Motivo de Saída e Permanência. | — | — |
+| `indicador_obito` | `AP_OBITO` | texto | Indicador de Óbito. | — | — |
+| `indicador_encerramento` | `AP_ENCERR` | texto | Indicador de Encerramento. | — | — |
+| `indicador_permanencia` | `AP_PERMAN` | texto | Indicador de Permanência. | — | — |
+| `indicador_alta` | `AP_ALTA` | texto | Indicador de Alta. | — | — |
+| `indicador_transferencia` | `AP_TRANSF` | texto | Indicador de Transferência. | — | — |
+| `data_ocorrencia_apac` | `AP_DTOOCOR` | data | Data da ocorrência (APAC) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_orgao_emissor` | `AP_CODEMI` | texto | Código do Órgão emissor. | — | — |
+| `codigo_carater_atendimento` | `AP_CATEND` | texto | Caráter do Atendimento. | — | — |
+| `numero_apac_anterior_legado` | `AP_APACAN` | texto | Número da APAC anterior (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cnes_solicitante` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
+| `texto_data_solicitacao` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD). | — | — |
+| `data_autorizacao` | `AP_DTAUT` | data | Data da Autorização (AAAAMMDD). | — | — |
+| `cid_causas_associadas` | `AP_CIDCAS` | texto | CID Causas Associadas. | — | — |
+| `cid_principal` | `CO_CIDPRIM` | texto | CID-10 da doença principal (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_secundario` | `CO_CIDSEC` | texto | CID-10 da doença secundária (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_etnia` | `AP_ETNIA` | texto | Etnia do paciente. | — | — |
+| `bariatrica_imc_texto` | `AB_IMC` | texto | IMC do paciente. | — | — |
+| `bariatrica_codigo_procedimento_aih` | `AB_PROCAIH` | texto | Procedimento do AIH. | — | — |
+| `data_cirurgia` | `AB_DTCIRUR` | data | Data da Cirurgia. | — | — |
+| `bariatrica_numero_aih` | `AB_NUMAIH` | texto | Número da AIH. | — | — |
+| `bariatrica_codigo_procedimento_aih_2` | `AB_PRCAIH2` | texto | Procedimento do AIH. | — | — |
+| `bariatrica_tipo_procedimento_2` | `AB_T_PRC2` | texto | Procedimento da cirurgia bariátrica (2º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_codigo_procedimento_aih_3` | `AB_PRCAIH3` | texto | Procedimento do AIH. | — | — |
+| `bariatrica_tipo_procedimento_3` | `AB_T_PRC3` | texto | Procedimento da cirurgia bariátrica (3º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_codigo_procedimento_aih_4` | `AB_PRCAIH4` | texto | Procedimento da AIH da cirurgia (4º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_tipo_procedimento_4` | `AB_T_PRC4` | texto | Procedimento da cirurgia bariátrica (4º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_codigo_procedimento_aih_5` | `AB_PRCAIH5` | texto | Procedimento da AIH da cirurgia (5º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_tipo_procedimento_5` | `AB_T_PRC5` | texto | Procedimento da cirurgia bariátrica (5º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_codigo_procedimento_aih_6` | `AB_PRCAIH6` | texto | Procedimento da AIH da cirurgia (6º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_tipo_procedimento_6` | `AB_T_PRC6` | texto | Procedimento da cirurgia bariátrica (6º registro) — tipo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `bariatrica_numero_aih_2` | `AB_NUMAIH2` | texto | Número da AIH. | — | — |
+| `bariatrica_texto_data_cirurgia_2` | `AB_DTCIRG2` | texto | Data da Cirurgia. | — | — |
+| `bariatrica_meses_acompanhamento` | `AB_MESACOM` | texto | Número em MESES de Acompanhamento. | — | — |
+| `bariatrica_ano_acompanhamento` | `AB_ANOACOM` | texto | Ano de Acompanhamento. | — | — |
+| `bariatrica_pontuacao_baros` | `AB_PONTBAR` | texto | Pontuação de Baros12. | — | — |
+| `bariatrica_tabela_baros` | `AB_TABBARR` | texto | Tabela de Baros. | — | — |
+| `indicador_comorbidades` | `AP_COMORB` | texto | Presença de comorbidades (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade_1` | `AP_CID_C1` | texto | CID-10 da comorbidade 1 (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade_2` | `AP_CID_C2` | texto | CID-10 da comorbidade 2 (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade_3` | `AP_CID_C3` | texto | CID-10 da comorbidade 3 (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade_4` | `AP_CID_C4` | texto | CID-10 da comorbidade 4 (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade_5` | `AP_CID_C5` | texto | CID-10 da comorbidade 5 (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_comorbidade` | `AP_CID_CO` | texto | CID-10 da comorbidade (campo consolidado) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_medicamentos` | `AP_MEDICAM` | texto | Uso de medicamentos no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_polivitaminico` | `AP_POLIVIT` | texto | Uso de polivitamínico no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_atividade_fisica` | `AP_ATV_FIS` | texto | Prática de atividade física no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_registro_peso` | `AP_REG_PES` | texto | Registro do peso no seguimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_adesao` | `AP_ADESAO` | texto | Adesão do paciente ao seguimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_natureza_juridica` | `AP_NATJUR` | texto | Código da Natureza Jurídica. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sia-abo`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sia-abo`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): decimal(20,2): 1, texto: 79.
+- **Tipos nas amostras** (número de colunas): data: 7, decimal: 1, texto: 71.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sia-abo.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -228,9 +247,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

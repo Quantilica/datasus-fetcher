@@ -3,19 +3,25 @@ dataset:
   id: cnes-lt
   fonte: datasus
   titulo: Leitos
-  resumo: 'Leitos do DATASUS: um conjunto de leitos de um tipo e especialidade em um estabelecimento, em uma competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'Leitos do DATASUS: um conjunto de leitos de um tipo e especialidade em
+    um estabelecimento, em uma competência.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/CNES/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2005-10
     fim: em-curso
-  unidade: um conjunto de leitos de um tipo e especialidade em um estabelecimento, em uma competência
+  unidade: um conjunto de leitos de um tipo e especialidade em um estabelecimento,
+    em uma competência
   granularidade:
     espacial: estabelecimento de saúde (CNES) e município; um arquivo por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
@@ -23,14 +29,11 @@ dataset:
     - mes
     chave: []
     colunas: 30
-  unidades_de_medida:
-    qt_exist: quantidade
-    qt_contr: quantidade
-    qt_sus: quantidade
-    qt_nsus: quantidade
+  unidades_de_medida: null
   dados_pessoais:
   - coluna: cpf_cnpj
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
@@ -100,46 +103,56 @@ Aplicações analíticas típicas: oferta de leitos por habitante, taxa de ocupa
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde | — | todos |
-| `codufmun` | `CODUFMUN` | texto | Código do município do estabelecimento UF+ MUNIC (sem dígito) | — | todos |
-| `regsaude` | `REGSAUDE` | texto | Código da região de saúde | — | todos |
-| `micr_reg` | `MICR_REG` | texto | Código da micro-região de saúde | — | todos |
-| `distrsan` | `DISTRSAN` | texto | Código do distrito sanitário | — | todos |
-| `distradm` | `DISTRADM` | texto | Código do distrito administrativo | — | todos |
-| `tpgestao` | `TPGESTAO` | texto | Gestão de saúde | — | todos |
-| `pf_pj` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica | — | todos |
-| `cpf_cnpj` | `CPF_CNPJ` | texto | CPF do Estabelecimento, caso pessoa física OU CNPJ, caso pessoa jurídica | — | todos |
-| `niv_dep` | `NIV_DEP` | texto | Grau de dependência: 1-Individual 3-Mantida | — | todos |
-| `cnpj_man` | `CNPJ_MAN` | texto | CNPJ da mantenedora do Estabelecimento | — | todos |
-| `esfera_a` | `ESFERA_A` | texto | Código da esfera administrativa | — | todos |
-| `atividad` | `ATIVIDAD` | texto | Código da atividade de ensino | — | todos |
-| `retencao` | `RETENCAO` | texto | Código de retenção de tributos | — | todos |
-| `natureza` | `NATUREZA` | texto | Código da natureza da organização | — | todos |
-| `clientel` | `CLIENTEL` | texto | Código de fluxo da clientela | — | todos |
-| `tp_unid` | `TP_UNID` | texto | Tipo de unidade (Estabelecimento) | — | todos |
-| `turno_at` | `TURNO_AT` | texto | Código de turno de atendimento | — | todos |
-| `niv_hier` | `NIV_HIER` | texto | Código do nível de hierarquia | — | todos |
-| `terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não | — | todos |
-| `tp_leito` | `TP_LEITO` | texto | Tipo do LEITO | — | todos |
-| `codleito` | `CODLEITO` | texto | Especialidade do LEITO | — | todos |
-| `qt_exist` | `QT_EXIST` | inteiro | Quantidade de leitos existentes | — | todos |
-| `qt_contr` | `QT_CONTR` | inteiro | Quantidade de leitos contratados | — | todos |
-| `qt_sus` | `QT_SUS` | inteiro | Quantidade de leitos para o SUS | — | todos |
-| `qt_nsus` | `QT_NSUS` | inteiro | Quantidade de leitos não SUS | — | todos |
-| `competen` | `COMPETEN` | texto | Ano e Mês de competência da informação (AAAAMM) de Equipamentos - Nomenclatura (EQ*.dbf) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `nat_jur` | `NAT_JUR` | texto | Natureza Jurídica | — | 2016-02 a 2026-06 |
+| `codigo_cnes` | `CNES` | texto | Número nacional do estabelecimento de saúde. | — | — |
+| `codigo_municipio_estabelecimento` | `CODUFMUN` | texto | Código do município do estabelecimento UF+ MUNIC (sem dígito). | — | — |
+| `codigo_regiao_saude` | `REGSAUDE` | texto | Código da região de saúde. | — | — |
+| `codigo_microrregiao_saude` | `MICR_REG` | texto | Código da micro-região de saúde. | — | — |
+| `codigo_distrito_sanitario` | `DISTRSAN` | texto | Código do distrito sanitário. | — | — |
+| `codigo_distrito_administrativo` | `DISTRADM` | texto | Código do distrito administrativo. | — | — |
+| `tipo_gestao` | `TPGESTAO` | texto | Gestão de saúde. | — | — |
+| `codigo_pessoa_fisica_juridica` | `PF_PJ` | texto | Indicador de pessoa: 1-Física 3-Jurídica. | — | — |
+| `cpf_cnpj_estabelecimento` | `CPF_CNPJ` | texto | CPF do Estabelecimento, caso pessoa física OU CNPJ, caso pessoa jurídica. | — | — |
+| `codigo_grau_dependencia` | `NIV_DEP` | texto | Grau de dependência: 1-Individual 3-Mantida. | — | — |
+| `cnpj_mantenedora` | `CNPJ_MAN` | texto | CNPJ da mantenedora do Estabelecimento. | — | — |
+| `codigo_esfera_administrativa` | `ESFERA_A` | texto | Código da esfera administrativa. | — | — |
+| `codigo_atividade_ensino` | `ATIVIDAD` | texto | Código da atividade de ensino. | — | — |
+| `codigo_retencao_tributos` | `RETENCAO` | texto | Código de retenção de tributos. | — | — |
+| `codigo_natureza_organizacao` | `NATUREZA` | texto | Código da natureza da organização. | — | — |
+| `codigo_fluxo_clientela` | `CLIENTEL` | texto | Código de fluxo da clientela. | — | — |
+| `tipo_unidade` | `TP_UNID` | texto | Tipo de unidade (Estabelecimento). | — | — |
+| `codigo_turno_atendimento` | `TURNO_AT` | texto | Código de turno de atendimento. | — | — |
+| `codigo_nivel_hierarquia` | `NIV_HIER` | texto | Código do nível de hierarquia. | — | — |
+| `codigo_estabelecimento_terceiro` | `TERCEIRO` | texto | O estabelecimento é terceiro: 1-Sim 0-Não. | — | — |
+| `tipo_leito` | `TP_LEITO` | texto | Tipo do LEITO. | — | — |
+| `codigo_especialidade_leito` | `CODLEITO` | texto | Especialidade do LEITO. | — | — |
+| `quantidade_existente` | `QT_EXIST` | inteiro | Quantidade de leitos existentes. | — | — |
+| `quantidade_leitos_contratados` | `QT_CONTR` | inteiro | Quantidade de leitos contratados. | — | — |
+| `quantidade_leitos_sus` | `QT_SUS` | inteiro | Quantidade de leitos para o SUS. | — | — |
+| `quantidade_leitos_nao_sus` | `QT_NSUS` | inteiro | Quantidade de leitos não SUS. | — | — |
+| `competencia` | `COMPETEN` | data | Ano e Mês de competência da informação (AAAAMM) de Equipamentos - Nomenclatura (EQ*.dbf). | — | — |
+| `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza Jurídica. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/cnes-lt`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/cnes-lt`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): inteiro: 4, texto: 26.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 4, texto: 24.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `cnes-lt.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -167,9 +180,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

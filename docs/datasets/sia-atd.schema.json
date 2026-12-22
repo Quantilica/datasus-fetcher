@@ -8,540 +8,406 @@
   ],
   "colunas": [
     {
-      "nome": "ap_mvm",
+      "nome": "competencia_movimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ap_condic",
+      "nome": "sigla_tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_gestao",
+      "nome": "codigo_municipio_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_coduni",
+      "nome": "codigo_cnes_executante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_autoriz",
+      "nome": "numero_apac",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cmp",
+      "nome": "competencia_atendimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_procedimento_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_pripal",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "ap_vl_ap",
+      "nome": "valor_apac_aprovado",
       "tipos": [
         "decimal128(20, 2)"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_ufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_tpups",
+      "nome": "codigo_tipo_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_tippre",
+      "nome": "codigo_tipo_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_mn_ind",
+      "nome": "codigo_mantida_individual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cnpjcpf",
+      "nome": "cnpj_estabelecimento_executante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cnpjmnt",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cnspcn",
+      "nome": "cns_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_coidade",
+      "nome": "codigo_unidade_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_nuidade",
+      "nome": "idade_valor_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_sexo",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_racacor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_munpcn",
+      "nome": "codigo_municipio_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_ufnacio",
+      "nome": "codigo_nacionalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_ceppcn",
+      "nome": "cep_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_ufdif",
+      "nome": "indicador_uf_diferente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_mndif",
+      "nome": "indicador_municipio_diferente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_dtinic",
+      "nome": "data_inicio_validade",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ap_dtfim",
+      "nome": "data_fim_validade",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ap_tpaten",
+      "nome": "tipo_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_tpapac",
+      "nome": "tipo_apac",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_motsai",
+      "nome": "codigo_motivo_saida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_obito",
+      "nome": "indicador_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_encerr",
+      "nome": "indicador_encerramento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_perman",
+      "nome": "indicador_permanencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_alta",
+      "nome": "indicador_alta",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_transf",
+      "nome": "indicador_transferencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_dtocor",
+      "nome": "data_ocorrencia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ap_codemi",
+      "nome": "codigo_orgao_emissor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_catend",
+      "nome": "codigo_carater_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_apacant",
+      "nome": "numero_apac_anterior",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_unisol",
+      "nome": "codigo_cnes_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_dtsolic",
+      "nome": "texto_data_solicitacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_dtaut",
+      "nome": "data_autorizacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ap_cidcas",
+      "nome": "cid_causas_associadas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cidpri",
+      "nome": "cid_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_cidsec",
+      "nome": "cid_secundario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ap_etnia",
+      "nome": "codigo_etnia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_caract",
+      "nome": "dialise_codigo_caracteristica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_dtpdr",
+      "nome": "data_primeira_dialise",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "atd_dtcli",
+      "nome": "data_inicio_dialise_clinica",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "atd_acevas",
+      "nome": "dialise_codigo_acesso_vascular",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_maisne",
+      "nome": "dialise_indicador_mais_um_ano_nefro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_sitini",
+      "nome": "dialise_codigo_situacao_inicial",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_sittra",
+      "nome": "dialise_codigo_situacao_transplante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_seapto",
+      "nome": "dialise_codigo_apto_transplante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_hb",
+      "nome": "dialise_hemoglobina_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_fosfor",
+      "nome": "dialise_fosforo_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_ktvsem",
+      "nome": "dialise_ktv_semanal_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_tru",
+      "nome": "dialise_tru_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_albumi",
+      "nome": "dialise_albumina_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_pth",
+      "nome": "dialise_pth_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_hiv",
+      "nome": "dialise_indicador_hiv",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_hcv",
+      "nome": "dialise_indicador_hcv",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_hbsag",
+      "nome": "dialise_indicador_hbsag",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_interc",
+      "nome": "dialise_indicador_intercorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "atd_seperi",
+      "nome": "dialise_indicador_peritonite",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_natureza_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014-11",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "ap_natjur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2018-02",
-      "periodo_fim": "2026-08"
+      ]
     }
   ],
   "arquivos": 5

@@ -4,18 +4,24 @@ dataset:
   fonte: datasus
   titulo: APAC de Quimioterapia
   resumo: 'APAC de Quimioterapia do DATASUS: uma APAC de quimioterapia, por competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2008-01
     fim: em-curso
   unidade: uma APAC de quimioterapia, por competência
   granularidade:
-    espacial: estabelecimento (CNES) e município de atendimento e de residência; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de atendimento e de residência; um
+      arquivo por UF
     temporal: competência (mês) e data do atendimento
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em partes com sufixo de letra)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em
+    partes com sufixo de letra)
   lake:
     estado: convertido
     particoes:
@@ -24,10 +30,11 @@ dataset:
     chave: []
     colunas: 76
   unidades_de_medida:
-    ap_vl_ap: R$ (reais)
+    valor_apac_aprovado: R$
   dados_pessoais:
   - coluna: ap_cnpjcpf
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   - coluna: ap_cnspcn
     categoria: Cartão Nacional de Saúde (CNS)
   - coluna: ap_ceppcn
@@ -113,92 +120,103 @@ Aplicações: volume de tratamentos de quimioterapia por tipo de câncer (CID `C
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `ap_mvm` | `AP_MVM` | texto | Data de Processamento / Movimento (AAAAMM) | — | todos |
-| `ap_condic` | `AP_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado | — | todos |
-| `ap_gestao` | `AP_GESTAO` | texto | Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual | — | todos |
-| `ap_coduni` | `AP_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde) | — | todos |
-| `ap_autoriz` | `AP_AUTORIZ` | texto | Número da APAC. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito | — | todos |
-| `ap_cmp` | `AP_CMP` | texto | Data de Atendimento ao paciente / Competência (AAAAMM) | — | todos |
-| `ap_pripal` | `AP_PRIPAL` | texto | Procedimento Principal da APAC | — | todos |
-| `ap_vl_ap` | `AP_VL_AP` | decimal(12,2) | Valor Total da APAC Aprovado | — | todos |
-| `ap_ufmun` | `AP_UFMUN` | texto | Código da Unidade da Federação + Código do Município do Estabelecimento | — | todos |
-| `ap_tpups` | `AP_TPUPS` | texto | Tipo de Estabelecimento | — | todos |
-| `ap_tippre` | `AP_TIPPRE` | texto | Tipo de Prestador | — | todos |
-| `ap_mn_ind` | `AP_MN_IND` | texto | Estabelecimento Mantido / Individual | — | todos |
-| `ap_cnpjcpf` | `AP_CNPJCPF` | texto | CNPJ do Estabelecimento executante | — | todos |
-| `ap_cnpjmnt` | `AP_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha | — | todos |
-| `ap_cnspcn` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente | — | todos |
-| `ap_coidade` | `AP_COIDADE` | texto | Código da Idade do paciente | — | todos |
-| `ap_nuidade` | `AP_NUIDADE` | texto | Número da Idade | — | todos |
-| `ap_sexo` | `AP_SEXO` | texto | Sexo do paciente | — | todos |
-| `ap_racacor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação | — | todos |
-| `ap_munpcn` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente | — | todos |
-| `ap_ufnacio` | `AP_UFNACIO` | texto | Código da Nacionalidade do paciente | — | todos |
-| `ap_ceppcn` | `AP_CEPPCN` | texto | CEP do endereço do paciente | — | todos |
-| `ap_ufdif` | `AP_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente | — | todos |
-| `ap_mndif` | `AP_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente | — | todos |
-| `ap_dtinic` | `AP_DTINIC` | texto | Data de INÍCIO validade (AAAAMMDD) | — | todos |
-| `ap_dtfim` | `AP_DTFIM` | texto | Data de FIM validade (AAAAMMDD) | — | todos |
-| `ap_tpaten` | `AP_TPATEN` | texto | Tipo de Atendimento de APAC | — | todos |
-| `ap_tpapac` | `AP_TPAPAC` | texto | Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única | — | todos |
-| `ap_motsai` | `AP_MOTSAI` | texto | Motivo de Saída e Permanência | — | todos |
-| `ap_obito` | `AP_OBITO` | texto | Indicador de Óbito | — | todos |
-| `ap_encerr` | `AP_ENCERR` | texto | Indicador de Encerramento | — | todos |
-| `ap_perman` | `AP_PERMAN` | texto | Indicador de Permanência | — | todos |
-| `ap_alta` | `AP_ALTA` | texto | Indicador de Alta | — | todos |
-| `ap_transf` | `AP_TRANSF` | texto | Indicador de Transferência | — | todos |
-| `ap_dtocor` | `AP_DTOCOR` | texto | Data de Ocorrência que substitui a data de FIM de validade | — | todos |
-| `ap_codemi` | `AP_CODEMI` | texto | Código do Órgão emissor | — | todos |
-| `ap_catend` | `AP_CATEND` | texto | Caráter do Atendimento | — | todos |
-| `ap_apacant` | `AP_APACANT` | texto | Número APAC Anterior | — | todos |
-| `ap_unisol` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde) | — | todos |
-| `ap_dtsolic` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD) | — | todos |
-| `ap_dtaut` | `AP_DTAUT` | texto | Data da Autorização (AAAAMMDD) | — | todos |
-| `ap_cidcas` | `AP_CIDCAS` | texto | CID Causas Associadas | — | todos |
-| `ap_cidpri` | `AP_CIDPRI` | texto | CID Principal | — | todos |
-| `ap_cidsec` | `AP_CIDSEC` | texto | CID Secundário | — | todos |
-| `ap_etnia` | `AP_ETNIA` | texto | Etnia do paciente | — | todos |
-| `aq_cid10` | `AQ_CID10` | texto | CID 10 – Topografia | — | todos |
-| `aq_linfin` | `AQ_LINFIN` | texto | Linfonodos regionais invadidos (S = Sim; N = Não; 3 = Não Avaliáveis) | — | todos |
-| `aq_estadi` | `AQ_ESTADI` | texto | Estádio - UICC (0; 1; 2; 3; 4) | — | todos |
-| `aq_grahis` | `AQ_GRAHIS` | texto | Grau Histopatológico | — | todos |
-| `aq_dtiden` | `AQ_DTIDEN` | texto | Data da identificação patológica do caso (AAAAMMDD) | — | todos |
-| `aq_trante` | `AQ_TRANTE` | texto | Tratamentos anteriores (S = Sim; N = Não) | — | todos |
-| `aq_cidini1` | `AQ_CIDINI1` | texto | CID 1º Tratamento anterior | — | todos |
-| `aq_dtini1` | `AQ_DTINI1` | texto | Data de início (AAAAMMDD) 1º tratamento anterior | — | todos |
-| `aq_cidini2` | `AQ_CIDINI2` | texto | CID 2º Tratamento anterior | — | todos |
-| `aq_dtini2` | `AQ_DTINI2` | texto | Data de início (AAAAMMDD) 2º tratamento anterior | — | todos |
-| `aq_cidini3` | `AQ_CIDINI3` | texto | CID 3º Tratamento anterior | — | todos |
-| `aq_dtini3` | `AQ_DTINI3` | texto | Data de início (AAAAMMDD) 3º tratamento anterior | — | todos |
-| `aq_conttr` | `AQ_CONTTR` | texto | Continuidade do tratamento (S = Sim; N = Não) | — | todos |
-| `aq_dtintr` | `AQ_DTINTR` | texto | Data de INÍCIO do tratamento solicitado (AAAAMMDD) | — | todos |
-| `aq_esqu_p1` | `AQ_ESQU_P1` | texto | ESQUEMA (Sigla ou abrev.) - 5 primeiras posições | — | todos |
-| `aq_totmpl` | `AQ_TOTMPL` | texto | Total de MESES Planejados | — | todos |
-| `aq_totmau` | `AQ_TOTMAU` | texto | Total de MESES Autorizados | — | todos |
-| `aq_esqu_p2` | `AQ_ESQU_P2` | texto | ESQUEMA (Sigla ou abrev.) - 10 últimas posições | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `ap_natjur` | `AP_NATJUR` | texto | Código da Natureza Jurídica | — | 2017-02 a 2026-04 |
-| `aq_med01` | `AQ_MED01` | texto | Medicamento do esquema quimioterápico (1º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med02` | `AQ_MED02` | texto | Medicamento do esquema quimioterápico (2º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med03` | `AQ_MED03` | texto | Medicamento do esquema quimioterápico (3º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med04` | `AQ_MED04` | texto | Medicamento do esquema quimioterápico (4º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med05` | `AQ_MED05` | texto | Medicamento do esquema quimioterápico (5º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med06` | `AQ_MED06` | texto | Medicamento do esquema quimioterápico (6º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med07` | `AQ_MED07` | texto | Medicamento do esquema quimioterápico (7º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med08` | `AQ_MED08` | texto | Medicamento do esquema quimioterápico (8º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med09` | `AQ_MED09` | texto | Medicamento do esquema quimioterápico (9º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
-| `aq_med10` | `AQ_MED10` | texto | Medicamento do esquema quimioterápico (10º registro) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2021-01 a 2026-04 |
+| `competencia_movimento` | `AP_MVM` | data | Data de Processamento / Movimento (AAAAMM). | — | — |
+| `sigla_tipo_gestao` | `AP_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado. | — | — |
+| `codigo_municipio_gestao` | `AP_GESTAO` | texto | Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual. | — | — |
+| `codigo_cnes_executante` | `AP_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
+| `numero_apac` | `AP_AUTORIZ` | texto | Número da APAC. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito. | — | — |
+| `competencia_atendimento` | `AP_CMP` | data | Data de Atendimento ao paciente / Competência (AAAAMM). | — | — |
+| `codigo_procedimento_principal` | `AP_PRIPAL` | texto | Procedimento Principal da APAC. | — | — |
+| `valor_apac_aprovado` | `AP_VL_AP` | decimal | Valor Total da APAC Aprovado. | R$ | — |
+| `codigo_municipio_estabelecimento` | `AP_UFMUN` | texto | Código da Unidade da Federação + Código do Município do Estabelecimento. | — | — |
+| `codigo_tipo_estabelecimento` | `AP_TPUPS` | texto | Tipo de Estabelecimento. | — | — |
+| `codigo_tipo_prestador` | `AP_TIPPRE` | texto | Tipo de Prestador. | — | — |
+| `codigo_mantida_individual` | `AP_MN_IND` | texto | Estabelecimento Mantido / Individual. | — | — |
+| `cnpj_estabelecimento_executante` | `AP_CNPJCPF` | texto | CNPJ do Estabelecimento executante. | — | — |
+| `cnpj_mantenedora` | `AP_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha. | — | — |
+| `cns_paciente` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente. | — | — |
+| `codigo_unidade_idade` | `AP_COIDADE` | texto | Código da Idade do paciente. | — | — |
+| `idade_valor_texto` | `AP_NUIDADE` | texto | Número da Idade. | — | — |
+| `sexo` | `AP_SEXO` | texto | Sexo do paciente. | — | — |
+| `codigo_raca_cor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
+| `codigo_municipio_residencia_paciente` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente. | — | — |
+| `codigo_nacionalidade` | `AP_UFNACIO` | texto | Código da Nacionalidade do paciente. | — | — |
+| `cep_paciente` | `AP_CEPPCN` | texto | CEP do endereço do paciente. | — | — |
+| `indicador_uf_diferente` | `AP_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente. | — | — |
+| `indicador_municipio_diferente` | `AP_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente. | — | — |
+| `data_inicio_validade` | `AP_DTINIC` | data | Data de INÍCIO validade (AAAAMMDD). | — | — |
+| `data_fim_validade` | `AP_DTFIM` | data | Data de FIM validade (AAAAMMDD). | — | — |
+| `tipo_atendimento` | `AP_TPATEN` | texto | Tipo de Atendimento de APAC. | — | — |
+| `tipo_apac` | `AP_TPAPAC` | texto | Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única. | — | — |
+| `codigo_motivo_saida` | `AP_MOTSAI` | texto | Motivo de Saída e Permanência. | — | — |
+| `indicador_obito` | `AP_OBITO` | texto | Indicador de Óbito. | — | — |
+| `indicador_encerramento` | `AP_ENCERR` | texto | Indicador de Encerramento. | — | — |
+| `indicador_permanencia` | `AP_PERMAN` | texto | Indicador de Permanência. | — | — |
+| `indicador_alta` | `AP_ALTA` | texto | Indicador de Alta. | — | — |
+| `indicador_transferencia` | `AP_TRANSF` | texto | Indicador de Transferência. | — | — |
+| `data_ocorrencia` | `AP_DTOCOR` | data | Data de Ocorrência que substitui a data de FIM de validade. | — | — |
+| `codigo_orgao_emissor` | `AP_CODEMI` | texto | Código do Órgão emissor. | — | — |
+| `codigo_carater_atendimento` | `AP_CATEND` | texto | Caráter do Atendimento. | — | — |
+| `numero_apac_anterior` | `AP_APACANT` | texto | Número APAC Anterior. | — | — |
+| `codigo_cnes_solicitante` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
+| `texto_data_solicitacao` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD). | — | — |
+| `data_autorizacao` | `AP_DTAUT` | data | Data da Autorização (AAAAMMDD). | — | — |
+| `cid_causas_associadas` | `AP_CIDCAS` | texto | CID Causas Associadas. | — | — |
+| `cid_principal` | `AP_CIDPRI` | texto | CID Principal. | — | — |
+| `cid_secundario` | `AP_CIDSEC` | texto | CID Secundário. | — | — |
+| `codigo_etnia` | `AP_ETNIA` | texto | Etnia do paciente. | — | — |
+| `quimio_cid_topografia` | `AQ_CID10` | texto | CID 10 – Topografia. | — | — |
+| `quimio_codigo_linfonodos_invadidos` | `AQ_LINFIN` | texto | Linfonodos regionais invadidos (S = Sim; N = Não; 3 = Não Avaliáveis). | — | — |
+| `quimio_codigo_estadio` | `AQ_ESTADI` | texto | Estádio - UICC (0; 1; 2; 3; 4). | — | — |
+| `quimio_codigo_grau_histopatologico` | `AQ_GRAHIS` | texto | Grau Histopatológico. | — | — |
+| `data_identificacao_patologica` | `AQ_DTIDEN` | data | Data da identificação patológica do caso (AAAAMMDD). | — | — |
+| `quimio_indicador_tratamento_anterior` | `AQ_TRANTE` | texto | Tratamentos anteriores (S = Sim; N = Não). | — | — |
+| `quimio_cid_tratamento_anterior_1` | `AQ_CIDINI1` | texto | CID 1º Tratamento anterior. | — | — |
+| `data_inicio_tratamento_anterior_1` | `AQ_DTINI1` | data | Data de início (AAAAMMDD) 1º tratamento anterior. | — | — |
+| `quimio_cid_tratamento_anterior_2` | `AQ_CIDINI2` | texto | CID 2º Tratamento anterior. | — | — |
+| `data_inicio_tratamento_anterior_2` | `AQ_DTINI2` | data | Data de início (AAAAMMDD) 2º tratamento anterior. | — | — |
+| `quimio_cid_tratamento_anterior_3` | `AQ_CIDINI3` | texto | CID 3º Tratamento anterior. | — | — |
+| `data_inicio_tratamento_anterior_3` | `AQ_DTINI3` | data | Data de início (AAAAMMDD) 3º tratamento anterior. | — | — |
+| `quimio_indicador_continuidade` | `AQ_CONTTR` | texto | Continuidade do tratamento (S = Sim; N = Não). | — | — |
+| `data_inicio_tratamento` | `AQ_DTINTR` | data | Data de INÍCIO do tratamento solicitado (AAAAMMDD). | — | — |
+| `quimio_esquema_parte_1` | `AQ_ESQU_P1` | texto | ESQUEMA (Sigla ou abrev.) - 5 primeiras posições. | — | — |
+| `quimio_meses_planejados_texto` | `AQ_TOTMPL` | texto | Total de MESES Planejados. | — | — |
+| `quimio_meses_autorizados_texto` | `AQ_TOTMAU` | texto | Total de MESES Autorizados. | — | — |
+| `quimio_esquema_parte_2` | `AQ_ESQU_P2` | texto | ESQUEMA (Sigla ou abrev.) - 10 últimas posições. | — | — |
+| `codigo_natureza_juridica` | `AP_NATJUR` | texto | Código da Natureza Jurídica. | — | — |
+| `quimio_codigo_medicamento_1` | `AQ_MED01` | texto | Medicamento do esquema quimioterápico (1º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_2` | `AQ_MED02` | texto | Medicamento do esquema quimioterápico (2º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_3` | `AQ_MED03` | texto | Medicamento do esquema quimioterápico (3º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_4` | `AQ_MED04` | texto | Medicamento do esquema quimioterápico (4º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_5` | `AQ_MED05` | texto | Medicamento do esquema quimioterápico (5º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_6` | `AQ_MED06` | texto | Medicamento do esquema quimioterápico (6º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_7` | `AQ_MED07` | texto | Medicamento do esquema quimioterápico (7º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_8` | `AQ_MED08` | texto | Medicamento do esquema quimioterápico (8º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_9` | `AQ_MED09` | texto | Medicamento do esquema quimioterápico (9º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quimio_codigo_medicamento_10` | `AQ_MED10` | texto | Medicamento do esquema quimioterápico (10º registro) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sia-aq`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sia-aq`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): decimal(12,2): 1, texto: 75.
+- **Tipos nas amostras** (número de colunas): data: 11, decimal: 1, texto: 63.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sia-aq.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -226,9 +244,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

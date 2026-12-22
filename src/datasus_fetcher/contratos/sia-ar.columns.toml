@@ -1,0 +1,492 @@
+# Contrato de colunas do dataset datasus/sia-ar.
+
+[dataset]
+id = "sia-ar"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "competencia_movimento"
+nome_na_fonte = ["AP_MVM"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Data de Processamento / Movimento (AAAAMM)."
+
+[[coluna]]
+nome = "sigla_tipo_gestao"
+nome_na_fonte = ["AP_CONDIC"]
+tipo = "string"
+descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
+
+[[coluna]]
+nome = "codigo_municipio_gestao"
+nome_na_fonte = ["AP_GESTAO"]
+tipo = "string"
+descricao = "Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual."
+
+[[coluna]]
+nome = "codigo_cnes_executante"
+nome_na_fonte = ["AP_CODUNI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)."
+
+[[coluna]]
+nome = "numero_apac"
+nome_na_fonte = ["AP_AUTORIZ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da APAC. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito."
+
+[[coluna]]
+nome = "competencia_atendimento"
+nome_na_fonte = ["AP_CMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Data de Atendimento ao paciente / Competência (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_procedimento_principal"
+nome_na_fonte = ["AP_PRIPAL"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Procedimento Principal da APAC."
+
+[[coluna]]
+nome = "valor_apac_aprovado"
+nome_na_fonte = ["AP_VL_AP"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor Total da APAC Aprovado."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["AP_UFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade da Federação + Código do Município do Estabelecimento."
+
+[[coluna]]
+nome = "codigo_tipo_estabelecimento"
+nome_na_fonte = ["AP_TPUPS"]
+tipo = "string"
+descricao = "Tipo de Estabelecimento."
+
+[[coluna]]
+nome = "codigo_tipo_prestador"
+nome_na_fonte = ["AP_TIPPRE"]
+tipo = "string"
+descricao = "Tipo de Prestador."
+
+[[coluna]]
+nome = "codigo_mantida_individual"
+nome_na_fonte = ["AP_MN_IND"]
+tipo = "string"
+descricao = "Estabelecimento Mantido / Individual."
+
+[[coluna]]
+nome = "cnpj_estabelecimento_executante"
+nome_na_fonte = ["AP_CNPJCPF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ do Estabelecimento executante."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["AP_CNPJMNT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha."
+
+[[coluna]]
+nome = "cns_paciente"
+nome_na_fonte = ["AP_CNSPCN"]
+tipo = "string"
+descricao = "Número do CNS (Cartão Nacional de Saúde) do paciente."
+
+[[coluna]]
+nome = "codigo_unidade_idade"
+nome_na_fonte = ["AP_COIDADE"]
+tipo = "string"
+descricao = "Código da Idade do paciente."
+
+[[coluna]]
+nome = "idade_valor_texto"
+nome_na_fonte = ["AP_NUIDADE"]
+tipo = "string"
+descricao = "Número da Idade."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["AP_SEXO"]
+tipo = "string"
+descricao = "Sexo do paciente."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["AP_RACACOR"]
+tipo = "string"
+descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["AP_MUNPCN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade de Federação + Código Município de Residência do paciente."
+
+[[coluna]]
+nome = "codigo_nacionalidade"
+nome_na_fonte = ["AP_UFNACIO"]
+tipo = "string"
+descricao = "Código da Nacionalidade do paciente."
+
+[[coluna]]
+nome = "cep_paciente"
+nome_na_fonte = ["AP_CEPPCN"]
+tipo = "string"
+descricao = "CEP do endereço do paciente."
+
+[[coluna]]
+nome = "indicador_uf_diferente"
+nome_na_fonte = ["AP_UFDIF"]
+tipo = "string"
+descricao = "Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente."
+
+[[coluna]]
+nome = "indicador_municipio_diferente"
+nome_na_fonte = ["AP_MNDIF"]
+tipo = "string"
+descricao = "Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente."
+
+[[coluna]]
+nome = "data_inicio_validade"
+nome_na_fonte = ["AP_DTINIC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO validade (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_fim_validade"
+nome_na_fonte = ["AP_DTFIM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de FIM validade (AAAAMMDD)."
+
+[[coluna]]
+nome = "tipo_atendimento"
+nome_na_fonte = ["AP_TPATEN"]
+tipo = "string"
+descricao = "Tipo de Atendimento de APAC."
+
+[[coluna]]
+nome = "tipo_apac"
+nome_na_fonte = ["AP_TPAPAC"]
+tipo = "string"
+descricao = "Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única."
+
+[[coluna]]
+nome = "codigo_motivo_saida"
+nome_na_fonte = ["AP_MOTSAI"]
+tipo = "string"
+descricao = "Motivo de Saída e Permanência."
+
+[[coluna]]
+nome = "indicador_obito"
+nome_na_fonte = ["AP_OBITO"]
+tipo = "string"
+descricao = "Indicador de Óbito."
+
+[[coluna]]
+nome = "indicador_encerramento"
+nome_na_fonte = ["AP_ENCERR"]
+tipo = "string"
+descricao = "Indicador de Encerramento."
+
+[[coluna]]
+nome = "indicador_permanencia"
+nome_na_fonte = ["AP_PERMAN"]
+tipo = "string"
+descricao = "Indicador de Permanência."
+
+[[coluna]]
+nome = "indicador_alta"
+nome_na_fonte = ["AP_ALTA"]
+tipo = "string"
+descricao = "Indicador de Alta."
+
+[[coluna]]
+nome = "indicador_transferencia"
+nome_na_fonte = ["AP_TRANSF"]
+tipo = "string"
+descricao = "Indicador de Transferência."
+
+[[coluna]]
+nome = "data_ocorrencia"
+nome_na_fonte = ["AP_DTOCOR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Ocorrência que substitui a data de FIM de validade."
+
+[[coluna]]
+nome = "codigo_orgao_emissor"
+nome_na_fonte = ["AP_CODEMI"]
+tipo = "string"
+descricao = "Código do Órgão emissor."
+
+[[coluna]]
+nome = "codigo_carater_atendimento"
+nome_na_fonte = ["AP_CATEND"]
+tipo = "string"
+descricao = "Caráter do Atendimento."
+
+[[coluna]]
+nome = "numero_apac_anterior"
+nome_na_fonte = ["AP_APACANT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número APAC Anterior."
+
+[[coluna]]
+nome = "codigo_cnes_solicitante"
+nome_na_fonte = ["AP_UNISOL"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde)."
+
+[[coluna]]
+nome = "texto_data_solicitacao"
+nome_na_fonte = ["AP_DTSOLIC"]
+tipo = "string"
+descricao = "Data da Solicitação (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_autorizacao"
+nome_na_fonte = ["AP_DTAUT"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da Autorização (AAAAMMDD)."
+
+[[coluna]]
+nome = "cid_causas_associadas"
+nome_na_fonte = ["AP_CIDCAS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Causas Associadas."
+
+[[coluna]]
+nome = "cid_principal"
+nome_na_fonte = ["AP_CIDPRI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Principal."
+
+[[coluna]]
+nome = "cid_secundario"
+nome_na_fonte = ["AP_CIDSEC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Secundário."
+
+[[coluna]]
+nome = "codigo_etnia"
+nome_na_fonte = ["AP_ETNIA"]
+tipo = "string"
+descricao = "Etnia do paciente."
+
+[[coluna]]
+nome = "radio_codigo_smrd"
+nome_na_fonte = ["AR_SMRD"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "radio_cid_topografia"
+nome_na_fonte = ["AR_CID10"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID-10 - Topografia."
+
+[[coluna]]
+nome = "radio_codigo_linfonodos_invadidos"
+nome_na_fonte = ["AR_LINFIN"]
+tipo = "string"
+descricao = "Linfonodos regionais invadidos (S = Sim; N =Não; 3= Não Avaliáveis)."
+
+[[coluna]]
+nome = "radio_codigo_estadio"
+nome_na_fonte = ["AR_ESTADI"]
+tipo = "string"
+descricao = "Estádio - UICC (0; 1; 2; 3; 4)."
+
+[[coluna]]
+nome = "radio_codigo_grau_histopatologico"
+nome_na_fonte = ["AR_GRAHIS"]
+tipo = "string"
+descricao = "Grau Histopatológico."
+
+[[coluna]]
+nome = "data_identificacao_patologica"
+nome_na_fonte = ["AR_DTIDEN"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da identificação patológica do caso (AAAAMMDD)."
+
+[[coluna]]
+nome = "radio_indicador_tratamento_anterior"
+nome_na_fonte = ["AR_TRANTE"]
+tipo = "string"
+descricao = "Tratamentos anteriores (S = Sim; N = Não)."
+
+[[coluna]]
+nome = "radio_cid_tratamento_anterior_1"
+nome_na_fonte = ["AR_CIDINI1"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID 1º Tratamento anterior."
+
+[[coluna]]
+nome = "radio_texto_data_inicio_tratamento_anterior_1"
+nome_na_fonte = ["AR_DTINI1"]
+tipo = "string"
+descricao = "Data de INÍCIO (AAAAMMDD) 1º tratamento anterior."
+
+[[coluna]]
+nome = "radio_cid_tratamento_anterior_2"
+nome_na_fonte = ["AR_CIDINI2"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID 2º Tratamento anterior."
+
+[[coluna]]
+nome = "data_inicio_tratamento_anterior_2"
+nome_na_fonte = ["AR_DTINI2"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO (AAAAMMDD) 2º tratamento anterior."
+
+[[coluna]]
+nome = "radio_cid_tratamento_anterior_3"
+nome_na_fonte = ["AR_CIDINI3"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID 3º Tratamento anterior."
+
+[[coluna]]
+nome = "data_inicio_tratamento_anterior_3"
+nome_na_fonte = ["AR_DTINI3"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início (AAAAMMDD) 3º tratamento anterior."
+
+[[coluna]]
+nome = "radio_indicador_continuidade"
+nome_na_fonte = ["AR_CONTTR"]
+tipo = "string"
+descricao = "Continuidade do tratamento (S = Sim; N = Não)."
+
+[[coluna]]
+nome = "data_inicio_tratamento"
+nome_na_fonte = ["AR_DTINTR"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO do tratamento solicitado (AAAAMMDD)."
+
+[[coluna]]
+nome = "radio_codigo_finalidade"
+nome_na_fonte = ["AR_FINALI"]
+tipo = "string"
+descricao = "Finalidade do Tratamento: (1 = RADICAL; 2 = ADJUVANTE; 3 = ANTIÁLGICA; 4 = PALIATIVA; 5 = PRÉVIA; 6 = ANTIHEMORRÁGICA)."
+
+[[coluna]]
+nome = "radio_cid_topografico_1"
+nome_na_fonte = ["AR_CIDTR1"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Topográfico 1º."
+
+[[coluna]]
+nome = "radio_cid_topografico_2"
+nome_na_fonte = ["AR_CIDTR2"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Topográfico 2º."
+
+[[coluna]]
+nome = "radio_cid_topografico_3"
+nome_na_fonte = ["AR_CIDTR3"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Topográfico 3º."
+
+[[coluna]]
+nome = "radio_numero_campos_1"
+nome_na_fonte = ["AR_NUMC1"]
+tipo = "string"
+descricao = "Nº Campo/Inserções 1º."
+
+[[coluna]]
+nome = "data_inicio_area_1"
+nome_na_fonte = ["AR_INIAR1"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO 1º (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_inicio_area_2"
+nome_na_fonte = ["AR_INIAR2"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO 2º (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_inicio_area_3"
+nome_na_fonte = ["AR_INIAR3"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de INÍCIO 3º (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_fim_area_1"
+nome_na_fonte = ["AR_FIMAR1"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Fim 1º (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_fim_area_2"
+nome_na_fonte = ["AR_FIMAR2"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de FIM 2º (AAAAMMDD)."
+
+[[coluna]]
+nome = "data_fim_area_3"
+nome_na_fonte = ["AR_FIMAR3"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de Fim 3º (AAAAMMDD)."
+
+[[coluna]]
+nome = "radio_numero_campos_2"
+nome_na_fonte = ["AR_NUMC2"]
+tipo = "string"
+descricao = "Nº Campo/Inserções 2º."
+
+[[coluna]]
+nome = "radio_numero_campos_3"
+nome_na_fonte = ["AR_NUMC3"]
+tipo = "string"
+descricao = "Nº Campo/Inserções 3º."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["AP_NATJUR"]
+tipo = "string"
+descricao = "Código da Natureza Jurídica."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

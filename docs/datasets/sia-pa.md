@@ -3,19 +3,28 @@ dataset:
   id: sia-pa
   fonte: datasus
   titulo: Produção Ambulatorial
-  resumo: 'Produção Ambulatorial do DATASUS: a produção ambulatorial aprovada de um procedimento em um estabelecimento, agregada por competência, ocupação, faixa etária, sexo e município.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'Produção Ambulatorial do DATASUS: a produção ambulatorial aprovada de um
+    procedimento em um estabelecimento, agregada por competência, ocupação, faixa
+    etária, sexo e município.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 1994-07
     fim: em-curso
-  unidade: a produção ambulatorial aprovada de um procedimento em um estabelecimento, agregada por competência, ocupação, faixa etária, sexo e município
+  unidade: a produção ambulatorial aprovada de um procedimento em um estabelecimento,
+    agregada por competência, ocupação, faixa etária, sexo e município
   granularidade:
-    espacial: estabelecimento (CNES) e município de atendimento e de residência; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de atendimento e de residência; um
+      arquivo por UF
     temporal: competência (mês) e data do atendimento
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em partes com sufixo de letra)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal (a produção ambulatorial de UFs grandes pode vir em
+    partes com sufixo de letra)
   lake:
     estado: convertido
     particoes:
@@ -24,25 +33,25 @@ dataset:
     chave: []
     colunas: 77
   unidades_de_medida:
-    pa_qtdpro: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_qtdapr: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    pa_valpro: R$ (reais)
-    pa_valapr: R$ (reais)
-    pa_dif_val: valor decimal (ver Descrição)
-    nu_vpa_tot: valor decimal (ver Descrição)
-    nu_pa_tot: valor decimal (ver Descrição)
-    pa_vl_cf: R$ (reais)
-    pa_vl_cl: R$ (reais)
-    pa_vl_inc: R$ (reais)
-    pa_vl_crd: R$ (reais)
+    valor_produzido: R$
+    valor_aprovado: R$
+    valor_diferenca_unitario: R$
+    valor_unitario_vpa: R$
+    valor_unitario_sigtap: R$
+    valor_complemento_federal: R$
+    valor_complemento_local: R$
+    valor_incremento: R$
+    valor_credito: R$
   dados_pessoais:
   - coluna: pa_cnpjcpf
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   - coluna: pa_cnsmed
     categoria: Cartão Nacional de Saúde (CNS)
   eras:
   - desde: 2008-01
-    mudanca: Tabela Unificada SIGTAP (procedimentos de 10 dígitos) e novo diretório (`200801_`); antes, tabela de procedimentos de 8 dígitos
+    mudanca: Tabela Unificada SIGTAP (procedimentos de 10 dígitos) e novo diretório
+      (`200801_`); antes, tabela de procedimentos de 8 dígitos
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
 ---
@@ -121,93 +130,104 @@ Aplicações: produção ambulatorial por procedimento, grupo/subgrupo/forma de 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `pa_condic` | `PA_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado | — | todos |
-| `pa_gestao` | `PA_GESTAO` | texto | Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual | — | todos |
-| `pa_coduni` | `PA_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6 | — | todos |
-| `pa_datref` | `PA_DATREF` | texto | Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_codpro` | `PA_CODPRO` | texto | Código do procedimento (tabela de procedimentos do leiaute antigo, anterior à SIGTAP) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_codesp` | `PA_CODESP` | texto | Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_tippro` | `PA_TIPPRO` | texto | Tipo de procedimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_tipate` | `PA_TIPATE` | texto | Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_qtdpro` | `PA_QTDPRO` | inteiro ou texto | Quantidade Produzida (APRESENTADA) | — | todos |
-| `pa_qtdapr` | `PA_QTDAPR` | inteiro ou texto | Quantidade Aprovada do procedimento | — | todos |
-| `pa_indica` | `PA_INDICA` | texto | Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial | — | todos |
-| `pa_tippre` | `PA_TIPPRE` | texto | Tipo de Prestador | — | todos |
-| `pa_datpr` | `PA_DATPR` | texto | Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_valpro` | `PA_VALPRO` | decimal(10,2) ou decimal(20,2) | Valor Produzido (APRESENTADO) | — | todos |
-| `pa_valapr` | `PA_VALAPR` | decimal(10,2) ou decimal(20,2) | Valor Aprovado do procedimento | — | todos |
-| `pa_ufmun` | `PA_UFMUN` | texto | Unidade da Federação + Código do Município onde está localizado o estabelecimento | — | todos |
-| `pa_munat` | `PA_MUNAT` | texto | Município de atendimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_numapa` | `PA_NUMAPA` | texto | Número da APAC (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994-12 a 2004-08 |
-| `pa_codoco` | `PA_CODOCO` | texto | Código de Ocorrência | — | todos |
-| `pa_docorig` | `PA_DOCORIG` | texto | Instrumento de Registro (conforme explicado na página 2) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `pa_fxetar` | `PA_FXETAR` | texto | Faixa etária (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004-08 |
-| `pa_cidpri` | `PA_CIDPRI` | texto | CID9 Principal (APAC ou BPA-I) | — | 2004-08 a 2026-04 |
-| `pa_cidsec` | `PA_CIDSEC` | texto | CID Secundário (APAC) | — | 2004-08 a 2026-04 |
-| `pa_morfol` | `PA_MORFOL` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004-08 |
-| `pa_cnpj_cc` | `PA_CNPJ_CC` | texto | CNPJ do Órgão que recebeu pela produção por cessão de crédito ou zeros, caso não o tenha | — | 2004-08 a 2026-04 |
-| `pa_rcb` | `PA_RCB` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004-08 |
-| `pa_rcbdf` | `PA_RCBDF` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004-08 |
-| `pa_nh` | `PA_NH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2004-08 |
-| `pa_regct` | `PA_REGCT` | texto | Código da Regra Contratual | — | 2010-01 a 2026-04 |
-| `pa_incout` | `PA_INCOUT` | texto | Incremento Outros | — | 2010-01 a 2026-04 |
-| `pa_incurg` | `PA_INCURG` | texto | Incremento Urgência | — | 2010-01 a 2026-04 |
-| `pa_tpups` | `PA_TPUPS` | texto | Tipo de Estabelecimento | — | 2010-01 a 2026-04 |
-| `pa_mn_ind` | `PA_MN_IND` | texto | Estabelecimento Mantido / Individual | — | 2010-01 a 2026-04 |
-| `pa_cnpjcpf` | `PA_CNPJCPF` | texto | CNPJ do Estabelecimento executante | — | 2010-01 a 2026-04 |
-| `pa_cnpjmnt` | `PA_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha | — | 2010-01 a 2026-04 |
-| `pa_mvm` | `PA_MVM` | texto | Data de Processamento / Movimento (AAAAMM) | — | 2010-01 a 2026-04 |
-| `pa_cmp` | `PA_CMP` | texto | Data da Realização do Procedimento / Competência (AAAAMM) | — | 2010-01 a 2026-04 |
-| `pa_proc_id` | `PA_PROC_ID` | texto | Código do Procedimento Ambulatorial | — | 2010-01 a 2026-04 |
-| `pa_tpfin` | `PA_TPFIN` | texto | Tipo de Financiamento da produção | — | 2010-01 a 2026-04 |
-| `pa_subfin` | `PA_SUBFIN` | texto | Subtipo de Financiamento da produção | — | 2010-01 a 2026-04 |
-| `pa_nivcpl` | `PA_NIVCPL` | texto | Complexidade do Procedimento | — | 2010-01 a 2026-04 |
-| `pa_autoriz` | `PA_AUTORIZ` | texto | Número da APAC ou número de autorização do BPA-I, conforme o caso. No BPA-I, não é obrigatório, portanto, não é criticado. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito | — | 2010-01 a 2026-04 |
-| `pa_cnsmed` | `PA_CNSMED` | texto | Número do CNS (Cartão Nacional de Saúde) do profissional de saúde executante | — | 2010-01 a 2026-04 |
-| `pa_cbocod` | `PA_CBOCOD` | texto | Código da Ocupação do profissional na Classificação Brasileira de Ocupações8 (Ministério do Trabalho) | — | 2010-01 a 2026-04 |
-| `pa_motsai` | `PA_MOTSAI` | texto | Motivo de saída ou zeros, caso não tenha | — | 2010-01 a 2026-04 |
-| `pa_obito` | `PA_OBITO` | texto | Indicador de Óbito (APAC) | — | 2010-01 a 2026-04 |
-| `pa_encerr` | `PA_ENCERR` | texto | Indicador de Encerramento (APAC) | — | 2010-01 a 2026-04 |
-| `pa_perman` | `PA_PERMAN` | texto | Indicador de Permanência (APAC) | — | 2010-01 a 2026-04 |
-| `pa_alta` | `PA_ALTA` | texto | Indicador de Alta (APAC) | — | 2010-01 a 2026-04 |
-| `pa_transf` | `PA_TRANSF` | texto | Indicador de Transferência (APAC) | — | 2010-01 a 2026-04 |
-| `pa_cidcas` | `PA_CIDCAS` | texto | CID Causas Associadas (APAC) | — | 2010-01 a 2026-04 |
-| `pa_catend` | `PA_CATEND` | texto | Caráter de Atendimento (APAC ou BPA-I) | — | 2010-01 a 2026-04 |
-| `pa_idade` | `PA_IDADE` | texto | Idade do paciente em anos | — | 2010-01 a 2026-04 |
-| `idademin` | `IDADEMIN` | texto | Idade mínima do paciente para realização do procedimento | — | 2010-01 a 2026-04 |
-| `idademax` | `IDADEMAX` | texto | Idade máxima do paciente para realização do procedimento | — | 2010-01 a 2026-04 |
-| `pa_flidade` | `PA_FLIDADE` | texto | Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO | — | 2010-01 a 2026-04 |
-| `pa_sexo` | `PA_SEXO` | texto | Sexo do paciente | — | 2010-01 a 2026-04 |
-| `pa_racacor` | `PA_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação | — | 2010-01 a 2026-04 |
-| `pa_munpcn` | `PA_MUNPCN` | texto | Código da Unidade da Federação + Código do Município de residência do paciente ou do estabelecimento, caso não se tenha a identificação do paciente, o que ocorre no (BPA) | — | 2010-01 a 2026-04 |
-| `pa_ufdif` | `PA_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente | — | 2010-01 a 2026-04 |
-| `pa_mndif` | `PA_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente | — | 2010-01 a 2026-04 |
-| `pa_dif_val` | `PA_DIF_VAL` | decimal(20,2) | Diferença do Valor Unitário do procedimento praticado na Tabela Unificada com Valor Unitário praticado pelo Gestor da Produção, multiplicado pela Quantidade Aprovada | — | 2010-01 a 2026-04 |
-| `nu_vpa_tot` | `NU_VPA_TOT` | decimal(20,2) | Valor Unitário do Procedimento da Tabela VPA | — | 2010-01 a 2026-04 |
-| `nu_pa_tot` | `NU_PA_TOT` | decimal(20,2) | Valor Unitário do Procedimento da Tabela SIGTAP | — | 2010-01 a 2026-04 |
-| `pa_flqt` | `PA_FLQT` | texto | Indicador de erro de Quantidade Produzida | — | 2010-01 a 2026-04 |
-| `pa_fler` | `PA_FLER` | texto | Indicador de erro de corpo da APAC | — | 2010-01 a 2026-04 |
-| `pa_etnia` | `PA_ETNIA` | texto | Etnia do paciente | — | 2010-01 a 2026-04 |
-| `pa_vl_cf` | `PA_VL_CF` | decimal(20,2) | Valor do Complemento Federal | — | 2017-11 a 2026-04 |
-| `pa_vl_cl` | `PA_VL_CL` | decimal(20,2) | Valor do Complemento Local | — | 2017-11 a 2026-04 |
-| `pa_vl_inc` | `PA_VL_INC` | decimal(20,2) | Valor do Incremento | — | 2017-11 a 2026-04 |
-| `pa_srv_c` | `PA_SRV_C` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 2017-11 a 2026-04 |
-| `pa_ine` | `PA_INE` | texto | Código de Identificação Nacional de Equipes10, para registrar a atuação das equipes na execução de ações de saúde | — | 2017-11 a 2026-04 |
-| `pa_nat_jur` | `PA_NAT_JUR` | texto | Código da Natureza Juridica11 | — | 2017-11 a 2026-04 |
-| `pa_fntorc` | `PA_FNTORC` | texto | Fonte orçamentária (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2026-04 |
-| `pa_vl_crd` | `PA_VL_CRD` | decimal(20,2) | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | só em 2026-04 |
+| `sigla_tipo_gestao` | `PA_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado. | — | — |
+| `codigo_municipio_gestao` | `PA_GESTAO` | texto | Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual. | — | — |
+| `codigo_cnes_executante` | `PA_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6. | — | — |
+| `texto_competencia_referencia` | `PA_DATREF` | texto | Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_procedimento_legado` | `PA_CODPRO` | texto | Código do procedimento (tabela de procedimentos do leiaute antigo, anterior à SIGTAP) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_especialidade` | `PA_CODESP` | texto | Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_procedimento` | `PA_TIPPRO` | texto | Tipo de procedimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_atendimento` | `PA_TIPATE` | texto | Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quantidade_produzida` | `PA_QTDPRO` | inteiro | Quantidade Produzida (APRESENTADA). | — | — |
+| `quantidade_aprovada` | `PA_QTDAPR` | inteiro | Quantidade Aprovada do procedimento. | — | — |
+| `codigo_situacao_producao` | `PA_INDICA` | texto | Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial. | — | — |
+| `codigo_tipo_prestador` | `PA_TIPPRE` | texto | Tipo de Prestador. | — | — |
+| `texto_competencia_processamento` | `PA_DATPR` | texto | Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `valor_produzido` | `PA_VALPRO` | decimal | Valor Produzido (APRESENTADO). | R$ | — |
+| `valor_aprovado` | `PA_VALAPR` | decimal | Valor Aprovado do procedimento. | R$ | — |
+| `codigo_municipio_estabelecimento` | `PA_UFMUN` | texto | Unidade da Federação + Código do Município onde está localizado o estabelecimento. | — | — |
+| `codigo_municipio_atendimento_legado` | `PA_MUNAT` | texto | Município de atendimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_apac_legado` | `PA_NUMAPA` | texto | Número da APAC (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_ocorrencia` | `PA_CODOCO` | texto | Código de Ocorrência. | — | — |
+| `codigo_instrumento_registro` | `PA_DOCORIG` | texto | Instrumento de Registro (conforme explicado na página 2). | — | — |
+| `codigo_faixa_etaria` | `PA_FXETAR` | texto | Faixa etária (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `cid_principal` | `PA_CIDPRI` | texto | CID9 Principal (APAC ou BPA-I). | — | — |
+| `cid_secundario` | `PA_CIDSEC` | texto | CID Secundário (APAC). | — | — |
+| `codigo_morfologia` | `PA_MORFOL` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `cnpj_cessao_credito` | `PA_CNPJ_CC` | texto | CNPJ do Órgão que recebeu pela produção por cessão de crédito ou zeros, caso não o tenha. | — | — |
+| `codigo_rcb` | `PA_RCB` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_rcbdf` | `PA_RCBDF` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_nh` | `PA_NH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_regra_contratual` | `PA_REGCT` | texto | Código da Regra Contratual. | — | — |
+| `indicador_incremento_outros` | `PA_INCOUT` | texto | Incremento Outros. | — | — |
+| `indicador_incremento_urgencia` | `PA_INCURG` | texto | Incremento Urgência. | — | — |
+| `codigo_tipo_estabelecimento` | `PA_TPUPS` | texto | Tipo de Estabelecimento. | — | — |
+| `codigo_mantida_individual` | `PA_MN_IND` | texto | Estabelecimento Mantido / Individual. | — | — |
+| `cnpj_estabelecimento_executante` | `PA_CNPJCPF` | texto | CNPJ do Estabelecimento executante. | — | — |
+| `cnpj_mantenedora` | `PA_CNPJMNT` | texto | CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha. | — | — |
+| `competencia_movimento` | `PA_MVM` | data | Data de Processamento / Movimento (AAAAMM). | — | — |
+| `competencia_realizacao` | `PA_CMP` | data | Data da Realização do Procedimento / Competência (AAAAMM). | — | — |
+| `codigo_procedimento` | `PA_PROC_ID` | texto | Código do Procedimento Ambulatorial. | — | — |
+| `codigo_tipo_financiamento` | `PA_TPFIN` | texto | Tipo de Financiamento da produção. | — | — |
+| `codigo_subtipo_financiamento` | `PA_SUBFIN` | texto | Subtipo de Financiamento da produção. | — | — |
+| `codigo_complexidade` | `PA_NIVCPL` | texto | Complexidade do Procedimento. | — | — |
+| `numero_autorizacao` | `PA_AUTORIZ` | texto | Número da APAC ou número de autorização do BPA-I, conforme o caso. No BPA-I, não é obrigatório, portanto, não é criticado. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito. | — | — |
+| `cns_profissional` | `PA_CNSMED` | texto | Número do CNS (Cartão Nacional de Saúde) do profissional de saúde executante. | — | — |
+| `codigo_cbo_profissional` | `PA_CBOCOD` | texto | Código da Ocupação do profissional na Classificação Brasileira de Ocupações8 (Ministério do Trabalho). | — | — |
+| `codigo_motivo_saida` | `PA_MOTSAI` | texto | Motivo de saída ou zeros, caso não tenha. | — | — |
+| `indicador_obito` | `PA_OBITO` | texto | Indicador de Óbito (APAC). | — | — |
+| `indicador_encerramento` | `PA_ENCERR` | texto | Indicador de Encerramento (APAC). | — | — |
+| `indicador_permanencia` | `PA_PERMAN` | texto | Indicador de Permanência (APAC). | — | — |
+| `indicador_alta` | `PA_ALTA` | texto | Indicador de Alta (APAC). | — | — |
+| `indicador_transferencia` | `PA_TRANSF` | texto | Indicador de Transferência (APAC). | — | — |
+| `cid_causas_associadas` | `PA_CIDCAS` | texto | CID Causas Associadas (APAC). | — | — |
+| `codigo_carater_atendimento` | `PA_CATEND` | texto | Caráter de Atendimento (APAC ou BPA-I). | — | — |
+| `idade_paciente_texto` | `PA_IDADE` | texto | Idade do paciente em anos. | — | — |
+| `idade_minima_texto` | `IDADEMIN` | texto | Idade mínima do paciente para realização do procedimento. | — | — |
+| `idade_maxima_texto` | `IDADEMAX` | texto | Idade máxima do paciente para realização do procedimento. | — | — |
+| `indicador_compatibilidade_idade` | `PA_FLIDADE` | texto | Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO. | — | — |
+| `sexo` | `PA_SEXO` | texto | Sexo do paciente. | — | — |
+| `codigo_raca_cor` | `PA_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
+| `codigo_municipio_residencia_paciente` | `PA_MUNPCN` | texto | Código da Unidade da Federação + Código do Município de residência do paciente ou do estabelecimento, caso não se tenha a identificação do paciente, o que ocorre no (BPA). | — | — |
+| `indicador_uf_diferente` | `PA_UFDIF` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente. | — | — |
+| `indicador_municipio_diferente` | `PA_MNDIF` | texto | Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente. | — | — |
+| `valor_diferenca_unitario` | `PA_DIF_VAL` | decimal | Diferença do Valor Unitário do procedimento praticado na Tabela Unificada com Valor Unitário praticado pelo Gestor da Produção, multiplicado pela Quantidade Aprovada. | R$ | — |
+| `valor_unitario_vpa` | `NU_VPA_TOT` | decimal | Valor Unitário do Procedimento da Tabela VPA. | R$ | — |
+| `valor_unitario_sigtap` | `NU_PA_TOT` | decimal | Valor Unitário do Procedimento da Tabela SIGTAP. | R$ | — |
+| `indicador_erro_quantidade` | `PA_FLQT` | texto | Indicador de erro de Quantidade Produzida. | — | — |
+| `indicador_erro_corpo_apac` | `PA_FLER` | texto | Indicador de erro de corpo da APAC. | — | — |
+| `codigo_etnia` | `PA_ETNIA` | texto | Etnia do paciente. | — | — |
+| `valor_complemento_federal` | `PA_VL_CF` | decimal | Valor do Complemento Federal. | R$ | — |
+| `valor_complemento_local` | `PA_VL_CL` | decimal | Valor do Complemento Local. | R$ | — |
+| `valor_incremento` | `PA_VL_INC` | decimal | Valor do Incremento. | R$ | — |
+| `codigo_servico_classificacao` | `PA_SRV_C` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_ine_equipe` | `PA_INE` | texto | Código de Identificação Nacional de Equipes10, para registrar a atuação das equipes na execução de ações de saúde. | — | — |
+| `codigo_natureza_juridica` | `PA_NAT_JUR` | texto | Código da Natureza Juridica11. | — | — |
+| `codigo_fonte_orcamentaria` | `PA_FNTORC` | texto | Fonte orçamentária (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `valor_credito` | `PA_VL_CRD` | decimal | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | R$ | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sia-pa`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sia-pa`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): decimal(10,2): 2, decimal(20,2): 9, inteiro: 2, texto: 68.
+- **Tipos nas amostras** (número de colunas): data: 2, decimal: 9, inteiro: 2, texto: 63.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sia-pa.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -236,9 +256,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

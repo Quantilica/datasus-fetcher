@@ -1,0 +1,487 @@
+# Contrato de colunas do dataset datasus/sia-pa.
+
+[dataset]
+id = "sia-pa"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sigla_tipo_gestao"
+nome_na_fonte = ["PA_CONDIC"]
+tipo = "string"
+descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
+
+[[coluna]]
+nome = "codigo_municipio_gestao"
+nome_na_fonte = ["PA_GESTAO"]
+tipo = "string"
+descricao = "Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual."
+
+[[coluna]]
+nome = "codigo_cnes_executante"
+nome_na_fonte = ["PA_CODUNI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6."
+
+[[coluna]]
+nome = "texto_competencia_referencia"
+nome_na_fonte = ["PA_DATREF"]
+tipo = "string"
+descricao = "Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_procedimento_legado"
+nome_na_fonte = ["PA_CODPRO"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do procedimento (tabela de procedimentos do leiaute antigo, anterior à SIGTAP) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_especialidade"
+nome_na_fonte = ["PA_CODESP"]
+tipo = "string"
+descricao = "Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tipo_procedimento"
+nome_na_fonte = ["PA_TIPPRO"]
+tipo = "string"
+descricao = "Tipo de procedimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tipo_atendimento"
+nome_na_fonte = ["PA_TIPATE"]
+tipo = "string"
+descricao = "Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "quantidade_produzida"
+nome_na_fonte = ["PA_QTDPRO"]
+tipo = "int64"
+descricao = "Quantidade Produzida (APRESENTADA)."
+
+[[coluna]]
+nome = "quantidade_aprovada"
+nome_na_fonte = ["PA_QTDAPR"]
+tipo = "int64"
+descricao = "Quantidade Aprovada do procedimento."
+
+[[coluna]]
+nome = "codigo_situacao_producao"
+nome_na_fonte = ["PA_INDICA"]
+tipo = "string"
+descricao = "Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial."
+
+[[coluna]]
+nome = "codigo_tipo_prestador"
+nome_na_fonte = ["PA_TIPPRE"]
+tipo = "string"
+descricao = "Tipo de Prestador."
+
+[[coluna]]
+nome = "texto_competencia_processamento"
+nome_na_fonte = ["PA_DATPR"]
+tipo = "string"
+descricao = "Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "valor_produzido"
+nome_na_fonte = ["PA_VALPRO"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor Produzido (APRESENTADO)."
+
+[[coluna]]
+nome = "valor_aprovado"
+nome_na_fonte = ["PA_VALAPR"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor Aprovado do procedimento."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["PA_UFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Unidade da Federação + Código do Município onde está localizado o estabelecimento."
+
+[[coluna]]
+nome = "codigo_municipio_atendimento_legado"
+nome_na_fonte = ["PA_MUNAT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de atendimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_apac_legado"
+nome_na_fonte = ["PA_NUMAPA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da APAC (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_ocorrencia"
+nome_na_fonte = ["PA_CODOCO"]
+tipo = "string"
+descricao = "Código de Ocorrência."
+
+[[coluna]]
+nome = "codigo_instrumento_registro"
+nome_na_fonte = ["PA_DOCORIG"]
+tipo = "string"
+descricao = "Instrumento de Registro (conforme explicado na página 2)."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["PA_FXETAR"]
+tipo = "string"
+descricao = "Faixa etária (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "cid_principal"
+nome_na_fonte = ["PA_CIDPRI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID9 Principal (APAC ou BPA-I)."
+
+[[coluna]]
+nome = "cid_secundario"
+nome_na_fonte = ["PA_CIDSEC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Secundário (APAC)."
+
+[[coluna]]
+nome = "codigo_morfologia"
+nome_na_fonte = ["PA_MORFOL"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "cnpj_cessao_credito"
+nome_na_fonte = ["PA_CNPJ_CC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ do Órgão que recebeu pela produção por cessão de crédito ou zeros, caso não o tenha."
+
+[[coluna]]
+nome = "codigo_rcb"
+nome_na_fonte = ["PA_RCB"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_rcbdf"
+nome_na_fonte = ["PA_RCBDF"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_nh"
+nome_na_fonte = ["PA_NH"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_regra_contratual"
+nome_na_fonte = ["PA_REGCT"]
+tipo = "string"
+descricao = "Código da Regra Contratual."
+
+[[coluna]]
+nome = "indicador_incremento_outros"
+nome_na_fonte = ["PA_INCOUT"]
+tipo = "string"
+descricao = "Incremento Outros."
+
+[[coluna]]
+nome = "indicador_incremento_urgencia"
+nome_na_fonte = ["PA_INCURG"]
+tipo = "string"
+descricao = "Incremento Urgência."
+
+[[coluna]]
+nome = "codigo_tipo_estabelecimento"
+nome_na_fonte = ["PA_TPUPS"]
+tipo = "string"
+descricao = "Tipo de Estabelecimento."
+
+[[coluna]]
+nome = "codigo_mantida_individual"
+nome_na_fonte = ["PA_MN_IND"]
+tipo = "string"
+descricao = "Estabelecimento Mantido / Individual."
+
+[[coluna]]
+nome = "cnpj_estabelecimento_executante"
+nome_na_fonte = ["PA_CNPJCPF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ do Estabelecimento executante."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["PA_CNPJMNT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da Mantenedora do estabelecimento ou zeros, caso não a tenha."
+
+[[coluna]]
+nome = "competencia_movimento"
+nome_na_fonte = ["PA_MVM"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Data de Processamento / Movimento (AAAAMM)."
+
+[[coluna]]
+nome = "competencia_realizacao"
+nome_na_fonte = ["PA_CMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Data da Realização do Procedimento / Competência (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_procedimento"
+nome_na_fonte = ["PA_PROC_ID"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do Procedimento Ambulatorial."
+
+[[coluna]]
+nome = "codigo_tipo_financiamento"
+nome_na_fonte = ["PA_TPFIN"]
+tipo = "string"
+descricao = "Tipo de Financiamento da produção."
+
+[[coluna]]
+nome = "codigo_subtipo_financiamento"
+nome_na_fonte = ["PA_SUBFIN"]
+tipo = "string"
+descricao = "Subtipo de Financiamento da produção."
+
+[[coluna]]
+nome = "codigo_complexidade"
+nome_na_fonte = ["PA_NIVCPL"]
+tipo = "string"
+descricao = "Complexidade do Procedimento."
+
+[[coluna]]
+nome = "numero_autorizacao"
+nome_na_fonte = ["PA_AUTORIZ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da APAC ou número de autorização do BPA-I, conforme o caso. No BPA-I, não é obrigatório, portanto, não é criticado. Lei de formação: UFAATsssssssd, onde: UF – Unid. da Federação, AA – ano, T – tipo, sssssss – sequencial, d – dígito."
+
+[[coluna]]
+nome = "cns_profissional"
+nome_na_fonte = ["PA_CNSMED"]
+tipo = "string"
+descricao = "Número do CNS (Cartão Nacional de Saúde) do profissional de saúde executante."
+
+[[coluna]]
+nome = "codigo_cbo_profissional"
+nome_na_fonte = ["PA_CBOCOD"]
+tipo = "string"
+descricao = "Código da Ocupação do profissional na Classificação Brasileira de Ocupações8 (Ministério do Trabalho)."
+
+[[coluna]]
+nome = "codigo_motivo_saida"
+nome_na_fonte = ["PA_MOTSAI"]
+tipo = "string"
+descricao = "Motivo de saída ou zeros, caso não tenha."
+
+[[coluna]]
+nome = "indicador_obito"
+nome_na_fonte = ["PA_OBITO"]
+tipo = "string"
+descricao = "Indicador de Óbito (APAC)."
+
+[[coluna]]
+nome = "indicador_encerramento"
+nome_na_fonte = ["PA_ENCERR"]
+tipo = "string"
+descricao = "Indicador de Encerramento (APAC)."
+
+[[coluna]]
+nome = "indicador_permanencia"
+nome_na_fonte = ["PA_PERMAN"]
+tipo = "string"
+descricao = "Indicador de Permanência (APAC)."
+
+[[coluna]]
+nome = "indicador_alta"
+nome_na_fonte = ["PA_ALTA"]
+tipo = "string"
+descricao = "Indicador de Alta (APAC)."
+
+[[coluna]]
+nome = "indicador_transferencia"
+nome_na_fonte = ["PA_TRANSF"]
+tipo = "string"
+descricao = "Indicador de Transferência (APAC)."
+
+[[coluna]]
+nome = "cid_causas_associadas"
+nome_na_fonte = ["PA_CIDCAS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Causas Associadas (APAC)."
+
+[[coluna]]
+nome = "codigo_carater_atendimento"
+nome_na_fonte = ["PA_CATEND"]
+tipo = "string"
+descricao = "Caráter de Atendimento (APAC ou BPA-I)."
+
+[[coluna]]
+nome = "idade_paciente_texto"
+nome_na_fonte = ["PA_IDADE"]
+tipo = "string"
+descricao = "Idade do paciente em anos."
+
+[[coluna]]
+nome = "idade_minima_texto"
+nome_na_fonte = ["IDADEMIN"]
+tipo = "string"
+descricao = "Idade mínima do paciente para realização do procedimento."
+
+[[coluna]]
+nome = "idade_maxima_texto"
+nome_na_fonte = ["IDADEMAX"]
+tipo = "string"
+descricao = "Idade máxima do paciente para realização do procedimento."
+
+[[coluna]]
+nome = "indicador_compatibilidade_idade"
+nome_na_fonte = ["PA_FLIDADE"]
+tipo = "string"
+descricao = "Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["PA_SEXO"]
+tipo = "string"
+descricao = "Sexo do paciente."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["PA_RACACOR"]
+tipo = "string"
+descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["PA_MUNPCN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da Unidade da Federação + Código do Município de residência do paciente ou do estabelecimento, caso não se tenha a identificação do paciente, o que ocorre no (BPA)."
+
+[[coluna]]
+nome = "indicador_uf_diferente"
+nome_na_fonte = ["PA_UFDIF"]
+tipo = "string"
+descricao = "Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente."
+
+[[coluna]]
+nome = "indicador_municipio_diferente"
+nome_na_fonte = ["PA_MNDIF"]
+tipo = "string"
+descricao = "Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente."
+
+[[coluna]]
+nome = "valor_diferenca_unitario"
+nome_na_fonte = ["PA_DIF_VAL"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Diferença do Valor Unitário do procedimento praticado na Tabela Unificada com Valor Unitário praticado pelo Gestor da Produção, multiplicado pela Quantidade Aprovada."
+
+[[coluna]]
+nome = "valor_unitario_vpa"
+nome_na_fonte = ["NU_VPA_TOT"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor Unitário do Procedimento da Tabela VPA."
+
+[[coluna]]
+nome = "valor_unitario_sigtap"
+nome_na_fonte = ["NU_PA_TOT"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor Unitário do Procedimento da Tabela SIGTAP."
+
+[[coluna]]
+nome = "indicador_erro_quantidade"
+nome_na_fonte = ["PA_FLQT"]
+tipo = "string"
+descricao = "Indicador de erro de Quantidade Produzida."
+
+[[coluna]]
+nome = "indicador_erro_corpo_apac"
+nome_na_fonte = ["PA_FLER"]
+tipo = "string"
+descricao = "Indicador de erro de corpo da APAC."
+
+[[coluna]]
+nome = "codigo_etnia"
+nome_na_fonte = ["PA_ETNIA"]
+tipo = "string"
+descricao = "Etnia do paciente."
+
+[[coluna]]
+nome = "valor_complemento_federal"
+nome_na_fonte = ["PA_VL_CF"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor do Complemento Federal."
+
+[[coluna]]
+nome = "valor_complemento_local"
+nome_na_fonte = ["PA_VL_CL"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor do Complemento Local."
+
+[[coluna]]
+nome = "valor_incremento"
+nome_na_fonte = ["PA_VL_INC"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Valor do Incremento."
+
+[[coluna]]
+nome = "codigo_servico_classificacao"
+nome_na_fonte = ["PA_SRV_C"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_ine_equipe"
+nome_na_fonte = ["PA_INE"]
+tipo = "string"
+descricao = "Código de Identificação Nacional de Equipes10, para registrar a atuação das equipes na execução de ações de saúde."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["PA_NAT_JUR"]
+tipo = "string"
+descricao = "Código da Natureza Juridica11."
+
+[[coluna]]
+nome = "codigo_fonte_orcamentaria"
+nome_na_fonte = ["PA_FNTORC"]
+tipo = "string"
+descricao = "Fonte orçamentária (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "valor_credito"
+nome_na_fonte = ["PA_VL_CRD"]
+tipo = "decimal(20,2)"
+unidade = "R$"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

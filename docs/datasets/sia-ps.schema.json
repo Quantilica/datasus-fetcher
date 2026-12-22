@@ -8,380 +8,286 @@
   ],
   "colunas": [
     {
-      "nome": "cnes_exec",
+      "nome": "codigo_cnes_executante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gestao",
+      "nome": "codigo_municipio_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "condic",
+      "nome": "sigla_tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tpups",
+      "nome": "codigo_tipo_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tippre",
+      "nome": "codigo_tipo_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "mn_ind",
+      "nome": "codigo_mantida_individual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cnpjcpf",
+      "nome": "cnpj_estabelecimento_executante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cnpjmnt",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_process",
+      "nome": "competencia_processamento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_atend",
+      "nome": "competencia_atendimento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cns_pac",
+      "nome": "cns_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dtnasc",
+      "nome": "data_nascimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "tpidadepac",
+      "nome": "codigo_unidade_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "idadepac",
+      "nome": "idade_paciente_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nacion_pac",
+      "nome": "codigo_nacionalidade_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "sexopac",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "racacor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "etnia",
+      "nome": "codigo_etnia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "munpac",
+      "nome": "codigo_municipio_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "mot_cob",
+      "nome": "codigo_motivo_saida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_motcob",
+      "nome": "data_motivo_saida",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "catend",
+      "nome": "codigo_carater_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cidpri",
+      "nome": "cid_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cidassoc",
+      "nome": "cid_causas_associadas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "origem_pac",
+      "nome": "codigo_origem_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_inicio",
+      "nome": "data_inicio_atendimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "dt_fim",
+      "nome": "data_fim_atendimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "cob_esf",
+      "nome": "indicador_cobertura_esf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cnes_esf",
+      "nome": "codigo_cnes_esf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "destinopac",
+      "nome": "codigo_destino_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pa_proc_id",
+      "nome": "codigo_procedimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pa_qtdpro",
+      "nome": "quantidade_produzida",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "int64"
+      ]
     },
     {
-      "nome": "pa_qtdapr",
+      "nome": "quantidade_aprovada",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "int64"
+      ]
     },
     {
-      "nome": "pa_srv",
+      "nome": "codigo_servico_especializado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pa_class_s",
+      "nome": "codigo_classificacao_servico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "sit_rua",
+      "nome": "indicador_situacao_rua",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tp_droga",
+      "nome": "tipo_droga",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "loc_realiz",
+      "nome": "codigo_local_realizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "inicio",
+      "nome": "data_inicio_periodo",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "fim",
+      "nome": "data_fim_periodo",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "permanen",
+      "nome": "codigo_permanencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "qtdate",
+      "nome": "quantidade_atendimentos",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "int64"
+      ]
     },
     {
-      "nome": "qtdpcn",
+      "nome": "quantidade_pacientes",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+        "int64"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_natureza_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-12",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "nat_jur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2019-11",
-      "periodo_fim": "2026-02"
+      ]
     }
   ],
   "arquivos": 5

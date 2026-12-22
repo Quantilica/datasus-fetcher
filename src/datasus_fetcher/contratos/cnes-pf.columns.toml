@@ -1,0 +1,264 @@
+# Contrato de colunas do dataset datasus/cnes-pf.
+
+[dataset]
+id = "cnes-pf"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número nacional do estabelecimento de saúde."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["CODUFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município do estabelecimento UF+ MUNIC (sem dígito)."
+
+[[coluna]]
+nome = "codigo_regiao_saude"
+nome_na_fonte = ["REGSAUDE"]
+tipo = "string"
+descricao = "Código da região de saúde."
+
+[[coluna]]
+nome = "codigo_microrregiao_saude"
+nome_na_fonte = ["MICR_REG"]
+tipo = "string"
+descricao = "Código da micro-região de saúde."
+
+[[coluna]]
+nome = "codigo_distrito_sanitario"
+nome_na_fonte = ["DISTRSAN"]
+tipo = "string"
+descricao = "Código do distrito sanitário."
+
+[[coluna]]
+nome = "codigo_distrito_administrativo"
+nome_na_fonte = ["DISTRADM"]
+tipo = "string"
+descricao = "Código do distrito administrativo."
+
+[[coluna]]
+nome = "tipo_gestao"
+nome_na_fonte = ["TPGESTAO"]
+tipo = "string"
+descricao = "Gestão de saúde."
+
+[[coluna]]
+nome = "codigo_pessoa_fisica_juridica"
+nome_na_fonte = ["PF_PJ"]
+tipo = "string"
+descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
+
+[[coluna]]
+nome = "cpf_cnpj_estabelecimento"
+nome_na_fonte = ["CPF_CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CPF do Estabelecimento, caso pessoa física ou CNPJ, caso pessoa jurídica."
+
+[[coluna]]
+nome = "codigo_grau_dependencia"
+nome_na_fonte = ["NIV_DEP"]
+tipo = "string"
+descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["CNPJ_MAN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da mantenedora do estabelecimento."
+
+[[coluna]]
+nome = "codigo_esfera_administrativa"
+nome_na_fonte = ["ESFERA_A"]
+tipo = "string"
+descricao = "Código da esfera administrativa."
+
+[[coluna]]
+nome = "codigo_atividade_ensino"
+nome_na_fonte = ["ATIVIDAD"]
+tipo = "string"
+descricao = "Código da atividade de ensino."
+
+[[coluna]]
+nome = "codigo_retencao_tributos"
+nome_na_fonte = ["RETENCAO"]
+tipo = "string"
+descricao = "Código de retenção de tributos."
+
+[[coluna]]
+nome = "codigo_natureza_organizacao"
+nome_na_fonte = ["NATUREZA"]
+tipo = "string"
+descricao = "Código da natureza da organização."
+
+[[coluna]]
+nome = "codigo_fluxo_clientela"
+nome_na_fonte = ["CLIENTEL"]
+tipo = "string"
+descricao = "Código de fluxo da clientela."
+
+[[coluna]]
+nome = "tipo_unidade"
+nome_na_fonte = ["TP_UNID"]
+tipo = "string"
+descricao = "Tipo de unidade (estabelecimento)."
+
+[[coluna]]
+nome = "codigo_turno_atendimento"
+nome_na_fonte = ["TURNO_AT"]
+tipo = "string"
+descricao = "Código de turno de atendimento."
+
+[[coluna]]
+nome = "codigo_nivel_hierarquia"
+nome_na_fonte = ["NIV_HIER"]
+tipo = "string"
+descricao = "Código do nível de hierarquia."
+
+[[coluna]]
+nome = "codigo_estabelecimento_terceiro"
+nome_na_fonte = ["TERCEIRO"]
+tipo = "string"
+descricao = "O estabelecimento é terceiro: 1-Sim 0-Não 2-não."
+
+[[coluna]]
+nome = "cpf_profissional"
+nome_na_fonte = ["CPF_PROF"]
+tipo = "string"
+descricao = "CPF do Profissional ou caso “99999999999” caso não seja preenchido. Contador de CPF ÚNICO do Profissional."
+
+[[coluna]]
+nome = "codigo_cbo"
+nome_na_fonte = ["CBO"]
+tipo = "string"
+descricao = "deve ser “1”. Código da especialidade do profissional."
+
+[[coluna]]
+nome = "codigo_cbo_unico"
+nome_na_fonte = ["CBOUNICO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "nome_profissional"
+nome_na_fonte = ["NOMEPROF"]
+tipo = "string"
+descricao = "Nome do profissional."
+
+[[coluna]]
+nome = "cns_profissional"
+nome_na_fonte = ["CNS_PROF"]
+tipo = "string"
+descricao = "CNS do profissional ou “999999999999999” caso não seja preenchido."
+
+[[coluna]]
+nome = "codigo_conselho_classe"
+nome_na_fonte = ["CONSELHO"]
+tipo = "string"
+descricao = "Código do conselho de classe."
+
+[[coluna]]
+nome = "numero_registro_conselho"
+nome_na_fonte = ["REGISTRO"]
+tipo = "string"
+descricao = "Número do registro no conselho de classe."
+
+[[coluna]]
+nome = "codigo_vinculacao_estabelecimento"
+nome_na_fonte = ["VINCULAC"]
+tipo = "string"
+descricao = "Vínculo empregatício com o estabelecimento:."
+
+[[coluna]]
+nome = "indicador_vinculo_contratado_sus"
+nome_na_fonte = ["VINCUL_C"]
+tipo = "string"
+descricao = "Vínculo empregatício com o estabelecimento: Contratado SUS."
+
+[[coluna]]
+nome = "indicador_vinculo_autonomo_sus"
+nome_na_fonte = ["VINCUL_A"]
+tipo = "string"
+descricao = "Vínculo empregatício com o estabelecimento: Autônomo SUS."
+
+[[coluna]]
+nome = "indicador_vinculo_nao_identificado"
+nome_na_fonte = ["VINCUL_N"]
+tipo = "string"
+descricao = "Vínculo empregatício com o estabelecimento: Vínculo não identificado (registros de profissionais não SUS e outras situações anômalas)."
+
+[[coluna]]
+nome = "carga_horaria_outras"
+nome_na_fonte = ["HORAOUTR"]
+tipo = "int32"
+descricao = "Carga horária não ambulatorial, nem hospitalar."
+
+[[coluna]]
+nome = "carga_horaria_hospitalar"
+nome_na_fonte = ["HORAHOSP"]
+tipo = "int32"
+descricao = "Carga horária HOSPITALAR."
+
+[[coluna]]
+nome = "carga_horaria_ambulatorial"
+nome_na_fonte = ["HORA_AMB"]
+tipo = "int32"
+descricao = "Carga horária AMBULATORIAL."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["COMPETEN"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e Mês de competência da informação (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_profissional_sus"
+nome_na_fonte = ["PROF_SUS"]
+tipo = "string"
+descricao = "Caracterização do PROFISSIONAL que realiza ATENDIMENTO SUS."
+
+[[coluna]]
+nome = "codigo_profissional_nao_sus"
+nome_na_fonte = ["PROFNSUS"]
+tipo = "string"
+descricao = "Caracterização do PROFISSIONAL que realiza ATENDIMENTO NÃO SUS."
+
+[[coluna]]
+nome = "indicador_cpf_unico"
+nome_na_fonte = ["CPFUNICO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_profissional"
+nome_na_fonte = ["UFMUNRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da UF + município de residência do profissional (sem dígito)."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["NAT_JUR"]
+tipo = "string"
+descricao = "Natureza Jurídica de Leitos - Nomenclatura (LT*.dbf)."
+
+[[coluna]]
+nome = "codigo_cpf_unico"
+nome_na_fonte = ["CPF_UNICO"]
+tipo = "string"
+descricao = "Indicador ou CPF único do profissional no leiaute histórico."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

@@ -1,0 +1,205 @@
+# Contrato de colunas do dataset datasus/cnes-ef.
+
+[dataset]
+id = "cnes-ef"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número nacional do estabelecimento de saúde."
+
+[[coluna]]
+nome = "codigo_municipio_estabelecimento"
+nome_na_fonte = ["CODUFMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município do estabelecimento UF+ MUNIC (sem dígito)."
+
+[[coluna]]
+nome = "codigo_regiao_saude"
+nome_na_fonte = ["REGSAUDE"]
+tipo = "string"
+descricao = "Código da região de saúde."
+
+[[coluna]]
+nome = "codigo_microrregiao_saude"
+nome_na_fonte = ["MICR_REG"]
+tipo = "string"
+descricao = "Código da micro-região de saúde."
+
+[[coluna]]
+nome = "codigo_distrito_sanitario"
+nome_na_fonte = ["DISTRSAN"]
+tipo = "string"
+descricao = "Código do distrito sanitário."
+
+[[coluna]]
+nome = "codigo_distrito_administrativo"
+nome_na_fonte = ["DISTRADM"]
+tipo = "string"
+descricao = "Código do distrito administrativo."
+
+[[coluna]]
+nome = "tipo_gestao"
+nome_na_fonte = ["TPGESTAO"]
+tipo = "string"
+descricao = "Gestão de saúde."
+
+[[coluna]]
+nome = "codigo_pessoa_fisica_juridica"
+nome_na_fonte = ["PF_PJ"]
+tipo = "string"
+descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
+
+[[coluna]]
+nome = "cpf_cnpj_estabelecimento"
+nome_na_fonte = ["CPF_CNPJ"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CPF do Estabelecimento, caso pessoa física OU CNPJ, caso pessoa jurídica."
+
+[[coluna]]
+nome = "codigo_grau_dependencia"
+nome_na_fonte = ["NIV_DEP"]
+tipo = "string"
+descricao = "Grau de dependência: 1-Individual 3-Mantida."
+
+[[coluna]]
+nome = "cnpj_mantenedora"
+nome_na_fonte = ["CNPJ_MAN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CNPJ da mantenedora do Estabelecimento."
+
+[[coluna]]
+nome = "codigo_esfera_administrativa"
+nome_na_fonte = ["ESFERA_A"]
+tipo = "string"
+descricao = "Código da esfera administrativa."
+
+[[coluna]]
+nome = "codigo_retencao_tributos"
+nome_na_fonte = ["RETENCAO"]
+tipo = "string"
+descricao = "Código de retenção de tributos."
+
+[[coluna]]
+nome = "codigo_atividade_ensino"
+nome_na_fonte = ["ATIVIDAD"]
+tipo = "string"
+descricao = "Código da atividade de ensino."
+
+[[coluna]]
+nome = "codigo_natureza_organizacao"
+nome_na_fonte = ["NATUREZA"]
+tipo = "string"
+descricao = "Código da natureza da organização."
+
+[[coluna]]
+nome = "codigo_fluxo_clientela"
+nome_na_fonte = ["CLIENTEL"]
+tipo = "string"
+descricao = "Código de fluxo da clientela."
+
+[[coluna]]
+nome = "tipo_unidade"
+nome_na_fonte = ["TP_UNID"]
+tipo = "string"
+descricao = "Tipo de unidade (Estabelecimento)."
+
+[[coluna]]
+nome = "codigo_turno_atendimento"
+nome_na_fonte = ["TURNO_AT"]
+tipo = "string"
+descricao = "Código de turno de atendimento."
+
+[[coluna]]
+nome = "codigo_nivel_hierarquia"
+nome_na_fonte = ["NIV_HIER"]
+tipo = "string"
+descricao = "Código do nível de hierarquia."
+
+[[coluna]]
+nome = "codigo_estabelecimento_terceiro"
+nome_na_fonte = ["TERCEIRO"]
+tipo = "string"
+descricao = "O estabelecimento é terceiro: 1-Sim 0-Não 2-não."
+
+[[coluna]]
+nome = "cep"
+nome_na_fonte = ["COD_CEP"]
+tipo = "string"
+descricao = "CEP do estabelecimento."
+
+[[coluna]]
+nome = "codigo_vinculo_sus"
+nome_na_fonte = ["VINC_SUS"]
+tipo = "string"
+descricao = "Vínculo com SUS: 1-Sim 0-Não."
+
+[[coluna]]
+nome = "tipo_prestador"
+nome_na_fonte = ["TP_PREST"]
+tipo = "string"
+descricao = "Tipo de Prestador."
+
+[[coluna]]
+nome = "codigo_habilitacao"
+nome_na_fonte = ["SGRUPHAB"]
+tipo = "string"
+descricao = "Código da habilitação."
+
+[[coluna]]
+nome = "competencia_inicial"
+nome_na_fonte = ["CMPT_INI"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência inicial."
+
+[[coluna]]
+nome = "competencia_final"
+nome_na_fonte = ["CMPT_FIM"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência final."
+
+[[coluna]]
+nome = "texto_data_portaria"
+nome_na_fonte = ["DTPORTAR"]
+tipo = "string"
+descricao = "Data da portaria."
+
+[[coluna]]
+nome = "texto_portaria"
+nome_na_fonte = ["PORTARIA"]
+tipo = "string"
+descricao = "Portaria."
+
+[[coluna]]
+nome = "texto_mes_ano_portaria"
+nome_na_fonte = ["MAPORTAR"]
+tipo = "string"
+descricao = "Campo DT_PORTARIA formatado como AAAAMM."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["COMPETEN"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e Mês de competência da informação (AAAAMM)."
+
+[[coluna]]
+nome = "codigo_natureza_juridica"
+nome_na_fonte = ["NAT_JUR"]
+tipo = "string"
+descricao = "Natureza Jurídica de Incentivos - Nomenclatura (IN*.dbf ) DESCRIÇÃO."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

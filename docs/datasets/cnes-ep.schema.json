@@ -8,884 +8,664 @@
   ],
   "colunas": [
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "codufmun",
+      "nome": "codigo_municipio_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cod_cep",
+      "nome": "cep",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cpf_cnpj",
+      "nome": "cpf_cnpj_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pf_pj",
+      "nome": "codigo_pessoa_fisica_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "niv_dep",
+      "nome": "codigo_grau_dependencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cnpj_man",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "cod_ir",
+      "nome": "codigo_retencao_tributos_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "regsaude",
+      "nome": "codigo_regiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "micr_reg",
+      "nome": "codigo_microrregiao_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "distrsan",
+      "nome": "codigo_distrito_sanitario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "distradm",
+      "nome": "codigo_distrito_administrativo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "vinc_sus",
+      "nome": "codigo_vinculo_sus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tpgestao",
+      "nome": "tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "esfera_a",
+      "nome": "codigo_esfera_administrativa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "retencao",
+      "nome": "codigo_retencao_tributos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "atividad",
+      "nome": "codigo_atividade_ensino",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "natureza",
+      "nome": "codigo_natureza_organizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "clientel",
+      "nome": "codigo_fluxo_clientela",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tp_unid",
+      "nome": "tipo_unidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "turno_at",
+      "nome": "codigo_turno_atendimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "niv_hier",
+      "nome": "codigo_nivel_hierarquia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "terceiro",
+      "nome": "codigo_estabelecimento_terceiro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tp_prest",
+      "nome": "tipo_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg1e",
+      "nome": "indicador_gestao_programa_1_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg1m",
+      "nome": "indicador_gestao_programa_1_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg2e",
+      "nome": "indicador_gestao_programa_2_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg2m",
+      "nome": "indicador_gestao_programa_2_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg4e",
+      "nome": "indicador_gestao_programa_4_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg4m",
+      "nome": "indicador_gestao_programa_4_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nivate_a",
+      "nome": "indicador_nivel_atencao_ambulatorial",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg3e",
+      "nome": "indicador_gestao_programa_3_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg3m",
+      "nome": "indicador_gestao_programa_3_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg5e",
+      "nome": "indicador_gestao_programa_5_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg5m",
+      "nome": "indicador_gestao_programa_5_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg6e",
+      "nome": "indicador_gestao_programa_6_estadual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "gesprg6m",
+      "nome": "indicador_gestao_programa_6_municipal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nivate_h",
+      "nome": "indicador_nivel_atencao_hospitalar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv01",
+      "nome": "indicador_atendimento_01_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv02",
+      "nome": "indicador_atendimento_01_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv05",
+      "nome": "indicador_atendimento_01_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv06",
+      "nome": "indicador_atendimento_01_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv03",
+      "nome": "indicador_atendimento_01_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap01cv04",
+      "nome": "indicador_atendimento_01_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv01",
+      "nome": "indicador_atendimento_02_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv02",
+      "nome": "indicador_atendimento_02_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv05",
+      "nome": "indicador_atendimento_02_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv06",
+      "nome": "indicador_atendimento_02_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv03",
+      "nome": "indicador_atendimento_02_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap02cv04",
+      "nome": "indicador_atendimento_02_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv01",
+      "nome": "indicador_atendimento_03_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv02",
+      "nome": "indicador_atendimento_03_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv05",
+      "nome": "indicador_atendimento_03_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv06",
+      "nome": "indicador_atendimento_03_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv03",
+      "nome": "indicador_atendimento_03_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap03cv04",
+      "nome": "indicador_atendimento_03_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv01",
+      "nome": "indicador_atendimento_04_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv02",
+      "nome": "indicador_atendimento_04_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv05",
+      "nome": "indicador_atendimento_04_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv06",
+      "nome": "indicador_atendimento_04_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv03",
+      "nome": "indicador_atendimento_04_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap04cv04",
+      "nome": "indicador_atendimento_04_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv01",
+      "nome": "indicador_atendimento_05_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv02",
+      "nome": "indicador_atendimento_05_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv05",
+      "nome": "indicador_atendimento_05_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv06",
+      "nome": "indicador_atendimento_05_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv03",
+      "nome": "indicador_atendimento_05_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap05cv04",
+      "nome": "indicador_atendimento_05_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv01",
+      "nome": "indicador_atendimento_06_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv02",
+      "nome": "indicador_atendimento_06_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv05",
+      "nome": "indicador_atendimento_06_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv06",
+      "nome": "indicador_atendimento_06_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv03",
+      "nome": "indicador_atendimento_06_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap06cv04",
+      "nome": "indicador_atendimento_06_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv01",
+      "nome": "indicador_atendimento_07_convenio_01",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv02",
+      "nome": "indicador_atendimento_07_convenio_02",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv05",
+      "nome": "indicador_atendimento_07_convenio_05",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv06",
+      "nome": "indicador_atendimento_07_convenio_06",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv03",
+      "nome": "indicador_atendimento_07_convenio_03",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "ap07cv04",
+      "nome": "indicador_atendimento_07_convenio_04",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "atend_pr",
+      "nome": "indicador_atendimento_prestado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "idequipe",
+      "nome": "codigo_equipe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tipo_eqp",
+      "nome": "tipo_equipe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nome_eqp",
+      "nome": "nome_equipe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "id_area",
+      "nome": "codigo_area",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "nomearea",
+      "nome": "nome_area",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "id_segm",
+      "nome": "codigo_segmento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "descsegm",
+      "nome": "descricao_segmento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tiposegm",
+      "nome": "tipo_segmento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_ativa",
+      "nome": "texto_competencia_ativacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "dt_desat",
+      "nome": "texto_competencia_desativacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "quilombo",
+      "nome": "indicador_atende_quilombolas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "assentad",
+      "nome": "indicador_atende_assentados",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "popgeral",
+      "nome": "indicador_atende_populacao_geral",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "escola",
+      "nome": "indicador_atende_escolares",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "indigena",
+      "nome": "indicador_atende_indigenas",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "pronasci",
+      "nome": "indicador_atende_pronasci",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "motdesat",
+      "nome": "codigo_motivo_desativacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "tp_desat",
+      "nome": "tipo_desativacao_equipe",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "competen",
+      "nome": "competencia",
       "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_natureza_juridica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_01_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_02_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_03_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_04_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_05_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_06_convenio_07",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_atendimento_07_convenio_07",
+      "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2007-07",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "nat_jur",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013-12",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap01cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap02cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap03cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap04cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap05cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap06cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
-    },
-    {
-      "nome": "ap07cv07",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2021-02",
-      "periodo_fim": "2026-02"
+      ]
     }
   ],
   "arquivos": 5
