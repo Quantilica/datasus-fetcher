@@ -1,0 +1,164 @@
+# Contrato de colunas do dataset datasus/po.
+
+[dataset]
+id = "po"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_diagnostico"
+nome_na_fonte = ["ANO_DIAGN"]
+tipo = "int32"
+descricao = "Ano do diagnóstico oncológico (quatro dígitos)."
+
+[[coluna]]
+nome = "competencia_diagnostico"
+nome_na_fonte = ["ANOMES_DIA"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e mês do diagnóstico, como primeiro dia do mês."
+
+[[coluna]]
+nome = "ano_tratamento"
+nome_na_fonte = ["ANO_TRATAM"]
+tipo = "int32"
+descricao = "Ano do primeiro tratamento registrado (quatro dígitos)."
+
+[[coluna]]
+nome = "competencia_tratamento"
+nome_na_fonte = ["ANOMES_TRA"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Ano e mês do primeiro tratamento registrado, como primeiro dia do mês."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["UF_RESID"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação de residência."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["MUN_RESID"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município de residência (6 dígitos)."
+
+[[coluna]]
+nome = "codigo_uf_tratamento"
+nome_na_fonte = ["UF_TRATAM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação do estabelecimento do primeiro tratamento."
+
+[[coluna]]
+nome = "codigo_municipio_tratamento"
+nome_na_fonte = ["MUN_TRATAM"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município do estabelecimento do primeiro tratamento (6 dígitos)."
+
+[[coluna]]
+nome = "codigo_uf_diagnostico"
+nome_na_fonte = ["UF_DIAGN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação do estabelecimento do diagnóstico."
+
+[[coluna]]
+nome = "codigo_municipio_diagnostico"
+nome_na_fonte = ["MUN_DIAG"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município do estabelecimento do diagnóstico (6 dígitos)."
+
+[[coluna]]
+nome = "codigo_tratamento"
+nome_na_fonte = ["TRATAMENTO"]
+tipo = "string"
+descricao = "Código do primeiro tratamento registrado (1 cirurgia, 2 quimioterapia, 3 radioterapia, 4 quimio+radio, 5 sem informação)."
+
+[[coluna]]
+nome = "codigo_diagnostico"
+nome_na_fonte = ["DIAGNOSTIC"]
+tipo = "string"
+descricao = "Código de agrupamento diagnóstico (01 a 04; sem definição detalhada na documentação consultada)."
+
+[[coluna]]
+nome = "codigo_idade"
+nome_na_fonte = ["IDADE"]
+tipo = "string"
+descricao = "Idade do paciente no diagnóstico (000 a 999, onde 999 indica idade ignorada)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo do paciente (F feminino, M masculino)."
+
+[[coluna]]
+nome = "codigo_estadiamento"
+nome_na_fonte = ["ESTADIAM"]
+tipo = "string"
+descricao = "Estadiamento da doença (0 a 4, 5 não se aplica, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_cnes_diagnostico"
+nome_na_fonte = ["CNES_DIAG"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do estabelecimento onde foi registrado o diagnóstico."
+
+[[coluna]]
+nome = "codigo_cnes_tratamento"
+nome_na_fonte = ["CNES_TRAT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do estabelecimento onde foi registrado o primeiro tratamento."
+
+[[coluna]]
+nome = "codigo_tempo_tratamento"
+nome_na_fonte = ["TEMPO_TRAT"]
+tipo = "string"
+descricao = "Intervalo entre diagnóstico e primeiro tratamento com sinal (+/-dias) ou 99999 (sem informação de tratamento)."
+
+[[coluna]]
+nome = "cns_paciente"
+nome_na_fonte = ["CNS_PAC"]
+tipo = "string"
+descricao = "Cartão Nacional de Saúde do paciente (vazio nas versões conferidas)."
+
+[[coluna]]
+nome = "cid_diagnostico_detalhado"
+nome_na_fonte = ["DIAG_DETH"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Diagnóstico detalhado segundo a CID-10 (C00-C97, D00-D09, D37-D48)."
+
+[[coluna]]
+nome = "data_diagnostico"
+nome_na_fonte = ["DT_DIAG"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data detalhada do diagnóstico registrado."
+
+[[coluna]]
+nome = "data_tratamento"
+nome_na_fonte = ["DT_TRAT"]
+tipo = "date"
+formato = "dmy"
+descricao = "Data do primeiro tratamento registrado."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DT_NASC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de nascimento do paciente."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

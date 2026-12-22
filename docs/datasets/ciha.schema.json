@@ -8,260 +8,184 @@
   ],
   "colunas": [
     {
-      "nome": "ano_cmpt",
+      "nome": "especialidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "mes_cmpt",
+      "nome": "cnpj_hospital",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "espec",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cgc_hosp",
+      "nome": "data_nascimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "munic_res",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "nasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+        "date32[day]"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uti_mes_to",
+      "nome": "dias_uti_mes",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "dias_uti_intermediaria",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_procedimento_realizado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uti_int_to",
+      "nome": "quantidade_procedimentos",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "proc_rea",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "qt_proc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "dt_atend",
+      "nome": "data_atendimento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "dt_saida",
+      "nome": "data_saida",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diag_princ",
+      "nome": "cid_diagnostico_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diag_secun",
+      "nome": "cid_diagnostico_secundario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cobranca",
+      "nome": "codigo_cobranca",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "natureza",
+      "nome": "codigo_natureza",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestao",
+      "nome": "tipo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "munic_mov",
+      "nome": "codigo_municipio_movimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cod_idade",
+      "nome": "codigo_unidade_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "idade",
+      "nome": "idade_valor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "dias_perm",
+      "nome": "dias_permanencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "morte",
+      "nome": "obito",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+        "bool"
+      ]
     },
     {
-      "nome": "nacional",
+      "nome": "codigo_nacionalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "car_int",
+      "nome": "codigo_carater_internacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "homonimo",
+      "nome": "indicador_homonimo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "fonte",
+      "nome": "codigo_fonte_remuneracao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cgc_consor",
+      "nome": "cnpj_consorcio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "modalidade",
+      "nome": "codigo_modalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-10",
-      "periodo_fim": "2026-08"
+      ]
     }
   ],
   "arquivos": 5

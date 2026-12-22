@@ -1,0 +1,540 @@
+# Contrato de colunas do dataset datasus/resp.
+
+[dataset]
+id = "resp"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_sequencial"
+nome_na_fonte = ["CO_SEQ"]
+tipo = "string"
+descricao = "Código sequencial de identificação do registro na base."
+
+[[coluna]]
+nome = "data_notificacao"
+nome_na_fonte = ["DT_NOTIFIC"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data de preenchimento do formulário de notificação."
+
+[[coluna]]
+nome = "ano_notificacao"
+nome_na_fonte = ["ANO_NOT"]
+tipo = "int32"
+descricao = "Ano da notificação (quatro dígitos)."
+
+[[coluna]]
+nome = "tipo_notificacao"
+nome_na_fonte = ["TP_NOTIFIC"]
+tipo = "string"
+descricao = "Tipo de notificação (1 a 6 conforme classificação do RESP)."
+
+[[coluna]]
+nome = "data_nascimento_mae"
+nome_na_fonte = ["DT_NASCMAE"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data de nascimento da gestante ou mãe."
+
+[[coluna]]
+nome = "idade_gestante"
+nome_na_fonte = ["IDADEGES"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Idade da gestante ou mãe em anos."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["RACACOR"]
+tipo = "string"
+descricao = "Código de cor ou raça declarada (1 branca, 2 negra, 3 amarela, 4 parda, 5 indígena, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_regiao_residencia"
+nome_na_fonte = ["REGIAORES"]
+tipo = "string"
+descricao = "Código IBGE da macrorregião de residência (ou N quando não informado)."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["UFRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da UF de residência da gestante ou mãe (ou NÃ quando não informado)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["CODMUNRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município de residência da gestante ou mãe (ou NÃO INFO)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_alt"
+nome_na_fonte = ["ID_MN_RESI"]
+tipo = "string"
+descricao = "Código IBGE do município de residência presente em parte dos arquivos (ou NÃO IN)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo da criança, recém-nascido, feto ou natimorto (1 masculino, 2 feminino, 9 ignorado)."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DT_NASC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de nascimento da criança, recém-nascido ou feto."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["ANO_NASC"]
+tipo = "int32"
+descricao = "Ano de nascimento da criança, recém-nascido ou feto."
+
+[[coluna]]
+nome = "peso_nascer"
+nome_na_fonte = ["PESO"]
+tipo = "int32"
+unidade = "g"
+descricao = "Peso ao nascer ou do natimorto em gramas."
+
+[[coluna]]
+nome = "comprimento_nascer"
+nome_na_fonte = ["COMPRIMENT"]
+tipo = "int32"
+unidade = "cm"
+descricao = "Comprimento ao nascer ou do natimorto em centímetros."
+
+[[coluna]]
+nome = "perimetro_cefalico"
+nome_na_fonte = ["PERIMCEFAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "cm"
+descricao = "Perímetro cefálico ao nascer ou do natimorto em centímetros."
+
+[[coluna]]
+nome = "diametro_cefalico"
+nome_na_fonte = ["DIAMCEFAL"]
+tipo = "float64"
+separador_decimal = "."
+unidade = "cm"
+descricao = "Circunferência craniana intrauterina em centímetros."
+
+[[coluna]]
+nome = "codigo_microcefalia"
+nome_na_fonte = ["MICROCEFAL"]
+tipo = "string"
+descricao = "Tipo de alteração congênita detectada (1 a 4 ou 9)."
+
+[[coluna]]
+nome = "deficiencia_neurologica"
+nome_na_fonte = ["DEF_NEURO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada deficiência neurológica."
+
+[[coluna]]
+nome = "deficiencia_auditiva"
+nome_na_fonte = ["DEF_AUDIT"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada deficiência auditiva."
+
+[[coluna]]
+nome = "deficiencia_visual"
+nome_na_fonte = ["DEF_VISUAL"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada deficiência visual."
+
+[[coluna]]
+nome = "codigo_tipo_deteccao"
+nome_na_fonte = ["TPDETECCAO"]
+tipo = "string"
+descricao = "Momento em que foi identificada a alteração congênita (1 intrauterino, 2 pós-parto, 3 não detectada, 9 ignorado)."
+
+[[coluna]]
+nome = "semanas_gestacao_diagnostico"
+nome_na_fonte = ["GEST_DIAG"]
+tipo = "int32"
+unidade = "semanas"
+descricao = "Idade gestacional em semanas na detecção da alteração congênita."
+
+[[coluna]]
+nome = "codigo_gravidez"
+nome_na_fonte = ["GRAVIDEZ"]
+tipo = "string"
+descricao = "Tipo de gravidez (1 única, 2 dupla, 3 tripla ou mais, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_classificacao_feto"
+nome_na_fonte = ["CLASS_FETO"]
+tipo = "string"
+descricao = "Classificação quanto ao período gestacional no parto (1 pré-termo, 2 a termo, 3 pós-termo)."
+
+[[coluna]]
+nome = "data_sintoma"
+nome_na_fonte = ["DT_SINTOMA"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data provável de início dos sintomas da gestante ou mãe."
+
+[[coluna]]
+nome = "codigo_febre_gestacao"
+nome_na_fonte = ["FEBRE_GES"]
+tipo = "string"
+descricao = "Ocorrência de febre na gestação (1 sim, 2 não, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_exantema_gestacao"
+nome_na_fonte = ["EXANT_GES"]
+tipo = "string"
+descricao = "Ocorrência de exantema na gestação (1 a 3 trimestre, 4 não lembra, 5 não apresentou, 9 não sabe)."
+
+[[coluna]]
+nome = "prurido"
+nome_na_fonte = ["PRURIDO"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informado prurido durante a gestação."
+
+[[coluna]]
+nome = "conjuntivite"
+nome_na_fonte = ["CONJUNTIV"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada hiperemia conjuntival durante a gestação."
+
+[[coluna]]
+nome = "dor_articular"
+nome_na_fonte = ["DOR_ARTIC"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada dor articular durante a gestação."
+
+[[coluna]]
+nome = "dor_muscular"
+nome_na_fonte = ["DOR_MUSC"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada dor muscular durante a gestação."
+
+[[coluna]]
+nome = "edema"
+nome_na_fonte = ["EDEMA"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informado edema articular durante a gestação."
+
+[[coluna]]
+nome = "cefaleia"
+nome_na_fonte = ["CEFALEIA"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada cefaleia durante a gestação."
+
+[[coluna]]
+nome = "hipertrofia_ganglionar"
+nome_na_fonte = ["HIPERT_GAN"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informada hipertrofia ganglionar durante a gestação."
+
+[[coluna]]
+nome = "acometimento_neurologico"
+nome_na_fonte = ["NEUROLOG"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["2"]
+descricao = "Indica se foi informado acometimento neurológico durante a gestação."
+
+[[coluna]]
+nome = "codigo_exame_storch"
+nome_na_fonte = ["EXA_TORSCH"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial materno para STORCH (1 sim, 2 não, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_resultado_sifilis"
+nome_na_fonte = ["RESUL_S"]
+tipo = "string"
+descricao = "Resultado materno para sífilis (1 reagente, 2 não reagente, 3 indetectável, 4 não realizado, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_resultado_toxoplasmose"
+nome_na_fonte = ["RESUL_TO"]
+tipo = "string"
+descricao = "Resultado materno para toxoplasmose."
+
+[[coluna]]
+nome = "codigo_resultado_citomegalovirus"
+nome_na_fonte = ["RESUL_C"]
+tipo = "string"
+descricao = "Resultado materno para citomegalovírus."
+
+[[coluna]]
+nome = "codigo_resultado_herpes"
+nome_na_fonte = ["RESUL_H"]
+tipo = "string"
+descricao = "Resultado materno para herpes vírus."
+
+[[coluna]]
+nome = "exame_zika_mae"
+nome_na_fonte = ["RESUL_Z"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica diagnóstico laboratorial materno para vírus Zika."
+
+[[coluna]]
+nome = "codigo_sorologia_igg_zika"
+nome_na_fonte = ["SO_IGG_Z"]
+tipo = "string"
+descricao = "Resultado materno de sorologia IgG para vírus Zika."
+
+[[coluna]]
+nome = "codigo_sorologia_igm_zika"
+nome_na_fonte = ["SO_IGM_Z"]
+tipo = "string"
+descricao = "Resultado materno de sorologia IgM para vírus Zika."
+
+[[coluna]]
+nome = "codigo_teste_rapido_igg_zika"
+nome_na_fonte = ["TR_IGG_Z"]
+tipo = "string"
+descricao = "Resultado materno de teste rápido IgG para vírus Zika."
+
+[[coluna]]
+nome = "codigo_teste_rapido_igm_zika"
+nome_na_fonte = ["TR_IGM_Z"]
+tipo = "string"
+descricao = "Resultado materno de teste rápido IgM para vírus Zika."
+
+[[coluna]]
+nome = "codigo_pcr_zika"
+nome_na_fonte = ["PCR_Z"]
+tipo = "string"
+descricao = "Resultado materno de PCR para vírus Zika."
+
+[[coluna]]
+nome = "codigo_historico_arbovirose"
+nome_na_fonte = ["HIST_ARBOV"]
+tipo = "string"
+descricao = "Histórico de infecção recente por outros arbovírus (1 dengue, 2 chikungunya, 3 ambos, 4 sem histórico, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_historico_malformacao"
+nome_na_fonte = ["HIST_MALFO"]
+tipo = "string"
+descricao = "Histórico familiar de malformação congênita (1 sim, 2 não, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_exame_storch_rn"
+nome_na_fonte = ["RNEXA_TORS"]
+tipo = "string"
+descricao = "Diagnóstico laboratorial do recém-nascido para STORCH (1 sim, 2 não, 9 ignorado)."
+
+[[coluna]]
+nome = "codigo_resultado_sifilis_rn"
+nome_na_fonte = ["RNRESUL_S"]
+tipo = "string"
+descricao = "Resultado do recém-nascido para sífilis."
+
+[[coluna]]
+nome = "codigo_resultado_toxoplasmose_rn"
+nome_na_fonte = ["RNRESUL_TO"]
+tipo = "string"
+descricao = "Resultado do recém-nascido para toxoplasmose."
+
+[[coluna]]
+nome = "codigo_resultado_citomegalovirus_rn"
+nome_na_fonte = ["RNRESUL_C"]
+tipo = "string"
+descricao = "Resultado do recém-nascido para citomegalovírus."
+
+[[coluna]]
+nome = "codigo_resultado_herpes_rn"
+nome_na_fonte = ["RNRESUL_H"]
+tipo = "string"
+descricao = "Resultado do recém-nascido para herpes vírus."
+
+[[coluna]]
+nome = "exame_zika_rn"
+nome_na_fonte = ["RNRESUL_Z"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Indica diagnóstico laboratorial do recém-nascido para vírus Zika."
+
+[[coluna]]
+nome = "codigo_sorologia_igg_zika_rn"
+nome_na_fonte = ["RNSO_IGG_Z"]
+tipo = "string"
+descricao = "Resultado do recém-nascido de sorologia IgG para vírus Zika."
+
+[[coluna]]
+nome = "codigo_sorologia_igm_zika_rn"
+nome_na_fonte = ["RNSO_IGM_Z"]
+tipo = "string"
+descricao = "Resultado do recém-nascido de sorologia IgM para vírus Zika."
+
+[[coluna]]
+nome = "codigo_teste_rapido_igg_zika_rn"
+nome_na_fonte = ["RNTR_IGG_Z"]
+tipo = "string"
+descricao = "Resultado do recém-nascido de teste rápido IgG para vírus Zika."
+
+[[coluna]]
+nome = "codigo_teste_rapido_igm_zika_rn"
+nome_na_fonte = ["RNTR_IGM_Z"]
+tipo = "string"
+descricao = "Resultado do recém-nascido de teste rápido IgM para vírus Zika."
+
+[[coluna]]
+nome = "codigo_pcr_zika_rn"
+nome_na_fonte = ["RNPCR_Z"]
+tipo = "string"
+descricao = "Resultado do recém-nascido de PCR para vírus Zika."
+
+[[coluna]]
+nome = "codigo_exame_ultrassom"
+nome_na_fonte = ["EXAME_USS"]
+tipo = "string"
+descricao = "Resultado da ultrassonografia na gestação."
+
+[[coluna]]
+nome = "data_ultrassom"
+nome_na_fonte = ["DT_USS"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da ultrassonografia realizada na gestação."
+
+[[coluna]]
+nome = "codigo_exame_transfontanela"
+nome_na_fonte = ["EXA_TRANSF"]
+tipo = "string"
+descricao = "Resultado da ultrassonografia transfontanela."
+
+[[coluna]]
+nome = "data_transfontanela"
+nome_na_fonte = ["DT_TRANSF"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da ultrassonografia transfontanela."
+
+[[coluna]]
+nome = "codigo_exame_tomografia"
+nome_na_fonte = ["EXAME_TC"]
+tipo = "string"
+descricao = "Resultado da tomografia computadorizada."
+
+[[coluna]]
+nome = "data_tomografia"
+nome_na_fonte = ["DT_TC"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da tomografia computadorizada."
+
+[[coluna]]
+nome = "codigo_exame_ressonancia"
+nome_na_fonte = ["EXAME_RS"]
+tipo = "string"
+descricao = "Resultado da ressonância magnética."
+
+[[coluna]]
+nome = "data_ressonancia"
+nome_na_fonte = ["DT_RS"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da ressonância magnética."
+
+[[coluna]]
+nome = "codigo_regiao_notificacao"
+nome_na_fonte = ["REGIAONOT"]
+tipo = "string"
+descricao = "Código IBGE da macrorregião do local de notificação (1 a 5)."
+
+[[coluna]]
+nome = "codigo_uf_notificacao"
+nome_na_fonte = ["UFNOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da UF do local de notificação."
+
+[[coluna]]
+nome = "codigo_municipio_notificacao"
+nome_na_fonte = ["CODMUNNOT"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município do local de notificação."
+
+[[coluna]]
+nome = "codigo_obito"
+nome_na_fonte = ["ST_OBITO"]
+tipo = "string"
+descricao = "Evolução para óbito (1 sim, 2 não, 9 ignorado)."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DT_OBITO"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data do óbito."
+
+[[coluna]]
+nome = "codigo_classificacao_final"
+nome_na_fonte = ["CLASSIFIN"]
+tipo = "string"
+descricao = "Classificação final do caso (1 confirmado a 6 excluído)."
+
+[[coluna]]
+nome = "codigo_etiologia"
+nome_na_fonte = ["ETIOLOGIA"]
+tipo = "string"
+descricao = "Etiologia identificada (1 Zika, 2 STORCH, 3 coinfecção, 4 desconhecida, 9 ignorado)."
+
+[[coluna]]
+nome = "criterio_classificacao"
+nome_na_fonte = ["CRITERIO"]
+tipo = "string"
+descricao = "Vetor de indicadores (S/N) dos critérios utilizados na classificação final."
+
+[[coluna]]
+nome = "codigo_situacao_notificacao"
+nome_na_fonte = ["STATUS_NOT"]
+tipo = "string"
+descricao = "Situação do registro (1 ativo, 2 reativado, 3 inativo)."
+
+[[coluna]]
+nome = "data_ultima_alteracao"
+nome_na_fonte = ["DT_ULT_ALT"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da última atualização do registro."
+
+[[coluna]]
+nome = "frequencia"
+nome_na_fonte = ["FREQUENCIA"]
+tipo = "int32"
+descricao = "Contagem auxiliar igual a 1 presente em parte dos arquivos."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

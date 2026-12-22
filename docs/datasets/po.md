@@ -3,19 +3,25 @@ dataset:
   id: po
   fonte: datasus
   titulo: Painel de Oncologia
-  resumo: 'Painel de Oncologia do DATASUS: um caso com procedimento diagnóstico ou terapêutico de câncer registrado.'
-  orgao: Ministério da Saúde — DATASUS e Instituto Nacional de Câncer (INCA) (Painel de Oncologia)
+  resumo: 'Painel de Oncologia do DATASUS: um caso com procedimento diagnóstico ou
+    terapêutico de câncer registrado.'
+  orgao: Ministério da Saúde — DATASUS e Instituto Nacional de Câncer (INCA) (Painel
+    de Oncologia)
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/PAINEL_ONCOLOGIA/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2013'
     fim: em-curso
   unidade: um caso com procedimento diagnóstico ou terapêutico de câncer registrado
   granularidade:
-    espacial: município de residência e do estabelecimento de tratamento; arquivo nacional
+    espacial: município de residência e do estabelecimento de tratamento; arquivo
+      nacional
     temporal: ano e mês do diagnóstico e do primeiro tratamento; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo nacional por ano
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    nacional por ano
   lake:
     estado: convertido
     particoes:
@@ -97,47 +103,57 @@ Aplicações analíticas típicas: avaliação do acesso e do tempo entre diagn�
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `ano_diagn` | `ANO_DIAGN` | texto | Ano de diagnóstico no formato AAAA | — | todos |
-| `anomes_dia` | `ANOMES_DIA` | texto | Ano e mês do diagnóstico no formato AAAAMM | — | todos |
-| `ano_tratam` | `ANO_TRATAM` | texto | Ano do primeiro tratamento registrado no formato AAAA | — | todos |
-| `anomes_tra` | `ANOMES_TRA` | texto | Ano e mês do primeiro tratamento registrado no formato AAAAMM | — | todos |
-| `uf_resid` | `UF_RESID` | texto | Cód. da Unidade de Federação de residência, conforme código IBGE | — | todos |
-| `mun_resid` | `MUN_RESID` | texto | Cód. da Unidade de Federação de residência + Cód. do Município de residência, conforme código IBGE | — | todos |
-| `uf_tratam` | `UF_TRATAM` | texto | Cód. da Unidade de Federação do estabelecimento onde foi registrado o primeiro tratamento, conforme código IBGE | — | todos |
-| `mun_tratam` | `MUN_TRATAM` | texto | Cód. da Unidade de Federação de residência + Cód. do Município de residência do estabelecimento onde foi registrado o primeiro tratamento, conforme código IBGE | — | todos |
-| `uf_diagn` | `UF_DIAGN` | texto | Cód. da Unidade de Federação do estabelecimento onde foi registrado o diagnóstico, conforme código IBGE | — | todos |
-| `mun_diag` | `MUN_DIAG` | texto | Cód. da Unidade de Federação de residência + Cód. do Município de residência do estabelecimento onde foi registrado o diagnóstico, conforme código IBGE | — | todos |
-| `tratamento` | `TRATAMENTO` | texto | Primeiro tratamento registrado: 1 - Cirurgia 2 - Quimioterapia 3 - Radioterapia 4 - Quimioterapia + Radioterapia 5 - Sem informação de tratamento | — | todos |
-| `diagnostic` | `DIAGNOSTIC` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `idade` | `IDADE` | texto | Idade do(a) paciente no momento do diagnóstico, de 000 a 999, sendo 999 = idade ignorada | — | todos |
-| `sexo` | `SEXO` | texto | Sexo do paciente F - Feminino M - Masculino | — | todos |
-| `estadiam` | `ESTADIAM` | texto | Estadiamento registrado da doença* 0 - 0 1 - I 2 - II 3 - III 4 - IV 5 - Não se aplica 9 - Ignorado | — | todos |
-| `cnes_diag` | `CNES_DIAG` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde) onde foi registrado o diagnóstico | — | todos |
-| `cnes_trat` | `CNES_TRAT` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde) onde foi registrado o primeiro tratamento | — | todos |
-| `tempo_trat` | `TEMPO_TRAT` | texto | Intervalo de tempo entre o diagnóstico e o primeiro tratamento registrados. 99999 – Sem informação de tratamento Para os casos com informação de tratamento, o campo é composto de dois subcampos. O primeiro, de 1 dígito indica se o tratamento ocorreu antes ou depois do laudo de diagnóstico: ( + ) - tratamento com data registrada posterior ao laudo diagnóstico ( - ) – tratamento com data registrada anterior ao laudo... | — | todos |
-| `cns_pac` | `CNS_PAC` | texto | Cartão Nacional de Saúde | — | todos |
-| `diag_deth` | `DIAG_DETH` | texto | Diagnóstico detalhado registrado Lista de CID - 10ª Revisão C00 ao C97 D00 ao D09 D37 ao D48 | — | todos |
-| `dt_diag` | `DT_DIAG` | texto | Data detalhada do diagnóstico registrado no formato DD/MM/AAAA | — | todos |
-| `dt_trat` | `DT_TRAT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dt_nasc` | `DT_NASC` | data | Data de nascimento do paciente no formato DD/MM/AAAA | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `ano_diagnostico` | `ANO_DIAGN` | inteiro | Ano do diagnóstico oncológico (quatro dígitos). | — | — |
+| `competencia_diagnostico` | `ANOMES_DIA` | data | Ano e mês do diagnóstico, como primeiro dia do mês. | — | — |
+| `ano_tratamento` | `ANO_TRATAM` | inteiro | Ano do primeiro tratamento registrado (quatro dígitos). | — | — |
+| `competencia_tratamento` | `ANOMES_TRA` | data | Ano e mês do primeiro tratamento registrado, como primeiro dia do mês. | — | — |
+| `codigo_uf_residencia` | `UF_RESID` | texto | Código IBGE da unidade da federação de residência. | — | — |
+| `codigo_municipio_residencia` | `MUN_RESID` | texto | Código IBGE do município de residência (6 dígitos). | — | — |
+| `codigo_uf_tratamento` | `UF_TRATAM` | texto | Código IBGE da unidade da federação do estabelecimento do primeiro tratamento. | — | — |
+| `codigo_municipio_tratamento` | `MUN_TRATAM` | texto | Código IBGE do município do estabelecimento do primeiro tratamento (6 dígitos). | — | — |
+| `codigo_uf_diagnostico` | `UF_DIAGN` | texto | Código IBGE da unidade da federação do estabelecimento do diagnóstico. | — | — |
+| `codigo_municipio_diagnostico` | `MUN_DIAG` | texto | Código IBGE do município do estabelecimento do diagnóstico (6 dígitos). | — | — |
+| `codigo_tratamento` | `TRATAMENTO` | texto | Código do primeiro tratamento registrado (1 cirurgia, 2 quimioterapia, 3 radioterapia, 4 quimio+radio, 5 sem informação). | — | — |
+| `codigo_diagnostico` | `DIAGNOSTIC` | texto | Código de agrupamento diagnóstico (01 a 04; sem definição detalhada na documentação consultada). | — | — |
+| `codigo_idade` | `IDADE` | texto | Idade do paciente no diagnóstico (000 a 999, onde 999 indica idade ignorada). | — | — |
+| `sexo` | `SEXO` | texto | Sexo do paciente (F feminino, M masculino). | — | — |
+| `codigo_estadiamento` | `ESTADIAM` | texto | Estadiamento da doença (0 a 4, 5 não se aplica, 9 ignorado). | — | — |
+| `codigo_cnes_diagnostico` | `CNES_DIAG` | texto | Código CNES do estabelecimento onde foi registrado o diagnóstico. | — | — |
+| `codigo_cnes_tratamento` | `CNES_TRAT` | texto | Código CNES do estabelecimento onde foi registrado o primeiro tratamento. | — | — |
+| `codigo_tempo_tratamento` | `TEMPO_TRAT` | texto | Intervalo entre diagnóstico e primeiro tratamento com sinal (+/-dias) ou 99999 (sem informação de tratamento). | — | — |
+| `cns_paciente` | `CNS_PAC` | texto | Cartão Nacional de Saúde do paciente (vazio nas versões conferidas). | — | — |
+| `cid_diagnostico_detalhado` | `DIAG_DETH` | texto | Diagnóstico detalhado segundo a CID-10 (C00-C97, D00-D09, D37-D48). | — | — |
+| `data_diagnostico` | `DT_DIAG` | data | Data detalhada do diagnóstico registrado. | — | — |
+| `data_tratamento` | `DT_TRAT` | data | Data do primeiro tratamento registrado. | — | — |
+| `data_nascimento` | `DT_NASC` | data | Data de nascimento do paciente. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/po`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/po`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 1, texto: 24.
+- **Tipos nas amostras** (número de colunas): data: 5, inteiro: 2, texto: 18.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `po.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
 ## Cuidados de uso
 
-- é uma base de **casos agregados por procedimento**, não um registro clínico completo; um mesmo paciente pode aparecer em múltiplos registros (diagnóstico e tratamento); a identificação usa `cns_pac` (atenção à privacidade e ao pareamento); `tempo_trat` pode ser negativo/inconsistente quando o tratamento precede o registro de diagnóstico; a base é nacional e grande (requer processamento por ano); e há quebras de cobertura/atualização entre anos, recomendando verificar o `index.json` antes de séries longas. (texto da versão anterior desta página; não reconferido nesta revisão.)
+- é uma base de **casos agregados por procedimento**, não um registro clínico completo; um mesmo paciente pode aparecer em múltiplos registros (diagnóstico e tratamento); a identificação usa `cns_paciente` (atenção à privacidade e ao pareamento); `codigo_tempo_tratamento` pode ser negativo/inconsistente quando o tratamento precede o registro de diagnóstico; a base é nacional e grande (requer processamento por ano); e há quebras de cobertura/atualização entre anos, recomendando verificar o `index.json` antes de séries longas. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 
 ## Exemplos
@@ -157,7 +173,7 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
     how="diagonal_relaxed",
 )
 
-(dados.group_by("ano", "uf").agg(pl.len().alias("linhas")).sort("ano", "uf").collect())
+(dados.group_by("ano", "sigla_uf_arquivo").agg(pl.len().alias("linhas")).sort("ano", "sigla_uf_arquivo").collect())
 ```
 
 O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada sobre a conversão local de amostras de 2026-11-16.

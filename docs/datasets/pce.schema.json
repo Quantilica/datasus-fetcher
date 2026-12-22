@@ -7,363 +7,250 @@
   ],
   "colunas": [
     {
-      "nome": "id_uf",
+      "nome": "codigo_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sg_uf",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2017"
+      ]
     },
     {
-      "nome": "id_distr",
+      "nome": "codigo_distrito_saude",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "id_loc",
+      "nome": "codigo_localidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_comp",
+      "nome": "competencia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "qt_pop",
+      "nome": "codigo_fase",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "qt_pred",
+      "nome": "numero_fase",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_exam",
+      "nome": "codigo_drs",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "qt_nrecol",
+      "nome": "quantidade_populacao_trabalhada",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_1a4",
+      "nome": "quantidade_predios_visitados",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_5a16",
+      "nome": "quantidade_examinados",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_17",
+      "nome": "quantidade_nao_recolhidos",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_pos",
+      "nome": "quantidade_ovos_1_a_4",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_atrat",
+      "nome": "quantidade_ovos_5_a_16",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_trat",
+      "nome": "quantidade_ovos_17_ou_mais",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_ci",
+      "nome": "quantidade_positivos_schistosoma",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_rec",
+      "nome": "quantidade_a_tratar",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_aus",
+      "nome": "quantidade_tratados",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_asc",
+      "nome": "quantidade_contraindicacao",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_anc",
+      "nome": "quantidade_recusa",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_tae",
+      "nome": "quantidade_ausencia",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_tt",
+      "nome": "quantidade_ascaris",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_ev",
+      "nome": "quantidade_ancilostomo",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_se",
+      "nome": "quantidade_taenia",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_hn",
+      "nome": "quantidade_trichocephalus",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_out",
+      "nome": "quantidade_enterobius",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_cap",
+      "nome": "quantidade_strongyloides",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_pesq",
+      "nome": "quantidade_hymenolepis",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_bgla",
+      "nome": "quantidade_outras_verminoses",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_bstr",
+      "nome": "quantidade_caramujos_capturados",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_bten",
+      "nome": "quantidade_estacoes_pesquisadas",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_out1",
+      "nome": "quantidade_biomphalaria_glabrata",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_posbgla",
+      "nome": "quantidade_biomphalaria_straminea",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_posbten",
+      "nome": "quantidade_biomphalaria_tenagophila",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_posbstr",
+      "nome": "quantidade_outros_caramujos",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_posout",
+      "nome": "quantidade_positivos_glabrata",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "quantidade_positivos_tenagophila",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_positivos_straminea",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_positivos_outros_caramujos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1995",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "cs_fase",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "nu_fase",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "id_drs",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 5

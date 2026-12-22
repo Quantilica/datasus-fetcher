@@ -7,204 +7,154 @@
   ],
   "colunas": [
     {
-      "nome": "ano_diagn",
+      "nome": "ano_diagnostico",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "anomes_dia",
+      "nome": "competencia_diagnostico",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ano_tratam",
+      "nome": "ano_tratamento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "anomes_tra",
+      "nome": "competencia_tratamento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "uf_resid",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "mun_resid",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uf_tratam",
+      "nome": "codigo_uf_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "mun_tratam",
+      "nome": "codigo_municipio_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uf_diagn",
+      "nome": "codigo_uf_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "mun_diag",
+      "nome": "codigo_municipio_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tratamento",
+      "nome": "codigo_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "diagnostic",
+      "nome": "codigo_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "idade",
+      "nome": "codigo_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "estadiam",
+      "nome": "codigo_estadiamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cnes_diag",
+      "nome": "codigo_cnes_diagnostico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cnes_trat",
+      "nome": "codigo_cnes_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tempo_trat",
+      "nome": "codigo_tempo_tratamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cns_pac",
+      "nome": "cns_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "diag_deth",
+      "nome": "cid_diagnostico_detalhado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "dt_diag",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_trat",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dt_nasc",
+      "nome": "data_diagnostico",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "data_tratamento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_nascimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2013",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 4

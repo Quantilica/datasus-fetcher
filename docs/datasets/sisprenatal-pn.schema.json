@@ -8,308 +8,232 @@
   ],
   "colunas": [
     {
-      "nome": "nu_ano_ges",
+      "nome": "ano_gestacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+        "int32"
+      ]
     },
     {
-      "nome": "dt_atend",
+      "nome": "data_atendimento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "co_uf_ibge",
+      "nome": "codigo_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "nu_gesta",
+      "nome": "codigo_gestacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "co_gestant",
+      "nome": "codigo_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "co_pais",
+      "nome": "codigo_pais",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "nu_cns",
+      "nome": "cns_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "nu_idade",
+      "nome": "idade_gestante",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "nis_gestante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "nu_nis",
+      "nome": "nis_responsavel",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "nu_nis_rep",
+      "nome": "zona_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "ds_zona",
+      "nome": "quantidade_abortos_ectopica",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_abortos_geral",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_abortos_molar",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_mortos_apos_parto",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_mortos_antes_parto",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_nascidos_mortos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_nascidos_vivos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_partos_cesareos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_partos_forceps",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_partos_vaginais",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "auxilio_deslocamento",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "gravidez_anterior",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "gravidez_planejada",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "data_ultima_menstruacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_provavel_parto",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_tipo_gravidez",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_ab_ect",
+      "nome": "codigo_escolaridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_ab_ger",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_ab_mol",
+      "nome": "codigo_etnia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_mor_aps",
+      "nome": "codigo_situacao_familiar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_mor_ps",
+      "nome": "codigo_municipio_ubs",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_nsc_mor",
+      "nome": "quantidade_consultas_num",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_consultas",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "situacao_gestacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
-      "nome": "qt_nsc_viv",
+      "nome": "data_inclusao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "qt_prt_cir",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "qt_prt_for",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "qt_prt_vag",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "st_aux_dsl",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "st_gra_ant",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "st_gra_pla",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "dt_dum",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "dt_dpp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_tpo_gra",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_esc_gp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_rac_gp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_etn_gp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_stf_gp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "co_mun_ubs",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "qt_cons",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "qt_consult",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "st_gestac",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "dt_inc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
-    },
-    {
-      "nome": "uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-02",
-      "periodo_fim": "2014-03"
+      ]
     }
   ],
   "arquivos": 3

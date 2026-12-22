@@ -3,25 +3,30 @@ dataset:
   id: resp
   fonte: datasus
   titulo: Notificações de casos suspeitos de SCZ
-  resumo: 'Notificações de casos suspeitos de SCZ do DATASUS: uma notificação individual de caso suspeito de Síndrome Congênita associada ao vírus Zika.'
+  resumo: 'Notificações de casos suspeitos de SCZ do DATASUS: uma notificação individual
+    de caso suspeito de Síndrome Congênita associada ao vírus Zika.'
   orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA)
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/RESP/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2015'
     fim: '2024'
-  unidade: uma notificação individual de caso suspeito de Síndrome Congênita associada ao vírus Zika
+  unidade: uma notificação individual de caso suspeito de Síndrome Congênita associada
+    ao vírus Zika
   granularidade:
     espacial: município de residência da mãe e de notificação; um arquivo por UF
     temporal: data da notificação; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e ano
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e ano
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 80
+    colunas: 82
   dados_pessoais:
   - coluna: dt_nasc
     categoria: data de nascimento
@@ -30,6 +35,13 @@ dataset:
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida:
+    idade_gestante: anos
+    peso_nascer: g
+    comprimento_nascer: cm
+    perimetro_cefalico: cm
+    diametro_cefalico: cm
+    semanas_gestacao_diagnostico: semanas
 ---
 
 # Notificações de casos suspeitos de SCZ (`resp`)
@@ -100,96 +112,109 @@ Aplicações analíticas típicas: monitoramento temporal e espacial da SCZ, cá
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_seq` | `CO_SEQ` | texto | Código sequencial de identificação do registro na base de dados de disseminação. | — | todos |
-| `dt_notific` | `DT_NOTIFIC` | texto | Data de preenchimento do formulário. | DDMMAAAA | todos |
-| `ano_not` | `ANO_NOT` | texto | Ano da notificação | AAAA | todos |
-| `tp_notific` | `TP_NOTIFIC` | texto | Tipo da notificação | 1- Recém-nascido com microcefalia (≤ 28 dias); 2- Criança com microcefalia e/ou alterações do SNC (> 28 dias); 3- Feto com alterações do SNC; 4- Feto em risco; 5- Natimorto com microcefalia e/ou alterações do SNC; 6- ... | todos |
-| `dt_nascmae` | `DT_NASCMAE` | texto | Data de nascimento da gestante/mãe | DDMMAAAA | todos |
-| `idadeges` | `IDADEGES` | texto | Idade da gestante/mãe | — | todos |
-| `racacor` | `RACACOR` | texto | Cor ou raça declarada | 1-Branca 2-Negra 3-Amarela 4-Parda 5-Indígena 9-Ignorado | todos |
-| `regiaores` | `REGIAORES` | texto | Macrorregião de residência da gestante/mãe | Códigos de 1 a 5 padronizados pelo IBGE: 1- Norte; 2- Nordeste; 3- Sudeste; 4- Sul; 5- Centro oeste. | todos |
-| `ufres` | `UFRES` | texto | Unidade da federação de residência da gestante/mãe | Códigos padronizados pelo IBGE | todos |
-| `codmunres` | `CODMUNRES` | texto | Município de residência da gestante/mãe | Códigos padronizados pelo IBGE | todos |
-| `sexo` | `SEXO` | texto | Sexo da criança, recém-nascido, feto ou natimorto. | 1-Masculino 2-Feminino 9-Ignorado | todos |
-| `dt_nasc` | `DT_NASC` | data | Data de nascimento da criança, recém- nascido ou do feto. | DDMMAAAA | todos |
-| `ano_nasc` | `ANO_NASC` | texto | Ano de nascimento da criança, recém- nascido ou do feto. | AAAA | todos |
-| `peso` | `PESO` | texto | Peso ao nascer (ou do natimorto) em gramas | — | todos |
-| `compriment` | `COMPRIMENT` | texto | Comprimento ao nascer (ou do natimorto) em centímetros | — | todos |
-| `perimcefal` | `PERIMCEFAL` | texto | Perímetro cefálico ao nascer (ou do natimorto) em centímetros com uma casa decimal – Exemplo: 31.5 | — | todos |
-| `diamcefal` | `DIAMCEFAL` | texto | Medida da Circunferência Craniana, em centímetros incluindo a decimal (exemplo: 28.5), para detecção intrauterina da alteração congênita. | — | todos |
-| `microcefal` | `MICROCEFAL` | texto | Tipos de alterações congênitas detectadas | 1- Microcefalia apenas; 2- Microcefalia com alteração do SNC; 3- Microcefalia com outras alterações congênitas; 4- Alterações congênitas sem microcefalia. | todos |
-| `def_neuro` | `DEF_NEURO` | texto | Foi informada deficiência neurológica entre as alterações congênitas detectadas? | 1- Sim; 2- Não. | todos |
-| `def_audit` | `DEF_AUDIT` | texto | Foi informada deficiência auditiva entre as alterações congênitas detectadas? | 1- Sim; 2- Não. | todos |
-| `def_visual` | `DEF_VISUAL` | texto | Foi informada deficiência visual entre as alterações congênitas detectadas? | 1- Sim; 2- Não. | todos |
-| `tpdeteccao` | `TPDETECCAO` | texto | Momento em que foi identificada a alteração congênita | 1- Intrauterino (na gestação); 2- Pós-Parto; 3- Não detectada; 9- Ignorado. | todos |
-| `gest_diag` | `GEST_DIAG` | texto | Idade gestacional, em semanas, em que foi detectada a alteração congênita (pode ser ainda na gestação ou momento do parto) | — | todos |
-| `gravidez` | `GRAVIDEZ` | texto | Tipo de Gravidez | 1- Única; 2- Dupla; 3- Tripla ou mais; 9- Ignorado. | todos |
-| `class_feto` | `CLASS_FETO` | texto | Classificação do nascido vivo ou natimorto quanto ao período gestacional no momento do parto. | 1- Pré-Termo (menor que 37 semanas de gestação); 2- A Termo (idade gestacional entre 37 e 41 semanas e 6 dias); 3- Pós-Termo (idade gestacional igual ou maior que 42 semanas). | todos |
-| `dt_sintoma` | `DT_SINTOMA` | texto | Data provável de início de qualquer sintoma da gestante/mãe | DDMMAAAA | todos |
-| `febre_ges` | `FEBRE_GES` | texto | Febre na gestação | 1- Sim; 2- Não; 9- Ignorado. | todos |
-| `exant_ges` | `EXANT_GES` | texto | Exantema na gestação | 1- Sim, no 1º trimestre; 2- Sim, no 2º trimestre; 3- Sim, no 3º trimestre; 4- Sim, mas não lembra a data ou período gestacional; 5- Não apresentou exantema; 9- Não sabe. | todos |
-| `prurido` | `PRURIDO` | texto | Foi informado prurido entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `conjuntiv` | `CONJUNTIV` | texto | Foi informada hiperemia conjuntival (Conjuntivite não purulenta) entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `dor_artic` | `DOR_ARTIC` | texto | Foi informada dor em articulação entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `dor_musc` | `DOR_MUSC` | texto | Foi informada dor muscular entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `edema` | `EDEMA` | texto | Foi informado edema em articulações entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `cefaleia` | `CEFALEIA` | texto | Foi informada cefaleia entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `hipert_gan` | `HIPERT_GAN` | texto | Foi informada hipertrofia ganglionar entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `neurolog` | `NEUROLOG` | texto | Foi informado acometimento neurológico entre outros sinais e sintomas durante a gestação? | 1- Sim; 2- Não. | todos |
-| `exa_torsch` | `EXA_TORSCH` | texto | Diagnóstico laboratorial para, pelo menos, um dos STORCH (Sífilis, Toxoplasmose, Rubéola, Citomegalovírus, Herpes vírus) na gestação ou pós-parto imediato. | 1- Sim; 2- Não; 9- Ignorado. | todos |
-| `resul_s` | `RESUL_S` | texto | Diagnóstico laboratorial para Sífilis durante a gestação ou no pós- parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `resul_to` | `RESUL_TO` | texto | Diagnóstico laboratorial para Toxoplasmose durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `resul_c` | `RESUL_C` | texto | Diagnóstico laboratorial para Citomegalovírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `resul_h` | `RESUL_H` | texto | Diagnóstico laboratorial para Herpes vírus durante a gestação ou no pós- parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `resul_z` | `RESUL_Z` | texto | Diagnóstico laboratorial para Vírus Zika durante a gestação ou no pós-parto imediato. | 1- Sim; 0- Não. . | todos |
-| `so_igg_z` | `SO_IGG_Z` | texto | Resultado para Sorologia IgG para Zika Vírus durante a gestação ou no pós- parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `so_igm_z` | `SO_IGM_Z` | texto | Resultado para Sorologia IgM para Zika Vírus durante a gestação ou no pós- parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `tr_igg_z` | `TR_IGG_Z` | texto | Resultado do teste rápido Sorologia IgG para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `tr_igm_z` | `TR_IGM_Z` | texto | Resultado do teste rápido Sorologia IgM para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `pcr_z` | `PCR_Z` | texto | Resultado de PCR para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `hist_arbov` | `HIST_ARBOV` | texto | Histórico de infecção recente por outros arbovírus | 1- Dengue; 2- Chikungunya; 3- Dengue e Chikungunya; 4- Sem histórico de doença; 9- Ignorado | todos |
-| `hist_malfo` | `HIST_MALFO` | texto | Histórico de malformação congênita em familiares/parentes | 1- Sim; 2- Não; 9- Ignorado. | todos |
-| `rnexa_tors` | `RNEXA_TORS` | texto | Diagnóstico laboratorial do recém- nascido para, pelo menos, um dos STORCH (Sífilis, Toxoplasmose, Rubéola, Citomegalovírus, Herpes vírus) na gestação ou pós-parto imediato. | 1- Sim; 2- Não; 9- Ignorado. | todos |
-| `rnresul_s` | `RNRESUL_S` | texto | Diagnóstico laboratorial do recém- nascido para Sífilis durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnresul_to` | `RNRESUL_TO` | texto | Diagnóstico laboratorial do recém- nascido para Toxoplasmose durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnresul_c` | `RNRESUL_C` | texto | Diagnóstico laboratorial do recém- nascido para Citomegalovírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnresul_h` | `RNRESUL_H` | texto | Diagnóstico laboratorial do recém- nascido para Herpes vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnresul_z` | `RNRESUL_Z` | texto | Diagnóstico laboratorial do recém- nascido para Vírus Zika durante a gestação ou no pós-parto imediato. | 1- Sim; 0- Não. . | todos |
-| `rnso_igg_z` | `RNSO_IGG_Z` | texto | Resultado do recém-nascido para Sorologia IgG para Zika Vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnso_igm_z` | `RNSO_IGM_Z` | texto | Resultado do recém-nascido para Sorologia IgM para Zika Vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rntr_igg_z` | `RNTR_IGG_Z` | texto | Resultado do teste rápido Sorologia IgG do recém-nascido para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rntr_igm_z` | `RNTR_IGM_Z` | texto | Resultado do teste rápido Sorologia IgM do recém-nascido para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `rnpcr_z` | `RNPCR_Z` | texto | Resultado de PCR do recém-nascido para Zika vírus durante a gestação ou no pós-parto imediato. | 1- Reagente/Positivo; 2- Não reagente/Negativo; 3- Indetectável/ Indeterminado; 4- Não realizado; 9- Ignorado. | todos |
-| `exame_uss` | `EXAME_USS` | texto | Resultado da ultrassonografia realizada durante a gestação. | 1- Resultado Normal; 2- Resultado alterado, sugestivo de infecção congênita; 3- Resultado alterado, com outras alterações; 4- Resultado indeterminado; 5- Não realizado; 9- Ignorado. | todos |
-| `dt_uss` | `DT_USS` | texto | Data da ultrassonografia realizada durante a gestação. | DDMMAAAA | todos |
-| `exa_transf` | `EXA_TRANSF` | texto | Resultado de ultrassonografia transfontanela realizada durante a gestação. | 1- Resultado Normal; 2- Resultado alterado, sugestivo de infecção congênita; 3- Resultado alterado, com outras alterações; 4- Resultado indeterminado; 5- Não realizado; 9- Ignorado. | todos |
-| `dt_transf` | `DT_TRANSF` | texto | Data da ultrassonografia transfontanela realizada durante a gestação. | DDMMAAAA | todos |
-| `exame_tc` | `EXAME_TC` | texto | Resultado de tomografia computadorizada realizada durante a gestação. | 1- Resultado Normal; 2- Resultado alterado, sugestivo de infecção congênita; 3- Resultado alterado, com outras alterações; 4- Resultado indeterminado; 5- Não realizado; 9- Ignorado. | todos |
-| `dt_tc` | `DT_TC` | texto | Data da tomografia computadorizada realizada durante a gestação. | DDMMAAAA | todos |
-| `exame_rs` | `EXAME_RS` | texto | Resultado de ressonância magnética realizada durante a gestação. | 1- Resultado Normal; 2- Resultado alterado, sugestivo de infecção congênita; 3- Resultado alterado, com outras alterações; 4- Resultado indeterminado; 5- Não realizado; 9- Ignorado. | todos |
-| `dt_rs` | `DT_RS` | texto | Data da ressonância magnética realizada durante a gestação. | DDMMAAAA | todos |
-| `regiaonot` | `REGIAONOT` | texto | Macrorregião do local de notificação | Códigos de 1 a 5 padronizados pelo IBGE: 1- Norte; 2- Nordeste; 3- Sudeste; 4- Sul; 5- Centro oeste. | todos |
-| `ufnot` | `UFNOT` | texto | Unidade da Federação do local de notificação | Códigos padronizados pelo IBGE | todos |
-| `codmunnot` | `CODMUNNOT` | texto | Município do local de notificação | Códigos padronizados pelo IBGE | todos |
-| `st_obito` | `ST_OBITO` | texto | Evolução para óbito? | 1- Sim; 2- Não; 9- Ignorado. | todos |
-| `dt_obito` | `DT_OBITO` | data | Data do óbito | DDMMAAAA | todos |
-| `classifin` | `CLASSIFIN` | texto | Classificação final do caso. | 1- Confirmado; 2- Provável; 3- Em investigação; 4- Inconclusivo; 5- Descartado; 6- Excluído. | todos |
-| `etiologia` | `ETIOLOGIA` | texto | Etiologia | 1- Vírus Zika; 2- STORCH; 3- Coinfecção (STORCH + Zika); 4- Etiologia desconhecida; 9- Ignorado. | todos |
-| `criterio` | `CRITERIO` | texto | Critérios para classificação final do caso | — | todos |
-| `status_not` | `STATUS_NOT` | texto | Situação do registro | 1- Ativo; 2- Reativado; 3- Inativo. | todos |
-| `dt_ult_alt` | `DT_ULT_ALT` | texto | Data da última atualização do registro. | DDMMAAAA | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `codigo_sequencial` | `CO_SEQ` | texto | Código sequencial de identificação do registro na base. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data de preenchimento do formulário de notificação. | — | — |
+| `ano_notificacao` | `ANO_NOT` | inteiro | Ano da notificação (quatro dígitos). | — | — |
+| `tipo_notificacao` | `TP_NOTIFIC` | texto | Tipo de notificação (1 a 6 conforme classificação do RESP). | — | — |
+| `data_nascimento_mae` | `DT_NASCMAE` | data | Data de nascimento da gestante ou mãe. | — | — |
+| `idade_gestante` | `IDADEGES` | inteiro | Idade da gestante ou mãe em anos. | anos | — |
+| `codigo_raca_cor` | `RACACOR` | texto | Código de cor ou raça declarada (1 branca, 2 negra, 3 amarela, 4 parda, 5 indígena, 9 ignorado). | — | — |
+| `codigo_regiao_residencia` | `REGIAORES` | texto | Código IBGE da macrorregião de residência (ou N quando não informado). | — | — |
+| `codigo_uf_residencia` | `UFRES` | texto | Código IBGE da UF de residência da gestante ou mãe (ou NÃ quando não informado). | — | — |
+| `codigo_municipio_residencia` | `CODMUNRES` | texto | Código IBGE do município de residência da gestante ou mãe (ou NÃO INFO). | — | — |
+| `codigo_municipio_residencia_alt` | `ID_MN_RESI` | texto | Código IBGE do município de residência presente em parte dos arquivos (ou NÃO IN). | — | — |
+| `sexo` | `SEXO` | texto | Sexo da criança, recém-nascido, feto ou natimorto (1 masculino, 2 feminino, 9 ignorado). | — | — |
+| `data_nascimento` | `DT_NASC` | data | Data de nascimento da criança, recém-nascido ou feto. | — | — |
+| `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento da criança, recém-nascido ou feto. | — | — |
+| `peso_nascer` | `PESO` | inteiro | Peso ao nascer ou do natimorto em gramas. | g | — |
+| `comprimento_nascer` | `COMPRIMENT` | inteiro | Comprimento ao nascer ou do natimorto em centímetros. | cm | — |
+| `perimetro_cefalico` | `PERIMCEFAL` | número | Perímetro cefálico ao nascer ou do natimorto em centímetros. | cm | — |
+| `diametro_cefalico` | `DIAMCEFAL` | número | Circunferência craniana intrauterina em centímetros. | cm | — |
+| `codigo_microcefalia` | `MICROCEFAL` | texto | Tipo de alteração congênita detectada (1 a 4 ou 9). | — | — |
+| `deficiencia_neurologica` | `DEF_NEURO` | lógico | Indica se foi informada deficiência neurológica. | — | — |
+| `deficiencia_auditiva` | `DEF_AUDIT` | lógico | Indica se foi informada deficiência auditiva. | — | — |
+| `deficiencia_visual` | `DEF_VISUAL` | lógico | Indica se foi informada deficiência visual. | — | — |
+| `codigo_tipo_deteccao` | `TPDETECCAO` | texto | Momento em que foi identificada a alteração congênita (1 intrauterino, 2 pós-parto, 3 não detectada, 9 ignorado). | — | — |
+| `semanas_gestacao_diagnostico` | `GEST_DIAG` | inteiro | Idade gestacional em semanas na detecção da alteração congênita. | semanas | — |
+| `codigo_gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez (1 única, 2 dupla, 3 tripla ou mais, 9 ignorado). | — | — |
+| `codigo_classificacao_feto` | `CLASS_FETO` | texto | Classificação quanto ao período gestacional no parto (1 pré-termo, 2 a termo, 3 pós-termo). | — | — |
+| `data_sintoma` | `DT_SINTOMA` | data | Data provável de início dos sintomas da gestante ou mãe. | — | — |
+| `codigo_febre_gestacao` | `FEBRE_GES` | texto | Ocorrência de febre na gestação (1 sim, 2 não, 9 ignorado). | — | — |
+| `codigo_exantema_gestacao` | `EXANT_GES` | texto | Ocorrência de exantema na gestação (1 a 3 trimestre, 4 não lembra, 5 não apresentou, 9 não sabe). | — | — |
+| `prurido` | `PRURIDO` | lógico | Indica se foi informado prurido durante a gestação. | — | — |
+| `conjuntivite` | `CONJUNTIV` | lógico | Indica se foi informada hiperemia conjuntival durante a gestação. | — | — |
+| `dor_articular` | `DOR_ARTIC` | lógico | Indica se foi informada dor articular durante a gestação. | — | — |
+| `dor_muscular` | `DOR_MUSC` | lógico | Indica se foi informada dor muscular durante a gestação. | — | — |
+| `edema` | `EDEMA` | lógico | Indica se foi informado edema articular durante a gestação. | — | — |
+| `cefaleia` | `CEFALEIA` | lógico | Indica se foi informada cefaleia durante a gestação. | — | — |
+| `hipertrofia_ganglionar` | `HIPERT_GAN` | lógico | Indica se foi informada hipertrofia ganglionar durante a gestação. | — | — |
+| `acometimento_neurologico` | `NEUROLOG` | lógico | Indica se foi informado acometimento neurológico durante a gestação. | — | — |
+| `codigo_exame_storch` | `EXA_TORSCH` | texto | Diagnóstico laboratorial materno para STORCH (1 sim, 2 não, 9 ignorado). | — | — |
+| `codigo_resultado_sifilis` | `RESUL_S` | texto | Resultado materno para sífilis (1 reagente, 2 não reagente, 3 indetectável, 4 não realizado, 9 ignorado). | — | — |
+| `codigo_resultado_toxoplasmose` | `RESUL_TO` | texto | Resultado materno para toxoplasmose. | — | — |
+| `codigo_resultado_citomegalovirus` | `RESUL_C` | texto | Resultado materno para citomegalovírus. | — | — |
+| `codigo_resultado_herpes` | `RESUL_H` | texto | Resultado materno para herpes vírus. | — | — |
+| `exame_zika_mae` | `RESUL_Z` | lógico | Indica diagnóstico laboratorial materno para vírus Zika. | — | — |
+| `codigo_sorologia_igg_zika` | `SO_IGG_Z` | texto | Resultado materno de sorologia IgG para vírus Zika. | — | — |
+| `codigo_sorologia_igm_zika` | `SO_IGM_Z` | texto | Resultado materno de sorologia IgM para vírus Zika. | — | — |
+| `codigo_teste_rapido_igg_zika` | `TR_IGG_Z` | texto | Resultado materno de teste rápido IgG para vírus Zika. | — | — |
+| `codigo_teste_rapido_igm_zika` | `TR_IGM_Z` | texto | Resultado materno de teste rápido IgM para vírus Zika. | — | — |
+| `codigo_pcr_zika` | `PCR_Z` | texto | Resultado materno de PCR para vírus Zika. | — | — |
+| `codigo_historico_arbovirose` | `HIST_ARBOV` | texto | Histórico de infecção recente por outros arbovírus (1 dengue, 2 chikungunya, 3 ambos, 4 sem histórico, 9 ignorado). | — | — |
+| `codigo_historico_malformacao` | `HIST_MALFO` | texto | Histórico familiar de malformação congênita (1 sim, 2 não, 9 ignorado). | — | — |
+| `codigo_exame_storch_rn` | `RNEXA_TORS` | texto | Diagnóstico laboratorial do recém-nascido para STORCH (1 sim, 2 não, 9 ignorado). | — | — |
+| `codigo_resultado_sifilis_rn` | `RNRESUL_S` | texto | Resultado do recém-nascido para sífilis. | — | — |
+| `codigo_resultado_toxoplasmose_rn` | `RNRESUL_TO` | texto | Resultado do recém-nascido para toxoplasmose. | — | — |
+| `codigo_resultado_citomegalovirus_rn` | `RNRESUL_C` | texto | Resultado do recém-nascido para citomegalovírus. | — | — |
+| `codigo_resultado_herpes_rn` | `RNRESUL_H` | texto | Resultado do recém-nascido para herpes vírus. | — | — |
+| `exame_zika_rn` | `RNRESUL_Z` | lógico | Indica diagnóstico laboratorial do recém-nascido para vírus Zika. | — | — |
+| `codigo_sorologia_igg_zika_rn` | `RNSO_IGG_Z` | texto | Resultado do recém-nascido de sorologia IgG para vírus Zika. | — | — |
+| `codigo_sorologia_igm_zika_rn` | `RNSO_IGM_Z` | texto | Resultado do recém-nascido de sorologia IgM para vírus Zika. | — | — |
+| `codigo_teste_rapido_igg_zika_rn` | `RNTR_IGG_Z` | texto | Resultado do recém-nascido de teste rápido IgG para vírus Zika. | — | — |
+| `codigo_teste_rapido_igm_zika_rn` | `RNTR_IGM_Z` | texto | Resultado do recém-nascido de teste rápido IgM para vírus Zika. | — | — |
+| `codigo_pcr_zika_rn` | `RNPCR_Z` | texto | Resultado do recém-nascido de PCR para vírus Zika. | — | — |
+| `codigo_exame_ultrassom` | `EXAME_USS` | texto | Resultado da ultrassonografia na gestação. | — | — |
+| `data_ultrassom` | `DT_USS` | data | Data da ultrassonografia realizada na gestação. | — | — |
+| `codigo_exame_transfontanela` | `EXA_TRANSF` | texto | Resultado da ultrassonografia transfontanela. | — | — |
+| `data_transfontanela` | `DT_TRANSF` | data | Data da ultrassonografia transfontanela. | — | — |
+| `codigo_exame_tomografia` | `EXAME_TC` | texto | Resultado da tomografia computadorizada. | — | — |
+| `data_tomografia` | `DT_TC` | data | Data da tomografia computadorizada. | — | — |
+| `codigo_exame_ressonancia` | `EXAME_RS` | texto | Resultado da ressonância magnética. | — | — |
+| `data_ressonancia` | `DT_RS` | data | Data da ressonância magnética. | — | — |
+| `codigo_regiao_notificacao` | `REGIAONOT` | texto | Código IBGE da macrorregião do local de notificação (1 a 5). | — | — |
+| `codigo_uf_notificacao` | `UFNOT` | texto | Código IBGE da UF do local de notificação. | — | — |
+| `codigo_municipio_notificacao` | `CODMUNNOT` | texto | Código IBGE do município do local de notificação. | — | — |
+| `codigo_obito` | `ST_OBITO` | texto | Evolução para óbito (1 sim, 2 não, 9 ignorado). | — | — |
+| `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
+| `codigo_classificacao_final` | `CLASSIFIN` | texto | Classificação final do caso (1 confirmado a 6 excluído). | — | — |
+| `codigo_etiologia` | `ETIOLOGIA` | texto | Etiologia identificada (1 Zika, 2 STORCH, 3 coinfecção, 4 desconhecida, 9 ignorado). | — | — |
+| `criterio_classificacao` | `CRITERIO` | texto | Vetor de indicadores (S/N) dos critérios utilizados na classificação final. | — | — |
+| `codigo_situacao_notificacao` | `STATUS_NOT` | texto | Situação do registro (1 ativo, 2 reativado, 3 inativo). | — | — |
+| `data_ultima_alteracao` | `DT_ULT_ALT` | data | Data da última atualização do registro. | — | — |
+| `frequencia` | `FREQUENCIA` | inteiro | Contagem auxiliar igual a 1 presente em parte dos arquivos. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/resp`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/resp`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 2, texto: 78.
+- **Tipos nas amostras** (número de colunas): data: 10, inteiro: 7, lógico: 13, número: 2, texto: 50.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `resp.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -215,7 +240,7 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
     how="diagonal_relaxed",
 )
 
-(dados.group_by("ano", "uf").agg(pl.len().alias("linhas")).sort("ano", "uf").collect())
+(dados.group_by("ano", "sigla_uf_arquivo").agg(pl.len().alias("linhas")).sort("ano", "sigla_uf_arquivo").collect())
 ```
 
 O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada sobre a conversão local de amostras de 2026-11-16.

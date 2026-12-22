@@ -1,0 +1,282 @@
+# Contrato de colunas do dataset datasus/pce.
+
+[dataset]
+id = "pce"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["ID_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação onde foi executada a atividade."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["SG_UF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sigla da unidade da federação (presente nos arquivos de 1995 a 2017)."
+
+[[coluna]]
+nome = "codigo_distrito_saude"
+nome_na_fonte = ["ID_DISTR"]
+tipo = "string"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Código do distrito ou regional de saúde no sistema SISLOC."
+
+[[coluna]]
+nome = "codigo_localidade"
+nome_na_fonte = ["ID_LOC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da localidade (bairro, vila, povoado) no sistema SISLOC."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["DT_COMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência (mês e ano) de execução da atividade, como primeiro dia do mês."
+
+[[coluna]]
+nome = "codigo_fase"
+nome_na_fonte = ["CS_FASE"]
+tipo = "string"
+descricao = "Código de fase do programa (presente a partir de 2026; sem definição na documentação oficial)."
+
+[[coluna]]
+nome = "numero_fase"
+nome_na_fonte = ["NU_FASE"]
+tipo = "int32"
+descricao = "Número de fase do programa (presente a partir de 2026; sem definição na documentação oficial)."
+
+[[coluna]]
+nome = "codigo_drs"
+nome_na_fonte = ["ID_DRS"]
+tipo = "string"
+descricao = "Código do departamento regional de saúde (presente a partir de 2026; sem definição na documentação oficial)."
+
+[[coluna]]
+nome = "quantidade_populacao_trabalhada"
+nome_na_fonte = ["QT_POP"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000", "."]
+descricao = "Número de pessoas que receberam recipiente para coleta de material para exame."
+
+[[coluna]]
+nome = "quantidade_predios_visitados"
+nome_na_fonte = ["QT_PRED"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de domicílios ou prédios visitados."
+
+[[coluna]]
+nome = "quantidade_examinados"
+nome_na_fonte = ["QT_EXAM"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas examinadas por coproscopia."
+
+[[coluna]]
+nome = "quantidade_nao_recolhidos"
+nome_na_fonte = ["QT_NRECOL"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de recipientes não recolhidos (admite valores negativos de ajuste na fonte)."
+
+[[coluna]]
+nome = "quantidade_ovos_1_a_4"
+nome_na_fonte = ["QT_1A4"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas com exame identificando de 1 a 4 ovos."
+
+[[coluna]]
+nome = "quantidade_ovos_5_a_16"
+nome_na_fonte = ["QT_5A16"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas com exame identificando de 5 a 16 ovos."
+
+[[coluna]]
+nome = "quantidade_ovos_17_ou_mais"
+nome_na_fonte = ["QT_17"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas com exame identificando 17 ovos ou mais."
+
+[[coluna]]
+nome = "quantidade_positivos_schistosoma"
+nome_na_fonte = ["QT_POS"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para ovos de Schistosoma mansoni."
+
+[[coluna]]
+nome = "quantidade_a_tratar"
+nome_na_fonte = ["QT_ATRAT"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas previstas para medicação contra esquistossomose."
+
+[[coluna]]
+nome = "quantidade_tratados"
+nome_na_fonte = ["QT_TRAT"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas tratadas contra esquistossomose."
+
+[[coluna]]
+nome = "quantidade_contraindicacao"
+nome_na_fonte = ["QT_CI"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas não tratadas por contraindicação."
+
+[[coluna]]
+nome = "quantidade_recusa"
+nome_na_fonte = ["QT_REC"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas não tratadas por recusa."
+
+[[coluna]]
+nome = "quantidade_ausencia"
+nome_na_fonte = ["QT_AUS"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas não tratadas por ausência."
+
+[[coluna]]
+nome = "quantidade_ascaris"
+nome_na_fonte = ["QT_ASC"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Ascaris lumbricoides."
+
+[[coluna]]
+nome = "quantidade_ancilostomo"
+nome_na_fonte = ["QT_ANC"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Ancilostomo duodenale."
+
+[[coluna]]
+nome = "quantidade_taenia"
+nome_na_fonte = ["QT_TAE"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Taenia."
+
+[[coluna]]
+nome = "quantidade_trichocephalus"
+nome_na_fonte = ["QT_TT"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Trichocephalus trichiura."
+
+[[coluna]]
+nome = "quantidade_enterobius"
+nome_na_fonte = ["QT_EV"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Enterobius vermicularis."
+
+[[coluna]]
+nome = "quantidade_strongyloides"
+nome_na_fonte = ["QT_SE"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Strongyloides stercoralis."
+
+[[coluna]]
+nome = "quantidade_hymenolepis"
+nome_na_fonte = ["QT_HN"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para Hymenolepis nana."
+
+[[coluna]]
+nome = "quantidade_outras_verminoses"
+nome_na_fonte = ["QT_OUT"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de pessoas positivas para outras verminoses."
+
+[[coluna]]
+nome = "quantidade_caramujos_capturados"
+nome_na_fonte = ["QT_CAP"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de caramujos capturados na atividade de malacologia."
+
+[[coluna]]
+nome = "quantidade_estacoes_pesquisadas"
+nome_na_fonte = ["QT_PESQ"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Número de estações pesquisadas."
+
+[[coluna]]
+nome = "quantidade_biomphalaria_glabrata"
+nome_na_fonte = ["QT_BGLA"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos capturados da espécie Biomphalaria glabrata."
+
+[[coluna]]
+nome = "quantidade_biomphalaria_straminea"
+nome_na_fonte = ["QT_BSTR"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos capturados da espécie Biomphalaria straminea."
+
+[[coluna]]
+nome = "quantidade_biomphalaria_tenagophila"
+nome_na_fonte = ["QT_BTEN"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos capturados da espécie Biomphalaria tenagophila."
+
+[[coluna]]
+nome = "quantidade_outros_caramujos"
+nome_na_fonte = ["QT_OUT1"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos capturados de outras espécies."
+
+[[coluna]]
+nome = "quantidade_positivos_glabrata"
+nome_na_fonte = ["QT_POSBGLA"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos positivos da espécie Biomphalaria glabrata."
+
+[[coluna]]
+nome = "quantidade_positivos_tenagophila"
+nome_na_fonte = ["QT_POSBTEN"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos positivos da espécie Biomphalaria tenagophila."
+
+[[coluna]]
+nome = "quantidade_positivos_straminea"
+nome_na_fonte = ["QT_POSBSTR"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos positivos da espécie Biomphalaria straminea."
+
+[[coluna]]
+nome = "quantidade_positivos_outros_caramujos"
+nome_na_fonte = ["QT_POSOUT"]
+tipo = "int32"
+sentinelas = ["\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"]
+descricao = "Quantidade de caramujos positivos de outras espécies."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

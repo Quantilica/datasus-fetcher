@@ -1,0 +1,245 @@
+# Contrato de colunas do dataset datasus/sisprenatal-pn.
+
+[dataset]
+id = "sisprenatal-pn"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano_gestacao"
+nome_na_fonte = ["NU_ANO_GES"]
+tipo = "int32"
+descricao = "Ano da gestação (quatro dígitos)."
+
+[[coluna]]
+nome = "data_atendimento"
+nome_na_fonte = ["DT_ATEND"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data ou competência do atendimento de pré-natal."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["CO_UF_IBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE da unidade da federação do atendimento."
+
+[[coluna]]
+nome = "codigo_gestacao"
+nome_na_fonte = ["NU_GESTA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Identificador numérico da gestação no sistema (preservado como texto)."
+
+[[coluna]]
+nome = "codigo_gestante"
+nome_na_fonte = ["CO_GESTANT"]
+tipo = "string"
+descricao = "Código da gestante no sistema (zerado nos arquivos conferidos)."
+
+[[coluna]]
+nome = "codigo_pais"
+nome_na_fonte = ["CO_PAIS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do país de nascimento da gestante."
+
+[[coluna]]
+nome = "cns_gestante"
+nome_na_fonte = ["NU_CNS"]
+tipo = "string"
+descricao = "Cartão Nacional de Saúde codificado da gestante."
+
+[[coluna]]
+nome = "idade_gestante"
+nome_na_fonte = ["NU_IDADE"]
+tipo = "int32"
+unidade = "anos"
+descricao = "Idade da gestante em anos."
+
+[[coluna]]
+nome = "nis_gestante"
+nome_na_fonte = ["NU_NIS"]
+tipo = "string"
+descricao = "Número de Identificação Social (NIS) da gestante."
+
+[[coluna]]
+nome = "nis_responsavel"
+nome_na_fonte = ["NU_NIS_REP"]
+tipo = "string"
+descricao = "Número de Identificação Social (NIS) do responsável."
+
+[[coluna]]
+nome = "zona_residencia"
+nome_na_fonte = ["DS_ZONA"]
+tipo = "string"
+descricao = "Zona de residência da gestante (URBANA, RURAL, PERIURBANA ou IGNORADO)."
+
+[[coluna]]
+nome = "quantidade_abortos_ectopica"
+nome_na_fonte = ["QT_AB_ECT"]
+tipo = "int32"
+descricao = "Quantidade de abortos por gravidez ectópica."
+
+[[coluna]]
+nome = "quantidade_abortos_geral"
+nome_na_fonte = ["QT_AB_GER"]
+tipo = "int32"
+descricao = "Quantidade de abortos em geral."
+
+[[coluna]]
+nome = "quantidade_abortos_molar"
+nome_na_fonte = ["QT_AB_MOL"]
+tipo = "int32"
+descricao = "Quantidade de abortos por gravidez molar."
+
+[[coluna]]
+nome = "quantidade_mortos_apos_parto"
+nome_na_fonte = ["QT_MOR_APS"]
+tipo = "int32"
+descricao = "Quantidade de filhos mortos após o parto."
+
+[[coluna]]
+nome = "quantidade_mortos_antes_parto"
+nome_na_fonte = ["QT_MOR_PS"]
+tipo = "int32"
+descricao = "Quantidade de filhos mortos antes do parto."
+
+[[coluna]]
+nome = "quantidade_nascidos_mortos"
+nome_na_fonte = ["QT_NSC_MOR"]
+tipo = "int32"
+descricao = "Quantidade de nascidos mortos."
+
+[[coluna]]
+nome = "quantidade_nascidos_vivos"
+nome_na_fonte = ["QT_NSC_VIV"]
+tipo = "int32"
+descricao = "Quantidade de nascidos vivos."
+
+[[coluna]]
+nome = "quantidade_partos_cesareos"
+nome_na_fonte = ["QT_PRT_CIR"]
+tipo = "int32"
+descricao = "Quantidade de partos cirúrgicos (cesáreas)."
+
+[[coluna]]
+nome = "quantidade_partos_forceps"
+nome_na_fonte = ["QT_PRT_FOR"]
+tipo = "int32"
+descricao = "Quantidade de partos com fórceps."
+
+[[coluna]]
+nome = "quantidade_partos_vaginais"
+nome_na_fonte = ["QT_PRT_VAG"]
+tipo = "int32"
+descricao = "Quantidade de partos vaginais."
+
+[[coluna]]
+nome = "auxilio_deslocamento"
+nome_na_fonte = ["ST_AUX_DSL"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indicador de auxílio deslocamento (S ou N; sem definição oficial consultada)."
+
+[[coluna]]
+nome = "gravidez_anterior"
+nome_na_fonte = ["ST_GRA_ANT"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indicador de gravidez anterior (S ou N; sem definição oficial consultada)."
+
+[[coluna]]
+nome = "gravidez_planejada"
+nome_na_fonte = ["ST_GRA_PLA"]
+tipo = "bool"
+verdadeiro = ["S"]
+falso = ["N"]
+descricao = "Indicador de gravidez planejada (S ou N; sem definição oficial consultada)."
+
+[[coluna]]
+nome = "data_ultima_menstruacao"
+nome_na_fonte = ["DT_DUM"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da última menstruação."
+
+[[coluna]]
+nome = "data_provavel_parto"
+nome_na_fonte = ["DT_DPP"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data provável do parto."
+
+[[coluna]]
+nome = "codigo_tipo_gravidez"
+nome_na_fonte = ["CO_TPO_GRA"]
+tipo = "string"
+descricao = "Código do tipo de gravidez."
+
+[[coluna]]
+nome = "codigo_escolaridade"
+nome_na_fonte = ["CO_ESC_GP"]
+tipo = "string"
+descricao = "Código de escolaridade da gestante."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["CO_RAC_GP"]
+tipo = "string"
+descricao = "Código de raça/cor da gestante."
+
+[[coluna]]
+nome = "codigo_etnia"
+nome_na_fonte = ["CO_ETN_GP"]
+tipo = "string"
+descricao = "Código de etnia indígena da gestante."
+
+[[coluna]]
+nome = "codigo_situacao_familiar"
+nome_na_fonte = ["CO_STF_GP"]
+tipo = "string"
+descricao = "Código de situação familiar da gestante."
+
+[[coluna]]
+nome = "codigo_municipio_ubs"
+nome_na_fonte = ["CO_MUN_UBS"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código IBGE do município da unidade básica de saúde (6 dígitos)."
+
+[[coluna]]
+nome = "quantidade_consultas_num"
+nome_na_fonte = ["QT_CONS"]
+tipo = "int32"
+unidade = "consultas"
+descricao = "Quantidade de consultas de pré-natal (campo numérico na fonte)."
+
+[[coluna]]
+nome = "quantidade_consultas"
+nome_na_fonte = ["QT_CONSULT"]
+tipo = "int32"
+unidade = "consultas"
+descricao = "Quantidade de consultas de pré-natal (campo textual na fonte)."
+
+[[coluna]]
+nome = "situacao_gestacao"
+nome_na_fonte = ["ST_GESTAC"]
+tipo = "string"
+descricao = "Situação da gestação (A aberta, F finalizada)."
+
+[[coluna]]
+nome = "data_inclusao"
+nome_na_fonte = ["DT_INC"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de inclusão do registro no sistema."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

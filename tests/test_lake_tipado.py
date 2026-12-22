@@ -189,3 +189,68 @@ def test_base_territorial_coluna_extra_falha(tmp_path: Path) -> None:
     assert res.converted == 0
     assert len(res.errors) == 1
     assert "extra_inesperada" in res.errors[0]
+
+
+def test_grupo_tipado_multimembro_e_pool_paralelo(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Dois membros em ``write_group`` com colunas ausentes distintas no pool."""
+    from datasus_fetcher import _decode_pool
+
+    raw = tmp_path / "raw" / "pce" / "2026"
+    raw.mkdir(parents=True)
+    comum = [
+        ("ID_UF", "C", 2, 0),
+        ("ID_DISTR", "C", 8, 0),
+        ("ID_LOC", "C", 12, 0),
+        ("DT_COMP", "C", 6, 0),
+        ("QT_POP", "C", 6, 0),
+        ("QT_17", "C", 5, 0),
+        ("QT_NRECOL", "C", 9, 0),
+    ]
+    # AC traz SG_UF (sem CS_FASE/NU_FASE); AL traz CS_FASE/NU_FASE (sem SG_UF).
+    make_dbf(
+        raw / "pce_2026-ac@20260603.dbf",
+        [*comum, ("SG_UF", "C", 2, 0)],
+        [("12", "\x00" * 8, "120001000001", "202601", ".", "\x00" * 5, "-2", "AC")],
+    )
+    make_dbf(
+        raw / "pce_2026-al@20260603.dbf",
+        [*comum, ("CS_FASE", "C", 1, 0), ("NU_FASE", "N", 2, 0)],
+        [("27", "01", "270001000001", "202601", "150", "3", "10", "1", "2")],
+    )
+    monkeypatch.setenv("DATASUS_DECODE_WORKERS", "2")
+    monkeypatch.setattr(_decode_pool, "MIN_PARALLEL_BYTES", 0)
+
+    lake = tmp_path / "lake"
+    res = converter.convert(tmp_path / "raw", lake, datasets=["pce"])
+    assert res.errors == [], res.errors
+    assert res.converted == 2
+    assert res.fallbacks == 0
+
+    ds_dir = lake / SOURCE_ID / "pce"
+    assert check_dataset(ds_dir) == []
+    pfile = next(ds_dir.rglob("*.parquet"))
+    pf = pq.ParquetFile(pfile)
+    types = {f.name: f.type for f in pf.schema_arrow}
+    assert types["competencia"] == pa.date32()
+    assert types["quantidade_populacao_trabalhada"] == pa.int32()
+    assert types["quantidade_ovos_17_ou_mais"] == pa.int32()
+    assert types["quantidade_nao_recolhidos"] == pa.int32()
+    assert types["numero_fase"] == pa.int32()
+    assert types["sigla_uf_arquivo"] == pa.string()
+    assert "uf" not in types
+    assert pa.large_string() not in types.values()
+    assert pa.null() not in types.values()
+    tbl = pq.read_table(pfile).sort_by([("sigla_uf_arquivo", "ascending")])
+    assert tbl["sigla_uf_arquivo"].to_pylist() == ["ac", "al"]
+    assert tbl["quantidade_populacao_trabalhada"].to_pylist() == [None, 150]
+    assert tbl["quantidade_ovos_17_ou_mais"].to_pylist() == [None, 3]
+    assert tbl["quantidade_nao_recolhidos"].to_pylist() == [-2, 10]
+    assert tbl["codigo_distrito_saude"].to_pylist() == [None, "01"]
+    assert tbl["sigla_uf"].to_pylist() == ["AC", None]
+    assert tbl["codigo_fase"].to_pylist() == [None, "1"]
+    members = json.loads(pf.schema_arrow.metadata[b"quantilica.members"])
+    assert "sigla_uf_arquivo" not in members["pce_2026-ac"].get("missing_columns", [])
+    assert "codigo_fase" in members["pce_2026-ac"].get("missing_columns", [])
+    assert "sigla_uf" in members["pce_2026-al"].get("missing_columns", [])

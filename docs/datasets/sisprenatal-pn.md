@@ -6,16 +6,20 @@ dataset:
   resumo: 'Pré-Natal do DATASUS: um registro de acompanhamento de gestante.'
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SISPRENATAL/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2012-01
     fim: 2014-12
   unidade: um registro de acompanhamento de gestante
   granularidade:
-    espacial: município de residência da gestante e da unidade de saúde; um arquivo por UF
+    espacial: município de residência da gestante e da unidade de saúde; um arquivo
+      por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
@@ -24,7 +28,9 @@ dataset:
     chave: []
     colunas: 38
   unidades_de_medida:
-    qt_cons: quantidade
+    quantidade_consultas_num: consultas
+    idade_gestante: anos
+    quantidade_consultas: consultas
   dados_pessoais:
   - coluna: nu_cns
     categoria: Cartão Nacional de Saúde (CNS)
@@ -106,54 +112,65 @@ Nomes verificados contra o arquivo real `PNSP1408.dbc` (36 colunas). Não há mu
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `nu_ano_ges` | `NU_ANO_GES` | texto | Ano da gestação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_atend` | `DT_ATEND` | data | Data do atendimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_uf_ibge` | `CO_UF_IBGE` | texto | UF do atendimento (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_gesta` | `NU_GESTA` | texto | Número de gestações da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_gestant` | `CO_GESTANT` | texto | Código da gestante (identificador codificado) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pais` | `CO_PAIS` | texto | Código do país de nascimento da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_cns` | `NU_CNS` | texto | Número do Cartão Nacional de Saúde da gestante (codificado) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_idade` | `NU_IDADE` | texto | Idade da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_nis` | `NU_NIS` | texto | Número de Identificação Social (NIS) da gestante (codificado) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `nu_nis_rep` | `NU_NIS_REP` | texto | Número de Identificação Social (NIS) do responsável (codificado) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ds_zona` | `DS_ZONA` | texto | Zona de residência (urbana ou rural) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_ab_ect` | `QT_AB_ECT` | texto | Quantidade de abortos por gravidez ectópica (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_ab_ger` | `QT_AB_GER` | texto | Quantidade de abortos (geral) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_ab_mol` | `QT_AB_MOL` | texto | Quantidade de abortos por gravidez molar (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_mor_aps` | `QT_MOR_APS` | texto | Quantidade de filhos mortos após o parto (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_mor_ps` | `QT_MOR_PS` | texto | Quantidade de filhos mortos antes do parto (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_nsc_mor` | `QT_NSC_MOR` | texto | Quantidade de nascidos mortos (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_nsc_viv` | `QT_NSC_VIV` | texto | Quantidade de nascidos vivos (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_prt_cir` | `QT_PRT_CIR` | texto | Quantidade de partos cirúrgicos (cesáreas) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_prt_for` | `QT_PRT_FOR` | texto | Quantidade de partos com fórceps (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_prt_vag` | `QT_PRT_VAG` | texto | Quantidade de partos vaginais (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `st_aux_dsl` | `ST_AUX_DSL` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `st_gra_ant` | `ST_GRA_ANT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `st_gra_pla` | `ST_GRA_PLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dt_dum` | `DT_DUM` | texto | Data da última menstruação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_dpp` | `DT_DPP` | texto | Data provável do parto (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_tpo_gra` | `CO_TPO_GRA` | texto | Tipo de gravidez (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_esc_gp` | `CO_ESC_GP` | texto | Escolaridade da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_rac_gp` | `CO_RAC_GP` | texto | Raça/cor da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_etn_gp` | `CO_ETN_GP` | texto | Etnia da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_stf_gp` | `CO_STF_GP` | texto | Situação familiar da gestante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_mun_ubs` | `CO_MUN_UBS` | texto | Município da unidade básica de saúde (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_cons` | `QT_CONS` | inteiro | Quantidade de consultas (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qt_consult` | `QT_CONSULT` | texto | Quantidade de consultas de pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `st_gestac` | `ST_GESTAC` | texto | Situação da gestação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_inc` | `DT_INC` | texto | Data de inclusão do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `ano_gestacao` | `NU_ANO_GES` | inteiro | Ano da gestação (quatro dígitos). | — | — |
+| `data_atendimento` | `DT_ATEND` | data | Data ou competência do atendimento de pré-natal. | — | — |
+| `codigo_uf` | `CO_UF_IBGE` | texto | Código IBGE da unidade da federação do atendimento. | — | — |
+| `codigo_gestacao` | `NU_GESTA` | texto | Identificador numérico da gestação no sistema (preservado como texto). | — | — |
+| `codigo_gestante` | `CO_GESTANT` | texto | Código da gestante no sistema (zerado nos arquivos conferidos). | — | — |
+| `codigo_pais` | `CO_PAIS` | texto | Código do país de nascimento da gestante. | — | — |
+| `cns_gestante` | `NU_CNS` | texto | Cartão Nacional de Saúde codificado da gestante. | — | — |
+| `idade_gestante` | `NU_IDADE` | inteiro | Idade da gestante em anos. | anos | — |
+| `nis_gestante` | `NU_NIS` | texto | Número de Identificação Social (NIS) da gestante. | — | — |
+| `nis_responsavel` | `NU_NIS_REP` | texto | Número de Identificação Social (NIS) do responsável. | — | — |
+| `zona_residencia` | `DS_ZONA` | texto | Zona de residência da gestante (URBANA, RURAL, PERIURBANA ou IGNORADO). | — | — |
+| `quantidade_abortos_ectopica` | `QT_AB_ECT` | inteiro | Quantidade de abortos por gravidez ectópica. | — | — |
+| `quantidade_abortos_geral` | `QT_AB_GER` | inteiro | Quantidade de abortos em geral. | — | — |
+| `quantidade_abortos_molar` | `QT_AB_MOL` | inteiro | Quantidade de abortos por gravidez molar. | — | — |
+| `quantidade_mortos_apos_parto` | `QT_MOR_APS` | inteiro | Quantidade de filhos mortos após o parto. | — | — |
+| `quantidade_mortos_antes_parto` | `QT_MOR_PS` | inteiro | Quantidade de filhos mortos antes do parto. | — | — |
+| `quantidade_nascidos_mortos` | `QT_NSC_MOR` | inteiro | Quantidade de nascidos mortos. | — | — |
+| `quantidade_nascidos_vivos` | `QT_NSC_VIV` | inteiro | Quantidade de nascidos vivos. | — | — |
+| `quantidade_partos_cesareos` | `QT_PRT_CIR` | inteiro | Quantidade de partos cirúrgicos (cesáreas). | — | — |
+| `quantidade_partos_forceps` | `QT_PRT_FOR` | inteiro | Quantidade de partos com fórceps. | — | — |
+| `quantidade_partos_vaginais` | `QT_PRT_VAG` | inteiro | Quantidade de partos vaginais. | — | — |
+| `auxilio_deslocamento` | `ST_AUX_DSL` | lógico | Indicador de auxílio deslocamento (S ou N; sem definição oficial consultada). | — | — |
+| `gravidez_anterior` | `ST_GRA_ANT` | lógico | Indicador de gravidez anterior (S ou N; sem definição oficial consultada). | — | — |
+| `gravidez_planejada` | `ST_GRA_PLA` | lógico | Indicador de gravidez planejada (S ou N; sem definição oficial consultada). | — | — |
+| `data_ultima_menstruacao` | `DT_DUM` | data | Data da última menstruação. | — | — |
+| `data_provavel_parto` | `DT_DPP` | data | Data provável do parto. | — | — |
+| `codigo_tipo_gravidez` | `CO_TPO_GRA` | texto | Código do tipo de gravidez. | — | — |
+| `codigo_escolaridade` | `CO_ESC_GP` | texto | Código de escolaridade da gestante. | — | — |
+| `codigo_raca_cor` | `CO_RAC_GP` | texto | Código de raça/cor da gestante. | — | — |
+| `codigo_etnia` | `CO_ETN_GP` | texto | Código de etnia indígena da gestante. | — | — |
+| `codigo_situacao_familiar` | `CO_STF_GP` | texto | Código de situação familiar da gestante. | — | — |
+| `codigo_municipio_ubs` | `CO_MUN_UBS` | texto | Código IBGE do município da unidade básica de saúde (6 dígitos). | — | — |
+| `quantidade_consultas_num` | `QT_CONS` | inteiro | Quantidade de consultas de pré-natal (campo numérico na fonte). | consultas | — |
+| `quantidade_consultas` | `QT_CONSULT` | inteiro | Quantidade de consultas de pré-natal (campo textual na fonte). | consultas | — |
+| `situacao_gestacao` | `ST_GESTAC` | texto | Situação da gestação (A aberta, F finalizada). | — | — |
+| `data_inclusao` | `DT_INC` | data | Data de inclusão do registro no sistema. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sisprenatal-pn`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sisprenatal-pn`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 1, texto: 36.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 14, lógico: 3, texto: 17.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sisprenatal-pn.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -179,9 +196,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

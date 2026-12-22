@@ -7,644 +7,496 @@
   ],
   "colunas": [
     {
-      "nome": "co_seq",
+      "nome": "codigo_sequencial",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_notific",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ano_not",
+      "nome": "ano_notificacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "tp_notific",
+      "nome": "tipo_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_nascmae",
+      "nome": "data_nascimento_mae",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "idadeges",
+      "nome": "idade_gestante",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "racacor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "regiaores",
+      "nome": "codigo_regiao_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ufres",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codmunres",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_residencia_alt",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_nasc",
+      "nome": "data_nascimento",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ano_nasc",
+      "nome": "ano_nascimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "peso",
+      "nome": "peso_nascer",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "compriment",
+      "nome": "comprimento_nascer",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "perimcefal",
+      "nome": "perimetro_cefalico",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "double"
+      ]
     },
     {
-      "nome": "diamcefal",
+      "nome": "diametro_cefalico",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "double"
+      ]
     },
     {
-      "nome": "microcefal",
+      "nome": "codigo_microcefalia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "def_neuro",
+      "nome": "deficiencia_neurologica",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "def_audit",
+      "nome": "deficiencia_auditiva",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "def_visual",
+      "nome": "deficiencia_visual",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "tpdeteccao",
+      "nome": "codigo_tipo_deteccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "gest_diag",
+      "nome": "semanas_gestacao_diagnostico",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "gravidez",
+      "nome": "codigo_gravidez",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "class_feto",
+      "nome": "codigo_classificacao_feto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dt_sintoma",
+      "nome": "data_sintoma",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "febre_ges",
+      "nome": "codigo_febre_gestacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "exant_ges",
+      "nome": "codigo_exantema_gestacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "prurido",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "conjuntiv",
+      "nome": "conjuntivite",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "dor_artic",
+      "nome": "dor_articular",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "dor_musc",
+      "nome": "dor_muscular",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
       "nome": "edema",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
       "nome": "cefaleia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "bool"
+      ]
     },
     {
-      "nome": "hipert_gan",
+      "nome": "hipertrofia_ganglionar",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "acometimento_neurologico",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "codigo_exame_storch",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "neurolog",
+      "nome": "codigo_resultado_sifilis",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "exa_torsch",
+      "nome": "codigo_resultado_toxoplasmose",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "resul_s",
+      "nome": "codigo_resultado_citomegalovirus",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "resul_to",
+      "nome": "codigo_resultado_herpes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "resul_c",
+      "nome": "exame_zika_mae",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "codigo_sorologia_igg_zika",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "resul_h",
+      "nome": "codigo_sorologia_igm_zika",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "resul_z",
+      "nome": "codigo_teste_rapido_igg_zika",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "so_igg_z",
+      "nome": "codigo_teste_rapido_igm_zika",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "so_igm_z",
+      "nome": "codigo_pcr_zika",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tr_igg_z",
+      "nome": "codigo_historico_arbovirose",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tr_igm_z",
+      "nome": "codigo_historico_malformacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "pcr_z",
+      "nome": "codigo_exame_storch_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "hist_arbov",
+      "nome": "codigo_resultado_sifilis_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "hist_malfo",
+      "nome": "codigo_resultado_toxoplasmose_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnexa_tors",
+      "nome": "codigo_resultado_citomegalovirus_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnresul_s",
+      "nome": "codigo_resultado_herpes_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnresul_to",
+      "nome": "exame_zika_rn",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "codigo_sorologia_igg_zika_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnresul_c",
+      "nome": "codigo_sorologia_igm_zika_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnresul_h",
+      "nome": "codigo_teste_rapido_igg_zika_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnresul_z",
+      "nome": "codigo_teste_rapido_igm_zika_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnso_igg_z",
+      "nome": "codigo_pcr_zika_rn",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rnso_igm_z",
+      "nome": "codigo_exame_ultrassom",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "rntr_igg_z",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "rntr_igm_z",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "rnpcr_z",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "exame_uss",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "dt_uss",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "exa_transf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "dt_transf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "exame_tc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "dt_tc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "exame_rs",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "dt_rs",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "regiaonot",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "ufnot",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "codmunnot",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "st_obito",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
-    },
-    {
-      "nome": "dt_obito",
+      "nome": "data_ultrassom",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "classifin",
+      "nome": "codigo_exame_transfontanela",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "etiologia",
+      "nome": "data_transfontanela",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "criterio",
+      "nome": "codigo_exame_tomografia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "status_not",
+      "nome": "data_tomografia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "dt_ult_alt",
+      "nome": "codigo_exame_ressonancia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "data_ressonancia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_regiao_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
+    },
+    {
+      "nome": "codigo_uf_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_obito",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_obito",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_classificacao_final",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_etiologia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "criterio_classificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_situacao_notificacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_ultima_alteracao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "frequencia",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2015",
-      "periodo_fim": "2024"
+      ]
     }
   ],
   "arquivos": 5

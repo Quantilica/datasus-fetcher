@@ -3,28 +3,35 @@ dataset:
   id: cih-cr
   fonte: datasus
   titulo: Comunicação de Internação Hospitalar
-  resumo: 'Comunicação de Internação Hospitalar do DATASUS: uma internação comunicada (CIH) por um estabelecimento, em uma competência.'
+  resumo: 'Comunicação de Internação Hospitalar do DATASUS: uma internação comunicada
+    (CIH) por um estabelecimento, em uma competência.'
   orgao: Ministério da Saúde — DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/CIH/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2008-01
     fim: 2011-04
   unidade: uma internação comunicada (CIH) por um estabelecimento, em uma competência
   granularidade:
-    espacial: estabelecimento e município de residência do paciente; um arquivo por UF
+    espacial: estabelecimento e município de residência do paciente; um arquivo por
+      UF
     temporal: dia da internação e da saída; competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 29
+    colunas: 27
   unidades_de_medida:
-    dias_perm: dias
+    dias_permanencia: dias
+    dias_uti_mes: dias
+    dias_uti_intermediaria: dias
   dados_pessoais:
   - coluna: nasc
     categoria: data de nascimento
@@ -100,45 +107,56 @@ Aplicações: completar o panorama de internações em municípios com hospitais
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `ano_cmpt` | `ANO_CMPT` | texto | de Informações do de Informação Hospitalar e (CIHA) de Informação de – CIHA dos arquivos CIHA*.dbf DESCRIÇÃO Ano de competência da CIH, formato AA | — | todos |
-| `mes_cmpt` | `MES_CMPT` | texto | Mês de competência da CIH, formato MM | — | todos |
-| `espec` | `ESPEC` | texto | (Vazio) | — | todos |
-| `cgc_hosp` | `CGC_HOSP` | texto | CNPJ do Estabelecimento de Saúde | — | todos |
-| `munic_res` | `MUNIC_RES` | texto | Município de residência | — | todos |
-| `nasc` | `NASC` | texto | Data de nascimento do paciente | — | todos |
-| `sexo` | `SEXO` | texto | Sexo do paciente | — | todos |
-| `uti_mes_to` | `UTI_MES_TO` | texto | (zerado) | — | todos |
-| `uti_int_to` | `UTI_INT_TO` | texto | Total de dias de UTI intermediária durante a internação | — | todos |
-| `proc_rea` | `PROC_REA` | texto | Procedimento realizado | — | todos |
-| `dt_inter` | `DT_INTER` | data | Data de internação (AAAAMMDD, convertida para data) | — | todos |
-| `dt_saida` | `DT_SAIDA` | data | Data de saída, formato AAAAMMDD | — | todos |
-| `diag_princ` | `DIAG_PRINC` | texto | Diagnóstico principal, segundo a CID-10 | — | todos |
-| `diag_secun` | `DIAG_SECUN` | texto | Diagnóstico secundário, segundo a CID-10 | — | todos |
-| `cobranca` | `COBRANCA` | texto | Motivo da cobrança | — | todos |
-| `natureza` | `NATUREZA` | texto | Natureza da relação do hospital com o SUS | — | todos |
-| `gestao` | `GESTAO` | texto | Indica o tipo de gestão do hospital | — | todos |
-| `munic_mov` | `MUNIC_MOV` | texto | Código do município onde se localiza o hospital Unidade de medida da idade: | — | todos |
-| `cod_idade` | `COD_IDADE` | texto | 0 – ignorada 2 – dias 3 – meses 4 – anos 5 – anos (mais de 100) | — | todos |
-| `idade` | `IDADE` | texto | Idade, na unidade do campo COD_IDADE | — | todos |
-| `dias_perm` | `DIAS_PERM` | inteiro | Dias de permanência | — | todos |
-| `morte` | `MORTE` | texto | Indica se o paciente teve saída com morte: 0– Não 1 – Sim | — | todos |
-| `nacional` | `NACIONAL` | texto | (Vazio) | — | todos |
-| `car_int` | `CAR_INT` | texto | (Vazio) | — | todos |
-| `homonimo` | `HOMONIMO` | texto | (Vazio) | — | todos |
-| `cnes` | `CNES` | texto | Código CNES do estabelecimento | — | todos |
-| `fonte` | `FONTE` | texto | Fonte da remuneração | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `ano` | `ANO_CMPT` | inteiro | Ano de competência da comunicação de internação hospitalar; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `mes` | `MES_CMPT` | inteiro | Mês de competência da comunicação de internação hospitalar (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `especialidade` | `ESPEC` | texto | Especialidade do leito (vazio nas versões publicadas conferidas). | — | — |
+| `cnpj_hospital` | `CGC_HOSP` | texto | CNPJ do estabelecimento de saúde. | — | — |
+| `codigo_municipio_residencia` | `MUNIC_RES` | texto | Código IBGE do município de residência do paciente (6 dígitos). | — | — |
+| `data_nascimento` | `NASC` | data | Data de nascimento do paciente. | — | — |
+| `sexo` | `SEXO` | texto | Sexo do paciente (código da fonte). | — | — |
+| `dias_uti_mes` | `UTI_MES_TO` | inteiro | Total de dias de UTI no mês (zerado nas versões conferidas). | dias | — |
+| `dias_uti_intermediaria` | `UTI_INT_TO` | inteiro | Total de dias de UTI intermediária durante a internação. | dias | — |
+| `codigo_procedimento_realizado` | `PROC_REA` | texto | Código do procedimento principal realizado. | — | — |
+| `data_internacao` | `DT_INTER` | data | Data de internação do paciente. | — | — |
+| `data_saida` | `DT_SAIDA` | data | Data de saída do paciente. | — | — |
+| `cid_diagnostico_principal` | `DIAG_PRINC` | texto | Diagnóstico principal segundo a CID-10. | — | — |
+| `cid_diagnostico_secundario` | `DIAG_SECUN` | texto | Diagnóstico secundário segundo a CID-10. | — | — |
+| `codigo_cobranca` | `COBRANCA` | texto | Código do motivo de cobrança ou saída. | — | — |
+| `codigo_natureza` | `NATUREZA` | texto | Natureza da relação do hospital com o SUS. | — | — |
+| `tipo_gestao` | `GESTAO` | texto | Tipo de gestão do hospital (D, E, M ou S). | — | — |
+| `codigo_municipio_movimento` | `MUNIC_MOV` | texto | Código IBGE do município onde se localiza o hospital (6 dígitos). | — | — |
+| `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade (0 ignorada, 2 dias, 3 meses, 4 anos, 5 anos acima de 100). | — | — |
+| `idade_valor` | `IDADE` | texto | Valor da idade na unidade indicada por codigo_unidade_idade. | — | — |
+| `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de permanência na internação. | dias | — |
+| `obito` | `MORTE` | lógico | Indica se a saída do paciente ocorreu por óbito. | — | — |
+| `codigo_nacionalidade` | `NACIONAL` | texto | Código de nacionalidade do paciente (vazio nas versões conferidas). | — | — |
+| `codigo_carater_internacao` | `CAR_INT` | texto | Código do caráter da internação (vazio nas versões conferidas). | — | — |
+| `indicador_homonimo` | `HOMONIMO` | texto | Indicador de paciente homônimo (vazio nas versões conferidas). | — | — |
+| `codigo_cnes` | `CNES` | texto | Código CNES do estabelecimento de saúde (7 dígitos). | — | — |
+| `codigo_fonte_remuneracao` | `FONTE` | texto | Código da fonte de remuneração do atendimento. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/cih-cr`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/cih-cr`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 2, inteiro: 1, texto: 26.
+- **Tipos nas amostras** (número de colunas): data: 3, inteiro: 3, lógico: 1, texto: 20.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `cih-cr.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -165,9 +183,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```
