@@ -7,500 +7,382 @@
   ],
   "colunas": [
     {
-      "nome": "origem",
+      "nome": "codigo_origem_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codestab",
+      "nome": "codigo_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codmunnasc",
+      "nome": "codigo_municipio_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "locnasc",
+      "nome": "codigo_local_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "idademae",
+      "nome": "idade_mae_anos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "estcivmae",
+      "nome": "codigo_estado_civil_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "escmae",
+      "nome": "codigo_escolaridade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codocupmae",
+      "nome": "codigo_ocupacao_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "qtdfilvivo",
+      "nome": "filhos_vivos_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "qtdfilmort",
+      "nome": "filhos_mortos_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codmunres",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "gestacao",
+      "nome": "codigo_semanas_gestacao_faixa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "gravidez",
+      "nome": "codigo_tipo_gravidez",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "parto",
+      "nome": "codigo_tipo_parto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "consultas",
+      "nome": "faixa_consultas_pre_natal",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "dtnasc",
+      "nome": "data_nascimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "horanasc",
+      "nome": "texto_hora_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "apgar1",
+      "nome": "escore_apgar_1_minuto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "apgar5",
+      "nome": "escore_apgar_5_minutos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "racacor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "peso",
+      "nome": "peso_nascer_gramas",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "idanomal",
+      "nome": "codigo_anomalia_congenita",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtcadastro",
+      "nome": "data_cadastro",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "codanomal",
+      "nome": "cid_anomalia_congenita",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "numerolote",
+      "nome": "numero_lote",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "versaosist",
+      "nome": "versao_sistema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtrecebim",
+      "nome": "data_recebimento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "difdata",
+      "nome": "diferenca_dias_nascimento_recebimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtrecoriga",
+      "nome": "data_recebimento_original",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "naturalmae",
+      "nome": "codigo_naturalidade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codmunnatu",
+      "nome": "codigo_municipio_naturalidade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codufnatu",
+      "nome": "codigo_uf_naturalidade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "escmae2010",
+      "nome": "codigo_escolaridade_mae_2010",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "seriescmae",
+      "nome": "serie_escolaridade_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtnascmae",
+      "nome": "data_nascimento_mae",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "racacormae",
+      "nome": "codigo_raca_cor_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "qtdgestant",
+      "nome": "gestacoes_anteriores_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "qtdpartnor",
+      "nome": "partos_normais_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "qtdpartces",
+      "nome": "partos_cesareos_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "idadepai",
+      "nome": "idade_pai_anos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtultmenst",
+      "nome": "data_ultima_menstruacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "semagestac",
+      "nome": "semanas_gestacao_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tpmetestim",
+      "nome": "tipo_metodo_estimativa_gestacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "consprenat",
+      "nome": "consultas_pre_natal_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "mesprenat",
+      "nome": "mes_inicio_pre_natal_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tpapresent",
+      "nome": "tipo_apresentacao_recem_nascido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "sttrabpart",
+      "nome": "codigo_trabalho_parto_induzido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "stcesparto",
+      "nome": "codigo_cesarea_antes_trabalho_parto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tpnascassi",
+      "nome": "tipo_assistencia_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tpfuncresp",
+      "nome": "tipo_funcao_responsavel",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tpdocresp",
+      "nome": "tipo_documento_responsavel",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dtdeclarac",
+      "nome": "data_declaracao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "escmaeagr1",
+      "nome": "codigo_escolaridade_mae_agregada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "stdnepidem",
+      "nome": "indicador_dn_epidemiologica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "stdnnova",
+      "nome": "indicador_dn_nova",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "codpaisres",
+      "nome": "codigo_pais_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "tprobson",
+      "nome": "codigo_grupo_robson",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "paridade",
+      "nome": "codigo_paridade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "kotelchuck",
+      "nome": "indice_kotelchuck",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "contador",
+      "nome": "numero_sequencial_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2014",
-      "periodo_fim": "2024"
+      ]
     }
   ],
   "arquivos": 5

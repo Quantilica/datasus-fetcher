@@ -1,0 +1,391 @@
+# Contrato de colunas do dataset datasus/sinasc-dnex.
+
+[dataset]
+id = "sinasc-dnex"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_origem_registro"
+nome_na_fonte = ["ORIGEM"]
+tipo = "string"
+descricao = "Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_estabelecimento"
+nome_na_fonte = ["CODESTAB"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
+
+[[coluna]]
+nome = "codigo_municipio_nascimento"
+nome_na_fonte = ["CODMUNNASC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município de ocorrência do nascimento (IBGE)."
+
+[[coluna]]
+nome = "codigo_local_nascimento"
+nome_na_fonte = ["LOCNASC"]
+tipo = "string"
+descricao = "Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado."
+
+[[coluna]]
+nome = "idade_mae_anos"
+nome_na_fonte = ["IDADEMAE"]
+tipo = "string"
+descricao = "Idade da mãe."
+
+[[coluna]]
+nome = "codigo_estado_civil_mae"
+nome_na_fonte = ["ESTCIVMAE"]
+tipo = "string"
+descricao = "Situação conjugal da mãe."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae"
+nome_na_fonte = ["ESCMAE"]
+tipo = "string"
+descricao = "Escolaridade da mãe em anos."
+
+[[coluna]]
+nome = "codigo_ocupacao_mae"
+nome_na_fonte = ["CODOCUPMAE"]
+tipo = "string"
+descricao = "Ocupação habitual da mãe (CBO)."
+
+[[coluna]]
+nome = "filhos_vivos_codigo"
+nome_na_fonte = ["QTDFILVIVO"]
+tipo = "string"
+descricao = "Número de filhos vivos."
+
+[[coluna]]
+nome = "filhos_mortos_codigo"
+nome_na_fonte = ["QTDFILMORT"]
+tipo = "string"
+descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["CODMUNRES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe."
+
+[[coluna]]
+nome = "codigo_semanas_gestacao_faixa"
+nome_na_fonte = ["GESTACAO"]
+tipo = "string"
+descricao = "Faixas de semanas de gestação."
+
+[[coluna]]
+nome = "codigo_tipo_gravidez"
+nome_na_fonte = ["GRAVIDEZ"]
+tipo = "string"
+descricao = "Tipo de gravidez."
+
+[[coluna]]
+nome = "codigo_tipo_parto"
+nome_na_fonte = ["PARTO"]
+tipo = "string"
+descricao = "Tipo de parto."
+
+[[coluna]]
+nome = "faixa_consultas_pre_natal"
+nome_na_fonte = ["CONSULTAS"]
+tipo = "int32"
+descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DTNASC"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
+
+[[coluna]]
+nome = "texto_hora_nascimento"
+nome_na_fonte = ["HORANASC"]
+tipo = "string"
+descricao = "Hora do nascimento."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["SEXO"]
+tipo = "string"
+descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo."
+
+[[coluna]]
+nome = "escore_apgar_1_minuto"
+nome_na_fonte = ["APGAR1"]
+tipo = "string"
+descricao = "Índice de Apgar no 1º minuto."
+
+[[coluna]]
+nome = "escore_apgar_5_minutos"
+nome_na_fonte = ["APGAR5"]
+tipo = "string"
+descricao = "Índice de Apgar no 5º minuto."
+
+[[coluna]]
+nome = "codigo_raca_cor"
+nome_na_fonte = ["RACACOR"]
+tipo = "string"
+descricao = "Cor informada pelo responsável pelas informações do falecido."
+
+[[coluna]]
+nome = "peso_nascer_gramas"
+nome_na_fonte = ["PESO"]
+tipo = "int32"
+unidade = "g"
+descricao = "Peso ao nascer em gramas."
+
+[[coluna]]
+nome = "codigo_anomalia_congenita"
+nome_na_fonte = ["IDANOMAL"]
+tipo = "string"
+descricao = "Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado)."
+
+[[coluna]]
+nome = "data_cadastro"
+nome_na_fonte = ["DTCADASTRO"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do cadastro do óbito."
+
+[[coluna]]
+nome = "cid_anomalia_congenita"
+nome_na_fonte = ["CODANOMAL"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da anomalia congênita (CID-10, capítulo Q)."
+
+[[coluna]]
+nome = "numero_lote"
+nome_na_fonte = ["NUMEROLOTE"]
+tipo = "string"
+descricao = "Número do lote."
+
+[[coluna]]
+nome = "versao_sistema"
+nome_na_fonte = ["VERSAOSIST"]
+tipo = "string"
+descricao = "Versão do sistema."
+
+[[coluna]]
+nome = "data_recebimento"
+nome_na_fonte = ["DTRECEBIM"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data do recebimento."
+
+[[coluna]]
+nome = "diferenca_dias_nascimento_recebimento"
+nome_na_fonte = ["DIFDATA"]
+tipo = "string"
+descricao = "Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG])."
+
+[[coluna]]
+nome = "data_recebimento_original"
+nome_na_fonte = ["DTRECORIGA"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Campo Criado no Tratamento para Data do recebimento original."
+
+[[coluna]]
+nome = "codigo_naturalidade_mae"
+nome_na_fonte = ["NATURALMAE"]
+tipo = "string"
+descricao = "Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_naturalidade_mae"
+nome_na_fonte = ["CODMUNNATU"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do município de naturalidade do falecido."
+
+[[coluna]]
+nome = "codigo_uf_naturalidade_mae"
+nome_na_fonte = ["CODUFNATU"]
+tipo = "string"
+descricao = "Código da UF de naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae_2010"
+nome_na_fonte = ["ESCMAE2010"]
+tipo = "string"
+descricao = "Escolaridade 2010. Nível da última série concluída pela mãe."
+
+[[coluna]]
+nome = "serie_escolaridade_mae"
+nome_na_fonte = ["SERIESCMAE"]
+tipo = "string"
+descricao = "Última série escolar concluída pela mãe."
+
+[[coluna]]
+nome = "data_nascimento_mae"
+nome_na_fonte = ["DTNASCMAE"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data de nascimento da mãe."
+
+[[coluna]]
+nome = "codigo_raca_cor_mae"
+nome_na_fonte = ["RACACORMAE"]
+tipo = "string"
+descricao = "Raça/cor da mãe."
+
+[[coluna]]
+nome = "gestacoes_anteriores_codigo"
+nome_na_fonte = ["QTDGESTANT"]
+tipo = "string"
+descricao = "Número de gestações anteriores."
+
+[[coluna]]
+nome = "partos_normais_codigo"
+nome_na_fonte = ["QTDPARTNOR"]
+tipo = "string"
+descricao = "Número de partos vaginais anteriores."
+
+[[coluna]]
+nome = "partos_cesareos_codigo"
+nome_na_fonte = ["QTDPARTCES"]
+tipo = "string"
+descricao = "Número de partos cesáreos anteriores."
+
+[[coluna]]
+nome = "idade_pai_anos"
+nome_na_fonte = ["IDADEPAI"]
+tipo = "string"
+descricao = "Idade do pai em anos."
+
+[[coluna]]
+nome = "data_ultima_menstruacao"
+nome_na_fonte = ["DTULTMENST"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da última menstruação (DUM)."
+
+[[coluna]]
+nome = "semanas_gestacao_codigo"
+nome_na_fonte = ["SEMAGESTAC"]
+tipo = "string"
+descricao = "Semanas de gestação com dois algarismos."
+
+[[coluna]]
+nome = "tipo_metodo_estimativa_gestacao"
+nome_na_fonte = ["TPMETESTIM"]
+tipo = "string"
+descricao = "Método usado para estimar a idade gestacional."
+
+[[coluna]]
+nome = "consultas_pre_natal_codigo"
+nome_na_fonte = ["CONSPRENAT"]
+tipo = "string"
+descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "mes_inicio_pre_natal_codigo"
+nome_na_fonte = ["MESPRENAT"]
+tipo = "string"
+descricao = "Mês de gestação em que o pré-natal começou."
+
+[[coluna]]
+nome = "tipo_apresentacao_recem_nascido"
+nome_na_fonte = ["TPAPRESENT"]
+tipo = "string"
+descricao = "Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso)."
+
+[[coluna]]
+nome = "codigo_trabalho_parto_induzido"
+nome_na_fonte = ["STTRABPART"]
+tipo = "string"
+descricao = "Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica)."
+
+[[coluna]]
+nome = "codigo_cesarea_antes_trabalho_parto"
+nome_na_fonte = ["STCESPARTO"]
+tipo = "string"
+descricao = "Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica)."
+
+[[coluna]]
+nome = "tipo_assistencia_nascimento"
+nome_na_fonte = ["TPNASCASSI"]
+tipo = "string"
+descricao = "Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro)."
+
+[[coluna]]
+nome = "tipo_funcao_responsavel"
+nome_na_fonte = ["TPFUNCRESP"]
+tipo = "string"
+descricao = "Função do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "tipo_documento_responsavel"
+nome_na_fonte = ["TPDOCRESP"]
+tipo = "string"
+descricao = "Tipo de documento do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_declaracao"
+nome_na_fonte = ["DTDECLARAC"]
+tipo = "date"
+formato = "ddmmaaaa"
+descricao = "Data da declaração de nascido vivo."
+
+[[coluna]]
+nome = "codigo_escolaridade_mae_agregada"
+nome_na_fonte = ["ESCMAEAGR1"]
+tipo = "string"
+descricao = "Escolaridade da mãe agregada (ormulário a partir de 2010)."
+
+[[coluna]]
+nome = "indicador_dn_epidemiologica"
+nome_na_fonte = ["STDNEPIDEM"]
+tipo = "string"
+descricao = "Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "indicador_dn_nova"
+nome_na_fonte = ["STDNNOVA"]
+tipo = "string"
+descricao = "Indicador de formulário novo da DN (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_pais_residencia"
+nome_na_fonte = ["CODPAISRES"]
+tipo = "string"
+descricao = "Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_grupo_robson"
+nome_na_fonte = ["TPROBSON"]
+tipo = "string"
+descricao = "Grupo de Robson (classificação de partos por perfil obstétrico)."
+
+[[coluna]]
+nome = "codigo_paridade"
+nome_na_fonte = ["PARIDADE"]
+tipo = "string"
+descricao = "Indica se a mãe teve gestações anteriores (0 nulípara; 1 multípara)."
+
+[[coluna]]
+nome = "indice_kotelchuck"
+nome_na_fonte = ["KOTELCHUCK"]
+tipo = "string"
+descricao = "Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "numero_sequencial_registro"
+nome_na_fonte = ["CONTADOR"]
+tipo = "string"
+descricao = "Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

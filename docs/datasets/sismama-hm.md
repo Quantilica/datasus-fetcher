@@ -6,27 +6,32 @@ dataset:
   resumo: 'Histopatológico de Mama do DATASUS: um laudo histopatológico de mama.'
   orgao: Ministério da Saúde — Instituto Nacional de Câncer (INCA) e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SISCAN/SISMAMA/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2009-01
     fim: 2015-07
   unidade: um laudo histopatológico de mama
   granularidade:
-    espacial: município de residência da paciente e da unidade de saúde; um arquivo por UF
+    espacial: município de residência da paciente e da unidade de saúde; um arquivo
+      por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 57
+    colunas: 56
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Histopatológico de Mama (`sismama-hm`)
@@ -99,73 +104,83 @@ Nomes verificados contra o arquivo real `HMSP1505.dbc` (55 colunas; resultado do
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_pac_uf` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_uf` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_ibg` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_ibge` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `prestuf` | `PRESTUF` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `prestmun` | `PRESTMUN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `regus` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regresid` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `reglab` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ano_comp` | `ANO_COMP` | texto | Ano da competência do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_id_comp` | `DT_ID_COMP` | texto | Competência da data do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_fx_etar` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_esc` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_sex` | `CO_PAC_SEX` | texto | Sexo da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_rac` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `cclitpexa` | `CCLITPEXA` | texto | Campo do laudo do SISMAMA (`CCLITPEXA`); sem dicionário oficial no FTP | — | todos |
-| `cclitant` | `CCLITANT` | texto | Campo do laudo do SISMAMA (`CCLITANT`); sem dicionário oficial no FTP | — | todos |
-| `cclidiagim` | `CCLIDIAGIM` | texto | Campo do laudo do SISMAMA (`CCLIDIAGIM`); sem dicionário oficial no FTP | — | todos |
-| `ccliloca` | `CCLILOCA` | texto | Campo do laudo do SISMAMA (`CCLILOCA`); sem dicionário oficial no FTP | — | todos |
-| `chislinfco` | `CHISLINFCO` | texto | Campo do laudo do SISMAMA (`CHISLINFCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `chisreces` | `CHISRECES` | texto | Campo do laudo do SISMAMA (`CHISRECES`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `chisrecpr` | `CHISRECPR` | texto | Campo do laudo do SISMAMA (`CHISRECPR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_cli_tcan` | `C_CLI_TCAN` | texto | Campo do laudo do SISMAMA (`C_CLI_TCAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_cli_dete` | `C_CLI_DETE` | texto | Campo do laudo do SISMAMA (`C_CLI_DETE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cli_mam` | `CO_CLI_MAM` | texto | Campo do laudo do SISMAMA (`CO_CLI_MAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cli_tam` | `CO_CLI_TAM` | texto | Campo do laudo do SISMAMA (`CO_CLI_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_tam_tum` | `CO_TAM_TUM` | texto | Campo do laudo do SISMAMA (`CO_TAM_TUM`); sem dicionário oficial no FTP | — | todos |
-| `c_cli_linf` | `C_CLI_LINF` | texto | Campo do laudo do SISMAMA (`C_CLI_LINF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cclimatpro` | `CCLIMATPRO` | texto | Campo do laudo do SISMAMA (`CCLIMATPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `dintcoleta` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dintresult` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dinttempex` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `cresprocir` | `CRESPROCIR` | texto | Campo do laudo do SISMAMA (`CRESPROCIR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_ade` | `CO_RES_ADE` | texto | Campo do laudo do SISMAMA (`CO_RES_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cmicmicrca` | `CMICMICRCA` | texto | Pesquisa de microbiologia no exame (SISMAMA); campo `CMICMICRCA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `c_neo_mali` | `C_NEO_MALI` | texto | Campo do laudo do SISMAMA (`C_NEO_MALI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_his_gra` | `CO_HIS_GRA` | texto | Campo do laudo do SISMAMA (`CO_HIS_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_his_mar` | `CO_HIS_MAR` | texto | Campo do laudo do SISMAMA (`CO_HIS_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `quantexame` | `QUANTEXAME` | texto | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `lesbenigin` | `LESBENIGIN` | texto | Campo do laudo do SISMAMA (`LESBENIGIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cneomalig` | `CNEOMALIG` | texto | Campo do laudo do SISMAMA (`CNEOMALIG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cbenhipsat` | `CBENHIPSAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPSAT` | — | todos |
-| `cbenhipcat` | `CBENHIPCAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPCAT` | — | todos |
-| `cbenlobcat` | `CBENLOBCAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENLOBCAT` | — | todos |
-| `cbenadenos` | `CBENADENOS` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENADENOS` | — | todos |
-| `cbenesdero` | `CBENESDERO` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENESDERO` | — | todos |
-| `cbenfibroc` | `CBENFIBROC` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROC` | — | todos |
-| `cbenfibroa` | `CBENFIBROA` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROA` | — | todos |
-| `cbensolita` | `CBENSOLITA` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENSOLITA` | — | todos |
-| `cbenmulti` | `CBENMULTI` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMULTI` | — | todos |
-| `cbenflorid` | `CBENFLORID` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFLORID` | — | todos |
-| `cbenmastit` | `CBENMASTIT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMASTIT` | — | todos |
-| `cbenoutros` | `CBENOUTROS` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENOUTROS` | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `codigo_uf_residencia_paciente` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_unidade_solicitante` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_residencia_paciente` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_unidade_solicitante` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_unidade_solicitante` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_prestador` | `PRESTUF` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_municipio_prestador` | `PRESTMUN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_regiao_unidade_solicitante` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_residencia` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_laboratorio` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `ano` | `ANO_COMP` | inteiro | Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `competencia` | `DT_ID_COMP` | data | Competência do exame (AAAAMM), convertida para o primeiro dia do mês. | — | — |
+| `codigo_faixa_etaria` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_escolaridade_paciente` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sexo` | `CO_PAC_SEX` | texto | Sexo da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_raca_cor_paciente` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_clinico_tipo_exame` | `CCLITPEXA` | texto | Campo do laudo do SISMAMA (`CCLITPEXA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_antecedente` | `CCLITANT` | texto | Campo do laudo do SISMAMA (`CCLITANT`); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_diagnostico_imagem` | `CCLIDIAGIM` | texto | Campo do laudo do SISMAMA (`CCLIDIAGIM`); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_localizacao` | `CCLILOCA` | texto | Campo do laudo do SISMAMA (`CCLILOCA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_linfonodos_comprometidos` | `CHISLINFCO` | texto | Campo do laudo do SISMAMA (`CHISLINFCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_receptor_estrogeno` | `CHISRECES` | texto | Campo do laudo do SISMAMA (`CHISRECES`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_receptor_progesterona` | `CHISRECPR` | texto | Campo do laudo do SISMAMA (`CHISRECPR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_tratamento_cancer` | `C_CLI_TCAN` | texto | Campo do laudo do SISMAMA (`C_CLI_TCAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_deteccao` | `C_CLI_DETE` | texto | Campo do laudo do SISMAMA (`C_CLI_DETE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_mama` | `CO_CLI_MAM` | texto | Campo do laudo do SISMAMA (`CO_CLI_MAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_tamanho` | `CO_CLI_TAM` | texto | Campo do laudo do SISMAMA (`CO_CLI_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_tamanho_tumor` | `CO_TAM_TUM` | texto | Campo do laudo do SISMAMA (`CO_TAM_TUM`); sem dicionário oficial no FTP. | — | — |
+| `codigo_clinico_linfonodo` | `C_CLI_LINF` | texto | Campo do laudo do SISMAMA (`C_CLI_LINF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_material_procedimento` | `CCLIMATPRO` | texto | Campo do laudo do SISMAMA (`CCLIMATPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_intervalo_coleta_resultado` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_resultado_entrega` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_tempo_exame` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_resultado_procedimento_cirurgico` | `CRESPROCIR` | texto | Campo do laudo do SISMAMA (`CRESPROCIR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_adequabilidade_amostra` | `CO_RES_ADE` | texto | Campo do laudo do SISMAMA (`CO_RES_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_microcalcificacao` | `CMICMICRCA` | texto | Pesquisa de microbiologia no exame (SISMAMA); campo `CMICMICRCA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_neoplasia_maligna` | `C_NEO_MALI` | texto | Campo do laudo do SISMAMA (`C_NEO_MALI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_grau` | `CO_HIS_GRA` | texto | Campo do laudo do SISMAMA (`CO_HIS_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_margem` | `CO_HIS_MAR` | texto | Campo do laudo do SISMAMA (`CO_HIS_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `quantidade_exames` | `QUANTEXAME` | inteiro | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_lesao_benigna` | `LESBENIGIN` | texto | Campo do laudo do SISMAMA (`LESBENIGIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_maligna_tipo` | `CNEOMALIG` | texto | Campo do laudo do SISMAMA (`CNEOMALIG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_hiperplasia_ductal_sem_atipia` | `CBENHIPSAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPSAT`. | — | — |
+| `codigo_benigno_hiperplasia_ductal_atipica` | `CBENHIPCAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPCAT`. | — | — |
+| `codigo_benigno_hiperplasia_lobular_atipica` | `CBENLOBCAT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENLOBCAT`. | — | — |
+| `codigo_benigno_adenose` | `CBENADENOS` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENADENOS`. | — | — |
+| `codigo_benigno_adenose_esclerosante` | `CBENESDERO` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENESDERO`. | — | — |
+| `codigo_benigno_alteracao_fibrocistica` | `CBENFIBROC` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROC`. | — | — |
+| `codigo_benigno_fibroadenoma` | `CBENFIBROA` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROA`. | — | — |
+| `codigo_benigno_papiloma_solitario` | `CBENSOLITA` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENSOLITA`. | — | — |
+| `codigo_benigno_papiloma_multiplo` | `CBENMULTI` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMULTI`. | — | — |
+| `codigo_benigno_hiperplasia_florida` | `CBENFLORID` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFLORID`. | — | — |
+| `codigo_benigno_mastite` | `CBENMASTIT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMASTIT`. | — | — |
+| `codigo_benigno_outros` | `CBENOUTROS` | texto | Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENOUTROS`. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sismama-hm`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sismama-hm`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): texto: 57.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 1, texto: 53.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sismama-hm.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -191,9 +206,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

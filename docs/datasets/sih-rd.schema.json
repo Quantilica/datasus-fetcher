@@ -8,996 +8,778 @@
   ],
   "colunas": [
     {
-      "nome": "uf_zi",
+      "nome": "codigo_uf_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ano_cmpt",
+      "nome": "codigo_ano_competencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "mes_cmpt",
+      "nome": "especialidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "espec",
+      "nome": "cnpj_hospital",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cgc_hosp",
+      "nome": "numero_aih",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "n_aih",
+      "nome": "codigo_identificacao_aih",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "ident",
+      "nome": "texto_data_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "nasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uti_total",
+      "nome": "dias_uti_total_legado",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+        "int32"
+      ]
     },
     {
-      "nome": "proc_rea",
+      "nome": "codigo_procedimento_realizado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sh",
+      "nome": "valor_servicos_hospitalares",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sp",
+      "nome": "valor_servicos_profissionais",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sadt",
+      "nome": "valor_sadt",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_ortp",
+      "nome": "valor_ortese_protese",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sangue",
+      "nome": "valor_sangue",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_tot",
+      "nome": "valor_total",
       "tipos": [
         "decimal128(14, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "us_sh",
+      "nome": "valor_us_servicos_hospitalares",
       "tipos": [
         "decimal128(9, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+      ]
     },
     {
-      "nome": "us_sp",
+      "nome": "valor_us_servicos_profissionais",
       "tipos": [
         "decimal128(9, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+      ]
     },
     {
-      "nome": "us_sadt",
+      "nome": "valor_us_sadt",
       "tipos": [
         "decimal128(9, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+      ]
     },
     {
-      "nome": "us_ortp",
+      "nome": "valor_us_ortese_protese",
       "tipos": [
         "decimal128(9, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+      ]
     },
     {
-      "nome": "us_sangue",
+      "nome": "valor_us_sangue",
       "tipos": [
         "decimal128(9, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "1992-10"
+      ]
     },
     {
-      "nome": "us_tot",
+      "nome": "valor_us_total",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "dt_inter",
+      "nome": "data_internacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "dt_saida",
+      "nome": "data_saida",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diag_princ",
+      "nome": "cid_diagnostico_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cobranca",
+      "nome": "codigo_cobranca",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "natureza",
+      "nome": "codigo_natureza",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "munic_mov",
+      "nome": "codigo_municipio_movimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cod_idade",
+      "nome": "codigo_unidade_idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "idade",
+      "nome": "idade_valor",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "dias_perm",
+      "nome": "dias_permanencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "morte",
+      "nome": "obito",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+        "bool"
+      ]
     },
     {
-      "nome": "cod_arq",
+      "nome": "codigo_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2002-03"
+      ]
     },
     {
-      "nome": "cont",
+      "nome": "contador_legado",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2002-03"
-    },
-    {
-      "nome": "uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "_origem",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1992-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
       "nome": "cep",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "munic_res",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uti_mes_in",
+      "nome": "dias_uti_mes_inicial",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_mes_an",
+      "nome": "dias_uti_mes_anterior",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_mes_al",
+      "nome": "dias_uti_mes_alta",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_mes_to",
+      "nome": "dias_uti_mes_total",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "marca_uti",
+      "nome": "codigo_marca_uti",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uti_int_in",
+      "nome": "dias_uti_intermediaria_inicial",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_int_an",
+      "nome": "dias_uti_intermediaria_anterior",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_int_al",
+      "nome": "dias_uti_intermediaria_alta",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "uti_int_to",
+      "nome": "dias_uti_intermediaria_total",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "val_rn",
+      "nome": "valor_recem_nascido",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sadtsr",
+      "nome": "valor_sadt_sem_rateio",
       "tipos": [
         "decimal128(11, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_transp",
+      "nome": "valor_transplante",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_obsang",
+      "nome": "valor_obstetricia_sangue",
       "tipos": [
         "decimal128(11, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_ped1ac",
+      "nome": "valor_pediatria_primeiro_acompanhante",
       "tipos": [
         "decimal128(11, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_uti",
+      "nome": "valor_uti",
       "tipos": [
         "decimal128(8, 2)"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diag_secun",
+      "nome": "cid_diagnostico_secundario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestao",
+      "nome": "codigo_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "nacional",
+      "nome": "codigo_nacionalidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "num_proc",
+      "nome": "numero_processo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "car_int",
+      "nome": "codigo_carater_internacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tot_pt_sp",
+      "nome": "total_pontos_sp",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "cpf_aut",
+      "nome": "cpf_auditor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "homonimo",
+      "nome": "indicador_homonimo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "num_filhos",
+      "nome": "quantidade_filhos",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "instru",
+      "nome": "codigo_instrucao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cid_notif",
+      "nome": "cid_notificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "contracep1",
+      "nome": "codigo_contraceptivo_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "contracep2",
+      "nome": "codigo_contraceptivo_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestrisco",
+      "nome": "indicador_gestacao_risco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "insc_pn",
+      "nome": "numero_inscricao_pre_natal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "seq_aih5",
+      "nome": "sequencial_aih5",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cbor",
+      "nome": "codigo_cbo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cnaer",
+      "nome": "codigo_cnae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "vincprev",
+      "nome": "codigo_vinculo_previdenciario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2002-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diar_acom",
+      "nome": "dias_acompanhante",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "qt_diarias",
+      "nome": "quantidade_diarias",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "proc_solic",
+      "nome": "codigo_procedimento_solicitado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_acomp",
+      "nome": "valor_acompanhante",
       "tipos": [
         "decimal128(13, 2)"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
       "nome": "rubrica",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "ind_vdrl",
+      "nome": "indicador_vdrl",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestor_cod",
+      "nome": "codigo_gestor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestor_tp",
+      "nome": "tipo_gestor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestor_cpf",
+      "nome": "cpf_gestor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "gestor_dt",
+      "nome": "texto_data_autorizacao_gestor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cnpj_mant",
+      "nome": "cnpj_mantenedora",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "infehosp",
+      "nome": "indicador_infeccao_hospitalar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cid_asso",
+      "nome": "cid_associado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "cid_morte",
+      "nome": "cid_obito",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "complex",
+      "nome": "codigo_complexidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "financ",
+      "nome": "codigo_financiamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "faec_tp",
+      "nome": "codigo_tipo_faec",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "regct",
+      "nome": "codigo_regra_contratual",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "raca_cor",
+      "nome": "codigo_raca_cor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "etnia",
+      "nome": "codigo_etnia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
       "nome": "sequencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
       "nome": "remessa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-02",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "nat_jur",
+      "nome": "codigo_natureza_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "aud_just",
+      "nome": "justificativa_auditoria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sis_just",
+      "nome": "justificativa_sistema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sh_fed",
+      "nome": "valor_servicos_hospitalares_federal",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sp_fed",
+      "nome": "valor_servicos_profissionais_federal",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sh_ges",
+      "nome": "valor_servicos_hospitalares_gestor",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_sp_ges",
+      "nome": "valor_servicos_profissionais_gestor",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "val_uci",
+      "nome": "valor_uci",
       "tipos": [
         "decimal128(10, 2)"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "marca_uci",
+      "nome": "codigo_marca_uci",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec1",
+      "nome": "cid_diagnostico_secundario_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec2",
+      "nome": "cid_diagnostico_secundario_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec3",
+      "nome": "cid_diagnostico_secundario_3",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec4",
+      "nome": "cid_diagnostico_secundario_4",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec5",
+      "nome": "cid_diagnostico_secundario_5",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec6",
+      "nome": "cid_diagnostico_secundario_6",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec7",
+      "nome": "cid_diagnostico_secundario_7",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec8",
+      "nome": "cid_diagnostico_secundario_8",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "diagsec9",
+      "nome": "cid_diagnostico_secundario_9",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec1",
+      "nome": "tipo_diagnostico_secundario_1",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec2",
+      "nome": "tipo_diagnostico_secundario_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec3",
+      "nome": "tipo_diagnostico_secundario_3",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec4",
+      "nome": "tipo_diagnostico_secundario_4",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec5",
+      "nome": "tipo_diagnostico_secundario_5",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec6",
+      "nome": "tipo_diagnostico_secundario_6",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec7",
+      "nome": "tipo_diagnostico_secundario_7",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec8",
+      "nome": "tipo_diagnostico_secundario_8",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "tpdisec9",
+      "nome": "tipo_diagnostico_secundario_9",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2016-03",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "fonte_orc",
+      "nome": "codigo_fonte_orcamentaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026-08",
-      "periodo_fim": "2026-08"
+      ]
+    },
+    {
+      "nome": "cnpj_mantenedora_legado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_seguranca_aih",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_diagnostico_secundario_legado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_semiplena",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_us_recem_nascido",
+      "tipos": [
+        "decimal128(9, 2)"
+      ]
+    },
+    {
+      "nome": "valor_sangue_legado",
+      "tipos": [
+        "decimal128(13, 2)"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "_origem",
+      "tipos": [
+        "string"
+      ]
     }
   ],
   "arquivos": 5

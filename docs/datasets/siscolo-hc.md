@@ -3,30 +3,36 @@ dataset:
   id: siscolo-hc
   fonte: datasus
   titulo: Histopatológico de Colo de Útero
-  resumo: 'Histopatológico de Colo de Útero do DATASUS: um laudo histopatológico do colo do útero.'
+  resumo: 'Histopatológico de Colo de Útero do DATASUS: um laudo histopatológico do
+    colo do útero.'
   orgao: Ministério da Saúde — Instituto Nacional de Câncer (INCA) e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SISCAN/SISCOLO4/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2006-01
     fim: 2015-10
   unidade: um laudo histopatológico do colo do útero
   granularidade:
-    espacial: município de residência da paciente e da unidade de saúde; um arquivo por UF
+    espacial: município de residência da paciente e da unidade de saúde; um arquivo
+      por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 117
+    colunas: 116
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Histopatológico de Colo de Útero (`siscolo-hc`)
@@ -108,133 +114,143 @@ Nomes verificados contra o arquivo real `HCSP1505.dbc` (115 colunas; resultado d
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_us` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_uf` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_ibge` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regus` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_ibg` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_uf` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_esc` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_pac_nas` | `DT_PAC_NAS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `co_pac_ida` | `CO_PAC_IDA` | texto | Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regresid` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `clabibge` | `CLABIBGE` | texto | Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `clabuf` | `CLABUF` | texto | UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `clabcid` | `CLABCID` | texto | Campo do laudo do SISCOLO (`CLABCID`); sem dicionário oficial no FTP | — | todos |
-| `reglab` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_id_comp` | `DT_ID_COMP` | texto | Competência da data do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ano_comp` | `ANO_COMP` | texto | Ano da competência do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_fx_etar` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_cit_esc` | `CO_CIT_ESC` | texto | Campo do laudo do SISCOLO (`CO_CIT_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cit_gla` | `CO_CIT_GLA` | texto | Campo do laudo do SISCOLO (`CO_CIT_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cit_ind` | `CO_CIT_IND` | texto | Campo do laudo do SISCOLO (`CO_CIT_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_cit_esca` | `O_CIT_ESCA` | texto | Campo do laudo do SISCOLO (`O_CIT_ESCA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_cit_glan` | `O_CIT_GLAN` | texto | Campo do laudo do SISCOLO (`O_CIT_GLAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_colp` | `CO_COLP` | texto | Campo do laudo do SISCOLO (`CO_COLP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_tip` | `CO_RES_TIP` | texto | Campo do laudo do SISCOLO (`CO_RES_TIP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_loc` | `CO_RES_LOC` | texto | Campo do laudo do SISCOLO (`CO_RES_LOC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ben_cer` | `CO_BEN_CER` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_CER` | — | todos |
-| `co_ben_alt` | `CO_BEN_ALT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ALT` | — | todos |
-| `co_neo_nic` | `CO_NEO_NIC` | texto | Campo do laudo do SISCOLO (`CO_NEO_NIC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_neo_ade` | `CO_NEO_ADE` | texto | Campo do laudo do SISCOLO (`CO_NEO_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_dif_gra` | `CO_DIF_GRA` | texto | Campo do laudo do SISCOLO (`CO_DIF_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_exten_p` | `CO_EXTEN_P` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_P`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_exten_v` | `CO_EXTEN_V` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_V`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_exten_pe` | `O_EXTEN_PE` | texto | Campo do laudo do SISCOLO (`O_EXTEN_PE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_exten_pa` | `O_EXTEN_PA` | texto | Campo do laudo do SISCOLO (`O_EXTEN_PA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_exten_c` | `CO_EXTEN_C` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_C`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_exten_va` | `O_EXTEN_VA` | texto | Campo do laudo do SISCOLO (`O_EXTEN_VA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_marg` | `CO_MARG` | texto | Campo do laudo do SISCOLO (`CO_MARG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_fra` | `CO_RES_FRA` | texto | Campo do laudo do SISCOLO (`CO_RES_FRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_tam` | `CO_RES_TAM` | texto | Campo do laudo do SISCOLO (`CO_RES_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_res_tam2` | `O_RES_TAM2` | texto | Campo do laudo do SISCOLO (`O_RES_TAM2`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_res_mar` | `CO_RES_MAR` | texto | Campo do laudo do SISCOLO (`CO_RES_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `dt_his_exa` | `DT_HIS_EXA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dt_his_rec` | `DT_HIS_REC` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `co_mat_ins` | `CO_MAT_INS` | texto | Campo do laudo do SISCOLO (`CO_MAT_INS`); sem dicionário oficial no FTP | — | todos |
-| `co_ctrl_fr` | `CO_CTRL_FR` | texto | Campo do laudo do SISCOLO (`CO_CTRL_FR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ctrl_bl` | `CO_CTRL_BL` | texto | Campo do laudo do SISCOLO (`CO_CTRL_BL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `qtdexa` | `QTDEXA` | texto | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `escamosa` | `ESCAMOSA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `pneopla` | `PNEOPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `gpnneop` | `GPNNEOP` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `gnaltgrau` | `GNALTGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `indpnaoneo` | `INDPNAONEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `citindalgr` | `CITINDALGR` | texto | Campo do laudo do SISCOLO (`CITINDALGR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `esclipbx` | `ESCLIPBX` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `escinalt` | `ESCINALT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `esciemcinv` | `ESCIEMCINV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `esccarinva` | `ESCCARINVA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `adenoinsut` | `ADENOINSUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `adencarcin` | `ADENCARCIN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `cit_outneo` | `CIT_OUTNEO` | texto | Campo do laudo do SISCOLO (`CIT_OUTNEO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `ccoldefaul` | `CCOLDEFAUL` | texto | Campo do laudo do SISCOLO (`CCOLDEFAUL`); sem dicionário oficial no FTP | — | todos |
-| `ccolnormal` | `CCOLNORMAL` | texto | Campo do laudo do SISCOLO (`CCOLNORMAL`); sem dicionário oficial no FTP | — | todos |
-| `ccolanorma` | `CCOLANORMA` | texto | Campo do laudo do SISCOLO (`CCOLANORMA`); sem dicionário oficial no FTP | — | todos |
-| `ccolinsati` | `CCOLINSATI` | texto | Campo do laudo do SISCOLO (`CCOLINSATI`); sem dicionário oficial no FTP | — | todos |
-| `co_colp_po` | `CO_COLP_PO` | texto | Campo do laudo do SISCOLO (`CO_COLP_PO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_colp_pos` | `O_COLP_POS` | texto | Campo do laudo do SISCOLO (`O_COLP_POS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_colp_bi` | `CO_COLP_BI` | texto | Campo do laudo do SISCOLO (`CO_COLP_BI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_colp_cu` | `CO_COLP_CU` | texto | Campo do laudo do SISCOLO (`CO_COLP_CU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_colp_ex` | `CO_COLP_EX` | texto | Campo do laudo do SISCOLO (`CO_COLP_EX`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_colp_re` | `CO_COLP_RE` | texto | Campo do laudo do SISCOLO (`CO_COLP_RE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_colp_bio` | `O_COLP_BIO` | texto | Campo do laudo do SISCOLO (`O_COLP_BIO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresbiopsi` | `CRESBIOPSI` | texto | Campo do laudo do SISCOLO (`CRESBIOPSI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresconiza` | `CRESCONIZA` | texto | Campo do laudo do SISCOLO (`CRESCONIZA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `creshissim` | `CRESHISSIM` | texto | Campo do laudo do SISCOLO (`CRESHISSIM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `crespanhis` | `CRESPANHIS` | texto | Campo do laudo do SISCOLO (`CRESPANHIS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresoutros` | `CRESOUTROS` | texto | Campo do laudo do SISCOLO (`CRESOUTROS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresecto` | `CRESECTO` | texto | Campo do laudo do SISCOLO (`CRESECTO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresendo` | `CRESENDO` | texto | Campo do laudo do SISCOLO (`CRESENDO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cresjunc` | `CRESJUNC` | texto | Campo do laudo do SISCOLO (`CRESJUNC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ben_met` | `CO_BEN_MET` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET` | — | todos |
-| `co_ben_pol` | `CO_BEN_POL` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_POL` | — | todos |
-| `cbencervi` | `CBENCERVI` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENCERVI` | — | todos |
-| `cbenalter` | `CBENALTER` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENALTER` | — | todos |
-| `nicdleve` | `NICDLEVE` | texto | Campo do laudo do SISCOLO (`NICDLEVE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicdmode` | `NICDMODE` | texto | Campo do laudo do SISCOLO (`NICDMODE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicdacent` | `NICDACENT` | texto | Campo do laudo do SISCOLO (`NICDACENT`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `niccarcmin` | `NICCARCMIN` | texto | Campo do laudo do SISCOLO (`NICCARCMIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicepiinva` | `NICEPIINVA` | texto | Campo do laudo do SISCOLO (`NICEPIINVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicimpaval` | `NICIMPAVAL` | texto | Campo do laudo do SISCOLO (`NICIMPAVAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicverruco` | `NICVERRUCO` | texto | Campo do laudo do SISCOLO (`NICVERRUCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `nicnaocera` | `NICNAOCERA` | texto | Campo do laudo do SISCOLO (`NICNAOCERA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `neoinsutu` | `NEOINSUTU` | texto | Campo do laudo do SISCOLO (`NEOINSUTU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `neomucino` | `NEOMUCINO` | texto | Campo do laudo do SISCOLO (`NEOMUCINO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `neovilogl` | `NEOVILOGL` | texto | Campo do laudo do SISCOLO (`NEOVILOGL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `ds_neo_out` | `DS_NEO_OUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `cdifgrau` | `CDIFGRAU` | texto | Campo do laudo do SISCOLO (`CDIFGRAU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cdifmoddif` | `CDIFMODDIF` | texto | Campo do laudo do SISCOLO (`CDIFMODDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cdifpoudif` | `CDIFPOUDIF` | texto | Campo do laudo do SISCOLO (`CDIFPOUDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cdifindfer` | `CDIFINDFER` | texto | Campo do laudo do SISCOLO (`CDIFINDFER`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cdiexamins` | `CDIEXAMINS` | texto | Campo do laudo do SISCOLO (`CDIEXAMINS`); sem dicionário oficial no FTP | — | todos |
-| `c_ext_vasc` | `C_EXT_VASC` | texto | Campo do laudo do SISCOLO (`C_EXT_VASC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_ext_peri` | `C_EXT_PERI` | texto | Campo do laudo do SISCOLO (`C_EXT_PERI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_ext_para` | `C_EXT_PARA` | texto | Campo do laudo do SISCOLO (`C_EXT_PARA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_ext_corp` | `C_EXT_CORP` | texto | Campo do laudo do SISCOLO (`C_EXT_CORP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `c_ext_vagi` | `C_EXT_VAGI` | texto | Campo do laudo do SISCOLO (`C_EXT_VAGI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_exten_l` | `CO_EXTEN_L` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_L`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `o_exten_li` | `O_EXTEN_LI` | texto | Campo do laudo do SISCOLO (`O_EXTEN_LI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cmarlivre` | `CMARLIVRE` | texto | Campo do laudo do SISCOLO (`CMARLIVRE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cmarcompro` | `CMARCOMPRO` | texto | Campo do laudo do SISCOLO (`CMARCOMPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `cmarimpava` | `CMARIMPAVA` | texto | Campo do laudo do SISCOLO (`CMARIMPAVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `dintcoleta` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2009-08 a 2015-08 |
-| `dintresult` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2009-08 a 2015-08 |
-| `dinttempex` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2009-08 a 2015-08 |
-| `co_pac_rac` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2011-11 a 2015-08 |
+| `codigo_unidade_solicitante` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_unidade_solicitante` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_unidade_solicitante` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_unidade_solicitante` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_residencia_paciente` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_residencia_paciente` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_escolaridade_paciente` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_nascimento_paciente` | `DT_PAC_NAS` | data | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `idade_paciente_codigo` | `CO_PAC_IDA` | texto | Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_residencia` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_laboratorio` | `CLABIBGE` | texto | Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_laboratorio` | `CLABUF` | texto | UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `nome_municipio_laboratorio` | `CLABCID` | texto | Campo do laudo do SISCOLO (`CLABCID`); sem dicionário oficial no FTP. | — | — |
+| `codigo_regiao_laboratorio` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia` | `DT_ID_COMP` | data | Competência do exame (AAAAMM), convertida para o primeiro dia do mês. | — | — |
+| `ano` | `ANO_COMP` | inteiro | Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `codigo_faixa_etaria` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_citologia_escamosa` | `CO_CIT_ESC` | texto | Campo do laudo do SISCOLO (`CO_CIT_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_citologia_glandular` | `CO_CIT_GLA` | texto | Campo do laudo do SISCOLO (`CO_CIT_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_citologia_indeterminada` | `CO_CIT_IND` | texto | Campo do laudo do SISCOLO (`CO_CIT_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_citologia_escamosa_outros` | `O_CIT_ESCA` | texto | Campo do laudo do SISCOLO (`O_CIT_ESCA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_citologia_glandular_outros` | `O_CIT_GLAN` | texto | Campo do laudo do SISCOLO (`O_CIT_GLAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia` | `CO_COLP` | texto | Campo do laudo do SISCOLO (`CO_COLP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_tipo` | `CO_RES_TIP` | texto | Campo do laudo do SISCOLO (`CO_RES_TIP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_localizacao` | `CO_RES_LOC` | texto | Campo do laudo do SISCOLO (`CO_RES_LOC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_histologia_benigna_cervicite` | `CO_BEN_CER` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_CER`. | — | — |
+| `codigo_histologia_benigna_alteracao` | `CO_BEN_ALT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ALT`. | — | — |
+| `codigo_neoplasia_nic` | `CO_NEO_NIC` | texto | Campo do laudo do SISCOLO (`CO_NEO_NIC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_adenocarcinoma` | `CO_NEO_ADE` | texto | Campo do laudo do SISCOLO (`CO_NEO_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_grau_diferenciacao` | `CO_DIF_GRA` | texto | Campo do laudo do SISCOLO (`CO_DIF_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_campo_parametrio` | `CO_EXTEN_P` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_P`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_campo_vagina` | `CO_EXTEN_V` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_V`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_perineo_outros` | `O_EXTEN_PE` | texto | Campo do laudo do SISCOLO (`O_EXTEN_PE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_parametrio_outros` | `O_EXTEN_PA` | texto | Campo do laudo do SISCOLO (`O_EXTEN_PA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_campo_corpo` | `CO_EXTEN_C` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_C`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_vagina_outros` | `O_EXTEN_VA` | texto | Campo do laudo do SISCOLO (`O_EXTEN_VA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_margem_cirurgica` | `CO_MARG` | texto | Campo do laudo do SISCOLO (`CO_MARG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_frasco` | `CO_RES_FRA` | texto | Campo do laudo do SISCOLO (`CO_RES_FRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_tamanho` | `CO_RES_TAM` | texto | Campo do laudo do SISCOLO (`CO_RES_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_tamanho_2` | `O_RES_TAM2` | texto | Campo do laudo do SISCOLO (`O_RES_TAM2`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_margem` | `CO_RES_MAR` | texto | Campo do laudo do SISCOLO (`CO_RES_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `data_exame_histopatologico` | `DT_HIS_EXA` | data | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `data_recebimento_histopatologico` | `DT_HIS_REC` | data | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_material_insatisfatorio` | `CO_MAT_INS` | texto | Campo do laudo do SISCOLO (`CO_MAT_INS`); sem dicionário oficial no FTP. | — | — |
+| `codigo_controle_frasco` | `CO_CTRL_FR` | texto | Campo do laudo do SISCOLO (`CO_CTRL_FR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_controle_bloco` | `CO_CTRL_BL` | texto | Campo do laudo do SISCOLO (`CO_CTRL_BL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `quantidade_exames` | `QTDEXA` | inteiro | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_lesao_escamosa` | `ESCAMOSA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_presenca_neoplasia` | `PNEOPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_glandular_nao_neoplasica` | `GPNNEOP` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_glandular_alto_grau` | `GNALTGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_indeterminada_nao_neoplasica` | `INDPNAONEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_citologia_indeterminada_alto_grau` | `CITINDALGR` | texto | Campo do laudo do SISCOLO (`CITINDALGR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_lesao_escamosa_baixo_grau` | `ESCLIPBX` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_escamosa_alto_grau` | `ESCINALT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_carcinoma_escamoso_microinvasor` | `ESCIEMCINV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_carcinoma_escamoso_invasor` | `ESCCARINVA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_adenocarcinoma_in_situ` | `ADENOINSUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_adenocarcinoma` | `ADENCARCIN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_citologia_outras_neoplasias` | `CIT_OUTNEO` | texto | Campo do laudo do SISCOLO (`CIT_OUTNEO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_nao_informada` | `CCOLDEFAUL` | texto | Campo do laudo do SISCOLO (`CCOLDEFAUL`); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_normal` | `CCOLNORMAL` | texto | Campo do laudo do SISCOLO (`CCOLNORMAL`); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_anormal` | `CCOLANORMA` | texto | Campo do laudo do SISCOLO (`CCOLANORMA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_insatisfatoria` | `CCOLINSATI` | texto | Campo do laudo do SISCOLO (`CCOLINSATI`); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_positiva` | `CO_COLP_PO` | texto | Campo do laudo do SISCOLO (`CO_COLP_PO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_positiva_outros` | `O_COLP_POS` | texto | Campo do laudo do SISCOLO (`O_COLP_POS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_biopsia` | `CO_COLP_BI` | texto | Campo do laudo do SISCOLO (`CO_COLP_BI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_curetagem` | `CO_COLP_CU` | texto | Campo do laudo do SISCOLO (`CO_COLP_CU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_excisao` | `CO_COLP_EX` | texto | Campo do laudo do SISCOLO (`CO_COLP_EX`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_realizada` | `CO_COLP_RE` | texto | Campo do laudo do SISCOLO (`CO_COLP_RE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_colposcopia_biopsia_outros` | `O_COLP_BIO` | texto | Campo do laudo do SISCOLO (`O_COLP_BIO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_biopsia` | `CRESBIOPSI` | texto | Campo do laudo do SISCOLO (`CRESBIOPSI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_conizacao` | `CRESCONIZA` | texto | Campo do laudo do SISCOLO (`CRESCONIZA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_histerectomia_simples` | `CRESHISSIM` | texto | Campo do laudo do SISCOLO (`CRESHISSIM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_pan_histerectomia` | `CRESPANHIS` | texto | Campo do laudo do SISCOLO (`CRESPANHIS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_outros` | `CRESOUTROS` | texto | Campo do laudo do SISCOLO (`CRESOUTROS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_ectocervice` | `CRESECTO` | texto | Campo do laudo do SISCOLO (`CRESECTO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_endocervice` | `CRESENDO` | texto | Campo do laudo do SISCOLO (`CRESENDO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_resultado_juncao_escamocolunar` | `CRESJUNC` | texto | Campo do laudo do SISCOLO (`CRESJUNC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigna_metaplasia` | `CO_BEN_MET` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET`. | — | — |
+| `codigo_histologia_benigna_polipo` | `CO_BEN_POL` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_POL`. | — | — |
+| `codigo_benigno_cervicite` | `CBENCERVI` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENCERVI`. | — | — |
+| `codigo_benigno_alteracao` | `CBENALTER` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENALTER`. | — | — |
+| `codigo_nic_displasia_leve` | `NICDLEVE` | texto | Campo do laudo do SISCOLO (`NICDLEVE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_displasia_moderada` | `NICDMODE` | texto | Campo do laudo do SISCOLO (`NICDMODE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_displasia_acentuada` | `NICDACENT` | texto | Campo do laudo do SISCOLO (`NICDACENT`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_carcinoma_microinvasor` | `NICCARCMIN` | texto | Campo do laudo do SISCOLO (`NICCARCMIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_epitelial_invasor` | `NICEPIINVA` | texto | Campo do laudo do SISCOLO (`NICEPIINVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_impossivel_avaliar` | `NICIMPAVAL` | texto | Campo do laudo do SISCOLO (`NICIMPAVAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_verrucoso` | `NICVERRUCO` | texto | Campo do laudo do SISCOLO (`NICVERRUCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_nic_nao_ceratinizante` | `NICNAOCERA` | texto | Campo do laudo do SISCOLO (`NICNAOCERA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_in_situ` | `NEOINSUTU` | texto | Campo do laudo do SISCOLO (`NEOINSUTU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_mucinosa` | `NEOMUCINO` | texto | Campo do laudo do SISCOLO (`NEOMUCINO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_viloglandular` | `NEOVILOGL` | texto | Campo do laudo do SISCOLO (`NEOVILOGL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_outras_neoplasias` | `DS_NEO_OUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_diferenciacao_grau` | `CDIFGRAU` | texto | Campo do laudo do SISCOLO (`CDIFGRAU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_diferenciacao_moderada` | `CDIFMODDIF` | texto | Campo do laudo do SISCOLO (`CDIFMODDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_diferenciacao_pouca` | `CDIFPOUDIF` | texto | Campo do laudo do SISCOLO (`CDIFPOUDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_diferenciacao_indiferenciado` | `CDIFINDFER` | texto | Campo do laudo do SISCOLO (`CDIFINDFER`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_diagnostico_exame_insatisfatorio` | `CDIEXAMINS` | texto | Campo do laudo do SISCOLO (`CDIEXAMINS`); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_vascular` | `C_EXT_VASC` | texto | Campo do laudo do SISCOLO (`C_EXT_VASC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_perineo` | `C_EXT_PERI` | texto | Campo do laudo do SISCOLO (`C_EXT_PERI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_parametrio` | `C_EXT_PARA` | texto | Campo do laudo do SISCOLO (`C_EXT_PARA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_corpo_uterino` | `C_EXT_CORP` | texto | Campo do laudo do SISCOLO (`C_EXT_CORP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_vagina` | `C_EXT_VAGI` | texto | Campo do laudo do SISCOLO (`C_EXT_VAGI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_campo_linfonodos` | `CO_EXTEN_L` | texto | Campo do laudo do SISCOLO (`CO_EXTEN_L`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_extensao_linfonodos_outros` | `O_EXTEN_LI` | texto | Campo do laudo do SISCOLO (`O_EXTEN_LI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_margem_livre` | `CMARLIVRE` | texto | Campo do laudo do SISCOLO (`CMARLIVRE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_margem_comprometida` | `CMARCOMPRO` | texto | Campo do laudo do SISCOLO (`CMARCOMPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_margem_impossivel_avaliar` | `CMARIMPAVA` | texto | Campo do laudo do SISCOLO (`CMARIMPAVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_intervalo_coleta_resultado` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_resultado_entrega` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_tempo_exame` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_raca_cor_paciente` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/siscolo-hc`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/siscolo-hc`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): texto: 117.
+- **Tipos nas amostras** (número de colunas): data: 4, inteiro: 1, texto: 110.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `siscolo-hc.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -261,9 +277,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

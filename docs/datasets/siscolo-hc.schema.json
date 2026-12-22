@@ -8,940 +8,700 @@
   ],
   "colunas": [
     {
-      "nome": "co_us",
+      "nome": "codigo_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_us_uf",
+      "nome": "codigo_uf_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_us_ibge",
+      "nome": "codigo_municipio_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "regus",
+      "nome": "codigo_regiao_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_pac_ibg",
+      "nome": "codigo_municipio_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_pac_uf",
+      "nome": "codigo_uf_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_pac_esc",
+      "nome": "codigo_escolaridade_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "dt_pac_nas",
+      "nome": "data_nascimento_paciente",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "co_pac_ida",
+      "nome": "idade_paciente_codigo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "regresid",
+      "nome": "codigo_regiao_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "clabibge",
+      "nome": "codigo_municipio_laboratorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "clabuf",
+      "nome": "codigo_uf_laboratorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "clabcid",
+      "nome": "nome_municipio_laboratorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "reglab",
+      "nome": "codigo_regiao_laboratorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "dt_id_comp",
+      "nome": "competencia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "ano_comp",
+      "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_fx_etar",
+      "nome": "codigo_citologia_escamosa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_cit_esc",
+      "nome": "codigo_citologia_glandular",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_cit_gla",
+      "nome": "codigo_citologia_indeterminada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_cit_ind",
+      "nome": "codigo_citologia_escamosa_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_cit_esca",
+      "nome": "codigo_citologia_glandular_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_cit_glan",
+      "nome": "codigo_colposcopia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp",
+      "nome": "codigo_resultado_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_res_tip",
+      "nome": "codigo_resultado_localizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_res_loc",
+      "nome": "codigo_histologia_benigna_cervicite",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ben_cer",
+      "nome": "codigo_histologia_benigna_alteracao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ben_alt",
+      "nome": "codigo_neoplasia_nic",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_neo_nic",
+      "nome": "codigo_neoplasia_adenocarcinoma",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_neo_ade",
+      "nome": "codigo_grau_diferenciacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_dif_gra",
+      "nome": "codigo_extensao_campo_parametrio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_exten_p",
+      "nome": "codigo_extensao_campo_vagina",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_exten_v",
+      "nome": "codigo_extensao_perineo_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_exten_pe",
+      "nome": "codigo_extensao_parametrio_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_exten_pa",
+      "nome": "codigo_extensao_campo_corpo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_exten_c",
+      "nome": "codigo_extensao_vagina_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_exten_va",
+      "nome": "codigo_margem_cirurgica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_marg",
+      "nome": "codigo_resultado_frasco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_res_fra",
+      "nome": "codigo_resultado_tamanho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_res_tam",
+      "nome": "codigo_resultado_tamanho_2",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_res_tam2",
+      "nome": "codigo_resultado_margem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
+    },
+    {
+      "nome": "data_exame_histopatologico",
+      "tipos": [
+        "date32[day]"
+      ]
     },
     {
-      "nome": "co_res_mar",
+      "nome": "data_recebimento_histopatologico",
       "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_material_insatisfatorio",
+      "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "dt_his_exa",
+      "nome": "codigo_controle_frasco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "dt_his_rec",
+      "nome": "codigo_controle_bloco",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
+    },
+    {
+      "nome": "quantidade_exames",
+      "tipos": [
+        "int32"
+      ]
     },
     {
-      "nome": "co_mat_ins",
+      "nome": "codigo_lesao_escamosa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ctrl_fr",
+      "nome": "codigo_presenca_neoplasia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ctrl_bl",
+      "nome": "codigo_glandular_nao_neoplasica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "qtdexa",
+      "nome": "codigo_lesao_glandular_alto_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "escamosa",
+      "nome": "codigo_indeterminada_nao_neoplasica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "pneopla",
+      "nome": "codigo_citologia_indeterminada_alto_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "gpnneop",
+      "nome": "codigo_lesao_escamosa_baixo_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "gnaltgrau",
+      "nome": "codigo_lesao_escamosa_alto_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "indpnaoneo",
+      "nome": "codigo_carcinoma_escamoso_microinvasor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "citindalgr",
+      "nome": "codigo_carcinoma_escamoso_invasor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "esclipbx",
+      "nome": "codigo_adenocarcinoma_in_situ",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "escinalt",
+      "nome": "codigo_adenocarcinoma",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "esciemcinv",
+      "nome": "codigo_citologia_outras_neoplasias",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "esccarinva",
+      "nome": "codigo_colposcopia_nao_informada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "adenoinsut",
+      "nome": "codigo_colposcopia_normal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "adencarcin",
+      "nome": "codigo_colposcopia_anormal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cit_outneo",
+      "nome": "codigo_colposcopia_insatisfatoria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "ccoldefaul",
+      "nome": "codigo_colposcopia_positiva",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "ccolnormal",
+      "nome": "codigo_colposcopia_positiva_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "ccolanorma",
+      "nome": "codigo_colposcopia_biopsia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "ccolinsati",
+      "nome": "codigo_colposcopia_curetagem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp_po",
+      "nome": "codigo_colposcopia_excisao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_colp_pos",
+      "nome": "codigo_colposcopia_realizada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp_bi",
+      "nome": "codigo_colposcopia_biopsia_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp_cu",
+      "nome": "codigo_resultado_biopsia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp_ex",
+      "nome": "codigo_resultado_conizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_colp_re",
+      "nome": "codigo_resultado_histerectomia_simples",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_colp_bio",
+      "nome": "codigo_resultado_pan_histerectomia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresbiopsi",
+      "nome": "codigo_resultado_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresconiza",
+      "nome": "codigo_resultado_ectocervice",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "creshissim",
+      "nome": "codigo_resultado_endocervice",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "crespanhis",
+      "nome": "codigo_resultado_juncao_escamocolunar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresoutros",
+      "nome": "codigo_benigna_metaplasia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresecto",
+      "nome": "codigo_histologia_benigna_polipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresendo",
+      "nome": "codigo_benigno_cervicite",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cresjunc",
+      "nome": "codigo_benigno_alteracao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ben_met",
+      "nome": "codigo_nic_displasia_leve",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_ben_pol",
+      "nome": "codigo_nic_displasia_moderada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cbencervi",
+      "nome": "codigo_nic_displasia_acentuada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cbenalter",
+      "nome": "codigo_nic_carcinoma_microinvasor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicdleve",
+      "nome": "codigo_nic_epitelial_invasor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicdmode",
+      "nome": "codigo_nic_impossivel_avaliar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicdacent",
+      "nome": "codigo_nic_verrucoso",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "niccarcmin",
+      "nome": "codigo_nic_nao_ceratinizante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicepiinva",
+      "nome": "codigo_neoplasia_in_situ",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicimpaval",
+      "nome": "codigo_neoplasia_mucinosa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicverruco",
+      "nome": "codigo_neoplasia_viloglandular",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "nicnaocera",
+      "nome": "codigo_outras_neoplasias",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "neoinsutu",
+      "nome": "codigo_diferenciacao_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "neomucino",
+      "nome": "codigo_diferenciacao_moderada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "neovilogl",
+      "nome": "codigo_diferenciacao_pouca",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "ds_neo_out",
+      "nome": "codigo_diferenciacao_indiferenciado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cdifgrau",
+      "nome": "codigo_diagnostico_exame_insatisfatorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cdifmoddif",
+      "nome": "codigo_extensao_vascular",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cdifpoudif",
+      "nome": "codigo_extensao_perineo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cdifindfer",
+      "nome": "codigo_extensao_parametrio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cdiexamins",
+      "nome": "codigo_extensao_corpo_uterino",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "c_ext_vasc",
+      "nome": "codigo_extensao_vagina",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "c_ext_peri",
+      "nome": "codigo_extensao_campo_linfonodos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "c_ext_para",
+      "nome": "codigo_extensao_linfonodos_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "c_ext_corp",
+      "nome": "codigo_margem_livre",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "c_ext_vagi",
+      "nome": "codigo_margem_comprometida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "co_exten_l",
+      "nome": "codigo_margem_impossivel_avaliar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "o_exten_li",
+      "nome": "codigo_intervalo_coleta_resultado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cmarlivre",
+      "nome": "codigo_intervalo_resultado_entrega",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cmarcompro",
+      "nome": "codigo_intervalo_tempo_exame",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "cmarimpava",
+      "nome": "codigo_raca_cor_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2006-02",
-      "periodo_fim": "2015-08"
-    },
-    {
-      "nome": "dintcoleta",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-08",
-      "periodo_fim": "2015-08"
-    },
-    {
-      "nome": "dintresult",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-08",
-      "periodo_fim": "2015-08"
-    },
-    {
-      "nome": "dinttempex",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-08",
-      "periodo_fim": "2015-08"
-    },
-    {
-      "nome": "co_pac_rac",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2011-11",
-      "periodo_fim": "2015-08"
+      ]
     }
   ],
   "arquivos": 5

@@ -1,0 +1,347 @@
+# Contrato de colunas do dataset datasus/sismama-hm.
+
+[dataset]
+id = "sismama-hm"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_uf_residencia_paciente"
+nome_na_fonte = ["CO_PAC_UF"]
+tipo = "string"
+descricao = "UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_unidade_solicitante"
+nome_na_fonte = ["CO_US_UF"]
+tipo = "string"
+descricao = "UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["CO_PAC_IBG"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_unidade_solicitante"
+nome_na_fonte = ["CO_US_IBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_unidade_solicitante"
+nome_na_fonte = ["CO_US"]
+tipo = "string"
+descricao = "Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CO_CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_prestador"
+nome_na_fonte = ["PRESTUF"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_municipio_prestador"
+nome_na_fonte = ["PRESTMUN"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_regiao_unidade_solicitante"
+nome_na_fonte = ["REGUS"]
+tipo = "string"
+descricao = "Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_residencia"
+nome_na_fonte = ["REGRESID"]
+tipo = "string"
+descricao = "Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_laboratorio"
+nome_na_fonte = ["REGLAB"]
+tipo = "string"
+descricao = "Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO_COMP"]
+tipo = "int32"
+descricao = "Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["DT_ID_COMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência do exame (AAAAMM), convertida para o primeiro dia do mês."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["CO_FX_ETAR"]
+tipo = "string"
+descricao = "Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_escolaridade_paciente"
+nome_na_fonte = ["CO_PAC_ESC"]
+tipo = "string"
+descricao = "Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["CO_PAC_SEX"]
+tipo = "string"
+descricao = "Sexo da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_raca_cor_paciente"
+nome_na_fonte = ["CO_PAC_RAC"]
+tipo = "string"
+descricao = "Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_clinico_tipo_exame"
+nome_na_fonte = ["CCLITPEXA"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CCLITPEXA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_antecedente"
+nome_na_fonte = ["CCLITANT"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CCLITANT`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_diagnostico_imagem"
+nome_na_fonte = ["CCLIDIAGIM"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CCLIDIAGIM`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_localizacao"
+nome_na_fonte = ["CCLILOCA"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CCLILOCA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_linfonodos_comprometidos"
+nome_na_fonte = ["CHISLINFCO"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CHISLINFCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_receptor_estrogeno"
+nome_na_fonte = ["CHISRECES"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CHISRECES`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_receptor_progesterona"
+nome_na_fonte = ["CHISRECPR"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CHISRECPR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_tratamento_cancer"
+nome_na_fonte = ["C_CLI_TCAN"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`C_CLI_TCAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_deteccao"
+nome_na_fonte = ["C_CLI_DETE"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`C_CLI_DETE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_mama"
+nome_na_fonte = ["CO_CLI_MAM"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_CLI_MAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_tamanho"
+nome_na_fonte = ["CO_CLI_TAM"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_CLI_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_tamanho_tumor"
+nome_na_fonte = ["CO_TAM_TUM"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_TAM_TUM`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_clinico_linfonodo"
+nome_na_fonte = ["C_CLI_LINF"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`C_CLI_LINF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_material_procedimento"
+nome_na_fonte = ["CCLIMATPRO"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CCLIMATPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_intervalo_coleta_resultado"
+nome_na_fonte = ["DINTCOLETA"]
+tipo = "string"
+descricao = "Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_resultado_entrega"
+nome_na_fonte = ["DINTRESULT"]
+tipo = "string"
+descricao = "Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_tempo_exame"
+nome_na_fonte = ["DINTTEMPEX"]
+tipo = "string"
+descricao = "Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_resultado_procedimento_cirurgico"
+nome_na_fonte = ["CRESPROCIR"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CRESPROCIR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_adequabilidade_amostra"
+nome_na_fonte = ["CO_RES_ADE"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_RES_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_microcalcificacao"
+nome_na_fonte = ["CMICMICRCA"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISMAMA); campo `CMICMICRCA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_neoplasia_maligna"
+nome_na_fonte = ["C_NEO_MALI"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`C_NEO_MALI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_grau"
+nome_na_fonte = ["CO_HIS_GRA"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_HIS_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_margem"
+nome_na_fonte = ["CO_HIS_MAR"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CO_HIS_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "quantidade_exames"
+nome_na_fonte = ["QUANTEXAME"]
+tipo = "int32"
+descricao = "Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_lesao_benigna"
+nome_na_fonte = ["LESBENIGIN"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`LESBENIGIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_maligna_tipo"
+nome_na_fonte = ["CNEOMALIG"]
+tipo = "string"
+descricao = "Campo do laudo do SISMAMA (`CNEOMALIG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_hiperplasia_ductal_sem_atipia"
+nome_na_fonte = ["CBENHIPSAT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPSAT`."
+
+[[coluna]]
+nome = "codigo_benigno_hiperplasia_ductal_atipica"
+nome_na_fonte = ["CBENHIPCAT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENHIPCAT`."
+
+[[coluna]]
+nome = "codigo_benigno_hiperplasia_lobular_atipica"
+nome_na_fonte = ["CBENLOBCAT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENLOBCAT`."
+
+[[coluna]]
+nome = "codigo_benigno_adenose"
+nome_na_fonte = ["CBENADENOS"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENADENOS`."
+
+[[coluna]]
+nome = "codigo_benigno_adenose_esclerosante"
+nome_na_fonte = ["CBENESDERO"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENESDERO`."
+
+[[coluna]]
+nome = "codigo_benigno_alteracao_fibrocistica"
+nome_na_fonte = ["CBENFIBROC"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROC`."
+
+[[coluna]]
+nome = "codigo_benigno_fibroadenoma"
+nome_na_fonte = ["CBENFIBROA"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFIBROA`."
+
+[[coluna]]
+nome = "codigo_benigno_papiloma_solitario"
+nome_na_fonte = ["CBENSOLITA"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENSOLITA`."
+
+[[coluna]]
+nome = "codigo_benigno_papiloma_multiplo"
+nome_na_fonte = ["CBENMULTI"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMULTI`."
+
+[[coluna]]
+nome = "codigo_benigno_hiperplasia_florida"
+nome_na_fonte = ["CBENFLORID"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENFLORID`."
+
+[[coluna]]
+nome = "codigo_benigno_mastite"
+nome_na_fonte = ["CBENMASTIT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENMASTIT`."
+
+[[coluna]]
+nome = "codigo_benigno_outros"
+nome_na_fonte = ["CBENOUTROS"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISMAMA); campo `CBENOUTROS`."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

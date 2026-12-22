@@ -19,6 +19,13 @@ pytest.importorskip("quantilica.analytics.lake")
 import datasus_fetcher.lake_bases as bases  # noqa: E402
 from datasus_fetcher.lake import converter  # noqa: E402
 
+
+@pytest.fixture(autouse=True)
+def _sem_contrato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Este teste usa CSV/DBF sintéticos só para exercitar o pulo de ZIPs em dia."""
+    monkeypatch.setattr(bases, "contrato", lambda _dataset_id: None)
+
+
 DBF = Path(__file__).parent / "fixtures" / "dbf" / "DOAC2022_head.dbf"
 CNV = (
     "4 6\r\n"

@@ -10,106 +10,80 @@
     {
       "nome": "sequencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+        "int32"
+      ]
     },
     {
       "nome": "remessa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "aih",
+      "nome": "numero_aih",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "dt_inter",
+      "nome": "data_internacao",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "dt_saida",
+      "nome": "data_saida",
       "tipos": [
         "date32[day]"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "mun_mov",
+      "nome": "codigo_municipio_movimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "uf_zi",
+      "nome": "codigo_uf_gestao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "mun_res",
+      "nome": "codigo_municipio_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "uf_res",
+      "nome": "codigo_uf_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "co_erro",
+      "nome": "codigo_erro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2011-06",
-      "periodo_fim": "2026-05"
+      ]
     }
   ],
   "arquivos": 5

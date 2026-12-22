@@ -1,0 +1,258 @@
+# Contrato de colunas do dataset datasus/sih-sp.
+
+[dataset]
+id = "sih-sp"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_uf_estabelecimento"
+nome_na_fonte = ["SP_UF"]
+tipo = "string"
+descricao = "Unidade da Federação."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["SP_AA"]
+tipo = "int32"
+descricao = "Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["SP_MM"]
+tipo = "int32"
+descricao = "Mês de competência de processamento (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "cnpj_hospital_legado"
+nome_na_fonte = ["SP_CGCHOSP"]
+tipo = "string"
+descricao = "CNPJ do hospital (estabelecimento onde a AIH foi realizada)."
+
+[[coluna]]
+nome = "numero_aih"
+nome_na_fonte = ["SP_NAIH"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da AIH."
+
+[[coluna]]
+nome = "codigo_procedimento_realizado"
+nome_na_fonte = ["SP_PROCREA"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Procedimento principal realizado na AIH."
+
+[[coluna]]
+nome = "data_internacao"
+nome_na_fonte = ["SP_DTINTER"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da internação."
+
+[[coluna]]
+nome = "data_saida"
+nome_na_fonte = ["SP_DTSAIDA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de saída."
+
+[[coluna]]
+nome = "numero_prontuario"
+nome_na_fonte = ["SP_NUM_PR"]
+tipo = "string"
+descricao = "Zerado."
+
+[[coluna]]
+nome = "tipo_ato_legado"
+nome_na_fonte = ["SP_TIPO"]
+tipo = "string"
+descricao = "Zerado."
+
+[[coluna]]
+nome = "documento_profissional_ou_cnpj"
+nome_na_fonte = ["SP_CPFCGC"]
+tipo = "string"
+descricao = "CNES, CPF ou CNPJ do prestador do serviço do ato profissional."
+
+[[coluna]]
+nome = "codigo_ato_profissional"
+nome_na_fonte = ["SP_ATOPROF"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Procedimento referente ao ato profissional."
+
+[[coluna]]
+nome = "tipo_ato_profissional_legado"
+nome_na_fonte = ["SP_TP_ATO"]
+tipo = "string"
+descricao = "Zerado."
+
+[[coluna]]
+nome = "quantidade_atos"
+nome_na_fonte = ["SP_QTD_ATO"]
+tipo = "int32"
+descricao = "Quantidade de atos profissionais."
+
+[[coluna]]
+nome = "pontos_sp_nota_fiscal"
+nome_na_fonte = ["SP_PTSP_NF"]
+tipo = "int32"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "valor_ato"
+nome_na_fonte = ["SP_VALATO"]
+tipo = "decimal(14,2)"
+unidade = "R$"
+descricao = "Valor do ato profissional."
+
+[[coluna]]
+nome = "codigo_gestor"
+nome_na_fonte = ["SP_GESTOR"]
+tipo = "string"
+descricao = "Unidade de Federação + Código Município de Gestão ou UF0000 se o Estabelecimento Executante está sob Gestão Estadual."
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["SP_CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do CNES do Estabelecimento de Saúde executante da AIH."
+
+[[coluna]]
+nome = "pontos_sp_texto"
+nome_na_fonte = ["SP_PTSP"]
+tipo = "string"
+descricao = "Quantidade de pontos."
+
+[[coluna]]
+nome = "numero_nota_fiscal"
+nome_na_fonte = ["SP_NF"]
+tipo = "string"
+descricao = "Nota fiscal do material empregado quando órtese/prótese, quando não, o campo representa a data do ato."
+
+[[coluna]]
+nome = "codigo_municipio_hospital"
+nome_na_fonte = ["SP_M_HOSP"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de localização do Estabelecimento Executante da AIH."
+
+[[coluna]]
+nome = "codigo_municipio_paciente"
+nome_na_fonte = ["SP_M_PAC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência do paciente."
+
+[[coluna]]
+nome = "indicador_desconto_hospital"
+nome_na_fonte = ["SP_DES_HOS"]
+tipo = "string"
+descricao = "Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento."
+
+[[coluna]]
+nome = "indicador_desconto_paciente"
+nome_na_fonte = ["SP_DES_PAC"]
+tipo = "string"
+descricao = "Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento."
+
+[[coluna]]
+nome = "codigo_complexidade"
+nome_na_fonte = ["SP_COMPLEX"]
+tipo = "string"
+descricao = "Complexidade do ato profissional."
+
+[[coluna]]
+nome = "codigo_financiamento"
+nome_na_fonte = ["SP_FINANC"]
+tipo = "string"
+descricao = "Tipo de financiamento do ato profissional."
+
+[[coluna]]
+nome = "codigo_tipo_faec"
+nome_na_fonte = ["SP_CO_FAEC"]
+tipo = "string"
+descricao = "Tipo de financiamento (04-FAEC) + Subtipo de financiamento relacionado ao tipo de financiamento (04-FAEC) do ato profissional."
+
+[[coluna]]
+nome = "codigo_cbo_profissional"
+nome_na_fonte = ["SP_PF_CBO"]
+tipo = "string"
+descricao = "Código de Ocupação Brasileira do Profissional que realizou o ato ou “00000” caso não tenha sido."
+
+[[coluna]]
+nome = "documento_pessoa_fisica"
+nome_na_fonte = ["SP_PF_DOC"]
+tipo = "string"
+descricao = "Documento de pessoa jurídica."
+
+[[coluna]]
+nome = "cnpj_pessoa_juridica"
+nome_na_fonte = ["SP_PJ_DOC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Documento de pessoa física."
+
+[[coluna]]
+nome = "codigo_tipo_valor"
+nome_na_fonte = ["IN_TP_VAL"]
+tipo = "string"
+descricao = "Tipo de valor: 1 - SP /2 –SH."
+
+[[coluna]]
+nome = "sequencia"
+nome_na_fonte = ["SEQUENCIA"]
+tipo = "int32"
+descricao = "Código sequencial."
+
+[[coluna]]
+nome = "remessa"
+nome_na_fonte = ["REMESSA"]
+tipo = "string"
+descricao = "Nome da remessa."
+
+[[coluna]]
+nome = "codigo_servico_classificacao"
+nome_na_fonte = ["SERV_CLA"]
+tipo = "string"
+descricao = "Serviço/Classificação."
+
+[[coluna]]
+nome = "cid_diagnostico_principal"
+nome_na_fonte = ["SP_CIDPRI"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Principal."
+
+[[coluna]]
+nome = "cid_diagnostico_secundario"
+nome_na_fonte = ["SP_CIDSEC"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "CID Secundário."
+
+[[coluna]]
+nome = "quantidade_procedimentos"
+nome_na_fonte = ["SP_QT_PROC"]
+tipo = "int32"
+descricao = "Quantidade de procedimentos realizados."
+
+[[coluna]]
+nome = "indicador_unica_aih"
+nome_na_fonte = ["SP_U_AIH"]
+tipo = "string"
+descricao = "Indicador único da AIH. Contabiliza a AIH sem repetições."
+
+[[coluna]]
+nome = "codigo_fonte_orcamentaria"
+nome_na_fonte = ["FONTE_ORC"]
+tipo = "string"
+descricao = "Fonte orçamentária do pagamento (campo presente só nas partições mais recentes) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

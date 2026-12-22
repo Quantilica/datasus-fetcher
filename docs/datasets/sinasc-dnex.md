@@ -3,10 +3,14 @@ dataset:
   id: sinasc-dnex
   fonte: datasus
   titulo: Declarações de nascidos vivos no exterior
-  resumo: 'Declarações de nascidos vivos no exterior do DATASUS: uma Declaração de Nascido Vivo de nascimento ocorrido no exterior.'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
+  resumo: 'Declarações de nascidos vivos no exterior do DATASUS: uma Declaração de
+    Nascido Vivo de nascimento ocorrido no exterior.'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '2014'
@@ -15,15 +19,16 @@ dataset:
   granularidade:
     espacial: município de residência da mãe e de ocorrência do nascimento
     temporal: dia do nascimento; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por ano (por UF de residência da mãe)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por ano (por UF de residência da mãe)
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 62
+    colunas: 63
   unidades_de_medida:
-    consultas: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    peso_nascer_gramas: g
   dados_pessoais:
   - coluna: dtnasc
     categoria: data de nascimento
@@ -120,78 +125,90 @@ Nomes verificados contra o arquivo real `DNEX2024.dbc` (61 colunas, layout próp
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `origem` | `ORIGEM` | texto | Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `codestab` | `CODESTAB` | texto | Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde | Números | todos |
-| `codmunnasc` | `CODMUNNASC` | texto | Código do município de ocorrência do nascimento (IBGE) | — | todos |
-| `locnasc` | `LOCNASC` | texto | Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado | — | todos |
-| `idademae` | `IDADEMAE` | texto | Idade da mãe | Números | todos |
-| `estcivmae` | `ESTCIVMAE` | texto | Situação conjugal da mãe | — | todos |
-| `escmae` | `ESCMAE` | texto | Escolaridade da mãe em anos | 1 – Nenhuma; 2 – de 1 a 3 anos; 3 – de 4 a 7 anos; 4 – de 8 a 11 anos; 5 – 12 anos e mais; 9 – Ignorado | todos |
-| `codocupmae` | `CODOCUPMAE` | texto | Ocupação habitual da mãe (CBO) | — | todos |
-| `qtdfilvivo` | `QTDFILVIVO` | texto | Número de filhos vivos | Número; 9 - igonorado | todos |
-| `qtdfilmort` | `QTDFILMORT` | texto | Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO | Número; 9 - igonorado | todos |
-| `codmunres` | `CODMUNRES` | texto | Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe | Números | todos |
-| `gestacao` | `GESTACAO` | texto | Faixas de semanas de gestação | 1 - Menos de 22 semanas; 2 - 22 a 27 semanas; 3 - 28 a 31 semanas; 4 - 32 a 36 semanas; 5 - 37 a 41 semanas; 6 - 42 e + semanas | todos |
-| `gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez | 1 – única; 2 – dupla; 3 – tripla e mais; 9 – ignorada | todos |
-| `parto` | `PARTO` | texto | Tipo de parto | 1 – vaginal; 2 – cesáreo; 9 – ignorado | todos |
-| `consultas` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dtnasc` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | Data no padrão ddmmaaaa | todos |
-| `horanasc` | `HORANASC` | texto | Hora do nascimento | — | todos |
-| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo | M,1 – masculino; F,2 – feminino; I,0,9 - ignorado | todos |
-| `apgar1` | `APGAR1` | texto | Índice de Apgar no 1º minuto | — | todos |
-| `apgar5` | `APGAR5` | texto | Índice de Apgar no 5º minuto | — | todos |
-| `racacor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido | 1 – Branca; 2 – Preta; 3 – Amarela; 4 – Parda; 5 – Indígena | todos |
-| `peso` | `PESO` | texto | Peso ao nascer em gramas | Número (quatro algarismos) | todos |
-| `idanomal` | `IDANOMAL` | texto | Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado) | — | todos |
-| `dtcadastro` | `DTCADASTRO` | texto | Data do cadastro do óbito | Data no padrão ddmmaaaa | todos |
-| `codanomal` | `CODANOMAL` | texto | Código da anomalia congênita (CID-10, capítulo Q) | — | todos |
-| `numerolote` | `NUMEROLOTE` | texto | Número do lote | Números | todos |
-| `versaosist` | `VERSAOSIST` | texto | Versão do sistema | Números; . | todos |
-| `dtrecebim` | `DTRECEBIM` | texto | Data do recebimento | Data no padrão ddmmaaaa | todos |
-| `difdata` | `DIFDATA` | texto | Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG]) | Números | todos |
-| `dtrecoriga` | `DTRECORIGA` | texto | Campo Criado no Tratamento para Data do recebimento original | Data no padrão ddmmaaaa | todos |
-| `naturalmae` | `NATURALMAE` | texto | Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `codmunnatu` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | Números | todos |
-| `codufnatu` | `CODUFNATU` | texto | Código da UF de naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `escmae2010` | `ESCMAE2010` | texto | Escolaridade 2010. Nível da última série concluída pela mãe | 0 – Sem escolaridade; 1 – Fundamental I (1ª a 4ª série); 2 – Fundamental II (5ª a 8ª série); 3 – Médio (antigo 2º Grau); 4 – Superior incompleto; 5 – Superior completo; 9 – Ignorado | todos |
-| `seriescmae` | `SERIESCMAE` | texto | Última série escolar concluída pela mãe | Números de 1 a 8 | todos |
-| `dtnascmae` | `DTNASCMAE` | texto | Data de nascimento da mãe | — | todos |
-| `racacormae` | `RACACORMAE` | texto | Raça/cor da mãe | — | todos |
-| `qtdgestant` | `QTDGESTANT` | texto | Número de gestações anteriores | — | todos |
-| `qtdpartnor` | `QTDPARTNOR` | texto | Número de partos vaginais anteriores | — | todos |
-| `qtdpartces` | `QTDPARTCES` | texto | Número de partos cesáreos anteriores | — | todos |
-| `idadepai` | `IDADEPAI` | texto | Idade do pai em anos | — | todos |
-| `dtultmenst` | `DTULTMENST` | texto | Data da última menstruação (DUM) | — | todos |
-| `semagestac` | `SEMAGESTAC` | texto | Semanas de gestação com dois algarismos | Números com dois algarismos; 9 - igonorado | todos |
-| `tpmetestim` | `TPMETESTIM` | texto | Método usado para estimar a idade gestacional | — | todos |
-| `consprenat` | `CONSPRENAT` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `mesprenat` | `MESPRENAT` | texto | Mês de gestação em que o pré-natal começou | — | todos |
-| `tpapresent` | `TPAPRESENT` | texto | Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso) | — | todos |
-| `sttrabpart` | `STTRABPART` | texto | Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica) | — | todos |
-| `stcesparto` | `STCESPARTO` | texto | Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica) | — | todos |
-| `tpnascassi` | `TPNASCASSI` | texto | Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro) | — | todos |
-| `tpfuncresp` | `TPFUNCRESP` | texto | Função do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tpdocresp` | `TPDOCRESP` | texto | Tipo de documento do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dtdeclarac` | `DTDECLARAC` | texto | Data da declaração de nascido vivo | — | todos |
-| `escmaeagr1` | `ESCMAEAGR1` | texto | Escolaridade da mãe agregada (ormulário a partir de 2010) | 00 – Sem Escolaridade; 01 – Fundamental I Incompleto; 02 – Fundamental I Completo; 03 – Fundamental II Incompleto; 04 – Fundamental II Completo; 05 – Ensino Médio Incompleto; 06 – Ensino Médio Completo; 07 – Superior ... | todos |
-| `stdnepidem` | `STDNEPIDEM` | texto | Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `stdnnova` | `STDNNOVA` | texto | Indicador de formulário novo da DN (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `codpaisres` | `CODPAISRES` | texto | Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `tprobson` | `TPROBSON` | texto | Grupo de Robson (classificação de partos por perfil obstétrico) | — | todos |
-| `paridade` | `PARIDADE` | texto | Indica se a mãe teve gestações anteriores (0 nulípara; 1 multípara) | — | todos |
-| `kotelchuck` | `KOTELCHUCK` | texto | Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `contador` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `codigo_origem_registro` | `ORIGEM` | texto | Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_estabelecimento` | `CODESTAB` | texto | Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde. | — | — |
+| `codigo_municipio_nascimento` | `CODMUNNASC` | texto | Código do município de ocorrência do nascimento (IBGE). | — | — |
+| `codigo_local_nascimento` | `LOCNASC` | texto | Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado. | — | — |
+| `idade_mae_anos` | `IDADEMAE` | texto | Idade da mãe. | — | — |
+| `codigo_estado_civil_mae` | `ESTCIVMAE` | texto | Situação conjugal da mãe. | — | — |
+| `codigo_escolaridade_mae` | `ESCMAE` | texto | Escolaridade da mãe em anos. | — | — |
+| `codigo_ocupacao_mae` | `CODOCUPMAE` | texto | Ocupação habitual da mãe (CBO). | — | — |
+| `filhos_vivos_codigo` | `QTDFILVIVO` | texto | Número de filhos vivos. | — | — |
+| `filhos_mortos_codigo` | `QTDFILMORT` | texto | Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO. | — | — |
+| `codigo_municipio_residencia` | `CODMUNRES` | texto | Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe. | — | — |
+| `codigo_semanas_gestacao_faixa` | `GESTACAO` | texto | Faixas de semanas de gestação. | — | — |
+| `codigo_tipo_gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez. | — | — |
+| `codigo_tipo_parto` | `PARTO` | texto | Tipo de parto. | — | — |
+| `faixa_consultas_pre_natal` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_nascimento` | `DTNASC` | data | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `texto_hora_nascimento` | `HORANASC` | texto | Hora do nascimento. | — | — |
+| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
+| `escore_apgar_1_minuto` | `APGAR1` | texto | Índice de Apgar no 1º minuto. | — | — |
+| `escore_apgar_5_minutos` | `APGAR5` | texto | Índice de Apgar no 5º minuto. | — | — |
+| `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
+| `peso_nascer_gramas` | `PESO` | inteiro | Peso ao nascer em gramas. | g | — |
+| `codigo_anomalia_congenita` | `IDANOMAL` | texto | Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado). | — | — |
+| `data_cadastro` | `DTCADASTRO` | data | Data do cadastro do óbito. | — | — |
+| `cid_anomalia_congenita` | `CODANOMAL` | texto | Código da anomalia congênita (CID-10, capítulo Q). | — | — |
+| `numero_lote` | `NUMEROLOTE` | texto | Número do lote. | — | — |
+| `versao_sistema` | `VERSAOSIST` | texto | Versão do sistema. | — | — |
+| `data_recebimento` | `DTRECEBIM` | data | Data do recebimento. | — | — |
+| `diferenca_dias_nascimento_recebimento` | `DIFDATA` | texto | Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG]). | — | — |
+| `data_recebimento_original` | `DTRECORIGA` | data | Campo Criado no Tratamento para Data do recebimento original. | — | — |
+| `codigo_naturalidade_mae` | `NATURALMAE` | texto | Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_naturalidade_mae` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | — | — |
+| `codigo_uf_naturalidade_mae` | `CODUFNATU` | texto | Código da UF de naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_escolaridade_mae_2010` | `ESCMAE2010` | texto | Escolaridade 2010. Nível da última série concluída pela mãe. | — | — |
+| `serie_escolaridade_mae` | `SERIESCMAE` | texto | Última série escolar concluída pela mãe. | — | — |
+| `data_nascimento_mae` | `DTNASCMAE` | data | Data de nascimento da mãe. | — | — |
+| `codigo_raca_cor_mae` | `RACACORMAE` | texto | Raça/cor da mãe. | — | — |
+| `gestacoes_anteriores_codigo` | `QTDGESTANT` | texto | Número de gestações anteriores. | — | — |
+| `partos_normais_codigo` | `QTDPARTNOR` | texto | Número de partos vaginais anteriores. | — | — |
+| `partos_cesareos_codigo` | `QTDPARTCES` | texto | Número de partos cesáreos anteriores. | — | — |
+| `idade_pai_anos` | `IDADEPAI` | texto | Idade do pai em anos. | — | — |
+| `data_ultima_menstruacao` | `DTULTMENST` | data | Data da última menstruação (DUM). | — | — |
+| `semanas_gestacao_codigo` | `SEMAGESTAC` | texto | Semanas de gestação com dois algarismos. | — | — |
+| `tipo_metodo_estimativa_gestacao` | `TPMETESTIM` | texto | Método usado para estimar a idade gestacional. | — | — |
+| `consultas_pre_natal_codigo` | `CONSPRENAT` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `mes_inicio_pre_natal_codigo` | `MESPRENAT` | texto | Mês de gestação em que o pré-natal começou. | — | — |
+| `tipo_apresentacao_recem_nascido` | `TPAPRESENT` | texto | Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso). | — | — |
+| `codigo_trabalho_parto_induzido` | `STTRABPART` | texto | Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica). | — | — |
+| `codigo_cesarea_antes_trabalho_parto` | `STCESPARTO` | texto | Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica). | — | — |
+| `tipo_assistencia_nascimento` | `TPNASCASSI` | texto | Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro). | — | — |
+| `tipo_funcao_responsavel` | `TPFUNCRESP` | texto | Função do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_documento_responsavel` | `TPDOCRESP` | texto | Tipo de documento do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_declaracao` | `DTDECLARAC` | data | Data da declaração de nascido vivo. | — | — |
+| `codigo_escolaridade_mae_agregada` | `ESCMAEAGR1` | texto | Escolaridade da mãe agregada (ormulário a partir de 2010). | — | — |
+| `indicador_dn_epidemiologica` | `STDNEPIDEM` | texto | Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_dn_nova` | `STDNNOVA` | texto | Indicador de formulário novo da DN (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_pais_residencia` | `CODPAISRES` | texto | Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_grupo_robson` | `TPROBSON` | texto | Grupo de Robson (classificação de partos por perfil obstétrico). | — | — |
+| `codigo_paridade` | `PARIDADE` | texto | Indica se a mãe teve gestações anteriores (0 nulípara; 1 multípara). | — | — |
+| `indice_kotelchuck` | `KOTELCHUCK` | texto | Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinasc-dnex`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinasc-dnex`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): inteiro: 1, texto: 61.
+- **Tipos nas amostras** (número de colunas): data: 7, inteiro: 2, texto: 53.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sinasc-dnex.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 

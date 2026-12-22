@@ -3,30 +3,36 @@ dataset:
   id: siscolo-cc
   fonte: datasus
   titulo: Citopatológico de Colo de Útero
-  resumo: 'Citopatológico de Colo de Útero do DATASUS: um exame citopatológico do colo do útero.'
+  resumo: 'Citopatológico de Colo de Útero do DATASUS: um exame citopatológico do
+    colo do útero.'
   orgao: Ministério da Saúde — Instituto Nacional de Câncer (INCA) e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SISCAN/SISCOLO4/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2006-01
     fim: 2015-10
   unidade: um exame citopatológico do colo do útero
   granularidade:
-    espacial: município de residência da paciente e da unidade de saúde; um arquivo por UF
+    espacial: município de residência da paciente e da unidade de saúde; um arquivo
+      por UF
     temporal: competência (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 104
+    colunas: 103
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
+  unidades_de_medida: null
 ---
 
 # Citopatológico de Colo de Útero (`siscolo-cc`)
@@ -106,120 +112,130 @@ Nomes verificados contra o arquivo real `CCRJ1503.dbc` (102 colunas; resultado d
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `co_us` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_uf` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_us_ibge` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regus` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_ibg` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_uf` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_esc` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_res_nor` | `CO_RES_NOR` | texto | Campo do laudo do SISCOLO (`CO_RES_NOR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_pac_ida` | `CO_PAC_IDA` | texto | Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `regresid` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `clabibge` | `CLABIBGE` | texto | Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `clabuf` | `CLABUF` | texto | UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `reglab` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dt_id_comp` | `DT_ID_COMP` | texto | Competência da data do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `ano_comp` | `ANO_COMP` | texto | Ano da competência do laudo (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_fx_etar` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_pac_rac` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_ati_esc` | `CO_ATI_ESC` | texto | Campo do laudo do SISCOLO (`CO_ATI_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ati_gla` | `CO_ATI_GLA` | texto | Campo do laudo do SISCOLO (`CO_ATI_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ati_ind` | `CO_ATI_IND` | texto | Campo do laudo do SISCOLO (`CO_ATI_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cel_esc` | `CO_CEL_ESC` | texto | Campo do laudo do SISCOLO (`CO_CEL_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_cel_gla` | `CO_CEL_GLA` | texto | Campo do laudo do SISCOLO (`CO_CEL_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_neo_mal` | `CO_NEO_MAL` | texto | Campo do laudo do SISCOLO (`CO_NEO_MAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_amostra` | `CO_AMOSTRA` | texto | Campo do laudo do SISCOLO (`CO_AMOSTRA`); sem dicionário oficial no FTP | — | todos |
-| `co_adeq_ma` | `CO_ADEQ_MA` | texto | Campo do laudo do SISCOLO (`CO_ADEQ_MA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP | — | todos |
-| `co_ben_inf` | `CO_BEN_INF` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_INF` | — | todos |
-| `co_ben_met` | `CO_BEN_MET` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET` | — | todos |
-| `co_ben_rep` | `CO_BEN_REP` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_REP` | — | todos |
-| `co_ben_atr` | `CO_BEN_ATR` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ATR` | — | todos |
-| `co_ben_rad` | `CO_BEN_RAD` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_RAD` | — | todos |
-| `co_ben_out` | `CO_BEN_OUT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_OUT` | — | todos |
-| `co_mic_lac` | `CO_MIC_LAC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_LAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_coc` | `CO_MIC_COC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_COC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_chl` | `CO_MIC_CHL` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CHL`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_act` | `CO_MIC_ACT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_ACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_bac` | `CO_MIC_BAC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_BAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_tri` | `CO_MIC_TRI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_TRI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_her` | `CO_MIC_HER` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_HER`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_can` | `CO_MIC_CAN` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CAN`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_gar` | `CO_MIC_GAR` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_GAR`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_mic_out` | `CO_MIC_OUT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_OUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `co_anm_pre` | `CO_ANM_PRE` | texto | Campo do laudo do SISCOLO (`CO_ANM_PRE`); sem dicionário oficial no FTP | — | todos |
-| `dt_anm_pre` | `DT_ANM_PRE` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `st_mon_ext` | `ST_MON_EXT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `tempcitant` | `TEMPCITANT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dintcoleta` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dintresult` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `dinttempex` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `qtdexa` | `QTDEXA` | texto | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `reprezt` | `REPREZT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `resnorm` | `RESNORM` | texto | Resultado dentro dos limites da normalidade (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `posnaoneo` | `POSNAONEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `lesaltgra` | `LESALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `psnaonpla` | `PSNAONPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `nlsaltgra` | `NLSALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `psnnpla` | `PSNNPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `naltgra` | `NALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `lbgrau` | `LBGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `lagrau` | `LAGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `lagraumi` | `LAGRAUMI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `carcino` | `CARCINO` | texto | Campo do laudo do SISCOLO (`CARCINO`); sem dicionário oficial no FTP | — | todos |
-| `c_epi_esca` | `C_EPI_ESCA` | texto | Campo do laudo do SISCOLO (`C_EPI_ESCA`); sem dicionário oficial no FTP | — | todos |
-| `c_epi_glan` | `C_EPI_GLAN` | texto | Campo do laudo do SISCOLO (`C_EPI_GLAN`); sem dicionário oficial no FTP | — | todos |
-| `co_epi_met` | `CO_EPI_MET` | texto | Campo do laudo do SISCOLO (`CO_EPI_MET`); sem dicionário oficial no FTP | — | todos |
-| `adencarcin` | `ADENCARCIN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `dencarcinv` | `DENCARCINV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `outneo` | `OUTNEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `alterado` | `ALTERADO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `cvcional` | `CVCIONAL` | texto | Campo do laudo do SISCOLO (`CVCIONAL`); sem dicionário oficial no FTP | — | todos |
-| `meioliqu` | `MEIOLIQU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `amosrejaus` | `AMOSREJAUS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `amosrejdan` | `AMOSREJDAN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `amosrejalh` | `AMOSREJALH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `amosrejout` | `AMOSREJOUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `rejeitada` | `REJEITADA` | texto | Amostra rejeitada (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `satisfact` | `SATISFACT` | texto | Amostra satisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `insatsfac` | `INSATSFAC` | texto | Amostra insatisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `co_insa_ac` | `CO_INSA_AC` | texto | Campo do laudo do SISCOLO (`CO_INSA_AC`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_sa` | `CO_INSA_SA` | texto | Campo do laudo do SISCOLO (`CO_INSA_SA`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_pi` | `CO_INSA_PI` | texto | Campo do laudo do SISCOLO (`CO_INSA_PI`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_ar` | `CO_INSA_AR` | texto | Campo do laudo do SISCOLO (`CO_INSA_AR`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_co` | `CO_INSA_CO` | texto | Campo do laudo do SISCOLO (`CO_INSA_CO`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_su` | `CO_INSA_SU` | texto | Campo do laudo do SISCOLO (`CO_INSA_SU`); sem dicionário oficial no FTP | — | todos |
-| `co_insa_ou` | `CO_INSA_OU` | texto | Campo do laudo do SISCOLO (`CO_INSA_OU`); sem dicionário oficial no FTP | — | todos |
-| `cbeminfla` | `CBEMINFLA` | texto | Campo do laudo do SISCOLO (`CBEMINFLA`); sem dicionário oficial no FTP | — | todos |
-| `cbemmetas` | `CBEMMETAS` | texto | Campo do laudo do SISCOLO (`CBEMMETAS`); sem dicionário oficial no FTP | — | todos |
-| `cbemrepar` | `CBEMREPAR` | texto | Campo do laudo do SISCOLO (`CBEMREPAR`); sem dicionário oficial no FTP | — | todos |
-| `cbematrof` | `CBEMATROF` | texto | Campo do laudo do SISCOLO (`CBEMATROF`); sem dicionário oficial no FTP | — | todos |
-| `cbemradi` | `CBEMRADI` | texto | Campo do laudo do SISCOLO (`CBEMRADI`); sem dicionário oficial no FTP | — | todos |
-| `cbemout` | `CBEMOUT` | texto | Campo do laudo do SISCOLO (`CBEMOUT`); sem dicionário oficial no FTP | — | todos |
-| `cmiclact` | `CMICLACT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICLACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmiccoco` | `CMICCOCO` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCOCO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicchla` | `CMICCHLA` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCHLA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicacti` | `CMICACTI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICACTI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicbaci` | `CMICBACI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICBACI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmictrico` | `CMICTRICO` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICTRICO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicherp` | `CMICHERP` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICHERP`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmiccand` | `CMICCAND` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCAND`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicgard` | `CMICGARD` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICGARD`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `cmicout` | `CMICOUT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICOUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros) | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `quantexame` | `QUANTEXAME` | texto | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2011-05 a 2015-02 |
+| `codigo_unidade_solicitante` | `CO_US` | texto | Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_unidade_solicitante` | `CO_US_UF` | texto | UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_unidade_solicitante` | `CO_US_IBGE` | texto | Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_unidade_solicitante` | `REGUS` | texto | Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_residencia_paciente` | `CO_PAC_IBG` | texto | Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_residencia_paciente` | `CO_PAC_UF` | texto | UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_escolaridade_paciente` | `CO_PAC_ESC` | texto | Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_resultado_normal` | `CO_RES_NOR` | texto | Campo do laudo do SISCOLO (`CO_RES_NOR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `idade_paciente_codigo` | `CO_PAC_IDA` | texto | Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_residencia` | `REGRESID` | texto | Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cnes` | `CO_CNES` | texto | Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_laboratorio` | `CLABIBGE` | texto | Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_laboratorio` | `CLABUF` | texto | UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_regiao_laboratorio` | `REGLAB` | texto | Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia` | `DT_ID_COMP` | data | Competência do exame (AAAAMM), convertida para o primeiro dia do mês. | — | — |
+| `ano` | `ANO_COMP` | inteiro | Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `codigo_faixa_etaria` | `CO_FX_ETAR` | texto | Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_raca_cor_paciente` | `CO_PAC_RAC` | texto | Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_atipia_escamosa` | `CO_ATI_ESC` | texto | Campo do laudo do SISCOLO (`CO_ATI_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_atipia_glandular` | `CO_ATI_GLA` | texto | Campo do laudo do SISCOLO (`CO_ATI_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_atipia_indefinida` | `CO_ATI_IND` | texto | Campo do laudo do SISCOLO (`CO_ATI_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_celulas_escamosas` | `CO_CEL_ESC` | texto | Campo do laudo do SISCOLO (`CO_CEL_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_celulas_glandulares` | `CO_CEL_GLA` | texto | Campo do laudo do SISCOLO (`CO_CEL_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_neoplasia_maligna` | `CO_NEO_MAL` | texto | Campo do laudo do SISCOLO (`CO_NEO_MAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_amostra_meio` | `CO_AMOSTRA` | texto | Campo do laudo do SISCOLO (`CO_AMOSTRA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_adequabilidade_material` | `CO_ADEQ_MA` | texto | Campo do laudo do SISCOLO (`CO_ADEQ_MA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP. | — | — |
+| `codigo_citologia_benigna_inflamacao` | `CO_BEN_INF` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_INF`. | — | — |
+| `codigo_benigna_metaplasia` | `CO_BEN_MET` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET`. | — | — |
+| `codigo_citologia_benigna_reparacao` | `CO_BEN_REP` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_REP`. | — | — |
+| `codigo_citologia_benigna_atrofia` | `CO_BEN_ATR` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ATR`. | — | — |
+| `codigo_citologia_benigna_radiacao` | `CO_BEN_RAD` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_RAD`. | — | — |
+| `codigo_citologia_benigna_outros` | `CO_BEN_OUT` | texto | Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_OUT`. | — | — |
+| `codigo_micro_lactobacillus` | `CO_MIC_LAC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_LAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_cocos` | `CO_MIC_COC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_COC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_chlamydia` | `CO_MIC_CHL` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CHL`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_actinomyces` | `CO_MIC_ACT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_ACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_bacilos` | `CO_MIC_BAC` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_BAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_trichomonas` | `CO_MIC_TRI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_TRI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_herpes` | `CO_MIC_HER` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_HER`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_candida` | `CO_MIC_CAN` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CAN`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_gardnerella` | `CO_MIC_GAR` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_GAR`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_micro_outros` | `CO_MIC_OUT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_OUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_anamnese_citologia_previa` | `CO_ANM_PRE` | texto | Campo do laudo do SISCOLO (`CO_ANM_PRE`); sem dicionário oficial no FTP. | — | — |
+| `ano_citologia_previa_texto` | `DT_ANM_PRE` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_monitoramento_externo` | `ST_MON_EXT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_tempo_citologia_anterior` | `TEMPCITANT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_intervalo_coleta_resultado` | `DINTCOLETA` | texto | Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_resultado_entrega` | `DINTRESULT` | texto | Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_intervalo_tempo_exame` | `DINTTEMPEX` | texto | Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `quantidade_exames` | `QTDEXA` | inteiro | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_representatividade_zt` | `REPREZT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_resultado_normal_geral` | `RESNORM` | texto | Resultado dentro dos limites da normalidade (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_possivel_nao_neoplasica` | `POSNAONEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_alto_grau_geral` | `LESALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_possivel_nao_neoplasica_geral` | `PSNAONPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_nao_lesao_alto_grau` | `NLSALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_possivel_nao_neoplasica_outros` | `PSNNPLA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_nao_neoplasica_alto_grau` | `NALTGRA` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_baixo_grau` | `LBGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_alto_grau` | `LAGRAU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_lesao_alto_grau_microinvasao` | `LAGRAUMI` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_carcinoma` | `CARCINO` | texto | Campo do laudo do SISCOLO (`CARCINO`); sem dicionário oficial no FTP. | — | — |
+| `codigo_epitelio_escamoso` | `C_EPI_ESCA` | texto | Campo do laudo do SISCOLO (`C_EPI_ESCA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_epitelio_glandular` | `C_EPI_GLAN` | texto | Campo do laudo do SISCOLO (`C_EPI_GLAN`); sem dicionário oficial no FTP. | — | — |
+| `codigo_epitelio_metaplasico` | `CO_EPI_MET` | texto | Campo do laudo do SISCOLO (`CO_EPI_MET`); sem dicionário oficial no FTP. | — | — |
+| `codigo_adenocarcinoma` | `ADENCARCIN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_diagnostico_carcinoma_invasor` | `DENCARCINV` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_outras_neoplasias_citologia` | `OUTNEO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_exame_alterado` | `ALTERADO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_exame_convencional` | `CVCIONAL` | texto | Campo do laudo do SISCOLO (`CVCIONAL`); sem dicionário oficial no FTP. | — | — |
+| `codigo_exame_meio_liquido` | `MEIOLIQU` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_amostra_rejeitada_ausencia_identificacao` | `AMOSREJAUS` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_amostra_rejeitada_lamina_danificada` | `AMOSREJDAN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_amostra_rejeitada_alheira` | `AMOSREJALH` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_amostra_rejeitada_outros` | `AMOSREJOUT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_amostra_rejeitada` | `REJEITADA` | texto | Amostra rejeitada (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_exame_satisfatorio` | `SATISFACT` | texto | Amostra satisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_exame_insatisfatorio` | `INSATSFAC` | texto | Amostra insatisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_insatisfatorio_acelular` | `CO_INSA_AC` | texto | Campo do laudo do SISCOLO (`CO_INSA_AC`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_sangue` | `CO_INSA_SA` | texto | Campo do laudo do SISCOLO (`CO_INSA_SA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_piocitos` | `CO_INSA_PI` | texto | Campo do laudo do SISCOLO (`CO_INSA_PI`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_artefatos` | `CO_INSA_AR` | texto | Campo do laudo do SISCOLO (`CO_INSA_AR`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_contaminantes` | `CO_INSA_CO` | texto | Campo do laudo do SISCOLO (`CO_INSA_CO`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_superposicao` | `CO_INSA_SU` | texto | Campo do laudo do SISCOLO (`CO_INSA_SU`); sem dicionário oficial no FTP. | — | — |
+| `codigo_insatisfatorio_outros` | `CO_INSA_OU` | texto | Campo do laudo do SISCOLO (`CO_INSA_OU`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_inflamacao` | `CBEMINFLA` | texto | Campo do laudo do SISCOLO (`CBEMINFLA`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_metaplasia_escamosa` | `CBEMMETAS` | texto | Campo do laudo do SISCOLO (`CBEMMETAS`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_reparacao` | `CBEMREPAR` | texto | Campo do laudo do SISCOLO (`CBEMREPAR`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_atrofia` | `CBEMATROF` | texto | Campo do laudo do SISCOLO (`CBEMATROF`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_radiacao` | `CBEMRADI` | texto | Campo do laudo do SISCOLO (`CBEMRADI`); sem dicionário oficial no FTP. | — | — |
+| `codigo_benigno_outros` | `CBEMOUT` | texto | Campo do laudo do SISCOLO (`CBEMOUT`); sem dicionário oficial no FTP. | — | — |
+| `codigo_microbiologia_lactobacillus` | `CMICLACT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICLACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_cocos` | `CMICCOCO` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCOCO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_chlamydia` | `CMICCHLA` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCHLA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_actinomyces` | `CMICACTI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICACTI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_bacilos` | `CMICBACI` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICBACI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_trichomonas` | `CMICTRICO` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICTRICO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_herpes` | `CMICHERP` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICHERP`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_candida` | `CMICCAND` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCAND`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_gardnerella` | `CMICGARD` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICGARD`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `codigo_microbiologia_outros` | `CMICOUT` | texto | Pesquisa de microbiologia no exame (SISCOLO); campo `CMICOUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros). | — | — |
+| `quantidade_exames_legado` | `QUANTEXAME` | inteiro | Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/siscolo-cc`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/siscolo-cc`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): texto: 104.
+- **Tipos nas amostras** (número de colunas): data: 1, inteiro: 2, texto: 99.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `siscolo-cc.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -246,9 +262,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

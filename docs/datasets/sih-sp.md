@@ -3,47 +3,38 @@ dataset:
   id: sih-sp
   fonte: datasus
   titulo: SP - Serviços Profissionais
-  resumo: 'SP - Serviços Profissionais do DATASUS: um serviço profissional (ato) lançado em uma AIH aprovada.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'SP - Serviços Profissionais do DATASUS: um serviço profissional (ato) lançado
+    em uma AIH aprovada.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 1997-06
     fim: em-curso
   unidade: um serviço profissional (ato) lançado em uma AIH aprovada
   granularidade:
-    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo
+      por UF
     temporal: dia da internação e da saída; competência de processamento (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 41
+    colunas: 39
   unidades_de_medida:
-    sp_aa: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_mm: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_cgchosp: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_naih: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_procrea: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_dtinter: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_dtsaida: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_num_pr: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_tipo: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_cpfcgc: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_atoprof: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_tp_ato: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_qtd_ato: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_ptsp_nf: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_valato: R$ (reais)
-    sequencia: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sp_qt_proc: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    valor_ato: R$
   dados_pessoais:
   - coluna: sp_cpfcgc
-    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa física)
+    categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
+      física)
   eras:
   - desde: 2008-01
     mudanca: Tabela Unificada (SIGTAP) e novo diretório/leiaute (`200801_`)
@@ -124,57 +115,68 @@ Usos principais: análise do gasto com serviços profissionais por procedimento,
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `sp_uf` | `SP_UF` | texto | Unidade da Federação. | — | todos |
-| `sp_aa` | `SP_AA` | inteiro ou texto | Ano da internação. | — | todos |
-| `sp_mm` | `SP_MM` | inteiro ou texto | Mês da internação. | — | todos |
-| `sp_cgchosp` | `SP_CGCHOSP` | inteiro | CNPJ do hospital (estabelecimento onde a AIH foi realizada) | — | 1997-07 a 2006-01 |
-| `sp_naih` | `SP_NAIH` | inteiro ou texto | Número da AIH. | — | todos |
-| `sp_procrea` | `SP_PROCREA` | inteiro ou texto | Procedimento principal realizado na AIH. | — | todos |
-| `sp_dtinter` | `SP_DTINTER` | inteiro ou texto | Data da internação. | — | todos |
-| `sp_dtsaida` | `SP_DTSAIDA` | inteiro ou texto | Data de saída. | — | todos |
-| `sp_num_pr` | `SP_NUM_PR` | inteiro ou texto | Zerado | — | todos |
-| `sp_tipo` | `SP_TIPO` | inteiro ou texto | Zerado | — | todos |
-| `sp_cpfcgc` | `SP_CPFCGC` | inteiro ou texto | CNES, CPF ou CNPJ do prestador do serviço do ato profissional. | — | todos |
-| `sp_atoprof` | `SP_ATOPROF` | inteiro ou texto | Procedimento referente ao ato profissional. | — | todos |
-| `sp_tp_ato` | `SP_TP_ATO` | inteiro ou texto | Zerado. | — | todos |
-| `sp_qtd_ato` | `SP_QTD_ATO` | inteiro | Quantidade de atos profissionais. | — | todos |
-| `sp_ptsp_nf` | `SP_PTSP_NF` | inteiro | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | 1997-07 a 2006-01 |
-| `sp_valato` | `SP_VALATO` | decimal(14,2) | Valor do ato profissional. | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `sp_gestor` | `SP_GESTOR` | texto | Unidade de Federação + Código Município de Gestão ou UF0000 se o Estabelecimento Executante está sob Gestão Estadual. | — | 2012-10 a 2026-08 |
-| `sp_cnes` | `SP_CNES` | texto | Código do CNES do Estabelecimento de Saúde executante da AIH. | — | 2012-10 a 2026-08 |
-| `sp_ptsp` | `SP_PTSP` | texto | Quantidade de pontos. | — | 2012-10 a 2026-08 |
-| `sp_nf` | `SP_NF` | texto | Nota fiscal do material empregado quando órtese/prótese, quando não, o campo representa a data do ato. | — | 2012-10 a 2026-08 |
-| `sp_m_hosp` | `SP_M_HOSP` | texto | Município de localização do Estabelecimento Executante da AIH. | — | 2012-10 a 2026-08 |
-| `sp_m_pac` | `SP_M_PAC` | texto | Município de residência do paciente. | — | 2012-10 a 2026-08 |
-| `sp_des_hos` | `SP_DES_HOS` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento. | — | 2012-10 a 2026-08 |
-| `sp_des_pac` | `SP_DES_PAC` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento. | — | 2012-10 a 2026-08 |
-| `sp_complex` | `SP_COMPLEX` | texto | Complexidade do ato profissional. | — | 2012-10 a 2026-08 |
-| `sp_financ` | `SP_FINANC` | texto | Tipo de financiamento do ato profissional. | — | 2012-10 a 2026-08 |
-| `sp_co_faec` | `SP_CO_FAEC` | texto | Tipo de financiamento (04-FAEC) + Subtipo de financiamento relacionado ao tipo de financiamento (04-FAEC) do ato profissional. | — | 2012-10 a 2026-08 |
-| `sp_pf_cbo` | `SP_PF_CBO` | texto | Código de Ocupação Brasileira do Profissional que realizou o ato ou “00000” caso não tenha sido. | — | 2012-10 a 2026-08 |
-| `sp_pf_doc` | `SP_PF_DOC` | texto | Documento de pessoa jurídica. | — | 2012-10 a 2026-08 |
-| `sp_pj_doc` | `SP_PJ_DOC` | texto | Documento de pessoa física. | — | 2012-10 a 2026-08 |
-| `in_tp_val` | `IN_TP_VAL` | texto | Tipo de valor: 1 - SP /2 –SH. | — | 2012-10 a 2026-08 |
-| `sequencia` | `SEQUENCIA` | inteiro | Código sequencial. | — | 2012-10 a 2026-08 |
-| `remessa` | `REMESSA` | texto | Nome da remessa. | — | 2012-10 a 2026-08 |
-| `serv_cla` | `SERV_CLA` | texto | Serviço/Classificação. | — | 2012-10 a 2026-08 |
-| `sp_cidpri` | `SP_CIDPRI` | texto | CID Principal. | — | 2012-10 a 2026-08 |
-| `sp_cidsec` | `SP_CIDSEC` | texto | CID Secundário. | — | 2012-10 a 2026-08 |
-| `sp_qt_proc` | `SP_QT_PROC` | inteiro | Quantidade de procedimentos realizados. | — | 2012-10 a 2026-08 |
-| `sp_u_aih` | `SP_U_AIH` | texto | Indicador único da AIH. Contabiliza a AIH sem repetições. | — | 2012-10 a 2026-08 |
-| `fonte_orc` | `FONTE_ORC` | texto | Fonte orçamentária do pagamento (campo presente só nas partições mais recentes) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2026-08 |
+| `codigo_uf_estabelecimento` | `SP_UF` | texto | Unidade da Federação. | — | — |
+| `ano` | `SP_AA` | inteiro | Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `mes` | `SP_MM` | inteiro | Mês de competência de processamento (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `cnpj_hospital_legado` | `SP_CGCHOSP` | texto | CNPJ do hospital (estabelecimento onde a AIH foi realizada). | — | — |
+| `numero_aih` | `SP_NAIH` | texto | Número da AIH. | — | — |
+| `codigo_procedimento_realizado` | `SP_PROCREA` | texto | Procedimento principal realizado na AIH. | — | — |
+| `data_internacao` | `SP_DTINTER` | data | Data da internação. | — | — |
+| `data_saida` | `SP_DTSAIDA` | data | Data de saída. | — | — |
+| `numero_prontuario` | `SP_NUM_PR` | texto | Zerado. | — | — |
+| `tipo_ato_legado` | `SP_TIPO` | texto | Zerado. | — | — |
+| `documento_profissional_ou_cnpj` | `SP_CPFCGC` | texto | CNES, CPF ou CNPJ do prestador do serviço do ato profissional. | — | — |
+| `codigo_ato_profissional` | `SP_ATOPROF` | texto | Procedimento referente ao ato profissional. | — | — |
+| `tipo_ato_profissional_legado` | `SP_TP_ATO` | texto | Zerado. | — | — |
+| `quantidade_atos` | `SP_QTD_ATO` | inteiro | Quantidade de atos profissionais. | — | — |
+| `pontos_sp_nota_fiscal` | `SP_PTSP_NF` | inteiro | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `valor_ato` | `SP_VALATO` | decimal | Valor do ato profissional. | R$ | — |
+| `codigo_gestor` | `SP_GESTOR` | texto | Unidade de Federação + Código Município de Gestão ou UF0000 se o Estabelecimento Executante está sob Gestão Estadual. | — | — |
+| `codigo_cnes` | `SP_CNES` | texto | Código do CNES do Estabelecimento de Saúde executante da AIH. | — | — |
+| `pontos_sp_texto` | `SP_PTSP` | texto | Quantidade de pontos. | — | — |
+| `numero_nota_fiscal` | `SP_NF` | texto | Nota fiscal do material empregado quando órtese/prótese, quando não, o campo representa a data do ato. | — | — |
+| `codigo_municipio_hospital` | `SP_M_HOSP` | texto | Município de localização do Estabelecimento Executante da AIH. | — | — |
+| `codigo_municipio_paciente` | `SP_M_PAC` | texto | Município de residência do paciente. | — | — |
+| `indicador_desconto_hospital` | `SP_DES_HOS` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento. | — | — |
+| `indicador_desconto_paciente` | `SP_DES_PAC` | texto | Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento. | — | — |
+| `codigo_complexidade` | `SP_COMPLEX` | texto | Complexidade do ato profissional. | — | — |
+| `codigo_financiamento` | `SP_FINANC` | texto | Tipo de financiamento do ato profissional. | — | — |
+| `codigo_tipo_faec` | `SP_CO_FAEC` | texto | Tipo de financiamento (04-FAEC) + Subtipo de financiamento relacionado ao tipo de financiamento (04-FAEC) do ato profissional. | — | — |
+| `codigo_cbo_profissional` | `SP_PF_CBO` | texto | Código de Ocupação Brasileira do Profissional que realizou o ato ou “00000” caso não tenha sido. | — | — |
+| `documento_pessoa_fisica` | `SP_PF_DOC` | texto | Documento de pessoa jurídica. | — | — |
+| `cnpj_pessoa_juridica` | `SP_PJ_DOC` | texto | Documento de pessoa física. | — | — |
+| `codigo_tipo_valor` | `IN_TP_VAL` | texto | Tipo de valor: 1 - SP /2 –SH. | — | — |
+| `sequencia` | `SEQUENCIA` | inteiro | Código sequencial. | — | — |
+| `remessa` | `REMESSA` | texto | Nome da remessa. | — | — |
+| `codigo_servico_classificacao` | `SERV_CLA` | texto | Serviço/Classificação. | — | — |
+| `cid_diagnostico_principal` | `SP_CIDPRI` | texto | CID Principal. | — | — |
+| `cid_diagnostico_secundario` | `SP_CIDSEC` | texto | CID Secundário. | — | — |
+| `quantidade_procedimentos` | `SP_QT_PROC` | inteiro | Quantidade de procedimentos realizados. | — | — |
+| `indicador_unica_aih` | `SP_U_AIH` | texto | Indicador único da AIH. Contabiliza a AIH sem repetições. | — | — |
+| `codigo_fonte_orcamentaria` | `FONTE_ORC` | texto | Fonte orçamentária do pagamento (campo presente só nas partições mais recentes) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sih-sp`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sih-sp`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): decimal(14,2): 1, inteiro: 16, texto: 35.
+- **Tipos nas amostras** (número de colunas): data: 2, decimal: 1, inteiro: 4, texto: 31.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sih-sp.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -203,9 +205,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

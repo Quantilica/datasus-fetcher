@@ -3,10 +3,14 @@ dataset:
   id: sinasc-dn
   fonte: datasus
   titulo: Declarações de nascidos vivos
-  resumo: 'Declarações de nascidos vivos do DATASUS: uma Declaração de Nascido Vivo (um nascimento).'
-  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA), Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
+  resumo: 'Declarações de nascidos vivos do DATASUS: uma Declaração de Nascido Vivo
+    (um nascimento).'
+  orgao: Ministério da Saúde — Secretaria de Vigilância em Saúde e Ambiente (SVSA),
+    Coordenação-Geral de Informações e Análise Epidemiológicas (CGIAE)
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: anual (um arquivo por UF ou nacional, por ano)
   cobertura:
     inicio: '1994'
@@ -15,15 +19,16 @@ dataset:
   granularidade:
     espacial: município de residência da mãe e de ocorrência do nascimento
     temporal: dia do nascimento; arquivo anual
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por ano (por UF de residência da mãe)
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por ano (por UF de residência da mãe)
   lake:
     estado: convertido
     particoes:
     - ano
     chave: []
-    colunas: 93
+    colunas: 99
   unidades_de_medida:
-    consultas: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    peso_nascer_gramas: g
   dados_pessoais:
   - coluna: data_nasc
     categoria: data de nascimento
@@ -41,7 +46,8 @@ dataset:
     categoria: data de nascimento
   eras:
   - desde: 1996-01
-    mudanca: novo diretório e leiaute (os arquivos de 1994 e 1995 têm prefixo `DNR` e leiaute anterior)
+    mudanca: novo diretório e leiaute (os arquivos de 1994 e 1995 têm prefixo `DNR`
+      e leiaute anterior)
   revisado_em: '2026-11-16'
   versao_fetcher: 0.19.0
 ---
@@ -130,109 +136,126 @@ Colunas do layout 1996 em diante; os anos recentes têm colunas adicionais. Conf
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `contador` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | todos |
-| `cartorio` | `CARTORIO` | texto | Cartório de registro civil do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `data_cart` | `DATA_CART` | texto | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `local_ocor` | `LOCAL_OCOR` | texto | Local de ocorrência do nascimento (leiaute antigo; equivale a `LOCNASC`) | — | só em 1994 |
-| `muni_ocor` | `MUNI_OCOR` | texto | Município de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `crs_ocor` | `CRS_OCOR` | texto | Coordenadoria Regional de Saúde (CRS) de ocorrência do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `estab_ocor` | `ESTAB_OCOR` | texto | Estabelecimento de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `data_nasc` | `DATA_NASC` | texto | Data de nascimento (leiaute antigo; equivale a `DTNASC`) | — | só em 1994 |
-| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo | M,1 – masculino; F,2 – feminino; I,0,9 - ignorado | todos |
-| `peso` | `PESO` | texto | Peso ao nascer em gramas | Número (quatro algarismos) | todos |
-| `raccor` | `RACCOR` | texto | Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `etnia` | `ETNIA` | texto | Etnia da mãe ou do recém-nascido, quando indígena (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `apgar1` | `APGAR1` | texto | Índice de Apgar no 1º minuto | — | todos |
-| `apgar5` | `APGAR5` | texto | Índice de Apgar no 5º minuto | — | todos |
-| `gestacao` | `GESTACAO` | texto | Faixas de semanas de gestação | 1 - Menos de 22 semanas; 2 - 22 a 27 semanas; 3 - 28 a 31 semanas; 4 - 32 a 36 semanas; 5 - 37 a 41 semanas; 6 - 42 e + semanas | todos |
-| `tipo_grav` | `TIPO_GRAV` | texto | Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `tipo_parto` | `TIPO_PARTO` | texto | Tipo de parto (leiaute antigo; equivale a `PARTO`) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `pre_natal` | `PRE_NATAL` | texto | Número de consultas de pré-natal (leiaute antigo; equivale a `CONSULTAS`) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `idade_mae` | `IDADE_MAE` | texto | Idade da mãe em anos (leiaute antigo; equivale a `IDADEMAE`) | — | só em 1994 |
-| `instr_mae` | `INSTR_MAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`) | — | só em 1994 |
-| `area` | `AREA` | texto | Área de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `bairro_mae` | `BAIRRO_MAE` | texto | Bairro de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `muni_mae` | `MUNI_MAE` | texto | Município de residência da mãe (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `crs_mae` | `CRS_MAE` | texto | Coordenadoria Regional de Saúde (CRS) de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `fil_vivos` | `FIL_VIVOS` | texto | Número de filhos nascidos vivos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `fil_mortos` | `FIL_MORTOS` | texto | Número de filhos nascidos mortos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `fil_abort` | `FIL_ABORT` | texto | Número de perdas fetais e abortos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `num_export` | `NUM_EXPORT` | texto | Número de exportação do lote (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `critica` | `CRITICA` | texto | Código da crítica aplicada ao registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 1994 |
-| `ufinform` | `UFINFORM` | texto | UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 1994 a 2004 |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `locnasc` | `LOCNASC` | texto | Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado | — | 2004 a 2026 |
-| `codestab` | `CODESTAB` | texto | Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde | Números | 2004 a 2026 |
-| `codbainasc` | `CODBAINASC` | texto | Código do bairro de ocorrência do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `codmunnasc` | `CODMUNNASC` | texto | Código do município de ocorrência do nascimento (IBGE) | — | 2004 a 2026 |
-| `idademae` | `IDADEMAE` | texto | Idade da mãe | Números | 2004 a 2026 |
-| `estcivmae` | `ESTCIVMAE` | texto | Situação conjugal da mãe | — | 2004 a 2026 |
-| `escmae` | `ESCMAE` | texto | Escolaridade da mãe em anos | 1 – Nenhuma; 2 – de 1 a 3 anos; 3 – de 4 a 7 anos; 4 – de 8 a 11 anos; 5 – 12 anos e mais; 9 – Ignorado | 2004 a 2026 |
-| `codocupmae` | `CODOCUPMAE` | texto | Ocupação habitual da mãe (CBO) | — | 2004 a 2026 |
-| `qtdfilvivo` | `QTDFILVIVO` | texto | Número de filhos vivos | Número; 9 - igonorado | 2004 a 2026 |
-| `qtdfilmort` | `QTDFILMORT` | texto | Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO | Número; 9 - igonorado | 2004 a 2026 |
-| `codbaires` | `CODBAIRES` | texto | Código do bairro de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2004 |
-| `codmunres` | `CODMUNRES` | texto | Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe | Números | 2004 a 2026 |
-| `gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez | 1 – única; 2 – dupla; 3 – tripla e mais; 9 – ignorada | 2004 a 2026 |
-| `parto` | `PARTO` | texto | Tipo de parto | 1 – vaginal; 2 – cesáreo; 9 – ignorado | 2004 a 2026 |
-| `consultas` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2004 a 2026 |
-| `dtnasc` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | Data no padrão ddmmaaaa | 2004 a 2026 |
-| `racacor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido | 1 – Branca; 2 – Preta; 3 – Amarela; 4 – Parda; 5 – Indígena | 2004 a 2026 |
-| `idanomal` | `IDANOMAL` | texto | Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado) | — | 2004 a 2026 |
-| `codanomal` | `CODANOMAL` | texto | Código da anomalia congênita (CID-10, capítulo Q) | — | 2004 a 2026 |
-| `origem` | `ORIGEM` | texto | Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `codcart` | `CODCART` | texto | Código do cartório de registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2010 |
-| `numregcart` | `NUMREGCART` | texto | Número do registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2010 |
-| `dtregcart` | `DTREGCART` | texto | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2010 |
-| `codpaisres` | `CODPAISRES` | texto | Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `horanasc` | `HORANASC` | texto | Hora do nascimento | — | 2010 a 2026 |
-| `dtcadastro` | `DTCADASTRO` | texto | Data do cadastro do óbito | Data no padrão ddmmaaaa | 2010 a 2026 |
-| `numerolote` | `NUMEROLOTE` | texto | Número do lote | Números | 2010 a 2026 |
-| `versaosist` | `VERSAOSIST` | texto | Versão do sistema | Números; . | 2010 a 2026 |
-| `dtrecebim` | `DTRECEBIM` | texto | Data do recebimento | Data no padrão ddmmaaaa | 2010 a 2026 |
-| `difdata` | `DIFDATA` | texto | Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG]) | Números | 2010 a 2026 |
-| `dtrecorig` | `DTRECORIG` | texto | Data de recebimento original do registro (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2010 |
-| `naturalmae` | `NATURALMAE` | texto | Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `codmunnatu` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | Números | 2010 a 2026 |
-| `seriescmae` | `SERIESCMAE` | texto | Última série escolar concluída pela mãe | Números de 1 a 8 | 2010 a 2026 |
-| `dtnascmae` | `DTNASCMAE` | texto | Data de nascimento da mãe | — | 2010 a 2026 |
-| `racacormae` | `RACACORMAE` | texto | Raça/cor da mãe | — | 2010 a 2026 |
-| `qtdgestant` | `QTDGESTANT` | texto | Número de gestações anteriores | — | 2010 a 2026 |
-| `qtdpartnor` | `QTDPARTNOR` | texto | Número de partos vaginais anteriores | — | 2010 a 2026 |
-| `qtdpartces` | `QTDPARTCES` | texto | Número de partos cesáreos anteriores | — | 2010 a 2026 |
-| `idadepai` | `IDADEPAI` | texto | Idade do pai em anos | — | 2010 a 2026 |
-| `dtultmenst` | `DTULTMENST` | texto | Data da última menstruação (DUM) | — | 2010 a 2026 |
-| `semagestac` | `SEMAGESTAC` | texto | Semanas de gestação com dois algarismos | Números com dois algarismos; 9 - igonorado | 2010 a 2026 |
-| `tpmetestim` | `TPMETESTIM` | texto | Método usado para estimar a idade gestacional | — | 2010 a 2026 |
-| `consprenat` | `CONSPRENAT` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `mesprenat` | `MESPRENAT` | texto | Mês de gestação em que o pré-natal começou | — | 2010 a 2026 |
-| `tpapresent` | `TPAPRESENT` | texto | Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso) | — | 2010 a 2026 |
-| `sttrabpart` | `STTRABPART` | texto | Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica) | — | 2010 a 2026 |
-| `stcesparto` | `STCESPARTO` | texto | Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica) | — | 2010 a 2026 |
-| `tprobson` | `TPROBSON` | texto | Grupo de Robson (classificação de partos por perfil obstétrico) | — | 2010 a 2026 |
-| `stdnepidem` | `STDNEPIDEM` | texto | Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `stdnnova` | `STDNNOVA` | texto | Indicador de formulário novo da DN (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2010 a 2026 |
-| `dtrecoriga` | `DTRECORIGA` | texto | Campo Criado no Tratamento para Data do recebimento original | Data no padrão ddmmaaaa | 2017 a 2026 |
-| `codufnatu` | `CODUFNATU` | texto | Código da UF de naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2017 a 2026 |
-| `escmae2010` | `ESCMAE2010` | texto | Escolaridade 2010. Nível da última série concluída pela mãe | 0 – Sem escolaridade; 1 – Fundamental I (1ª a 4ª série); 2 – Fundamental II (5ª a 8ª série); 3 – Médio (antigo 2º Grau); 4 – Superior incompleto; 5 – Superior completo; 9 – Ignorado | 2017 a 2026 |
-| `tpnascassi` | `TPNASCASSI` | texto | Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro) | — | 2017 a 2026 |
-| `tpfuncresp` | `TPFUNCRESP` | texto | Função do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2017 a 2026 |
-| `tpdocresp` | `TPDOCRESP` | texto | Tipo de documento do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2017 a 2026 |
-| `dtdeclarac` | `DTDECLARAC` | texto | Data da declaração de nascido vivo | — | 2017 a 2026 |
-| `escmaeagr1` | `ESCMAEAGR1` | texto | Escolaridade da mãe agregada (ormulário a partir de 2010) | 00 – Sem Escolaridade; 01 – Fundamental I Incompleto; 02 – Fundamental I Completo; 03 – Fundamental II Incompleto; 04 – Fundamental II Completo; 05 – Ensino Médio Incompleto; 06 – Ensino Médio Completo; 07 – Superior ... | 2017 a 2026 |
-| `paridade` | `PARIDADE` | texto | Indica se a mãe teve gestações anteriores (0 nulípara; 1 multípara) | — | 2017 a 2026 |
-| `kotelchuck` | `KOTELCHUCK` | texto | Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada) | — | 2017 a 2026 |
+| `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cartorio` | `CARTORIO` | texto | Cartório de registro civil do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_registro_cartorio` | `DATA_CART` | texto | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_local_ocorrencia_legado` | `LOCAL_OCOR` | texto | Local de ocorrência do nascimento (leiaute antigo; equivale a `LOCNASC`). | — | — |
+| `codigo_municipio_ocorrencia_legado` | `MUNI_OCOR` | texto | Município de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_coordenadoria_ocorrencia` | `CRS_OCOR` | texto | Coordenadoria Regional de Saúde (CRS) de ocorrência do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_estabelecimento_ocorrencia_legado` | `ESTAB_OCOR` | texto | Estabelecimento de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_nascimento_legado` | `DATA_NASC` | texto | Data de nascimento (leiaute antigo; equivale a `DTNASC`). | — | — |
+| `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
+| `peso_nascer_gramas` | `PESO` | inteiro | Peso ao nascer em gramas. | g | — |
+| `codigo_raca_cor_legado` | `RACCOR` | texto | Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_etnia` | `ETNIA` | texto | Etnia da mãe ou do recém-nascido, quando indígena (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `escore_apgar_1_minuto` | `APGAR1` | texto | Índice de Apgar no 1º minuto. | — | — |
+| `escore_apgar_5_minutos` | `APGAR5` | texto | Índice de Apgar no 5º minuto. | — | — |
+| `codigo_semanas_gestacao_faixa` | `GESTACAO` | texto | Faixas de semanas de gestação. | — | — |
+| `codigo_tipo_gravidez_legado` | `TIPO_GRAV` | texto | Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_tipo_parto_legado` | `TIPO_PARTO` | texto | Tipo de parto (leiaute antigo; equivale a `PARTO`) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_pre_natal_legado` | `PRE_NATAL` | texto | Número de consultas de pré-natal (leiaute antigo; equivale a `CONSULTAS`) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `idade_mae_anos_legado` | `IDADE_MAE` | texto | Idade da mãe em anos (leiaute antigo; equivale a `IDADEMAE`). | — | — |
+| `codigo_escolaridade_mae_legado` | `INSTR_MAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`). | — | — |
+| `codigo_area_residencia_legado` | `AREA` | texto | Área de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_bairro_residencia_mae` | `BAIRRO_MAE` | texto | Bairro de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_residencia_mae_legado` | `MUNI_MAE` | texto | Município de residência da mãe (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_coordenadoria_residencia_mae` | `CRS_MAE` | texto | Coordenadoria Regional de Saúde (CRS) de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `filhos_vivos_legado` | `FIL_VIVOS` | texto | Número de filhos nascidos vivos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `filhos_mortos_legado` | `FIL_MORTOS` | texto | Número de filhos nascidos mortos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `filhos_abortos_legado` | `FIL_ABORT` | texto | Número de perdas fetais e abortos em gestações anteriores (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_exportacao` | `NUM_EXPORT` | texto | Número de exportação do lote (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_critica` | `CRITICA` | texto | Código da crítica aplicada ao registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_uf_informante` | `UFINFORM` | texto | UF que informou o registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_local_nascimento` | `LOCNASC` | texto | Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado. | — | — |
+| `codigo_estabelecimento` | `CODESTAB` | texto | Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde. | — | — |
+| `codigo_bairro_nascimento` | `CODBAINASC` | texto | Código do bairro de ocorrência do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_nascimento` | `CODMUNNASC` | texto | Código do município de ocorrência do nascimento (IBGE). | — | — |
+| `idade_mae_anos` | `IDADEMAE` | texto | Idade da mãe. | — | — |
+| `codigo_estado_civil_mae` | `ESTCIVMAE` | texto | Situação conjugal da mãe. | — | — |
+| `codigo_escolaridade_mae` | `ESCMAE` | texto | Escolaridade da mãe em anos. | — | — |
+| `codigo_ocupacao_mae` | `CODOCUPMAE` | texto | Ocupação habitual da mãe (CBO). | — | — |
+| `filhos_vivos_codigo` | `QTDFILVIVO` | texto | Número de filhos vivos. | — | — |
+| `filhos_mortos_codigo` | `QTDFILMORT` | texto | Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO. | — | — |
+| `codigo_bairro_residencia` | `CODBAIRES` | texto | Código do bairro de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_residencia` | `CODMUNRES` | texto | Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe. | — | — |
+| `codigo_tipo_gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez. | — | — |
+| `codigo_tipo_parto` | `PARTO` | texto | Tipo de parto. | — | — |
+| `faixa_consultas_pre_natal` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
+| `codigo_anomalia_congenita` | `IDANOMAL` | texto | Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado). | — | — |
+| `cid_anomalia_congenita` | `CODANOMAL` | texto | Código da anomalia congênita (CID-10, capítulo Q). | — | — |
+| `codigo_origem_registro` | `ORIGEM` | texto | Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_cartorio_registro` | `CODCART` | texto | Código do cartório de registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `numero_registro_cartorio` | `NUMREGCART` | texto | Número do registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_registro_cartorio` | `DTREGCART` | data | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_pais_residencia` | `CODPAISRES` | texto | Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_hora_nascimento` | `HORANASC` | texto | Hora do nascimento. | — | — |
+| `data_cadastro` | `DTCADASTRO` | data | Data do cadastro do óbito. | — | — |
+| `numero_lote` | `NUMEROLOTE` | texto | Número do lote. | — | — |
+| `versao_sistema` | `VERSAOSIST` | texto | Versão do sistema. | — | — |
+| `data_recebimento` | `DTRECEBIM` | data | Data do recebimento. | — | — |
+| `diferenca_dias_nascimento_recebimento` | `DIFDATA` | texto | Diferença entre a data de óbito e data do recebimento original da DO ([DTOBITO] – [DTRECORIG]). | — | — |
+| `data_recebimento_original_legado` | `DTRECORIG` | data | Data de recebimento original do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_naturalidade_mae` | `NATURALMAE` | texto | Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_naturalidade_mae` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | — | — |
+| `serie_escolaridade_mae` | `SERIESCMAE` | texto | Última série escolar concluída pela mãe. | — | — |
+| `texto_data_nascimento_mae` | `DTNASCMAE` | texto | Data de nascimento da mãe. | — | — |
+| `codigo_raca_cor_mae` | `RACACORMAE` | texto | Raça/cor da mãe. | — | — |
+| `gestacoes_anteriores_codigo` | `QTDGESTANT` | texto | Número de gestações anteriores. | — | — |
+| `partos_normais_codigo` | `QTDPARTNOR` | texto | Número de partos vaginais anteriores. | — | — |
+| `partos_cesareos_codigo` | `QTDPARTCES` | texto | Número de partos cesáreos anteriores. | — | — |
+| `idade_pai_anos` | `IDADEPAI` | texto | Idade do pai em anos. | — | — |
+| `data_ultima_menstruacao` | `DTULTMENST` | data | Data da última menstruação (DUM). | — | — |
+| `semanas_gestacao_codigo` | `SEMAGESTAC` | texto | Semanas de gestação com dois algarismos. | — | — |
+| `tipo_metodo_estimativa_gestacao` | `TPMETESTIM` | texto | Método usado para estimar a idade gestacional. | — | — |
+| `consultas_pre_natal_codigo` | `CONSPRENAT` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `mes_inicio_pre_natal_codigo` | `MESPRENAT` | texto | Mês de gestação em que o pré-natal começou. | — | — |
+| `tipo_apresentacao_recem_nascido` | `TPAPRESENT` | texto | Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso). | — | — |
+| `codigo_trabalho_parto_induzido` | `STTRABPART` | texto | Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica). | — | — |
+| `codigo_cesarea_antes_trabalho_parto` | `STCESPARTO` | texto | Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica). | — | — |
+| `codigo_grupo_robson` | `TPROBSON` | texto | Grupo de Robson (classificação de partos por perfil obstétrico). | — | — |
+| `indicador_dn_epidemiologica` | `STDNEPIDEM` | texto | Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `indicador_dn_nova` | `STDNNOVA` | texto | Indicador de formulário novo da DN (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_recebimento_original` | `DTRECORIGA` | data | Campo Criado no Tratamento para Data do recebimento original. | — | — |
+| `codigo_uf_naturalidade_mae` | `CODUFNATU` | texto | Código da UF de naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_escolaridade_mae_2010` | `ESCMAE2010` | texto | Escolaridade 2010. Nível da última série concluída pela mãe. | — | — |
+| `tipo_assistencia_nascimento` | `TPNASCASSI` | texto | Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro). | — | — |
+| `tipo_funcao_responsavel` | `TPFUNCRESP` | texto | Função do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `tipo_documento_responsavel` | `TPDOCRESP` | texto | Tipo de documento do responsável pelo preenchimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_declaracao` | `DTDECLARAC` | data | Data da declaração de nascido vivo. | — | — |
+| `codigo_escolaridade_mae_agregada` | `ESCMAEAGR1` | texto | Escolaridade da mãe agregada (ormulário a partir de 2010). | — | — |
+| `codigo_paridade` | `PARIDADE` | texto | Indica se a mãe teve gestações anteriores (0 nulípara; 1 multípara). | — | — |
+| `indice_kotelchuck` | `KOTELCHUCK` | texto | Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `codigo_municipio_cartorio` | `CODMUNCART` | texto | Código IBGE do município do cartório de registro civil (6 dígitos). | — | — |
+| `indicador_conferencia_peso` | `CONFPESO` | texto | Indicador de conferência do peso ao nascer (vazio nas versões conferidas). | — | — |
+| `endereco_residencia_mae` | `ENDRES` | texto | Endereço de residência da mãe (vazio nas versões conferidas). | — | — |
+| `indicador_registro_novo` | `NOVO` | texto | Indicador de registro novo no leiaute histórico (código da fonte). | — | — |
+| `codigo_raca_cor_rn_legado` | `RACACOR_RN` | texto | Raça/cor do recém-nascido em versão intermediária do leiaute (código da fonte). | — | — |
+| `codigo_raca_cor_rn_intermediario` | `RACACORN` | texto | Raça/cor do recém-nascido em versão intermediária do leiaute (código da fonte). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sinasc-dn`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sinasc-dn`, particionado por `ano` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): inteiro: 1, texto: 92.
+- **Tipos nas amostras** (número de colunas): data: 7, inteiro: 2, texto: 89.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sinasc-dn.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -258,7 +281,7 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
     how="diagonal_relaxed",
 )
 
-(dados.group_by("ano", "uf").agg(pl.len().alias("linhas")).sort("ano", "uf").collect())
+(dados.group_by("ano", "sigla_uf_arquivo").agg(pl.len().alias("linhas")).sort("ano", "sigla_uf_arquivo").collect())
 ```
 
 O caminho `lake/` é a raiz do lake (a pasta que contém `datasus/`). A consulta foi executada sobre a conversão local de amostras de 2026-11-16.

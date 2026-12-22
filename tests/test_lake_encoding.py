@@ -16,13 +16,21 @@ pq = pytest.importorskip("pyarrow.parquet")
 from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
 
 import datasus_fetcher.lake as lake_module  # noqa: E402
-from datasus_fetcher import _decode_pool  # noqa: E402
+from datasus_fetcher import _decode_pool, lake_bases, lake_contratos  # noqa: E402
 from datasus_fetcher.lake import (  # noqa: E402
     DATASETS_REVISAO_1,
     REVISAO_DO_CONVERSOR,
     SOURCE_ID,
     converter,
 )
+
+
+@pytest.fixture(autouse=True)
+def _sem_contrato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Estes testes usam fixtures genéricos/DOAC1996 em nomes de vários datasets."""
+    monkeypatch.setattr(lake_module, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_bases, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_contratos, "contrato", lambda _dataset_id: None)
 
 
 def _member(path: Path, rows: list[bytes], language: int) -> Path:

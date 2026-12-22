@@ -8,460 +8,340 @@
   ],
   "colunas": [
     {
-      "nome": "co_pac_uf",
+      "nome": "codigo_uf_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_us_uf",
+      "nome": "codigo_uf_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_pac_ibg",
+      "nome": "codigo_municipio_residencia_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_us_ibge",
+      "nome": "codigo_municipio_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_us",
+      "nome": "codigo_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_cnes",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "prestuf",
+      "nome": "codigo_uf_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "prestmun",
+      "nome": "codigo_municipio_prestador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "regus",
+      "nome": "codigo_regiao_unidade_solicitante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "regresid",
+      "nome": "codigo_regiao_residencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "reglab",
+      "nome": "codigo_regiao_laboratorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "ano_comp",
+      "nome": "competencia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "dt_id_comp",
+      "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_fx_etar",
+      "nome": "codigo_escolaridade_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_pac_esc",
+      "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_pac_sex",
+      "nome": "codigo_raca_cor_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_pac_rac",
+      "nome": "codigo_clinico_tipo_exame",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cclitpexa",
+      "nome": "codigo_clinico_antecedente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cclitant",
+      "nome": "codigo_clinico_diagnostico_imagem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cclidiagim",
+      "nome": "codigo_clinico_localizacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "ccliloca",
+      "nome": "codigo_histologia_linfonodos_comprometidos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "chislinfco",
+      "nome": "codigo_histologia_receptor_estrogeno",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "chisreces",
+      "nome": "codigo_histologia_receptor_progesterona",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "chisrecpr",
+      "nome": "codigo_clinico_tratamento_cancer",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "c_cli_tcan",
+      "nome": "codigo_clinico_deteccao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "c_cli_dete",
+      "nome": "codigo_clinico_mama",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_cli_mam",
+      "nome": "codigo_clinico_tamanho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_cli_tam",
+      "nome": "codigo_tamanho_tumor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_tam_tum",
+      "nome": "codigo_clinico_linfonodo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "c_cli_linf",
+      "nome": "codigo_material_procedimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cclimatpro",
+      "nome": "codigo_intervalo_coleta_resultado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "dintcoleta",
+      "nome": "codigo_intervalo_resultado_entrega",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "dintresult",
+      "nome": "codigo_intervalo_tempo_exame",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "dinttempex",
+      "nome": "codigo_resultado_procedimento_cirurgico",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cresprocir",
+      "nome": "codigo_adequabilidade_amostra",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_res_ade",
+      "nome": "codigo_microcalcificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cmicmicrca",
+      "nome": "codigo_neoplasia_maligna",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "c_neo_mali",
+      "nome": "codigo_histologia_grau",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_his_gra",
+      "nome": "codigo_histologia_margem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "co_his_mar",
+      "nome": "quantidade_exames",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+        "int32"
+      ]
     },
     {
-      "nome": "quantexame",
+      "nome": "codigo_lesao_benigna",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "lesbenigin",
+      "nome": "codigo_neoplasia_maligna_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cneomalig",
+      "nome": "codigo_benigno_hiperplasia_ductal_sem_atipia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenhipsat",
+      "nome": "codigo_benigno_hiperplasia_ductal_atipica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenhipcat",
+      "nome": "codigo_benigno_hiperplasia_lobular_atipica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenlobcat",
+      "nome": "codigo_benigno_adenose",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenadenos",
+      "nome": "codigo_benigno_adenose_esclerosante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenesdero",
+      "nome": "codigo_benigno_alteracao_fibrocistica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenfibroc",
+      "nome": "codigo_benigno_fibroadenoma",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenfibroa",
+      "nome": "codigo_benigno_papiloma_solitario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbensolita",
+      "nome": "codigo_benigno_papiloma_multiplo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenmulti",
+      "nome": "codigo_benigno_hiperplasia_florida",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenflorid",
+      "nome": "codigo_benigno_mastite",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenmastit",
+      "nome": "codigo_benigno_outros",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
-      "nome": "cbenoutros",
+      "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
-    },
-    {
-      "nome": "uf",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2009-12",
-      "periodo_fim": "2015-01"
+      ]
     }
   ],
   "arquivos": 5

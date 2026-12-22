@@ -7,748 +7,598 @@
   ],
   "colunas": [
     {
-      "nome": "contador",
+      "nome": "numero_sequencial_registro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "cartorio",
+      "nome": "codigo_cartorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "data_cart",
+      "nome": "texto_data_registro_cartorio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "local_ocor",
+      "nome": "codigo_local_ocorrencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "muni_ocor",
+      "nome": "codigo_municipio_ocorrencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "crs_ocor",
+      "nome": "codigo_coordenadoria_ocorrencia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "estab_ocor",
+      "nome": "codigo_estabelecimento_ocorrencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "data_nasc",
+      "nome": "texto_data_nascimento_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "peso",
+      "nome": "peso_nascer_gramas",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     },
     {
-      "nome": "raccor",
+      "nome": "codigo_raca_cor_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "etnia",
+      "nome": "codigo_etnia",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "apgar1",
+      "nome": "escore_apgar_1_minuto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "apgar5",
+      "nome": "escore_apgar_5_minutos",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "gestacao",
+      "nome": "codigo_semanas_gestacao_faixa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tipo_grav",
+      "nome": "codigo_tipo_gravidez_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "tipo_parto",
+      "nome": "codigo_tipo_parto_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "pre_natal",
+      "nome": "codigo_pre_natal_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "idade_mae",
+      "nome": "idade_mae_anos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "instr_mae",
+      "nome": "codigo_escolaridade_mae_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "area",
+      "nome": "codigo_area_residencia_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "bairro_mae",
+      "nome": "codigo_bairro_residencia_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "muni_mae",
+      "nome": "codigo_municipio_residencia_mae_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "crs_mae",
+      "nome": "codigo_coordenadoria_residencia_mae",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "fil_vivos",
+      "nome": "filhos_vivos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "fil_mortos",
+      "nome": "filhos_mortos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "fil_abort",
+      "nome": "filhos_abortos_legado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "num_export",
+      "nome": "numero_exportacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "critica",
+      "nome": "indicador_critica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "1994"
+      ]
     },
     {
-      "nome": "ufinform",
+      "nome": "codigo_uf_informante",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2004"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_local_nascimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
+      ]
+    },
+    {
+      "nome": "codigo_estabelecimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_bairro_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_mae_anos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_estado_civil_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_ocupacao_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "filhos_vivos_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "filhos_mortos_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_bairro_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_tipo_gravidez",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_tipo_parto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "faixa_consultas_pre_natal",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "texto_data_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_anomalia_congenita",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "cid_anomalia_congenita",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_origem_registro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_cartorio_registro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_registro_cartorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_registro_cartorio",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_pais_residencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_hora_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_cadastro",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "numero_lote",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "versao_sistema",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_recebimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "diferenca_dias_nascimento_recebimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_recebimento_original_legado",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_naturalidade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_naturalidade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "serie_escolaridade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_nascimento_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "gestacoes_anteriores_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "partos_normais_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "partos_cesareos_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_pai_anos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_ultima_menstruacao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "semanas_gestacao_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_metodo_estimativa_gestacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "consultas_pre_natal_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "mes_inicio_pre_natal_codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_apresentacao_recem_nascido",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_trabalho_parto_induzido",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_cesarea_antes_trabalho_parto",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_grupo_robson",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_dn_epidemiologica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_dn_nova",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_recebimento_original",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_uf_naturalidade_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_mae_2010",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_assistencia_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_funcao_responsavel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_documento_responsavel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "data_declaracao",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "codigo_escolaridade_mae_agregada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_paridade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indice_kotelchuck",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_cartorio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_conferencia_peso",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "endereco_residencia_mae",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "indicador_registro_novo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor_rn_legado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_raca_cor_rn_intermediario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "_origem",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1994",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "locnasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codestab",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codbainasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
-    },
-    {
-      "nome": "codmunnasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "idademae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "estcivmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "escmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codocupmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "qtdfilvivo",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "qtdfilmort",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codbaires",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2004"
-    },
-    {
-      "nome": "codmunres",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "gravidez",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "parto",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "consultas",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtnasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "racacor",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "idanomal",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codanomal",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2004",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "origem",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codcart",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "numregcart",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "dtregcart",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "codpaisres",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "horanasc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtcadastro",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "numerolote",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "versaosist",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtrecebim",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "difdata",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtrecorig",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2010"
-    },
-    {
-      "nome": "naturalmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codmunnatu",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "seriescmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtnascmae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "racacormae",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "qtdgestant",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "qtdpartnor",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "qtdpartces",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "idadepai",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtultmenst",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "semagestac",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tpmetestim",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "consprenat",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "mesprenat",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tpapresent",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "sttrabpart",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "stcesparto",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tprobson",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "stdnepidem",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "stdnnova",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2010",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtrecoriga",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "codufnatu",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "escmae2010",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tpnascassi",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tpfuncresp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "tpdocresp",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "dtdeclarac",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "escmaeagr1",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "paridade",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
-    },
-    {
-      "nome": "kotelchuck",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2017",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 5

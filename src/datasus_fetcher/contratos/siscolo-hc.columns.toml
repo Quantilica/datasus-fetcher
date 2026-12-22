@@ -1,0 +1,710 @@
+# Contrato de colunas do dataset datasus/siscolo-hc.
+
+[dataset]
+id = "siscolo-hc"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_unidade_solicitante"
+nome_na_fonte = ["CO_US"]
+tipo = "string"
+descricao = "Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_unidade_solicitante"
+nome_na_fonte = ["CO_US_UF"]
+tipo = "string"
+descricao = "UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_unidade_solicitante"
+nome_na_fonte = ["CO_US_IBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_unidade_solicitante"
+nome_na_fonte = ["REGUS"]
+tipo = "string"
+descricao = "Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["CO_PAC_IBG"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_residencia_paciente"
+nome_na_fonte = ["CO_PAC_UF"]
+tipo = "string"
+descricao = "UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_escolaridade_paciente"
+nome_na_fonte = ["CO_PAC_ESC"]
+tipo = "string"
+descricao = "Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "data_nascimento_paciente"
+nome_na_fonte = ["DT_PAC_NAS"]
+tipo = "date"
+formato = "dmy"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "idade_paciente_codigo"
+nome_na_fonte = ["CO_PAC_IDA"]
+tipo = "string"
+descricao = "Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_residencia"
+nome_na_fonte = ["REGRESID"]
+tipo = "string"
+descricao = "Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CO_CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_laboratorio"
+nome_na_fonte = ["CLABIBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_laboratorio"
+nome_na_fonte = ["CLABUF"]
+tipo = "string"
+descricao = "UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "nome_municipio_laboratorio"
+nome_na_fonte = ["CLABCID"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CLABCID`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_regiao_laboratorio"
+nome_na_fonte = ["REGLAB"]
+tipo = "string"
+descricao = "Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["DT_ID_COMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência do exame (AAAAMM), convertida para o primeiro dia do mês."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO_COMP"]
+tipo = "int32"
+descricao = "Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["CO_FX_ETAR"]
+tipo = "string"
+descricao = "Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_citologia_escamosa"
+nome_na_fonte = ["CO_CIT_ESC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CIT_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_citologia_glandular"
+nome_na_fonte = ["CO_CIT_GLA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CIT_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_citologia_indeterminada"
+nome_na_fonte = ["CO_CIT_IND"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CIT_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_citologia_escamosa_outros"
+nome_na_fonte = ["O_CIT_ESCA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_CIT_ESCA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_citologia_glandular_outros"
+nome_na_fonte = ["O_CIT_GLAN"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_CIT_GLAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia"
+nome_na_fonte = ["CO_COLP"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_tipo"
+nome_na_fonte = ["CO_RES_TIP"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_TIP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_localizacao"
+nome_na_fonte = ["CO_RES_LOC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_LOC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_histologia_benigna_cervicite"
+nome_na_fonte = ["CO_BEN_CER"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_CER`."
+
+[[coluna]]
+nome = "codigo_histologia_benigna_alteracao"
+nome_na_fonte = ["CO_BEN_ALT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ALT`."
+
+[[coluna]]
+nome = "codigo_neoplasia_nic"
+nome_na_fonte = ["CO_NEO_NIC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_NEO_NIC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_adenocarcinoma"
+nome_na_fonte = ["CO_NEO_ADE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_NEO_ADE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_grau_diferenciacao"
+nome_na_fonte = ["CO_DIF_GRA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_DIF_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_campo_parametrio"
+nome_na_fonte = ["CO_EXTEN_P"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_EXTEN_P`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_campo_vagina"
+nome_na_fonte = ["CO_EXTEN_V"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_EXTEN_V`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_perineo_outros"
+nome_na_fonte = ["O_EXTEN_PE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_EXTEN_PE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_parametrio_outros"
+nome_na_fonte = ["O_EXTEN_PA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_EXTEN_PA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_campo_corpo"
+nome_na_fonte = ["CO_EXTEN_C"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_EXTEN_C`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_vagina_outros"
+nome_na_fonte = ["O_EXTEN_VA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_EXTEN_VA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_margem_cirurgica"
+nome_na_fonte = ["CO_MARG"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_MARG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_frasco"
+nome_na_fonte = ["CO_RES_FRA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_FRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_tamanho"
+nome_na_fonte = ["CO_RES_TAM"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_TAM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_tamanho_2"
+nome_na_fonte = ["O_RES_TAM2"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_RES_TAM2`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_margem"
+nome_na_fonte = ["CO_RES_MAR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_MAR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "data_exame_histopatologico"
+nome_na_fonte = ["DT_HIS_EXA"]
+tipo = "date"
+formato = "dmy"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "data_recebimento_histopatologico"
+nome_na_fonte = ["DT_HIS_REC"]
+tipo = "date"
+formato = "dmy"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_material_insatisfatorio"
+nome_na_fonte = ["CO_MAT_INS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_MAT_INS`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_controle_frasco"
+nome_na_fonte = ["CO_CTRL_FR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CTRL_FR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_controle_bloco"
+nome_na_fonte = ["CO_CTRL_BL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CTRL_BL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "quantidade_exames"
+nome_na_fonte = ["QTDEXA"]
+tipo = "int32"
+descricao = "Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_lesao_escamosa"
+nome_na_fonte = ["ESCAMOSA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_presenca_neoplasia"
+nome_na_fonte = ["PNEOPLA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_glandular_nao_neoplasica"
+nome_na_fonte = ["GPNNEOP"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_glandular_alto_grau"
+nome_na_fonte = ["GNALTGRAU"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_indeterminada_nao_neoplasica"
+nome_na_fonte = ["INDPNAONEO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_citologia_indeterminada_alto_grau"
+nome_na_fonte = ["CITINDALGR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CITINDALGR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_lesao_escamosa_baixo_grau"
+nome_na_fonte = ["ESCLIPBX"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_escamosa_alto_grau"
+nome_na_fonte = ["ESCINALT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_carcinoma_escamoso_microinvasor"
+nome_na_fonte = ["ESCIEMCINV"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_carcinoma_escamoso_invasor"
+nome_na_fonte = ["ESCCARINVA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_adenocarcinoma_in_situ"
+nome_na_fonte = ["ADENOINSUT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_adenocarcinoma"
+nome_na_fonte = ["ADENCARCIN"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_citologia_outras_neoplasias"
+nome_na_fonte = ["CIT_OUTNEO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CIT_OUTNEO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_nao_informada"
+nome_na_fonte = ["CCOLDEFAUL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CCOLDEFAUL`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_normal"
+nome_na_fonte = ["CCOLNORMAL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CCOLNORMAL`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_anormal"
+nome_na_fonte = ["CCOLANORMA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CCOLANORMA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_insatisfatoria"
+nome_na_fonte = ["CCOLINSATI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CCOLINSATI`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_positiva"
+nome_na_fonte = ["CO_COLP_PO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP_PO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_positiva_outros"
+nome_na_fonte = ["O_COLP_POS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_COLP_POS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_biopsia"
+nome_na_fonte = ["CO_COLP_BI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP_BI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_curetagem"
+nome_na_fonte = ["CO_COLP_CU"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP_CU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_excisao"
+nome_na_fonte = ["CO_COLP_EX"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP_EX`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_realizada"
+nome_na_fonte = ["CO_COLP_RE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_COLP_RE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_colposcopia_biopsia_outros"
+nome_na_fonte = ["O_COLP_BIO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_COLP_BIO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_biopsia"
+nome_na_fonte = ["CRESBIOPSI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESBIOPSI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_conizacao"
+nome_na_fonte = ["CRESCONIZA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESCONIZA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_histerectomia_simples"
+nome_na_fonte = ["CRESHISSIM"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESHISSIM`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_pan_histerectomia"
+nome_na_fonte = ["CRESPANHIS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESPANHIS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_outros"
+nome_na_fonte = ["CRESOUTROS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESOUTROS`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_ectocervice"
+nome_na_fonte = ["CRESECTO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESECTO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_endocervice"
+nome_na_fonte = ["CRESENDO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESENDO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_resultado_juncao_escamocolunar"
+nome_na_fonte = ["CRESJUNC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CRESJUNC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigna_metaplasia"
+nome_na_fonte = ["CO_BEN_MET"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET`."
+
+[[coluna]]
+nome = "codigo_histologia_benigna_polipo"
+nome_na_fonte = ["CO_BEN_POL"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_POL`."
+
+[[coluna]]
+nome = "codigo_benigno_cervicite"
+nome_na_fonte = ["CBENCERVI"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENCERVI`."
+
+[[coluna]]
+nome = "codigo_benigno_alteracao"
+nome_na_fonte = ["CBENALTER"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CBENALTER`."
+
+[[coluna]]
+nome = "codigo_nic_displasia_leve"
+nome_na_fonte = ["NICDLEVE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICDLEVE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_displasia_moderada"
+nome_na_fonte = ["NICDMODE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICDMODE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_displasia_acentuada"
+nome_na_fonte = ["NICDACENT"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICDACENT`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_carcinoma_microinvasor"
+nome_na_fonte = ["NICCARCMIN"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICCARCMIN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_epitelial_invasor"
+nome_na_fonte = ["NICEPIINVA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICEPIINVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_impossivel_avaliar"
+nome_na_fonte = ["NICIMPAVAL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICIMPAVAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_verrucoso"
+nome_na_fonte = ["NICVERRUCO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICVERRUCO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_nic_nao_ceratinizante"
+nome_na_fonte = ["NICNAOCERA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NICNAOCERA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_in_situ"
+nome_na_fonte = ["NEOINSUTU"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NEOINSUTU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_mucinosa"
+nome_na_fonte = ["NEOMUCINO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NEOMUCINO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_viloglandular"
+nome_na_fonte = ["NEOVILOGL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`NEOVILOGL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_outras_neoplasias"
+nome_na_fonte = ["DS_NEO_OUT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_diferenciacao_grau"
+nome_na_fonte = ["CDIFGRAU"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CDIFGRAU`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_diferenciacao_moderada"
+nome_na_fonte = ["CDIFMODDIF"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CDIFMODDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_diferenciacao_pouca"
+nome_na_fonte = ["CDIFPOUDIF"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CDIFPOUDIF`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_diferenciacao_indiferenciado"
+nome_na_fonte = ["CDIFINDFER"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CDIFINDFER`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_diagnostico_exame_insatisfatorio"
+nome_na_fonte = ["CDIEXAMINS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CDIEXAMINS`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_vascular"
+nome_na_fonte = ["C_EXT_VASC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EXT_VASC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_perineo"
+nome_na_fonte = ["C_EXT_PERI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EXT_PERI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_parametrio"
+nome_na_fonte = ["C_EXT_PARA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EXT_PARA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_corpo_uterino"
+nome_na_fonte = ["C_EXT_CORP"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EXT_CORP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_vagina"
+nome_na_fonte = ["C_EXT_VAGI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EXT_VAGI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_campo_linfonodos"
+nome_na_fonte = ["CO_EXTEN_L"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_EXTEN_L`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_extensao_linfonodos_outros"
+nome_na_fonte = ["O_EXTEN_LI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`O_EXTEN_LI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_margem_livre"
+nome_na_fonte = ["CMARLIVRE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CMARLIVRE`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_margem_comprometida"
+nome_na_fonte = ["CMARCOMPRO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CMARCOMPRO`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_margem_impossivel_avaliar"
+nome_na_fonte = ["CMARIMPAVA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CMARIMPAVA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_intervalo_coleta_resultado"
+nome_na_fonte = ["DINTCOLETA"]
+tipo = "string"
+descricao = "Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_resultado_entrega"
+nome_na_fonte = ["DINTRESULT"]
+tipo = "string"
+descricao = "Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_tempo_exame"
+nome_na_fonte = ["DINTTEMPEX"]
+tipo = "string"
+descricao = "Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_raca_cor_paciente"
+nome_na_fonte = ["CO_PAC_RAC"]
+tipo = "string"
+descricao = "Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

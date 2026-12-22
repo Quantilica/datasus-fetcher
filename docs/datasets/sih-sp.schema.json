@@ -8,343 +8,238 @@
   ],
   "colunas": [
     {
-      "nome": "sp_uf",
+      "nome": "codigo_uf_estabelecimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_aa",
+      "nome": "cnpj_hospital_legado",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_mm",
+      "nome": "numero_aih",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_cgchosp",
+      "nome": "codigo_procedimento_realizado",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2006-01"
-    },
-    {
-      "nome": "sp_naih",
-      "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_procrea",
+      "nome": "data_internacao",
       "tipos": [
-        "int64",
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_saida",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "numero_prontuario",
+      "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_dtinter",
+      "nome": "tipo_ato_legado",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_dtsaida",
+      "nome": "documento_profissional_ou_cnpj",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_num_pr",
+      "nome": "codigo_ato_profissional",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_tipo",
+      "nome": "tipo_ato_profissional_legado",
       "tipos": [
-        "int64",
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_cpfcgc",
+      "nome": "quantidade_atos",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "sp_atoprof",
+      "nome": "pontos_sp_nota_fiscal",
       "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "sp_tp_ato",
-      "tipos": [
-        "int64",
-        "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "sp_qtd_ato",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "sp_ptsp_nf",
-      "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2006-01"
-    },
-    {
-      "nome": "sp_valato",
+      "nome": "valor_ato",
       "tipos": [
         "decimal128(14, 2)"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "uf",
+      "nome": "codigo_gestor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "_origem",
+      "nome": "codigo_cnes",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1997-07",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_gestor",
+      "nome": "pontos_sp_texto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_cnes",
+      "nome": "numero_nota_fiscal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_ptsp",
+      "nome": "codigo_municipio_hospital",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_nf",
+      "nome": "codigo_municipio_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_m_hosp",
+      "nome": "indicador_desconto_hospital",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_m_pac",
+      "nome": "indicador_desconto_paciente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_des_hos",
+      "nome": "codigo_complexidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_des_pac",
+      "nome": "codigo_financiamento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_complex",
+      "nome": "codigo_tipo_faec",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_financ",
+      "nome": "codigo_cbo_profissional",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_co_faec",
+      "nome": "documento_pessoa_fisica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_pf_cbo",
+      "nome": "cnpj_pessoa_juridica",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_pf_doc",
+      "nome": "codigo_tipo_valor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "sp_pj_doc",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
-    },
-    {
-      "nome": "in_tp_val",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
       "nome": "sequencia",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
       "nome": "remessa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "serv_cla",
+      "nome": "codigo_servico_classificacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_cidpri",
+      "nome": "cid_diagnostico_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_cidsec",
+      "nome": "cid_diagnostico_secundario",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "sp_qt_proc",
+      "nome": "quantidade_procedimentos",
       "tipos": [
-        "int64"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+        "int32"
+      ]
     },
     {
-      "nome": "sp_u_aih",
+      "nome": "indicador_unica_aih",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012-10",
-      "periodo_fim": "2026-08"
+      ]
     },
     {
-      "nome": "fonte_orc",
+      "nome": "codigo_fonte_orcamentaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026-08",
-      "periodo_fim": "2026-08"
+      ]
+    },
+    {
+      "nome": "sigla_uf_arquivo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "_origem",
+      "tipos": [
+        "string"
+      ]
     }
   ],
   "arquivos": 5

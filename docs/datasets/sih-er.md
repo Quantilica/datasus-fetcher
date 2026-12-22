@@ -3,19 +3,25 @@ dataset:
   id: sih-er
   fonte: datasus
   titulo: ER - AIH Rejeitadas com código de erro
-  resumo: 'ER - AIH Rejeitadas com código de erro do DATASUS: um erro de processamento associado a uma AIH rejeitada.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'ER - AIH Rejeitadas com código de erro do DATASUS: um erro de processamento
+    associado a uma AIH rejeitada.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2011-01
     fim: em-curso
   unidade: um erro de processamento associado a uma AIH rejeitada
   granularidade:
-    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo
+      por UF
     temporal: dia da internação e da saída; competência de processamento (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
@@ -23,8 +29,7 @@ dataset:
     - mes
     chave: []
     colunas: 13
-  unidades_de_medida:
-    sequencia: 'número inteiro: contagem ou código numérico (ver Descrição)'
+  unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
   revisado_em: '2026-11-16'
@@ -94,29 +99,41 @@ Aplicações: ranking das causas de rejeição por hospital e município; mensur
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `sequencia` | `SEQUENCIA` | inteiro | Sequencial da AIH na remessa. | — | todos |
-| `remessa` | `REMESSA` | texto | Número da remessa. | — | todos |
-| `cnes` | `CNES` | texto | Código CNES do hospital. | — | todos |
-| `aih` | `AIH` | texto | Número da AIH rejeitada | — | todos |
-| `dt_inter` | `DT_INTER` | data | Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER` | — | todos |
-| `dt_saida` | `DT_SAIDA` | data | Data de saída, no formato aaaammdd. | — | todos |
-| `mun_mov` | `MUN_MOV` | texto | Município de movimento (do estabelecimento), código IBGE de 6 dígitos | — | todos |
-| `uf_zi` | `UF_ZI` | texto | Município Gestor. | — | todos |
-| `mun_res` | `MUN_RES` | texto | Município de residência do paciente, código IBGE de 6 dígitos | — | todos |
-| `uf_res` | `UF_RES` | texto | UF de residência do paciente | — | todos |
-| `co_erro` | `CO_ERRO` | texto | Código do erro de processamento que motivou a rejeição da AIH | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
+| `sequencia` | `SEQUENCIA` | inteiro | Sequencial da AIH na remessa. | — | — |
+| `remessa` | `REMESSA` | texto | Número da remessa. | — | — |
+| `codigo_cnes` | `CNES` | texto | Código CNES do hospital. | — | — |
+| `numero_aih` | `AIH` | texto | Número da AIH rejeitada. | — | — |
+| `data_internacao` | `DT_INTER` | data | Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER`. | — | — |
+| `data_saida` | `DT_SAIDA` | data | Data de saída, no formato aaaammdd. | — | — |
+| `codigo_municipio_movimento` | `MUN_MOV` | texto | Município de movimento (do estabelecimento), código IBGE de 6 dígitos. | — | — |
+| `codigo_uf_gestao` | `UF_ZI` | texto | Município Gestor. | — | — |
+| `codigo_municipio_residencia` | `MUN_RES` | texto | Município de residência do paciente, código IBGE de 6 dígitos. | — | — |
+| `codigo_uf_residencia` | `UF_RES` | texto | UF de residência do paciente. | — | — |
+| `codigo_erro` | `CO_ERRO` | texto | Código do erro de processamento que motivou a rejeição da AIH. | — | — |
+| `ano` | `ano` | inteiro | Ano de competência da remessa de erro da AIH; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `mes` | `mes` | inteiro | Mês de competência da remessa de erro da AIH (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sih-er`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sih-er`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 2, inteiro: 1, texto: 10.
+- **Tipos nas amostras** (número de colunas): data: 2, inteiro: 1, texto: 9.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sih-er.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -143,9 +160,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```

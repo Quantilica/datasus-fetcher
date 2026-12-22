@@ -1,0 +1,629 @@
+# Contrato de colunas do dataset datasus/siscolo-cc.
+
+[dataset]
+id = "siscolo-cc"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_unidade_solicitante"
+nome_na_fonte = ["CO_US"]
+tipo = "string"
+descricao = "Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_unidade_solicitante"
+nome_na_fonte = ["CO_US_UF"]
+tipo = "string"
+descricao = "UF da unidade de saúde solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_unidade_solicitante"
+nome_na_fonte = ["CO_US_IBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_unidade_solicitante"
+nome_na_fonte = ["REGUS"]
+tipo = "string"
+descricao = "Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_residencia_paciente"
+nome_na_fonte = ["CO_PAC_IBG"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_residencia_paciente"
+nome_na_fonte = ["CO_PAC_UF"]
+tipo = "string"
+descricao = "UF de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_escolaridade_paciente"
+nome_na_fonte = ["CO_PAC_ESC"]
+tipo = "string"
+descricao = "Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_resultado_normal"
+nome_na_fonte = ["CO_RES_NOR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_RES_NOR`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "idade_paciente_codigo"
+nome_na_fonte = ["CO_PAC_IDA"]
+tipo = "string"
+descricao = "Idade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_residencia"
+nome_na_fonte = ["REGRESID"]
+tipo = "string"
+descricao = "Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CO_CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_municipio_laboratorio"
+nome_na_fonte = ["CLABIBGE"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_uf_laboratorio"
+nome_na_fonte = ["CLABUF"]
+tipo = "string"
+descricao = "UF do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_regiao_laboratorio"
+nome_na_fonte = ["REGLAB"]
+tipo = "string"
+descricao = "Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "competencia"
+nome_na_fonte = ["DT_ID_COMP"]
+tipo = "date"
+formato = "aaaamm"
+descricao = "Competência do exame (AAAAMM), convertida para o primeiro dia do mês."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ANO_COMP"]
+tipo = "int32"
+descricao = "Ano de competência; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "codigo_faixa_etaria"
+nome_na_fonte = ["CO_FX_ETAR"]
+tipo = "string"
+descricao = "Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_raca_cor_paciente"
+nome_na_fonte = ["CO_PAC_RAC"]
+tipo = "string"
+descricao = "Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_atipia_escamosa"
+nome_na_fonte = ["CO_ATI_ESC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_ATI_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_atipia_glandular"
+nome_na_fonte = ["CO_ATI_GLA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_ATI_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_atipia_indefinida"
+nome_na_fonte = ["CO_ATI_IND"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_ATI_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_celulas_escamosas"
+nome_na_fonte = ["CO_CEL_ESC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CEL_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_celulas_glandulares"
+nome_na_fonte = ["CO_CEL_GLA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_CEL_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_neoplasia_maligna"
+nome_na_fonte = ["CO_NEO_MAL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_NEO_MAL`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_amostra_meio"
+nome_na_fonte = ["CO_AMOSTRA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_AMOSTRA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_adequabilidade_material"
+nome_na_fonte = ["CO_ADEQ_MA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_ADEQ_MA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_citologia_benigna_inflamacao"
+nome_na_fonte = ["CO_BEN_INF"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_INF`."
+
+[[coluna]]
+nome = "codigo_benigna_metaplasia"
+nome_na_fonte = ["CO_BEN_MET"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_MET`."
+
+[[coluna]]
+nome = "codigo_citologia_benigna_reparacao"
+nome_na_fonte = ["CO_BEN_REP"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_REP`."
+
+[[coluna]]
+nome = "codigo_citologia_benigna_atrofia"
+nome_na_fonte = ["CO_BEN_ATR"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_ATR`."
+
+[[coluna]]
+nome = "codigo_citologia_benigna_radiacao"
+nome_na_fonte = ["CO_BEN_RAD"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_RAD`."
+
+[[coluna]]
+nome = "codigo_citologia_benigna_outros"
+nome_na_fonte = ["CO_BEN_OUT"]
+tipo = "string"
+descricao = "Alteração celular benigna ou resultado benigno do laudo (SISCOLO); campo `CO_BEN_OUT`."
+
+[[coluna]]
+nome = "codigo_micro_lactobacillus"
+nome_na_fonte = ["CO_MIC_LAC"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_LAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_cocos"
+nome_na_fonte = ["CO_MIC_COC"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_COC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_chlamydia"
+nome_na_fonte = ["CO_MIC_CHL"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CHL`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_actinomyces"
+nome_na_fonte = ["CO_MIC_ACT"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_ACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_bacilos"
+nome_na_fonte = ["CO_MIC_BAC"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_BAC`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_trichomonas"
+nome_na_fonte = ["CO_MIC_TRI"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_TRI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_herpes"
+nome_na_fonte = ["CO_MIC_HER"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_HER`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_candida"
+nome_na_fonte = ["CO_MIC_CAN"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_CAN`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_gardnerella"
+nome_na_fonte = ["CO_MIC_GAR"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_GAR`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_micro_outros"
+nome_na_fonte = ["CO_MIC_OUT"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CO_MIC_OUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_anamnese_citologia_previa"
+nome_na_fonte = ["CO_ANM_PRE"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_ANM_PRE`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "ano_citologia_previa_texto"
+nome_na_fonte = ["DT_ANM_PRE"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_monitoramento_externo"
+nome_na_fonte = ["ST_MON_EXT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_tempo_citologia_anterior"
+nome_na_fonte = ["TEMPCITANT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_intervalo_coleta_resultado"
+nome_na_fonte = ["DINTCOLETA"]
+tipo = "string"
+descricao = "Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_resultado_entrega"
+nome_na_fonte = ["DINTRESULT"]
+tipo = "string"
+descricao = "Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_intervalo_tempo_exame"
+nome_na_fonte = ["DINTTEMPEX"]
+tipo = "string"
+descricao = "Dias entre a coleta e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "quantidade_exames"
+nome_na_fonte = ["QTDEXA"]
+tipo = "int32"
+descricao = "Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_representatividade_zt"
+nome_na_fonte = ["REPREZT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_resultado_normal_geral"
+nome_na_fonte = ["RESNORM"]
+tipo = "string"
+descricao = "Resultado dentro dos limites da normalidade (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_possivel_nao_neoplasica"
+nome_na_fonte = ["POSNAONEO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_alto_grau_geral"
+nome_na_fonte = ["LESALTGRA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_possivel_nao_neoplasica_geral"
+nome_na_fonte = ["PSNAONPLA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_nao_lesao_alto_grau"
+nome_na_fonte = ["NLSALTGRA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_possivel_nao_neoplasica_outros"
+nome_na_fonte = ["PSNNPLA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_nao_neoplasica_alto_grau"
+nome_na_fonte = ["NALTGRA"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_baixo_grau"
+nome_na_fonte = ["LBGRAU"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_alto_grau"
+nome_na_fonte = ["LAGRAU"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_lesao_alto_grau_microinvasao"
+nome_na_fonte = ["LAGRAUMI"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_carcinoma"
+nome_na_fonte = ["CARCINO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CARCINO`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_epitelio_escamoso"
+nome_na_fonte = ["C_EPI_ESCA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EPI_ESCA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_epitelio_glandular"
+nome_na_fonte = ["C_EPI_GLAN"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`C_EPI_GLAN`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_epitelio_metaplasico"
+nome_na_fonte = ["CO_EPI_MET"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_EPI_MET`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_adenocarcinoma"
+nome_na_fonte = ["ADENCARCIN"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_diagnostico_carcinoma_invasor"
+nome_na_fonte = ["DENCARCINV"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_outras_neoplasias_citologia"
+nome_na_fonte = ["OUTNEO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_exame_alterado"
+nome_na_fonte = ["ALTERADO"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_exame_convencional"
+nome_na_fonte = ["CVCIONAL"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CVCIONAL`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_exame_meio_liquido"
+nome_na_fonte = ["MEIOLIQU"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_amostra_rejeitada_ausencia_identificacao"
+nome_na_fonte = ["AMOSREJAUS"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_amostra_rejeitada_lamina_danificada"
+nome_na_fonte = ["AMOSREJDAN"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_amostra_rejeitada_alheira"
+nome_na_fonte = ["AMOSREJALH"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_amostra_rejeitada_outros"
+nome_na_fonte = ["AMOSREJOUT"]
+tipo = "string"
+descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
+
+[[coluna]]
+nome = "codigo_amostra_rejeitada"
+nome_na_fonte = ["REJEITADA"]
+tipo = "string"
+descricao = "Amostra rejeitada (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_exame_satisfatorio"
+nome_na_fonte = ["SATISFACT"]
+tipo = "string"
+descricao = "Amostra satisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_exame_insatisfatorio"
+nome_na_fonte = ["INSATSFAC"]
+tipo = "string"
+descricao = "Amostra insatisfatória para avaliação (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_acelular"
+nome_na_fonte = ["CO_INSA_AC"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_AC`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_sangue"
+nome_na_fonte = ["CO_INSA_SA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_SA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_piocitos"
+nome_na_fonte = ["CO_INSA_PI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_PI`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_artefatos"
+nome_na_fonte = ["CO_INSA_AR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_AR`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_contaminantes"
+nome_na_fonte = ["CO_INSA_CO"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_CO`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_superposicao"
+nome_na_fonte = ["CO_INSA_SU"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_SU`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_insatisfatorio_outros"
+nome_na_fonte = ["CO_INSA_OU"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CO_INSA_OU`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_inflamacao"
+nome_na_fonte = ["CBEMINFLA"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMINFLA`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_metaplasia_escamosa"
+nome_na_fonte = ["CBEMMETAS"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMMETAS`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_reparacao"
+nome_na_fonte = ["CBEMREPAR"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMREPAR`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_atrofia"
+nome_na_fonte = ["CBEMATROF"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMATROF`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_radiacao"
+nome_na_fonte = ["CBEMRADI"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMRADI`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_benigno_outros"
+nome_na_fonte = ["CBEMOUT"]
+tipo = "string"
+descricao = "Campo do laudo do SISCOLO (`CBEMOUT`); sem dicionário oficial no FTP."
+
+[[coluna]]
+nome = "codigo_microbiologia_lactobacillus"
+nome_na_fonte = ["CMICLACT"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICLACT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_cocos"
+nome_na_fonte = ["CMICCOCO"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCOCO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_chlamydia"
+nome_na_fonte = ["CMICCHLA"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCHLA`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_actinomyces"
+nome_na_fonte = ["CMICACTI"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICACTI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_bacilos"
+nome_na_fonte = ["CMICBACI"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICBACI`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_trichomonas"
+nome_na_fonte = ["CMICTRICO"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICTRICO`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_herpes"
+nome_na_fonte = ["CMICHERP"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICHERP`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_candida"
+nome_na_fonte = ["CMICCAND"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICCAND`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_gardnerella"
+nome_na_fonte = ["CMICGARD"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICGARD`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "codigo_microbiologia_outros"
+nome_na_fonte = ["CMICOUT"]
+tipo = "string"
+descricao = "Pesquisa de microbiologia no exame (SISCOLO); campo `CMICOUT`: presença do microrganismo indicado pelo nome (lactobacilos, cocos, Chlamydia, Actinomyces, bacilos, Trichomonas, Herpes, Candida, Gardnerella, outros)."
+
+[[coluna]]
+nome = "quantidade_exames_legado"
+nome_na_fonte = ["QUANTEXAME"]
+tipo = "int32"
+descricao = "Quantidade de exames do registro (agregação) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

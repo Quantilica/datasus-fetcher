@@ -30,8 +30,17 @@ pq = pytest.importorskip("pyarrow.parquet")
 from quantilica.analytics.lake import LakeWriter, check_dataset  # noqa: E402
 
 import datasus_fetcher.lake as lake_module  # noqa: E402
-from datasus_fetcher import lake_bases  # noqa: E402
+from datasus_fetcher import lake_bases, lake_contratos  # noqa: E402
 from datasus_fetcher.lake import SOURCE_ID, converter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _sem_contrato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Usa DOAC1996.dbc como fixture genérico em sih-sp/sia-pa/siscolo-cc."""
+    monkeypatch.setattr(lake_module, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_bases, "contrato", lambda _dataset_id: None)
+    monkeypatch.setattr(lake_contratos, "contrato", lambda _dataset_id: None)
+
 
 FIXTURE_DBC = Path(__file__).parent / "fixtures" / "DOAC1996.dbc"
 FIXTURE_DBF = Path(__file__).parent / "fixtures" / "dbf" / "DOAC2022_head.dbf"

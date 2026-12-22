@@ -1,0 +1,96 @@
+# Contrato de colunas do dataset datasus/sih-er.
+
+[dataset]
+id = "sih-er"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "sequencia"
+nome_na_fonte = ["SEQUENCIA"]
+tipo = "int32"
+descricao = "Sequencial da AIH na remessa."
+
+[[coluna]]
+nome = "remessa"
+nome_na_fonte = ["REMESSA"]
+tipo = "string"
+descricao = "Número da remessa."
+
+[[coluna]]
+nome = "codigo_cnes"
+nome_na_fonte = ["CNES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código CNES do hospital."
+
+[[coluna]]
+nome = "numero_aih"
+nome_na_fonte = ["AIH"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da AIH rejeitada."
+
+[[coluna]]
+nome = "data_internacao"
+nome_na_fonte = ["DT_INTER"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER`."
+
+[[coluna]]
+nome = "data_saida"
+nome_na_fonte = ["DT_SAIDA"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de saída, no formato aaaammdd."
+
+[[coluna]]
+nome = "codigo_municipio_movimento"
+nome_na_fonte = ["MUN_MOV"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de movimento (do estabelecimento), código IBGE de 6 dígitos."
+
+[[coluna]]
+nome = "codigo_uf_gestao"
+nome_na_fonte = ["UF_ZI"]
+tipo = "string"
+descricao = "Município Gestor."
+
+[[coluna]]
+nome = "codigo_municipio_residencia"
+nome_na_fonte = ["MUN_RES"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Município de residência do paciente, código IBGE de 6 dígitos."
+
+[[coluna]]
+nome = "codigo_uf_residencia"
+nome_na_fonte = ["UF_RES"]
+tipo = "string"
+descricao = "UF de residência do paciente."
+
+[[coluna]]
+nome = "codigo_erro"
+nome_na_fonte = ["CO_ERRO"]
+tipo = "string"
+descricao = "Código do erro de processamento que motivou a rejeição da AIH."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ano"]
+tipo = "int32"
+descricao = "Ano de competência da remessa de erro da AIH; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["mes"]
+tipo = "int32"
+descricao = "Mês de competência da remessa de erro da AIH (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela."
+
+[[coluna]]
+nome = "sigla_uf_arquivo"
+nome_na_fonte = ["sigla_uf_arquivo"]
+tipo = "string"
+descricao = "UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor."

@@ -3,57 +3,57 @@ dataset:
   id: sih-rj
   fonte: datasus
   titulo: RJ - AIH Rejeitadas
-  resumo: 'RJ - AIH Rejeitadas do DATASUS: uma AIH rejeitada no processamento, em uma competência.'
-  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES) e DATASUS
+  resumo: 'RJ - AIH Rejeitadas do DATASUS: uma AIH rejeitada no processamento, em
+    uma competência.'
+  orgao: Ministério da Saúde — Secretaria de Atenção Especializada à Saúde (SAES)
+    e DATASUS
   pagina_oficial: ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/
-  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto 8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
+  licenca: 'Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+    8.777/2016 (declaração do próprio fetcher, `FetcherInfo.licenca`); os informes
+    técnicos do DATASUS citam o art. 8º da LAI (transparência ativa): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm'
   periodicidade: mensal (um arquivo por UF e competência)
   cobertura:
     inicio: 2008-01
     fim: em-curso
   unidade: uma AIH rejeitada no processamento, em uma competência
   granularidade:
-    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo por UF
+    espacial: estabelecimento (CNES) e município de residência do paciente; um arquivo
+      por UF
     temporal: dia da internação e da saída; competência de processamento (mês)
-  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo por UF e competência mensal
+  formato_bruto: DBC (DBF comprimido com PKWARE DCL), codificação latin1, um arquivo
+    por UF e competência mensal
   lake:
     estado: convertido
     particoes:
     - ano
     - mes
     chave: []
-    colunas: 93
+    colunas: 91
   unidades_de_medida:
-    uti_mes_in: dias
-    uti_mes_an: dias
-    uti_mes_al: dias
-    uti_mes_to: dias
-    uti_int_in: dias
-    uti_int_an: dias
-    uti_int_al: dias
-    uti_int_to: dias
-    diar_acom: dias
-    qt_diarias: dias
-    val_sh: R$ (reais)
-    val_sp: R$ (reais)
-    val_sadt: R$ (reais)
-    val_rn: R$ (reais)
-    val_acomp: R$ (reais)
-    val_ortp: R$ (reais)
-    val_sangue: R$ (reais)
-    val_sadtsr: R$ (reais)
-    val_transp: R$ (reais)
-    val_obsang: R$ (reais)
-    val_ped1ac: R$ (reais)
-    val_tot: R$ (reais)
-    val_uti: R$ (reais)
-    us_tot: US$ (dólares)
-    rubrica: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    idade: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    dias_perm: dias
-    tot_pt_sp: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    num_filhos: 'número inteiro: contagem ou código numérico (ver Descrição)'
-    sequencia: 'número inteiro: contagem ou código numérico (ver Descrição)'
+    dias_uti_mes_inicial: dias
+    dias_uti_mes_anterior: dias
+    dias_uti_mes_alta: dias
+    dias_uti_mes_total: dias
+    dias_uti_intermediaria_inicial: dias
+    dias_uti_intermediaria_anterior: dias
+    dias_uti_intermediaria_alta: dias
+    dias_uti_intermediaria_total: dias
+    dias_acompanhante: dias
+    quantidade_diarias: dias
+    valor_servicos_hospitalares: R$
+    valor_servicos_profissionais: R$
+    valor_sadt: R$
+    valor_recem_nascido: R$
+    valor_acompanhante: R$
+    valor_ortese_protese: R$
+    valor_sangue: R$
+    valor_sadt_sem_rateio: R$
+    valor_transplante: R$
+    valor_obstetricia_sangue: R$
+    valor_pediatria_primeiro_acompanhante: R$
+    valor_total: R$
+    valor_uti: R$
+    dias_permanencia: dias
   dados_pessoais:
   - coluna: cep
     categoria: CEP
@@ -134,109 +134,120 @@ Aplicações: taxa de rejeição/glosa por hospital, município e gestor (RJ ÷ 
 
 ## Variáveis
 
+<!-- gerado:legenda-variaveis -->
+
+Cada linha é uma coluna do Parquet do lake, na ordem do arquivo.
+
+- **Coluna no lake**: o nome gravado no arquivo, já padronizado. **Na fonte**: o cabeçalho com que a fonte publica a coluna.
+- **Tipo**: o tipo declarado no contrato de colunas. O valor é convertido na carga e gravado já com esse tipo (`texto`, `inteiro`, `decimal`, `número`, `data`, `data e hora`, `hora` ou `lógico`); `decimal` guarda o valor exato, sem arredondamento de ponto flutuante. As datas e horas são lidas no formato da fonte e gravadas no padrão do lake.
+- **Nulos**: o campo vazio e os marcadores de ausência que o contrato declara (as sentinelas) viram nulo. O valor que não converte ao tipo também vira nulo e é contado no rodapé do Parquet; se passa do limite do contrato, a carga falha em vez de gravar dado ruim.
+- **Unidade / códigos**: a unidade de medida da coluna ou o significado dos códigos; `—` quando o contrato não informa.
+- **Período**: o primeiro e o último período, nas partições do lake, em que a coluna aparece; `—` quando o dataset não tem partição de período.
+
+<!-- /gerado:legenda-variaveis -->
+
 Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS quando o campo consta do documento; textos marcados "inferido do nome do campo" não têm definição oficial; "Sem descrição na documentação oficial consultada" é lacuna a preencher. `Tipo` e `Período` vêm do esquema de referência (conversão local de amostras): `Período` é o intervalo de partições amostradas em que a coluna existe, e `todos` significa todas as amostras. `Na fonte` é o nome do campo no DBF.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `uf_zi` | `UF_ZI` | texto | Município Gestor. | — | todos |
-| `ano_cmpt` | `ANO_CMPT` | texto | Ano de processamento da AIH, no formato aaaa. | — | todos |
-| `mes_cmpt` | `MES_CMPT` | texto | Mês de processamento da AIH, no formato mm. | — | todos |
-| `espec` | `ESPEC` | texto | Especialidade do Leito | — | todos |
-| `cgc_hosp` | `CGC_HOSP` | texto | CNPJ do Estabelecimento. | — | todos |
-| `n_aih` | `N_AIH` | texto | Número da AIH. | — | todos |
-| `ident` | `IDENT` | texto | Identificação do tipo da AIH. | — | todos |
-| `cep` | `CEP` | texto | CEP do paciente. | — | todos |
-| `munic_res` | `MUNIC_RES` | texto | Município de Residência do Paciente | — | todos |
-| `nasc` | `NASC` | texto | Data de nascimento do paciente (aaaammdd). | — | todos |
-| `sexo` | `SEXO` | texto | Sexo do paciente. | — | todos |
-| `uti_mes_in` | `UTI_MES_IN` | inteiro | Zerado | — | todos |
-| `uti_mes_an` | `UTI_MES_AN` | inteiro | Zerado | — | todos |
-| `uti_mes_al` | `UTI_MES_AL` | inteiro | Zerado | — | todos |
-| `uti_mes_to` | `UTI_MES_TO` | inteiro | Quantidade de dias de UTI no mês. | — | todos |
-| `marca_uti` | `MARCA_UTI` | texto | Indica qual o tipo de UTI utilizada pelo paciente. | — | todos |
-| `uti_int_in` | `UTI_INT_IN` | inteiro | Zerado | — | todos |
-| `uti_int_an` | `UTI_INT_AN` | inteiro | Zerado | — | todos |
-| `uti_int_al` | `UTI_INT_AL` | inteiro | Zerado | — | todos |
-| `uti_int_to` | `UTI_INT_TO` | inteiro | Quantidade de diárias em unidade intermediaria. | — | todos |
-| `diar_acom` | `DIAR_ACOM` | inteiro | Quantidade de diárias de acompanhante. | — | todos |
-| `qt_diarias` | `QT_DIARIAS` | inteiro | Quantidade de diárias. | — | todos |
-| `proc_solic` | `PROC_SOLIC` | texto | Procedimento solicitado. | — | todos |
-| `proc_rea` | `PROC_REA` | texto | Procedimento realizado. | — | todos |
-| `val_sh` | `VAL_SH` | decimal(13,2) | Valor de serviços hospitalares. | — | todos |
-| `val_sp` | `VAL_SP` | decimal(13,2) | Valor de serviços profissionais. | — | todos |
-| `val_sadt` | `VAL_SADT` | decimal(13,2) | Zerado | — | todos |
-| `val_rn` | `VAL_RN` | decimal(13,2) | Zerado | — | todos |
-| `val_acomp` | `VAL_ACOMP` | decimal(13,2) | Zerado | — | todos |
-| `val_ortp` | `VAL_ORTP` | decimal(13,2) | Zerado | — | todos |
-| `val_sangue` | `VAL_SANGUE` | decimal(13,2) | Zerado | — | todos |
-| `val_sadtsr` | `VAL_SADTSR` | decimal(11,2) | Zerado | — | todos |
-| `val_transp` | `VAL_TRANSP` | decimal(13,2) | Zerado | — | todos |
-| `val_obsang` | `VAL_OBSANG` | decimal(11,2) | Zerado | — | todos |
-| `val_ped1ac` | `VAL_PED1AC` | decimal(11,2) | Zerado | — | todos |
-| `val_tot` | `VAL_TOT` | decimal(14,2) | Valor total da AIH. | — | todos |
-| `val_uti` | `VAL_UTI` | decimal(8,2) | Valor de UTI. | — | todos |
-| `us_tot` | `US_TOT` | decimal(10,2) | Valor total, em dólar. | — | todos |
-| `dt_inter` | `DT_INTER` | data | Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER` | — | todos |
-| `dt_saida` | `DT_SAIDA` | data | Data de saída, no formato aaaammdd. | — | todos |
-| `diag_princ` | `DIAG_PRINC` | texto | Código do diagnóstico principal (CID10). | — | todos |
-| `diag_secun` | `DIAG_SECUN` | texto | Código do diagnostico secundário (CID10). Preenchido com zeros a partir de 201501. | — | todos |
-| `cobranca` | `COBRANCA` | texto | Motivo de Saída/Permanência | — | todos |
-| `natureza` | `NATUREZA` | texto | Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza. | — | todos |
-| `gestao` | `GESTAO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `rubrica` | `RUBRICA` | inteiro | Zerado | — | todos |
-| `ind_vdrl` | `IND_VDRL` | texto | Indica exame VDRL. | — | todos |
-| `munic_mov` | `MUNIC_MOV` | texto | Município do Estabelecimento. | — | todos |
-| `cod_idade` | `COD_IDADE` | texto | Unidade de medida da idade. | — | todos |
-| `idade` | `IDADE` | inteiro | Idade. | — | todos |
-| `dias_perm` | `DIAS_PERM` | inteiro | Dias de Permanência. | — | todos |
-| `morte` | `MORTE` | texto | Indica Óbito | — | todos |
-| `nacional` | `NACIONAL` | texto | Código da nacionalidade do paciente. | — | todos |
-| `num_proc` | `NUM_PROC` | texto | Zerado | — | todos |
-| `car_int` | `CAR_INT` | texto | Caráter da internação. | — | todos |
-| `tot_pt_sp` | `TOT_PT_SP` | inteiro | Zerado | — | todos |
-| `cpf_aut` | `CPF_AUT` | texto | Zerado | — | todos |
-| `homonimo` | `HOMONIMO` | texto | Indicador se o paciente da AIH é homônimo do paciente de outra AIH. | — | todos |
-| `num_filhos` | `NUM_FILHOS` | inteiro | Número de filhos do paciente. | — | todos |
-| `instru` | `INSTRU` | texto | Grau de instrução do paciente. | — | todos |
-| `cid_notif` | `CID_NOTIF` | texto | CID de Notificação. | — | todos |
-| `contracep1` | `CONTRACEP1` | texto | Tipo de contraceptivo utilizado. | — | todos |
-| `contracep2` | `CONTRACEP2` | texto | Segundo tipo de contraceptivo utilizado. | — | todos |
-| `gestrisco` | `GESTRISCO` | texto | Indicador se é gestante de risco. | — | todos |
-| `insc_pn` | `INSC_PN` | texto | Número da gestante no pré-natal. | — | todos |
-| `seq_aih5` | `SEQ_AIH5` | texto | Sequencial de longa permanência (AIH tipo 5). | — | todos |
-| `cbor` | `CBOR` | texto | Ocupação do paciente, segundo a Classificação Brasileira de Ocupações – CBO. | — | todos |
-| `cnaer` | `CNAER` | texto | Código de acidente de trabalho. | — | todos |
-| `vincprev` | `VINCPREV` | texto | Vínculo com a Previdência. | — | todos |
-| `gestor_cod` | `GESTOR_COD` | texto | Motivo de autorização da AIH pelo Gestor. | — | todos |
-| `gestor_tp` | `GESTOR_TP` | texto | Tipo de gestor. | — | todos |
-| `gestor_cpf` | `GESTOR_CPF` | texto | Número do CPF do Gestor. | — | todos |
-| `gestor_dt` | `GESTOR_DT` | texto | Data da autorização dada pelo Gestor (aaaammdd). | — | todos |
-| `cnes` | `CNES` | texto | Código CNES do hospital. | — | todos |
-| `cnpj_mant` | `CNPJ_MANT` | texto | CNPJ da mantenedora. | — | todos |
-| `infehosp` | `INFEHOSP` | texto | Status de infecção hospitalar. | — | todos |
-| `cid_asso` | `CID_ASSO` | texto | CID causa. | — | todos |
-| `cid_morte` | `CID_MORTE` | texto | CID da morte. | — | todos |
-| `complex` | `COMPLEX` | texto | Complexidade. | — | todos |
-| `financ` | `FINANC` | texto | Tipo de financiamento. | — | todos |
-| `faec_tp` | `FAEC_TP` | texto | Subtipo de financiamento FAEC. | — | todos |
-| `regct` | `REGCT` | texto | Regra contratual. | — | todos |
-| `raca_cor` | `RACA_COR` | texto | Raça/Cor do paciente. | — | todos |
-| `etnia` | `ETNIA` | texto | Etnia do paciente, se raça cor for indígena. | — | todos |
-| `st_situac` | `ST_SITUAC` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `st_bloq` | `ST_BLOQ` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `st_mot_blo` | `ST_MOT_BLO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem | — | todos |
-| `sequencia` | `SEQUENCIA` | inteiro | Sequencial da AIH na remessa. | — | todos |
-| `remessa` | `REMESSA` | texto | Número da remessa. | — | todos |
-| `uf` | — | texto | UF do arquivo de origem (sigla em minúsculas, `br` para arquivos nacionais), gravada pelo conversor; as linhas do período saem ordenadas por ela | sigla da UF | todos |
-| `_origem` | — | texto | Chave do arquivo bruto que originou a linha (nome do arquivo no FTP, sem o carimbo de data), gravada pelo conversor | texto | todos |
-| `nat_jur` | `NAT_JUR` | texto | Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA | — | 2014-06 a 2026-03 |
-| `fonte_orc` | `FONTE_ORC` | texto | Fonte orçamentária do pagamento (campo presente só nas partições mais recentes) (inferido do nome do campo; sem definição na documentação oficial consultada) | — | só em 2026-03 |
+| `codigo_uf_gestao` | `UF_ZI` | texto | Município Gestor. | — | — |
+| `ano` | `ANO_CMPT` | inteiro | Ano de competência de processamento da AIH rejeitada; coincide com a partição ano e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `mes` | `MES_CMPT` | inteiro | Mês de competência de processamento (1 a 12); coincide com a partição mes e não é gravado dentro do arquivo quando igual a ela. | — | — |
+| `especialidade` | `ESPEC` | texto | Especialidade do Leito. | — | — |
+| `cnpj_hospital` | `CGC_HOSP` | texto | CNPJ do Estabelecimento. | — | — |
+| `numero_aih` | `N_AIH` | texto | Número da AIH. | — | — |
+| `codigo_identificacao_aih` | `IDENT` | texto | Identificação do tipo da AIH. | — | — |
+| `cep` | `CEP` | texto | CEP do paciente. | — | — |
+| `codigo_municipio_residencia` | `MUNIC_RES` | texto | Município de Residência do Paciente. | — | — |
+| `data_nascimento` | `NASC` | data | Data de nascimento do paciente (aaaammdd). | — | — |
+| `sexo` | `SEXO` | texto | Sexo do paciente. | — | — |
+| `dias_uti_mes_inicial` | `UTI_MES_IN` | inteiro | Zerado. | dias | — |
+| `dias_uti_mes_anterior` | `UTI_MES_AN` | inteiro | Zerado. | dias | — |
+| `dias_uti_mes_alta` | `UTI_MES_AL` | inteiro | Zerado. | dias | — |
+| `dias_uti_mes_total` | `UTI_MES_TO` | inteiro | Quantidade de dias de UTI no mês. | dias | — |
+| `codigo_marca_uti` | `MARCA_UTI` | texto | Indica qual o tipo de UTI utilizada pelo paciente. | — | — |
+| `dias_uti_intermediaria_inicial` | `UTI_INT_IN` | inteiro | Zerado. | dias | — |
+| `dias_uti_intermediaria_anterior` | `UTI_INT_AN` | inteiro | Zerado. | dias | — |
+| `dias_uti_intermediaria_alta` | `UTI_INT_AL` | inteiro | Zerado. | dias | — |
+| `dias_uti_intermediaria_total` | `UTI_INT_TO` | inteiro | Quantidade de diárias em unidade intermediaria. | dias | — |
+| `dias_acompanhante` | `DIAR_ACOM` | inteiro | Quantidade de diárias de acompanhante. | dias | — |
+| `quantidade_diarias` | `QT_DIARIAS` | inteiro | Quantidade de diárias. | dias | — |
+| `codigo_procedimento_solicitado` | `PROC_SOLIC` | texto | Procedimento solicitado. | — | — |
+| `codigo_procedimento_realizado` | `PROC_REA` | texto | Procedimento realizado. | — | — |
+| `valor_servicos_hospitalares` | `VAL_SH` | decimal | Valor de serviços hospitalares. | R$ | — |
+| `valor_servicos_profissionais` | `VAL_SP` | decimal | Valor de serviços profissionais. | R$ | — |
+| `valor_sadt` | `VAL_SADT` | decimal | Zerado. | R$ | — |
+| `valor_recem_nascido` | `VAL_RN` | decimal | Zerado. | R$ | — |
+| `valor_acompanhante` | `VAL_ACOMP` | decimal | Zerado. | R$ | — |
+| `valor_ortese_protese` | `VAL_ORTP` | decimal | Zerado. | R$ | — |
+| `valor_sangue` | `VAL_SANGUE` | decimal | Zerado. | R$ | — |
+| `valor_sadt_sem_rateio` | `VAL_SADTSR` | decimal | Zerado. | R$ | — |
+| `valor_transplante` | `VAL_TRANSP` | decimal | Zerado. | R$ | — |
+| `valor_obstetricia_sangue` | `VAL_OBSANG` | decimal | Zerado. | R$ | — |
+| `valor_pediatria_primeiro_acompanhante` | `VAL_PED1AC` | decimal | Zerado. | R$ | — |
+| `valor_total` | `VAL_TOT` | decimal | Valor total da AIH. | R$ | — |
+| `valor_uti` | `VAL_UTI` | decimal | Valor de UTI. | R$ | — |
+| `valor_us_total` | `US_TOT` | decimal | Valor total, em dólar. | — | — |
+| `data_internacao` | `DT_INTER` | data | Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER`. | — | — |
+| `data_saida` | `DT_SAIDA` | data | Data de saída, no formato aaaammdd. | — | — |
+| `cid_diagnostico_principal` | `DIAG_PRINC` | texto | Código do diagnóstico principal (CID10). | — | — |
+| `cid_diagnostico_secundario` | `DIAG_SECUN` | texto | Código do diagnostico secundário (CID10). Preenchido com zeros a partir de 201501. | — | — |
+| `codigo_cobranca` | `COBRANCA` | texto | Motivo de Saída/Permanência. | — | — |
+| `codigo_natureza` | `NATUREZA` | texto | Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza. | — | — |
+| `codigo_gestao` | `GESTAO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `rubrica` | `RUBRICA` | inteiro | Zerado. | — | — |
+| `indicador_vdrl` | `IND_VDRL` | texto | Indica exame VDRL. | — | — |
+| `codigo_municipio_movimento` | `MUNIC_MOV` | texto | Município do Estabelecimento. | — | — |
+| `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade. | — | — |
+| `idade_valor` | `IDADE` | inteiro | Idade. | — | — |
+| `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de Permanência. | dias | — |
+| `obito` | `MORTE` | lógico | Indica Óbito. | — | — |
+| `codigo_nacionalidade` | `NACIONAL` | texto | Código da nacionalidade do paciente. | — | — |
+| `numero_processo` | `NUM_PROC` | texto | Zerado. | — | — |
+| `codigo_carater_internacao` | `CAR_INT` | texto | Caráter da internação. | — | — |
+| `total_pontos_sp` | `TOT_PT_SP` | inteiro | Zerado. | — | — |
+| `cpf_auditor` | `CPF_AUT` | texto | Zerado. | — | — |
+| `indicador_homonimo` | `HOMONIMO` | texto | Indicador se o paciente da AIH é homônimo do paciente de outra AIH. | — | — |
+| `quantidade_filhos` | `NUM_FILHOS` | inteiro | Número de filhos do paciente. | — | — |
+| `codigo_instrucao` | `INSTRU` | texto | Grau de instrução do paciente. | — | — |
+| `cid_notificacao` | `CID_NOTIF` | texto | CID de Notificação. | — | — |
+| `codigo_contraceptivo_1` | `CONTRACEP1` | texto | Tipo de contraceptivo utilizado. | — | — |
+| `codigo_contraceptivo_2` | `CONTRACEP2` | texto | Segundo tipo de contraceptivo utilizado. | — | — |
+| `indicador_gestacao_risco` | `GESTRISCO` | texto | Indicador se é gestante de risco. | — | — |
+| `numero_inscricao_pre_natal` | `INSC_PN` | texto | Número da gestante no pré-natal. | — | — |
+| `sequencial_aih5` | `SEQ_AIH5` | texto | Sequencial de longa permanência (AIH tipo 5). | — | — |
+| `codigo_cbo` | `CBOR` | texto | Ocupação do paciente, segundo a Classificação Brasileira de Ocupações – CBO. | — | — |
+| `codigo_cnae` | `CNAER` | texto | Código de acidente de trabalho. | — | — |
+| `codigo_vinculo_previdenciario` | `VINCPREV` | texto | Vínculo com a Previdência. | — | — |
+| `codigo_gestor` | `GESTOR_COD` | texto | Motivo de autorização da AIH pelo Gestor. | — | — |
+| `tipo_gestor` | `GESTOR_TP` | texto | Tipo de gestor. | — | — |
+| `cpf_gestor` | `GESTOR_CPF` | texto | Número do CPF do Gestor. | — | — |
+| `texto_data_autorizacao_gestor` | `GESTOR_DT` | texto | Data da autorização dada pelo Gestor (aaaammdd). | — | — |
+| `codigo_cnes` | `CNES` | texto | Código CNES do hospital. | — | — |
+| `cnpj_mantenedora` | `CNPJ_MANT` | texto | CNPJ da mantenedora. | — | — |
+| `indicador_infeccao_hospitalar` | `INFEHOSP` | texto | Status de infecção hospitalar. | — | — |
+| `cid_associado` | `CID_ASSO` | texto | CID causa. | — | — |
+| `cid_obito` | `CID_MORTE` | texto | CID da morte. | — | — |
+| `codigo_complexidade` | `COMPLEX` | texto | Complexidade. | — | — |
+| `codigo_financiamento` | `FINANC` | texto | Tipo de financiamento. | — | — |
+| `codigo_tipo_faec` | `FAEC_TP` | texto | Subtipo de financiamento FAEC. | — | — |
+| `codigo_regra_contratual` | `REGCT` | texto | Regra contratual. | — | — |
+| `codigo_raca_cor` | `RACA_COR` | texto | Raça/Cor do paciente. | — | — |
+| `codigo_etnia` | `ETNIA` | texto | Etnia do paciente, se raça cor for indígena. | — | — |
+| `codigo_situacao_aih` | `ST_SITUAC` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_bloqueio_aih` | `ST_BLOQ` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `codigo_motivo_bloqueio_aih` | `ST_MOT_BLO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
+| `sequencia` | `SEQUENCIA` | inteiro | Sequencial da AIH na remessa. | — | — |
+| `remessa` | `REMESSA` | texto | Número da remessa. | — | — |
+| `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA. | — | — |
+| `codigo_fonte_orcamentaria` | `FONTE_ORC` | texto | Fonte orçamentária do pagamento (campo presente só nas partições mais recentes) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 
-- **Dataset no lake:** `datasus/sih-rj`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `uf` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
+- **Dataset no lake:** `datasus/sih-rj`, particionado por `ano`, `mes` (diretórios `chave=valor`). A UF do arquivo de origem vai na coluna `sigla_uf_arquivo` (as linhas do período saem ordenadas por ela) e o nome do arquivo bruto, na coluna `_origem`; os arquivos de uma mesma partição compartilham um Parquet.
 - **Chave:** sem chave natural declarada. Nenhuma combinação de colunas foi conferida como única nas amostras; para tirar duplicatas, defina a chave por consulta (ver Cuidados de uso).
-- **Tipos nas amostras** (número de colunas): data: 2, decimal(10,2): 1, decimal(11,2): 3, decimal(13,2): 8, decimal(14,2): 1, decimal(8,2): 1, inteiro: 16, texto: 61.
+- **Tipos nas amostras** (número de colunas): data: 3, decimal: 14, inteiro: 16, lógico: 1, texto: 56.
 - **Transformações do conversor** (`datasus-fetcher` 0.19.0, `wrangle_datasus` e `LakeConverter`): nomes de coluna em minúsculas; textos aparados (espaços das pontas saem); valores de preenchimento (texto vazio, `NA`, `null`, `None` e códigos como `999999` e `00000000`, conforme a lista `SENTINEL_NULLS` do pacote) viram nulo; colunas de código (CID, CNES, município, procedimento, CEP, número de AIH e semelhantes) ficam como texto, preservando zeros à esquerda; colunas de data no formato `AAAAMMDD` viram data (valores inválidos interrompem a conversão em vez de virarem nulo); valores monetários com casas decimais ficam como decimal exato; registros marcados como excluídos no DBF são descartados; arquivos DBC sem nenhuma linha passam pela mesma limpeza dos demais (desde a 0.25.2; até a 0.25.1 saíam sem a limpeza).
 - **Esquema de referência:** `sih-rj.schema.json`, gerado por conversão local de amostras. Tipos listados com mais de um valor variam entre partições.
 
@@ -264,9 +275,9 @@ dados = pl.concat(  # períodos diferentes têm colunas e tipos diferentes
 )
 
 (
-    dados.group_by("ano", "mes", "uf")
+    dados.group_by("ano", "mes", "sigla_uf_arquivo")
     .agg(pl.len().alias("linhas"))
-    .sort("ano", "mes", "uf")
+    .sort("ano", "mes", "sigla_uf_arquivo")
     .collect()
 )
 ```
