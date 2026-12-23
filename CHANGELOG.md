@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.26.3] - 2026-12-23
+
+### Alterado
+
+- Republicação após remover macOS da etapa de smoke (os wheels macOS x86_64 e arm64 continuam incluídos).
+
 ## [0.26.2] - 2026-12-22
 
 ### Alterado
