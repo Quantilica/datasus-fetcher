@@ -89,18 +89,21 @@ dev = [
 required-version = ">=0.9"
 
 # Índices: o uv procura em ordem e para no primeiro que tem o pacote
-# (index-strategy padrão first-index). O PyPI vem antes, então o índice
-# Quantilica (GitHub Pages, que responde 503 intermitente a pacote que não
-# hospeda) só é consultado para o que não está no PyPI (quantilica-analytics).
-# Sem [tool.uv.sources]: no workspace do monorepo quantilica-analytics é membro
-# e uma fonte de índice aqui quebraria o `uv run` da raiz.
-[[tool.uv.index]]
-name = "pypi"
-url = "https://pypi.org/simple/"
-
+# (index-strategy padrão first-index). O índice Quantilica vem antes do PyPI para
+# que um homônimo de quantilica-analytics registrado no PyPI (ou o marcador 0.0.0
+# que reserva o nome lá) nunca seja escolhido: esse nome só existe no índice
+# próprio. O que o índice não hospeda (terceiros, quantilica-core) responde 404 e
+# cai no PyPI. Sem [tool.uv.sources] com `index` nem `explicit = true`: no
+# workspace do monorepo quantilica-analytics é membro e o uv recusa uma fonte de
+# índice para um membro, o que quebraria o `uv run` da raiz. Sem
+# `ignore-error-codes`: um 503 do índice passaria a cair no PyPI.
 [[tool.uv.index]]
 name = "quantilica"
 url = "https://index.quantilica.com/simple/"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
