@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.26.1] - 2026-12-22
+
+### Alterado
+
+- Republicação para incluir todos os artefatos multiplataforma.
+
 ### Adicionado
 
 - `lake`: contratos de colunas tipadas em `src/datasus_fetcher/contratos/` para todos os 133 datasets (`base-*`, `cih-cr`, `ciha`, `pce`, `po`, `resp`, `sisprenatal-pn`, `sinasc`, `sismama`, `siscolo`, `sih`, `sim`, `sia`, `cnes` e `sinan`), com nomes padronizados em português, tipos explícitos, sentinelas medidas no bruto e validação automática (`check_definition`, `verificar_nome` e `tipos_logicos_esperados`).
