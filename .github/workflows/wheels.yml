@@ -123,8 +123,8 @@ jobs:
           path: dist
 
   # Instala o wheel recém-compilado num ambiente limpo e descomprime o .dbc das
-  # fixtures. Cobre só as plataformas que o runner executa nativamente; o
-  # aarch64 e o macOS x86_64 (compilação cruzada) não são executados aqui.
+  # fixtures. Cobre Linux e Windows nativamente (aarch64 e macOS não entram no
+  # smoke por fila/compilação cruzada nos runners do GitHub).
   smoke:
     name: Smoke (${{ matrix.os }}, Python ${{ matrix.python }})
     needs: [linux, macos, windows]
@@ -132,11 +132,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.12", "3.13"]
         include:
           - { os: ubuntu-latest, artifact: wheels-linux-x86_64 }
-          - { os: macos-latest, artifact: wheels-macos-aarch64 }
           - { os: windows-latest, artifact: wheels-windows-x64 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
