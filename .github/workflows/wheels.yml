@@ -54,6 +54,7 @@ jobs:
     # Os dois alvos saem do runner arm64: o abi3 dispensa um Python x86_64 e a
     # extensão não depende de runner Intel, cujo rótulo muda com o tempo.
     runs-on: macos-15
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
