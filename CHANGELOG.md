@@ -7,6 +7,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.26.2] - 2026-12-22
+
+### Alterado
+
+- Republicação após troca do runner macOS do workflow de empacotamento para `macos-latest`.
+
 ## [0.26.1] - 2026-12-22
 
 ### Alterado
