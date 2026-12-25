@@ -19,12 +19,28 @@ else
     TARGETS="src/"
 fi
 
-if ! uv run --no-sync ruff --version >/dev/null 2>&1; then
-    echo "pre-push: ruff indisponível no ambiente — rodando uv sync --group dev" >&2
-    uv sync --group dev
-fi
+# Usa um ruff que já existe, sem `uv run`: num worktree o `uv run` cria `.venv` e `uv.lock` a cada
+# commit, e no checkout de um membro do workspace ele regrava o `uv.lock` da raiz.
+# Ordem: `.venv` do próprio clone, `.venv` da raiz do workspace, PATH; sem nenhum, `uvx ruff`.
+achar_ruff() {
+    local comum raiz
+    if [ -x .venv/bin/ruff ]; then
+        RUFF=(.venv/bin/ruff)
+        return
+    fi
+    comum="$(git rev-parse --path-format=absolute --git-common-dir)"
+    raiz="$(dirname "$(dirname "$comum")")"
+    if [ -x "$raiz/.venv/bin/ruff" ]; then
+        RUFF=("$raiz/.venv/bin/ruff")
+    elif command -v ruff >/dev/null 2>&1; then
+        RUFF=(ruff)
+    else
+        RUFF=(uvx ruff)
+    fi
+}
+achar_ruff
 
-uv run --no-sync ruff check ${TARGETS}
-uv run --no-sync ruff format --check ${TARGETS}
+"${RUFF[@]}" check --no-cache ${TARGETS}
+"${RUFF[@]}" format --no-cache --check ${TARGETS}
 
 echo "pre-push: lint/format da árvore OK."
