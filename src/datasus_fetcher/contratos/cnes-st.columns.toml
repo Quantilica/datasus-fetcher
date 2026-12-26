@@ -177,7 +177,7 @@ nome = "data_publicacao_municipal"
 nome_na_fonte = ["DT_PUBLM"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM)."
 
@@ -192,7 +192,7 @@ nome = "data_publicacao_estadual"
 nome_na_fonte = ["DT_PUBLE"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM)."
 
@@ -207,7 +207,7 @@ nome = "data_expedicao_alvara"
 nome_na_fonte = ["DT_EXPED"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Ano e Mês de da expedição do alvará (AAAAMM)."
 

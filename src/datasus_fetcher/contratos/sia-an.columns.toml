@@ -340,7 +340,7 @@ nome = "data_primeira_dialise"
 nome_na_fonte = ["AN_DTPDR"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data (AAAAMMDD) da PRIMEIRA diálise realizada."
 

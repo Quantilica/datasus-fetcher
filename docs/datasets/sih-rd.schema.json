@@ -188,7 +188,7 @@
       ]
     },
     {
-      "nome": "idade_quantidade",
+      "nome": "idade_valor",
       "tipos": [
         "int32"
       ]
@@ -197,6 +197,12 @@
       "nome": "idade_unidade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
       ]
     },
     {

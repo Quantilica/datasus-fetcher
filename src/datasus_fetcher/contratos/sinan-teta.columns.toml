@@ -72,7 +72,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
@@ -215,7 +215,7 @@ nome = "data_ult_dos"
 nome_na_fonte = ["DT_ULT_DOS"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da última dose. Data da última dose da vacina contra tétano (DPT,DT,dT,TT Tetra)."
 

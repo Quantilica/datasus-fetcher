@@ -27,7 +27,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 33
+    colunas: 35
   unidades_de_medida: null
   dados_pessoais:
   - coluna: cpf_cnpj
@@ -145,9 +145,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_habilitacao` | `SGRUPHAB` | texto | Código da habilitação. | — | — |
 | `competencia_inicial` | `CMPT_INI` | data | Competência inicial. | — | — |
 | `competencia_final` | `CMPT_FIM` | data | Competência final. | — | — |
-| `data_portaria` | `DTPORTAR` | data | Data da portaria. | — | — |
+| `texto_data_portaria` | `DTPORTAR` | texto | Data da portaria, como veio (DD/MM/AAAA). O ano 9000 (`01/01/9000`) é código de "sem portaria"; a data válida está em `data_portaria`. | — | — |
+| `data_portaria` | `DTPORTAR_DATA` | data | Data da portaria, derivada de `texto_data_portaria` (DD/MM/AAAA): nula quando o texto é o código de ano 9000 ou não é data. | — | — |
 | `texto_portaria` | `PORTARIA` | texto | Portaria. | — | — |
-| `competencia_portaria` | `MAPORTAR` | data | Campo DT_PORTARIA formatado como AAAAMM. | — | — |
+| `texto_competencia_portaria` | `MAPORTAR` | texto | Campo DT_PORTARIA formatado como AAAAMM, como veio. `900001` é código de "sem portaria"; a competência válida está em `competencia_portaria`. | — | — |
+| `competencia_portaria` | `MAPORTAR_DATA` | data | Competência da portaria, derivada de `texto_competencia_portaria` (AAAAMM): nula quando o texto é o código `900001` ou não é data. | — | — |
 | `quantidade_leitos` | `NULEITOS` | inteiro | Quantidade de leitos. | — | — |
 | `competencia` | `COMPETEN` | data | Ano e Mês de competência da informação (AAAAMM). | — | — |
 | `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza Jurídica Regras Contratuais - Nomenclatura (RC*.dbf ). | — | — |

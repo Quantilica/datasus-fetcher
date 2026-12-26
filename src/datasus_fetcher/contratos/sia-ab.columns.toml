@@ -351,7 +351,7 @@ nome = "data_cirurgia"
 nome_na_fonte = ["AB_DTCIRUR"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da Cirurgia."
 
@@ -388,7 +388,7 @@ nome = "bariatrica_data_cirurgia_2"
 nome_na_fonte = ["AB_DTCIRG2"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da Cirurgia."
 

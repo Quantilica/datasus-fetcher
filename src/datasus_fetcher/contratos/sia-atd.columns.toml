@@ -344,7 +344,7 @@ nome = "data_primeira_dialise"
 nome_na_fonte = ["ATD_DTPDR"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data (AAAAMMDD) do início da primeira dialise."
 
@@ -353,7 +353,7 @@ nome = "data_inicio_dialise_clinica"
 nome_na_fonte = ["ATD_DTCLI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data (AAAAMMDD) do início da dialise nesta clinica."
 

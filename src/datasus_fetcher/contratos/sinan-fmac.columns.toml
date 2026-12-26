@@ -72,7 +72,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 

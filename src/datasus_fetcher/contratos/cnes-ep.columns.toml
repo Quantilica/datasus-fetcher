@@ -554,13 +554,22 @@ data_maxima = "geracao"
 descricao = "Ano e Mês da Data de ATIVAÇÃO da Equipe."
 
 [[coluna]]
-nome = "competencia_desativacao"
+nome = "texto_competencia_desativacao"
 nome_na_fonte = ["DT_DESAT"]
+tipo = "string"
+descricao = "Ano e mês da data de desativação da equipe, como veio (AAAAMM). `900001` quer dizer equipe não desativada; a competência válida está em `competencia_desativacao`."
+
+[[coluna]]
+nome = "competencia_desativacao"
+nome_na_fonte = ["DT_DESAT_DATA"]
 tipo = "date"
 formato = "aaaamm"
+sentinelas = ["900001"]
 data_minima = "1975-01-01"
 data_maxima = "geracao"
-descricao = "Ano e Mês da Data de DESATIVAÇÃO da Equipe."
+derivada = true
+derivada_de = ["DT_DESAT"]
+descricao = "Ano e mês da data de desativação da equipe, derivada de `texto_competencia_desativacao` (AAAAMM): nula quando a equipe não foi desativada (`900001`)."
 
 [[coluna]]
 nome = "indicador_atende_quilombolas"

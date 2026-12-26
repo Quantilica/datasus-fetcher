@@ -25,6 +25,12 @@
       ]
     },
     {
+      "nome": "texto_data_registro_legado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
       "nome": "data_registro_legado",
       "tipos": [
         "date32[day]"

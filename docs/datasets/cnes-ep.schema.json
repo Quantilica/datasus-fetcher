@@ -548,6 +548,12 @@
       ]
     },
     {
+      "nome": "texto_competencia_desativacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
       "nome": "competencia_desativacao",
       "tipos": [
         "date32[day]"

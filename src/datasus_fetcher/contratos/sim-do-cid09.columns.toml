@@ -25,14 +25,22 @@ tipo = "string"
 descricao = "Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
-nome = "data_registro_legado"
+nome = "texto_data_registro_legado"
 nome_na_fonte = ["DATAREG"]
+tipo = "string"
+descricao = "Data do registro do óbito como veio: AAMMDD (leiaute antigo) ou AAMM (4 dígitos, parcial) (inferido do nome do campo; sem definição na documentação oficial consultada). A data completa está em `data_registro_legado`."
+
+[[coluna]]
+nome = "data_registro_legado"
+nome_na_fonte = ["DATAREG_DATA"]
 tipo = "date"
 formato = "aammdd"
 pivo_ano = 50
 data_minima = "1975-01-01"
 data_maxima = "geracao"
-descricao = "Data do registro do óbito (AAMMDD, leiaute antigo; o valor de 4 dígitos, AAMM, é parcial e vira nulo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+derivada = true
+derivada_de = ["DATAREG"]
+descricao = "Data do registro do óbito, derivada de `texto_data_registro_legado` (AAMMDD): nula quando o texto é parcial (AAMM) ou não é data."
 
 [[coluna]]
 nome = "codigo_tipo_obito"

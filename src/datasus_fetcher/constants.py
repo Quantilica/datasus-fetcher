@@ -101,20 +101,48 @@ CODE_COLUMNS = {
 # DDMMAAAA texto e ficam como texto no contrato quando podem ser parciais (1996 a
 # 2005: só o ano, ou mês e ano), com uma ``data_*`` derivada (``DATAS_DERIVADAS``).
 
+#: Campo de nascimento que o arquivo antigo traz em ``AAMMDD`` (seis dígitos): o leitor
+#: antepõe ``19``, pois o pivô de ano do contrato não consegue mandar o ano ``00`` para
+#: 1900 (SIH-RD, 1992 a 1997).
+NASCIMENTO_SECULO_19: dict[str, str] = {"sih-rd": "NASC"}
+
 #: Campos de texto copiados, no leitor, para um campo de origem próprio, de onde o
 #: contrato tira uma data derivada (a coluna texto_* com o valor original fica).
 #: Por dataset: campo da fonte -> nome do campo derivado (derivada_de e
-#: nome_na_fonte dos contratos; tests/test_idade_derivadas.py confere).
+#: nome_na_fonte dos contratos; tests/test_idade.py confere).
 DATAS_DERIVADAS: dict[str, dict[str, str]] = {
+    "cnes-ee": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
+    "cnes-ef": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
+    "cnes-ep": {"DT_DESAT": "DT_DESAT_DATA"},
+    "cnes-gm": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
+    "cnes-hb": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
+    "cnes-in": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
+    "cnes-rc": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
     "sia-ps": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
     "sia-sad": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
-    "sim-do-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-do-cid09": {
+        "DATAOBITO": "DATAOBITO_DATA",
+        "DATANASC": "DATANASC_DATA",
+        "DATAREG": "DATAREG_DATA",
+    },
     "sim-do-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
-    "sim-doext-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-doext-cid09": {
+        "DATAOBITO": "DATAOBITO_DATA",
+        "DATANASC": "DATANASC_DATA",
+        "DATAREG": "DATAREG_DATA",
+    },
     "sim-doext-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
-    "sim-dofet-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-dofet-cid09": {
+        "DATAOBITO": "DATAOBITO_DATA",
+        "DATANASC": "DATANASC_DATA",
+        "DATAREG": "DATAREG_DATA",
+    },
     "sim-dofet-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
-    "sim-doinf-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-doinf-cid09": {
+        "DATAOBITO": "DATAOBITO_DATA",
+        "DATANASC": "DATANASC_DATA",
+        "DATAREG": "DATAREG_DATA",
+    },
     "sim-doinf-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
     "sim-domat-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
     "sim-dorext-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},

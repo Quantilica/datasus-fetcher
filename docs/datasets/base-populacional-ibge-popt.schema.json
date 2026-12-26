@@ -10,9 +10,7 @@
       "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "ano",
@@ -24,17 +22,13 @@
       "nome": "quantidade_populacao",
       "tipos": [
         "int32"
-      ],
-      "periodo_inicio": "1992",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1992",
-      "periodo_fim": "2025"
+      ]
     },
     {
       "nome": "_origem",

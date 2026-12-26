@@ -173,13 +173,22 @@ data_minima = "1975-01-01"
 descricao = "Competência final."
 
 [[coluna]]
-nome = "data_portaria"
+nome = "texto_data_portaria"
 nome_na_fonte = ["DTPORTAR"]
+tipo = "string"
+descricao = "Data da portaria, como veio (DD/MM/AAAA). O ano 9000 (`01/01/9000`) é código de \"sem portaria\"; a data válida está em `data_portaria`."
+
+[[coluna]]
+nome = "data_portaria"
+nome_na_fonte = ["DTPORTAR_DATA"]
 tipo = "date"
 formato = "dmy"
-data_minima = "1975-01-01"
+sentinelas = ["01/01/9000"]
+data_minima = "1900-01-01"
 data_maxima = "geracao"
-descricao = "Data da portaria."
+derivada = true
+derivada_de = ["DTPORTAR"]
+descricao = "Data da portaria, derivada de `texto_data_portaria` (DD/MM/AAAA): nula quando o texto é o código de ano 9000 ou não é data."
 
 [[coluna]]
 nome = "texto_portaria"
@@ -188,13 +197,22 @@ tipo = "string"
 descricao = "Portaria."
 
 [[coluna]]
-nome = "competencia_portaria"
+nome = "texto_competencia_portaria"
 nome_na_fonte = ["MAPORTAR"]
+tipo = "string"
+descricao = "Campo DT_PORTARIA formatado como AAAAMM, como veio. `900001` é código de \"sem portaria\"; a competência válida está em `competencia_portaria`."
+
+[[coluna]]
+nome = "competencia_portaria"
+nome_na_fonte = ["MAPORTAR_DATA"]
 tipo = "date"
 formato = "aaaamm"
-data_minima = "1975-01-01"
+sentinelas = ["900001"]
+data_minima = "1900-01-01"
 data_maxima = "geracao"
-descricao = "Campo DT_PORTARIA formatado como AAAAMM."
+derivada = true
+derivada_de = ["MAPORTAR"]
+descricao = "Competência da portaria, derivada de `texto_competencia_portaria` (AAAAMM): nula quando o texto é o código `900001` ou não é data."
 
 [[coluna]]
 nome = "competencia"

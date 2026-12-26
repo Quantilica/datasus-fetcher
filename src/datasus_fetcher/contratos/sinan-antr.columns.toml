@@ -72,7 +72,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
@@ -400,7 +400,7 @@ nome = "data_vac_1"
 nome_na_fonte = ["DT_VAC_1"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_VAC_1`)."
 
@@ -409,7 +409,7 @@ nome = "data_vac_2"
 nome_na_fonte = ["DT_VAC_2"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_VAC_2`)."
 
@@ -418,7 +418,7 @@ nome = "data_vac_3"
 nome_na_fonte = ["DT_VAC_3"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_VAC_3`)."
 
@@ -427,7 +427,7 @@ nome = "data_vac_4"
 nome_na_fonte = ["DT_VAC_4"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_VAC_4`)."
 
@@ -436,7 +436,7 @@ nome = "data_vac_5"
 nome_na_fonte = ["DT_VAC_5"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_VAC_5`)."
 

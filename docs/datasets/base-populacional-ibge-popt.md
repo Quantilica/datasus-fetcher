@@ -104,10 +104,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `codigo_municipio_ibge` | `MUNIC_RES` | texto | Código IBGE do município de residência (6 dígitos nos arquivos mais antigos e 7 dígitos nos mais recentes). | — | 1992 a 2025 |
+| `codigo_municipio_ibge` | `MUNIC_RES` | texto | Código IBGE do município de residência (6 dígitos nos arquivos mais antigos e 7 dígitos nos mais recentes). | — | — |
 | `ano` | `ANO` | inteiro | Ano de referência da estimativa; coincide com a partição ano e não é gravado dentro do arquivo. | — | — |
-| `quantidade_populacao` | `POPULACAO` | inteiro | População residente total estimada para o município em 1º de julho. | pessoas | 1992 a 2025 |
-| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | 1992 a 2025 |
+| `quantidade_populacao` | `POPULACAO` | inteiro | População residente total estimada para o município em 1º de julho. | pessoas | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 

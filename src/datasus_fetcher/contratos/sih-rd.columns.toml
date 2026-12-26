@@ -54,11 +54,10 @@ descricao = "Identificação do tipo da AIH."
 nome = "data_nascimento"
 nome_na_fonte = ["NASC"]
 tipo = "date"
-formato = ["ymd", "aammdd"]
-pivo_ano = 1
+formato = "ymd"
 data_minima = "1850-01-01"
 data_maxima = "geracao"
-descricao = "Data de nascimento do paciente (AAAAMMDD; AAMMDD nos arquivos antigos, até 1997, sempre do século 19 na leitura)."
+descricao = "Data de nascimento do paciente (AAAAMMDD; nos arquivos de 1992 a 1997, AAMMDD, que o leitor lê como 19AAMMDD: o nascimento é do século 19)."
 
 [[coluna]]
 nome = "sexo"
@@ -211,10 +210,10 @@ tipo = "string"
 descricao = "Unidade de medida da idade."
 
 [[coluna]]
-nome = "idade_quantidade"
+nome = "idade_valor"
 nome_na_fonte = ["IDADE"]
 tipo = "int32"
-descricao = "Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos; `idade_anos` já traz o total). Nome anterior: `idade_valor`."
+descricao = "Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos). Original; `idade_quantidade` traz o valor já somado."
 
 [[coluna]]
 nome = "idade_unidade"
@@ -223,6 +222,14 @@ tipo = "string"
 derivada = true
 derivada_de = ["COD_IDADE", "IDADE"]
 descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE` (100 anos ou mais já somado: unidade 5 e IDADE 5 dão 105). Nula se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "idade_anos"

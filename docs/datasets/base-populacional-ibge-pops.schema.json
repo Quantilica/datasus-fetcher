@@ -10,9 +10,7 @@
       "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2000",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "ano",
@@ -24,33 +22,25 @@
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2000",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "idade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2000",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "quantidade_populacao",
       "tipos": [
         "int32"
-      ],
-      "periodo_inicio": "2000",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2000",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "_origem",

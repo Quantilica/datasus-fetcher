@@ -78,7 +78,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
@@ -296,7 +296,7 @@ nome = "data_dose_n"
 nome_na_fonte = ["DT_DOSE_N"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da ultima dose. data da última dose da vacina contra tríplice viral ou dupla viral que o paciente tomou."
 

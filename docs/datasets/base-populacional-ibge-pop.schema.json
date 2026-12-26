@@ -10,9 +10,7 @@
       "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "ano",
@@ -24,41 +22,31 @@
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "codigo_situacao_domicilio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "quantidade_populacao",
       "tipos": [
         "int32"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "_origem",

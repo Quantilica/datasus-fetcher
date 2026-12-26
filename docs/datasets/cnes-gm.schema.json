@@ -164,6 +164,12 @@
       ]
     },
     {
+      "nome": "texto_data_portaria",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
       "nome": "data_portaria",
       "tipos": [
         "date32[day]"
@@ -171,6 +177,12 @@
     },
     {
       "nome": "texto_portaria",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_competencia_portaria",
       "tipos": [
         "string"
       ]

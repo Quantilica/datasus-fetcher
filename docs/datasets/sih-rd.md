@@ -29,7 +29,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 131
+    colunas: 132
   unidades_de_medida:
     dias_uti_total_legado: dias
     valor_servicos_hospitalares: R$
@@ -183,7 +183,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cnpj_hospital` | `CGC_HOSP` | texto | CNPJ do Estabelecimento. | — | — |
 | `numero_aih` | `N_AIH` | texto | Número da AIH. | — | — |
 | `codigo_identificacao_aih` | `IDENT` | texto | Identificação do tipo da AIH. | — | — |
-| `data_nascimento` | `NASC` | data | Data de nascimento do paciente (AAAAMMDD; AAMMDD nos arquivos antigos, até 1997, sempre do século 19 na leitura). | — | — |
+| `data_nascimento` | `NASC` | data | Data de nascimento do paciente (AAAAMMDD; nos arquivos de 1992 a 1997, AAMMDD, que o leitor lê como 19AAMMDD: o nascimento é do século 19). | — | — |
 | `sexo` | `SEXO` | texto | Sexo do paciente. | — | — |
 | `dias_uti_total_legado` | `UTI_TOTAL` | inteiro | Total de dias de UTI (leiaute antigo, anterior à separação por tipo de UTI) (inferido do nome do campo; sem definição na documentação oficial consultada). | dias | — |
 | `codigo_procedimento_realizado` | `PROC_REA` | texto | Procedimento realizado. | — | — |
@@ -206,8 +206,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_natureza` | `NATUREZA` | texto | Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza. | — | — |
 | `codigo_municipio_movimento` | `MUNIC_MOV` | texto | Município do Estabelecimento. | — | — |
 | `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade. | — | — |
-| `idade_quantidade` | `IDADE` | inteiro | Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos; `idade_anos` já traz o total). Nome anterior: `idade_valor`. | — | — |
+| `idade_valor` | `IDADE` | inteiro | Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos). Original; `idade_quantidade` traz o valor já somado. | — | — |
 | `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE` (100 anos ou mais já somado: unidade 5 e IDADE 5 dão 105). Nula se a idade é ignorada ou impossível. | — | — |
 | `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de Permanência. | dias | — |
 | `obito` | `MORTE` | lógico | Indica Óbito. | — | — |

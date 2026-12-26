@@ -105,13 +105,13 @@
     {
       "nome": "perimetro_cefalico",
       "tipos": [
-        "double"
+        "float64"
       ]
     },
     {
       "nome": "diametro_cefalico",
       "tipos": [
-        "double"
+        "float64"
       ]
     },
     {

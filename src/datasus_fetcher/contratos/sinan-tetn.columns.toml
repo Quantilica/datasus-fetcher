@@ -72,7 +72,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
@@ -203,7 +203,7 @@ nome = "data_1_dose"
 nome_na_fonte = ["DT_1_DOSE"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da 1ª dose. Data da 1ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
@@ -212,7 +212,7 @@ nome = "data_2_dose"
 nome_na_fonte = ["DT_2_DOSE"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da 2ª dose. Data da 2ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
@@ -221,7 +221,7 @@ nome = "data_3_dose"
 nome_na_fonte = ["DT_3_DOSE"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da 3ª dose. Data da 3ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
@@ -230,7 +230,7 @@ nome = "data_reforco"
 nome_na_fonte = ["DT_REFORCO"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data do último reforço. Data do último reforço da vacina contra tétano (DPT, DT, dT ou TT)."
 

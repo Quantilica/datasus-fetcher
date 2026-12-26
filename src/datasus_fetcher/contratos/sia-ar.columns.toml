@@ -369,7 +369,7 @@ nome = "data_identificacao_patologica"
 nome_na_fonte = ["AR_DTIDEN"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da identificação patológica do caso (AAAAMMDD)."
 
@@ -392,7 +392,7 @@ nome_na_fonte = ["AR_DTINI1"]
 tipo = "date"
 formato = "ymd"
 sentinelas = ["00000000"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data de INÍCIO (AAAAMMDD) 1º tratamento anterior."
 
@@ -409,7 +409,7 @@ nome_na_fonte = ["AR_DTINI2"]
 tipo = "date"
 formato = "ymd"
 sentinelas = ["00000000"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data de INÍCIO (AAAAMMDD) 2º tratamento anterior."
 
@@ -426,7 +426,7 @@ nome_na_fonte = ["AR_DTINI3"]
 tipo = "date"
 formato = "ymd"
 sentinelas = ["00000000"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data de início (AAAAMMDD) 3º tratamento anterior."
 

@@ -72,7 +72,7 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
@@ -467,7 +467,7 @@ nome = "data_vac1"
 nome_na_fonte = ["DT_VAC1"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da 1ª dose da vacina. Data da primeira dose aplicada no tratamento."
 
@@ -476,7 +476,7 @@ nome = "data_vac_ult"
 nome_na_fonte = ["DT_VAC_ULT"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data da última dose da vacina. Data da última dose aplicada no tratamento."
 

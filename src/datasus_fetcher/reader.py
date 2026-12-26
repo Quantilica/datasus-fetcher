@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from .constants import (
     CODE_COLUMNS,
     DATAS_DERIVADAS,
+    NASCIMENTO_SECULO_19,
     SINAN_DENG_RENAMES,
     SINAN_RENAMES,
 )
@@ -1087,6 +1088,21 @@ def _datas_derivadas(df: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
     return df.with_columns(copias) if copias else df
 
 
+def _seculo_19(expr: pl.Expr) -> pl.Expr:
+    """``AAMMDD`` de seis dígitos vira ``19AAMMDD``: o nascimento é sempre do século 19.
+
+    O pivô de ano do contrato (1 a 99) manda o ano ``00`` para 2000, o que põe o
+    nascimento depois da internação nos arquivos de 1992 a 1997.
+    """
+    import polars as pl
+
+    return (
+        pl.when(expr.str.contains(r"^[0-9]{6}$"))
+        .then(pl.lit("19") + expr)
+        .otherwise(expr)
+    )
+
+
 def _ano_dengue_anterior(expr: pl.Expr, dtype: Any) -> pl.Expr:
     """``ANO`` do SINAN-DENG (ano da dengue anterior) como inteiro, com o século.
 
@@ -1186,6 +1202,8 @@ def wrangle_datasus(
             expr = expr.cast(pl.String)
         elif u_col == "ANO_DENGUE_ANTERIOR":
             expr = _ano_dengue_anterior(expr, dtype)
+        elif dtype == pl.String and u_col == NASCIMENTO_SECULO_19.get(dataset or ""):
+            expr = _seculo_19(expr)
 
         exprs.append(expr.alias(col.lower() if lowercase else col))
 
