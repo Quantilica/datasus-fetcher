@@ -49,8 +49,35 @@ def test_sim_prefixo_e_a_unidade():
 
 def test_sim_ignorada_e_impossivel_viram_nulo():
     nulo = (None, None, None)
-    entrada = ["000", "999", "400", "060", "124", "231", "312", "531", "4", "ab", None]
+    entrada = ["000", "999", "060", "124", "231", "312", "531", "4", "ab", None]
     assert _idades("sim-do-cid10", IDADE=entrada) == [nulo] * len(entrada)
+
+
+def test_sim_e_sinan_menor_de_um_ano_com_unidade_ignorada_tem_zero_anos():
+    # IDADE.CNV: "400 menor de 1 ano ign"; o SINAN escreve 4000
+    assert _idades("sim-do-cid10", IDADE=["400"]) == [(None, None, 0)]
+    assert _idades("sinan-deng", NU_IDADE_N=["4000"]) == [(None, None, 0)]
+    assert _idades("sinan-deng", NU_IDADE=["A000"]) == [(None, None, 0)]
+
+
+def test_sinan_centenarios_sao_4100_a_4130():
+    # o SINAN não tem o prefixo 5: 100 anos ou mais são 4100 a 4130
+    assert _idades(
+        "sinan-deng", NU_IDADE_N=["4099", "4100", "4130", "4131", "4999"]
+    ) == [
+        ("anos", 99, 99),
+        ("anos", 100, 100),
+        ("anos", 130, 130),
+        (None, None, None),
+        (None, None, None),
+    ]
+    # no SIM o centenário é o prefixo 5 e 4xx para em 99
+    assert _idades("sim-do-cid10", IDADE=["499", "500", "530", "531"]) == [
+        ("anos", 99, 99),
+        ("anos", 100, 100),
+        ("anos", 130, 130),
+        (None, None, None),
+    ]
 
 
 def test_sim_bordas_validas():
@@ -81,7 +108,7 @@ def test_sinan_quatro_digitos_e_letra_do_arquivo_antigo():
         ("anos", 46, 46),
         ("meses", 3, 0),
         ("dias", 10, 0),
-        (None, None, None),
+        (None, None, 0),  # A000: menor de 1 ano, unidade ignorada
         (None, None, None),
     ]
 
@@ -124,12 +151,28 @@ def test_sih_unidade_e_quantidade_em_campos_separados():
     ]
 
 
-def test_sih_idade_quantidade_continua_o_campo_cru():
-    # no SIH o contrato já tem ``idade_quantidade`` (renomeada de ``idade_valor``)
-    out = idade.derivar_idade(_quadro(COD_IDADE=["5"], IDADE=["15"]), "sih-rd")
-    assert out.columns == ["COD_IDADE", "IDADE", "IDADE_UNIDADE", "IDADE_ANOS"]
-    assert out["IDADE"].to_list() == ["15"]
-    assert out["IDADE_ANOS"].to_list() == [115]
+@pytest.mark.parametrize("dataset", ["sih-rd", "sih-rj"])
+def test_sih_idade_quantidade_e_derivada_como_nos_outros_sistemas(dataset):
+    # 5 e IDADE 5 = 105 anos; o IDADE cru fica como está; ignorada e unidade
+    # inválida dão quantidade nula
+    out = idade.derivar_idade(
+        _quadro(
+            COD_IDADE=["5", "4", "0", "7", "3", "3"],
+            IDADE=["5", "40", "7", "1", "12", "13"],
+        ),
+        dataset,
+    )
+    assert out.columns == [
+        "COD_IDADE",
+        "IDADE",
+        "IDADE_UNIDADE",
+        "IDADE_QUANTIDADE",
+        "IDADE_ANOS",
+    ]
+    assert out["IDADE"].to_list() == ["5", "40", "7", "1", "12", "13"]
+    assert out["IDADE_QUANTIDADE"].to_list() == [105, 40, None, None, 12, None]
+    # IDADEDET.CNV: 312 é válido (lido como 11 meses); 313 não
+    assert out["IDADE_ANOS"].to_list() == [105, 40, None, None, 0, None]
 
 
 @pytest.mark.parametrize(
@@ -221,18 +264,25 @@ def test_colunas_derivadas_do_leitor_batem_com_o_contrato(dataset):
         assert f.derivada_de, f.name
 
 
+#: Vigência dos domínios (``dominio-*``, outro ramo) não tem faixa de data.
+VIGENCIA = frozenset({"data_inicio_vigencia", "data_fim_vigencia"})
+#: Nascimento 1850; evento da vida do paciente anterior ao sistema 1900; do sistema
+#: 1975.
+FAIXAS_MINIMAS = ("1850-01-01", "1900-01-01", "1975-01-01")
+
+
 @pytest.mark.parametrize("dataset", _todos())
 def test_contrato_nunca_recusa_e_declara_faixa_nas_datas(dataset):
     c = contrato(dataset)
     assert c.max_invalid_frac == 1.0
     for f in c.fields:
-        if f.tipo == "date":
-            assert f.data_minima in ("1850-01-01", "1975-01-01"), f.name
+        if f.tipo == "date" and f.name not in VIGENCIA:
+            assert f.data_minima in FAIXAS_MINIMAS, f.name
             fim = f.data_maxima
             assert fim in (None, "geracao"), f.name
             if "nascimento" in f.name:
                 assert f.data_minima == "1850-01-01"
-            if fim is None:
+            if fim is None and f.name not in VIGENCIA:
                 assert any(
                     p in f.name
                     for p in ("fim", "final", "vencim", "validade", "provavel")

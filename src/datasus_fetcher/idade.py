@@ -15,7 +15,8 @@ para minúsculas junto com as demais):
 
 Idade ignorada ou impossível vira nulo nas três: campo vazio, ``000``, ``999``,
 unidade que a regra do sistema não conhece e quantidade fora do que a unidade admite
-(minutos até 59, horas até 23, dias até 30, meses até 11, anos de 1 a 99 e, com o
+(minutos até 59, horas até 23, dias até 30, meses até 11, anos de 1 a 99, no SINAN
+até 130, e, com o
 prefixo ``5``, até 130 anos no total, o teto do ``IDADEDET.CNV`` do TabWin). O valor
 implausível é marcado como inválido, nunca corrigido. O original fica nas colunas
 próprias de cada contrato.
@@ -42,6 +43,9 @@ COLUNAS_COMPLETAS = (UNIDADE, QUANTIDADE, ANOS)
 _NOMES = {0: "minutos", 1: "horas", 2: "dias", 3: "meses", 4: "anos", 5: "anos"}
 #: Quantidade mínima e máxima admitida por unidade (prefixo ``5`` = 100 + valor).
 _FAIXAS = {0: (1, 59), 1: (0, 23), 2: (0, 30), 3: (0, 11), 4: (1, 99), 5: (0, 30)}
+#: Meses: o ``IDADEDET.CNV`` (SIH, SIA, CIH, CIHA) admite ``312`` (12 meses, lido como
+#: 11 meses); o ``IDADE.CNV`` do SIM e o SINAN param em 11.
+_MESES_MAXIMO_DETALHADO = 12
 #: Idade máxima em anos, a do ``.cnv`` oficial.
 ANOS_MAXIMO = 130
 
@@ -66,9 +70,6 @@ _SO_ANOS = (
 
 #: SINAN sem campo de idade (o contrato não tem as colunas derivadas).
 SINAN_SEM_IDADE = frozenset({"sinan-espo", "sinan-ntra", "sinan-sdta"})
-#: SIH-RD e SIH-RJ: o contrato já tem idade_quantidade (o campo IDADE cru).
-SEM_QUANTIDADE = frozenset({"sih-rd", "sih-rj"})
-
 #: Quais colunas derivadas cada família grava (o resto do contrato é declarado igual).
 DERIVADAS_SO_ANOS = (ANOS,)
 
@@ -95,8 +96,6 @@ def colunas_derivadas(dataset: str | None) -> tuple[str, ...]:
         return ()
     if fam == "so_anos":
         return DERIVADAS_SO_ANOS
-    if dataset in SEM_QUANTIDADE:
-        return (UNIDADE, ANOS)
     return COLUNAS_COMPLETAS
 
 
@@ -107,14 +106,23 @@ def _texto(expr: pl.Expr) -> pl.Expr:
 
 
 def decodificar(
-    unidade: pl.Expr, quantidade: pl.Expr, *, minutos: bool, cem: bool
+    unidade: pl.Expr,
+    quantidade: pl.Expr,
+    *,
+    minutos: bool,
+    cem: bool,
+    meses_ate: int = 11,
+    menor_de_um_ano: bool = False,
 ) -> tuple[pl.Expr, pl.Expr, pl.Expr]:
     """``(IDADE_UNIDADE, IDADE_QUANTIDADE, IDADE_ANOS)`` de um código e uma quantidade.
 
     ``unidade`` é o código da unidade (inteiro, nulo se desconhecido) e ``quantidade``
     o valor lido, ainda sem somar o século. ``minutos`` aceita a unidade ``0`` (só o
     SIM; nos demais sistemas ``0`` é idade não informada) e ``cem`` aceita a ``5``
-    (100 anos ou mais; o SINAN não a tem).
+    (100 anos ou mais; o SINAN não a tem e escreve os centenários como ``4100`` a
+    ``4130``). ``meses_ate`` é o maior número de meses válido. ``menor_de_um_ano``
+    trata ``400`` ("menor de 1 ano, unidade ignorada", SIM e SINAN) como zero anos,
+    com unidade e quantidade nulas.
     """
     import polars as pl
 
@@ -122,6 +130,10 @@ def decodificar(
     for codigo, (minimo, maximo) in _FAIXAS.items():
         if (codigo == 0 and not minutos) or (codigo == 5 and not cem):
             continue
+        if codigo == 3:
+            maximo = meses_ate
+        if codigo == 4 and not cem:
+            maximo = ANOS_MAXIMO
         valida = valida | ((unidade == codigo) & quantidade.is_between(minimo, maximo))
     valida = valida.fill_null(False)
     nome = pl.when(valida).then(unidade.replace_strict(_NOMES, default=None))
@@ -137,6 +149,9 @@ def decodificar(
     )
     # Teto de idade: 5 (100 + 30) já respeita, mas o contrato nunca vê mais que isso.
     anos = pl.when(anos <= ANOS_MAXIMO).then(anos)
+    if menor_de_um_ano:
+        zero = ((unidade == 4) & (quantidade == 0)).fill_null(False)
+        anos = pl.when(zero).then(pl.lit(0, dtype=pl.Int32)).otherwise(anos)
     return nome.cast(pl.String), total, anos
 
 
@@ -219,6 +234,7 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
         return frame.with_columns(_so_anos(expr).alias(ANOS))
 
     partes: list[tuple[pl.Expr, pl.Expr, bool]] = []  # (unidade, quantidade, cem)
+    detalhado = fam == "dois_campos"
     minutos = fam == "sim"
     if fam == "sim":
         if (expr := col("IDADE")) is not None:
@@ -241,7 +257,14 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
     # Primeira fonte com idade válida; a seguinte só vale onde a anterior é ignorada.
     nome = total = anos = None
     for unidade, quantidade, cem in partes:
-        n, t, a = decodificar(unidade, quantidade, minutos=minutos, cem=cem)
+        n, t, a = decodificar(
+            unidade,
+            quantidade,
+            minutos=minutos,
+            cem=cem,
+            meses_ate=_MESES_MAXIMO_DETALHADO if detalhado else 11,
+            menor_de_um_ano=not detalhado,
+        )
         if nome is None:
             nome, total, anos = n, t, a
         else:
