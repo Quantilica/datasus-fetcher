@@ -4,6 +4,7 @@
 id = "dominio-colunas"
 contract_version = 1
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "dataset"
@@ -27,7 +28,7 @@ descricao = "Nome da coluna na fonte (primeiro `nome_na_fonte` do contrato)."
 nome = "dominio_dataset"
 nome_na_fonte = ["dominio_dataset"]
 tipo = "string"
-descricao = "Dataset da tabela de domínio (`dominio-<sistema>`, `dominio-comum` ou outra fonte, como `sigtap`)."
+descricao = "Dataset da tabela de domínio (`dominio-<sistema>` ou `dominio-comum`). Só datasets no esquema de domínio: município/território (`base-territorial-conversao`) e outras fontes (`sigtap`, `ibge-referencia`) têm esquema próprio e ficam fora."
 
 [[coluna]]
 nome = "dominio_tabela"
@@ -39,7 +40,7 @@ descricao = "Tabela dentro do dataset de domínio (coluna `tabela`)."
 nome = "tipo_tabela"
 nome_na_fonte = ["tipo_tabela"]
 tipo = "string"
-descricao = "`rotulo` para a tabela de `dominio`; `agrupamento` para as de `dominios_agrupamento`."
+descricao = "`tipo_tabela` REAL da tabela de destino no dataset de domínio (`rotulo` ou `agrupamento`: uma tabela de `dominio` pode ser `agrupamento`); nulo se a tabela não existe no lake."
 
 [[coluna]]
 nome = "posicao"

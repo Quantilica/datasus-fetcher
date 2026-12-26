@@ -4,6 +4,7 @@
 id = "dominio-pce"
 contract_version = 1
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tabela"
@@ -40,7 +41,7 @@ descricao = "Ordem da categoria no arquivo de origem (número de sequência do `
 nome = "nivel"
 nome_na_fonte = ["nivel"]
 tipo = "int32"
-descricao = "Nível hierárquico da categoria (recuo de pontos do `.cnv` dividido por 4; 0 é o nível mais alto)."
+descricao = "Nível hierárquico da linha: 0 é o grupo mais amplo e o último nível é a folha. Em tabela hierárquica (`agrupamento` em níveis: macrorregião→município, grupo→subgrupo de CID) o código ganha UMA LINHA POR NÍVEL em que aparece, com o `rotulo` da categoria daquele nível, então a chave de unicidade é (`tabela`, `codigo`, `nivel`, `data_inicio_vigencia`). Em tabela não hierárquica é sempre 0 e há uma linha por código."
 
 [[coluna]]
 nome = "ignorado"
