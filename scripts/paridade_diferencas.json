@@ -16,13 +16,13 @@
  "categorias": {
   "sentinela_deixou_de_anular": "valor da lista global antiga que voltou como código",
   "data_fora_da_faixa": "data válida fora de [data_minima, data_maxima] virou nula",
-  "texto_promovido_a_data": "coluna texto_* promovida a date (nome novo)",
-  "texto_nao_converte": "coluna promovida a date: o texto não é data e virou nulo",
+  "texto_promovido_a_data": "coluna texto_* promovida a date, valor conferido",
+  "texto_nao_converte": "coluna promovida a date: texto que não é data, nulo",
   "formato_por_era": "data que o contrato antigo não lia (AAMMDD, dia sem zero...)",
   "tipo_alterado": "coluna de tipo alterado (CONSULTAS: int32 para string)",
-  "coluna_renomeada": "mesma coluna com nome novo (idade_valor, texto_* promovidas)",
+  "coluna_renomeada": "mesma coluna com nome novo (texto_* promovidas)",
   "coluna_nova": "coluna derivada nova (idade, data_*), conferida por recálculo",
-  "motivo_saida": "data_motivo_saida: texto mais data derivada (8 e 6 dígitos)",
+  "texto_virou_derivada": "data rebaixada a texto com a data derivada ao lado",
   "arquivo_antes_recusado": "recusado pelo código antigo e convertido pelo novo"
  },
  "datasets": {
@@ -270,20 +270,13 @@
   },
   "cnes-ee": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -292,14 +285,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -310,20 +295,13 @@
   },
   "cnes-ef": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -332,14 +310,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -350,26 +320,19 @@
   },
   "cnes-ep": {
    "renomeadas": {
-    "texto_competencia_ativacao": "competencia_ativacao",
-    "texto_competencia_desativacao": "competencia_desativacao"
+    "texto_competencia_ativacao": "competencia_ativacao"
    },
    "tipo": {
     "competencia_ativacao": [
      "string",
      "date"
-    ],
-    "competencia_desativacao": [
-     "string",
-     "date"
     ]
    },
-   "novas": [],
+   "novas": [
+    "competencia_desativacao"
+   ],
    "faixa": {
     "competencia_ativacao": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_desativacao": [
      "1975-01-01",
      "geracao"
     ],
@@ -394,20 +357,13 @@
   },
   "cnes-gm": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -416,14 +372,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -434,20 +382,13 @@
   },
   "cnes-hb": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -456,14 +397,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -474,20 +407,13 @@
   },
   "cnes-in": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -496,14 +422,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -538,20 +456,13 @@
   },
   "cnes-rc": {
    "renomeadas": {
-    "texto_data_portaria": "data_portaria",
-    "texto_mes_ano_portaria": "competencia_portaria"
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
    },
-   "tipo": {
-    "data_portaria": [
-     "string",
-     "date"
-    ],
-    "competencia_portaria": [
-     "string",
-     "date"
-    ]
-   },
-   "novas": [],
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
    "faixa": {
     "competencia_inicial": [
      "1975-01-01",
@@ -560,14 +471,6 @@
     "competencia_final": [
      "1975-01-01",
      null
-    ],
-    "data_portaria": [
-     "1975-01-01",
-     "geracao"
-    ],
-    "competencia_portaria": [
-     "1975-01-01",
-     "geracao"
     ],
     "competencia": [
      "1975-01-01",
@@ -611,15 +514,15 @@
    "novas": [],
    "faixa": {
     "data_publicacao_municipal": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_publicacao_estadual": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_expedicao_alvara": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "competencia_acreditacao": [
@@ -661,7 +564,7 @@
    ],
    "faixa": {
     "competencia_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "competencia_tratamento": [
@@ -669,7 +572,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_tratamento": [
@@ -781,11 +684,11 @@
      "geracao"
     ],
     "data_cirurgia": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "bariatrica_data_cirurgia_2": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -841,11 +744,11 @@
      "geracao"
     ],
     "data_cirurgia": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "bariatrica_data_cirurgia_2": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -1037,7 +940,7 @@
      "geracao"
     ],
     "data_primeira_dialise": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -1088,19 +991,19 @@
      "geracao"
     ],
     "data_identificacao_patologica": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento_anterior_1": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento_anterior_2": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento_anterior_3": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento": [
@@ -1160,19 +1063,19 @@
      "geracao"
     ],
     "data_identificacao_patologica": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "radio_data_inicio_tratamento_anterior_1": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento_anterior_2": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento_anterior_3": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_tratamento": [
@@ -1251,11 +1154,11 @@
      "geracao"
     ],
     "data_primeira_dialise": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio_dialise_clinica": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -1414,7 +1317,6 @@
   "sih-rd": {
    "renomeadas": {
     "texto_data_nascimento": "data_nascimento",
-    "idade_valor": "idade_quantidade",
     "texto_data_autorizacao_gestor": "data_autorizacao_gestor"
    },
    "tipo": {
@@ -1429,6 +1331,7 @@
    },
    "novas": [
     "idade_unidade",
+    "idade_quantidade",
     "idade_anos"
    ],
    "faixa": {
@@ -1453,7 +1356,6 @@
   },
   "sih-rj": {
    "renomeadas": {
-    "idade_valor": "idade_quantidade",
     "texto_data_autorizacao_gestor": "data_autorizacao_gestor"
    },
    "tipo": {
@@ -1464,6 +1366,7 @@
    },
    "novas": [
     "idade_unidade",
+    "idade_quantidade",
     "idade_anos"
    ],
    "faixa": {
@@ -1503,28 +1406,17 @@
    "removidas": []
   },
   "sim-do-cid09": {
-   "renomeadas": {
-    "texto_data_registro_legado": "data_registro_legado"
-   },
-   "tipo": {
-    "data_registro_legado": [
-     "string",
-     "date"
-    ]
-   },
+   "renomeadas": {},
+   "tipo": {},
    "novas": [
+    "data_registro_legado",
     "data_obito_legado",
     "data_nascimento_legado",
     "idade_unidade",
     "idade_quantidade",
     "idade_anos"
    ],
-   "faixa": {
-    "data_registro_legado": [
-     "1975-01-01",
-     "geracao"
-    ]
-   },
+   "faixa": {},
    "removidas": []
   },
   "sim-do-cid10": {
@@ -1598,28 +1490,17 @@
    "removidas": []
   },
   "sim-doext-cid09": {
-   "renomeadas": {
-    "texto_data_registro_legado": "data_registro_legado"
-   },
-   "tipo": {
-    "data_registro_legado": [
-     "string",
-     "date"
-    ]
-   },
+   "renomeadas": {},
+   "tipo": {},
    "novas": [
+    "data_registro_legado",
     "data_obito_legado",
     "data_nascimento_legado",
     "idade_unidade",
     "idade_quantidade",
     "idade_anos"
    ],
-   "faixa": {
-    "data_registro_legado": [
-     "1975-01-01",
-     "geracao"
-    ]
-   },
+   "faixa": {},
    "removidas": []
   },
   "sim-doext-cid10": {
@@ -1693,28 +1574,17 @@
    "removidas": []
   },
   "sim-dofet-cid09": {
-   "renomeadas": {
-    "texto_data_registro_legado": "data_registro_legado"
-   },
-   "tipo": {
-    "data_registro_legado": [
-     "string",
-     "date"
-    ]
-   },
+   "renomeadas": {},
+   "tipo": {},
    "novas": [
+    "data_registro_legado",
     "data_obito_legado",
     "data_nascimento_legado",
     "idade_unidade",
     "idade_quantidade",
     "idade_anos"
    ],
-   "faixa": {
-    "data_registro_legado": [
-     "1975-01-01",
-     "geracao"
-    ]
-   },
+   "faixa": {},
    "removidas": []
   },
   "sim-dofet-cid10": {
@@ -1788,28 +1658,17 @@
    "removidas": []
   },
   "sim-doinf-cid09": {
-   "renomeadas": {
-    "texto_data_registro_legado": "data_registro_legado"
-   },
-   "tipo": {
-    "data_registro_legado": [
-     "string",
-     "date"
-    ]
-   },
+   "renomeadas": {},
+   "tipo": {},
    "novas": [
+    "data_registro_legado",
     "data_obito_legado",
     "data_nascimento_legado",
     "idade_unidade",
     "idade_quantidade",
     "idade_anos"
    ],
-   "faixa": {
-    "data_registro_legado": [
-     "1975-01-01",
-     "geracao"
-    ]
-   },
+   "faixa": {},
    "removidas": []
   },
   "sim-doinf-cid10": {
@@ -2121,7 +1980,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_confirm": [
@@ -2180,7 +2039,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_tria_11": [
@@ -2223,7 +2082,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -2326,7 +2185,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vencim": [
@@ -2334,23 +2193,23 @@
      null
     ],
     "data_vac_1": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vac_2": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vac_3": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vac_4": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vac_5": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_encerramento": [
@@ -2459,7 +2318,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_nascimento": [
@@ -2576,7 +2435,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -2700,11 +2559,11 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito_conclusao": [
@@ -2845,7 +2704,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -2988,7 +2847,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_nascimento": [
@@ -3138,7 +2997,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -3174,7 +3033,7 @@
      "geracao"
     ],
     "data_ult_dos": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_catarra": [
@@ -3186,7 +3045,7 @@
      "geracao"
     ],
     "data_adm_ant": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_coleta": [
@@ -3345,15 +3204,15 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_dose": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_febre": [
@@ -3484,7 +3343,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -3549,7 +3408,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -3683,7 +3542,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -3829,7 +3688,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -3865,7 +3724,7 @@
      "geracao"
     ],
     "data_dose_n": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inicio": [
@@ -3962,7 +3821,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -4139,7 +3998,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -4305,7 +4164,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -4434,11 +4293,11 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_atendimento_clinico": [
@@ -4539,7 +4398,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -4547,7 +4406,7 @@
      "geracao"
     ],
     "data_acident": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_coleta": [
@@ -4592,7 +4451,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_confirm": [
@@ -4651,7 +4510,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_tria_11": [
@@ -4694,7 +4553,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -4733,7 +4592,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -4790,7 +4649,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_nascimento": [
@@ -4921,11 +4780,11 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito_conclusao": [
@@ -5087,11 +4946,11 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_atendimento_clinico": [
@@ -5190,7 +5049,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -5286,11 +5145,11 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_inic_tr": [
@@ -5426,11 +5285,11 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao_anterior": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito_conclusao": [
@@ -5531,7 +5390,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -5624,7 +5483,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -5760,7 +5619,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -5831,7 +5690,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -5936,7 +5795,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -6033,7 +5892,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -6157,7 +6016,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6181,11 +6040,11 @@
      "geracao"
     ],
     "data_vac1": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vac_ult": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_apli_so": [
@@ -6307,19 +6166,19 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_1vac": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_2vac": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_vop": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_fezes": [
@@ -6386,7 +6245,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -6425,7 +6284,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6464,7 +6323,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -6499,7 +6358,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ]
    },
@@ -6571,7 +6430,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6591,7 +6450,7 @@
      "geracao"
     ],
     "data_vacina": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_obito": [
@@ -6690,7 +6549,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6698,7 +6557,7 @@
      "geracao"
     ],
     "data_ult_dos": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_interna": [
@@ -6820,7 +6679,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6828,19 +6687,19 @@
      "geracao"
     ],
     "data_1_dose": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_2_dose": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_3_dose": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_reforco": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_trismo": [
@@ -6911,7 +6770,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -6954,7 +6813,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -7123,7 +6982,7 @@
      "geracao"
     ],
     "data_diagnostico": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_digitacao": [
@@ -7194,7 +7053,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
@@ -7339,7 +7198,7 @@
      "geracao"
     ],
     "data_primeiros_sintomas": [
-     "1975-01-01",
+     "1900-01-01",
      "geracao"
     ],
     "data_investigacao": [
