@@ -52,6 +52,7 @@ from datasus_fetcher import (
     __version__,
     _decode_pool,
     lake_bases,
+    lake_dominios,
     meta,
     reader,  # noqa: F401  (``lake.reader`` is part of what the tests patch)
 )
@@ -354,9 +355,13 @@ class LakeConverter:
         Os ids coletados que não são gravados com o próprio nome ficam de fora:
         ``base-territorial`` é uma coleção (entra pelas 22 tabelas,
         ``base-territorial-<tabela>``) e ``base-territorial-mapas`` só existe no bruto.
+        Os ``dominio-*`` (tabelas auxiliares do TabWin e o vínculo coluna → domínio)
+        não vêm de ``meta.datasets``: são declarados por ``lake_dominios``.
         """
         written = set(meta.datasets) - lake_bases.NOT_WRITTEN
-        return sorted(written | set(lake_bases.TERRITORIAL_DATASETS))
+        return sorted(
+            written | set(lake_bases.TERRITORIAL_DATASETS) | set(lake_dominios.DATASETS)
+        )
 
     def convert(
         self,
@@ -416,8 +421,12 @@ class LakeConverter:
         bases: dict[str, LakeWriter] = {}
         groups: dict[tuple, _Group] = {}
         base_zips: list[tuple[Path, str, dict[str, Any]]] = []
+        dominio_zips: list[Path] = []
 
         for path in files:
+            if lake_dominios.is_dominio_zip(path):
+                dominio_zips.append(path)
+                continue
             dataset_id, meta_dict = route_file(path)
             if path.suffix.lower() == ".zip":
                 # Só as bases auxiliares vêm em ZIP; os demais (mapas) ficam fora.
@@ -510,7 +519,38 @@ class LakeConverter:
                 result,
                 territorial_only=lake_bases.territorial_request(allowed),
             )
+            self._convert_dominios(
+                dominio_zips, writer_for, result, allowed, input_dir.is_dir()
+            )
         return result
+
+    @staticmethod
+    def _convert_dominios(
+        dominio_zips: list[Path],
+        writer_for: Callable[[str, list[str]], LakeWriter],
+        result: ConvertResult,
+        allowed: set[str] | None,
+        varredura: bool,
+    ) -> None:
+        """Converte as tabelas auxiliares (``dominio-*``) e gera ``dominio-colunas``.
+
+        Só vale a versão mais nova de cada ZIP (``select_current``). O
+        ``dominio-colunas`` vem dos contratos, não do bruto: sai quando a pasta
+        traz ZIPs de domínio (ou quando pedido), e só é regravado se mudou.
+        """
+        converter = f"datasus-fetcher {__version__}"
+        vigentes = list(select_current(dominio_zips))
+        result.skipped += len(dominio_zips) - len(vigentes)
+        lake_dominios.convert_dominio_zips(
+            vigentes, writer_for, result, converter, contrato, allowed
+        )
+        pedido = allowed is not None and lake_dominios.COLUNAS in allowed
+        if (varredura and (dominio_zips or pedido)) and lake_dominios.wants_dominio(
+            lake_dominios.COLUNAS, allowed
+        ):
+            lake_dominios.convert_colunas(
+                writer_for, result, converter, contrato, meta.datasets
+            )
 
     @staticmethod
     def _write_group(item: _Group, result: ConvertResult) -> None:
@@ -980,6 +1020,9 @@ class LakeConverter:
             return []
 
         planned: list[Planned | None] = []
+        dominio_zips: list[Path] = []
+        zip_dominio: dict[Path, str] = {}
+        dominio_slots: dict[Path, int] = {}
         base_zips: list[tuple[Path, str, None]] = []
         zip_slots: dict[Path, int] = {}
         tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
@@ -992,6 +1035,11 @@ class LakeConverter:
                     continue
                 dataset_id, _ = route_file(path)
                 planned.append(Planned(path, dataset=dataset_id))
+            elif suffix == ".zip" and (pacote := lake_dominios.pacote_de(path)):
+                dominio_zips.append(path)
+                zip_dominio[path] = f"{lake_dominios.PREFIXO}{pacote.sistema}"
+                planned.append(None)
+                dominio_slots[path] = len(planned) - 1
             elif suffix == ".zip" and not input_dir.is_file():
                 dataset_id, _ = route_file(path)
                 if dataset_id and lake_bases.is_base_zip(dataset_id):
@@ -1003,6 +1051,13 @@ class LakeConverter:
             else:
                 planned.append(Planned(path, skip_reason="nao_tabular"))
 
+        dominio_vigentes = set(select_current(dominio_zips))
+        for path, slot in dominio_slots.items():
+            planned[slot] = (
+                Planned(path, dataset=zip_dominio[path])
+                if path in dominio_vigentes
+                else Planned(path, skip_reason="superado")
+            )
         vigentes_bases = lake_bases.current_zips(base_zips)
         for path, dataset_id, _ in base_zips:
             superseded = path not in vigentes_bases
