@@ -254,7 +254,9 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
     if not partes:
         return frame
 
-    # Primeira fonte com idade válida; a seguinte só vale onde a anterior é ignorada.
+    # Primeira fonte com idade válida (``IDADE_ANOS`` não nulo, que inclui o "menor de
+    # um ano, unidade ignorada"); a seguinte só vale onde a anterior é ignorada. As três
+    # colunas saem da mesma fonte.
     nome = total = anos = None
     for unidade, quantidade, cem in partes:
         n, t, a = decodificar(
@@ -268,11 +270,10 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
         if nome is None:
             nome, total, anos = n, t, a
         else:
-            nome, total, anos = (
-                pl.coalesce(nome, n),
-                pl.when(nome.is_not_null()).then(total).otherwise(t),
-                pl.when(nome.is_not_null()).then(anos).otherwise(a),
-            )
+            usa_anterior = anos.is_not_null()
+            nome = pl.when(usa_anterior).then(nome).otherwise(n)
+            total = pl.when(usa_anterior).then(total).otherwise(t)
+            anos = pl.when(usa_anterior).then(anos).otherwise(a)
     assert nome is not None and total is not None and anos is not None
     novas = {UNIDADE: nome, QUANTIDADE: total, ANOS: anos}
     return frame.with_columns([novas[c].alias(c) for c in colunas_derivadas(dataset)])

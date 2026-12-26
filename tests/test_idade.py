@@ -60,6 +60,16 @@ def test_sim_e_sinan_menor_de_um_ano_com_unidade_ignorada_tem_zero_anos():
     assert _idades("sinan-deng", NU_IDADE=["A000"]) == [(None, None, 0)]
 
 
+def test_sinan_4000_vale_zero_anos_mesmo_com_o_campo_antigo_preenchido():
+    # a idade ignorada de verdade (nula) deixa o campo antigo valer; o 4000 não
+    assert _idades(
+        "sinan-deng", NU_IDADE_N=["4000", None], NU_IDADE=["A020", "A020"]
+    ) == [
+        (None, None, 0),
+        ("anos", 20, 20),
+    ]
+
+
 def test_sinan_centenarios_sao_4100_a_4130():
     # o SINAN não tem o prefixo 5: 100 anos ou mais são 4100 a 4130
     assert _idades(
