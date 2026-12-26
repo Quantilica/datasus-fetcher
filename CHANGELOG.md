@@ -18,8 +18,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Alterado
 
 - Camada única de conversão: `wrangle_datasus` deixa de converter datas, decimais e inteiros (`DATE_COLUMNS`, `FLOAT_COLUMNS`, `INTEGER_COLUMNS`) e de anular a lista global `SENTINEL_NULLS`; quem converte é o contrato.
-- Colunas `texto_*` de data rebaixadas por sujeira voltam a `date` e perdem o prefixo (470 colunas renomeadas; lista em `scripts/paridade_diferencas.json`, campo `renomeadas`). `idade_valor` do `sih-rd` e `sih-rj` vira `idade_quantidade`.
+- Colunas `texto_*` de data rebaixadas por sujeira voltam a `date` e perdem o prefixo (470 colunas renomeadas; lista em `scripts/paridade_diferencas.json`, campo `renomeadas`). `sih-rd` e `sih-rj` mantêm o `IDADE` bruto em `idade_valor` e ganham `idade_quantidade` como coluna derivada nova (igual aos demais sistemas: `COD_IDADE` 5 e `IDADE` 5 dão 105).
 - Formatos por era corrigidos (`data_cadastro`, nascimento e autorização do gestor do SIH-RD, datas do SIM CID-09, encerramento e transferências do SINAN, competências do `sia-pa`).
+- `sinan-*`: idades de 100 a 130 anos (`4100` a `4130`) valem; `400` (SIM) e `4000` (SINAN) dão `idade_anos = 0`.
+- `sih-rd`: o nascimento de seis dígitos (arquivos de 1992 a 1997) é lido como século 19.
+- `data_minima = 1900-01-01` nas datas de vida do paciente anteriores ao sistema (vacina, tratamento e cirurgia anteriores, diálise, diagnóstico, primeiros sintomas, alvará, portaria e publicação).
+- `cnes-*`: `competencia_desativacao` (`cnes-ep`), `data_portaria` e `competencia_portaria` ficam texto (`texto_*`) e ganham a derivada com o nome anterior, nula para `900001` e ano 9000. `sim-*-cid09`: `data_registro_legado` idem (`texto_data_registro_legado`).
 - `faixa_consultas_pre_natal` (`sinasc-dn`, `sinasc-dnex`): `int32` para `string`.
 - Sentinelas como `999999` ou `99999999` deixam de ser nulas onde o bruto as usa como código (por exemplo CEP e `sia-pa`).
 
