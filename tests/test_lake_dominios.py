@@ -543,3 +543,13 @@ def test_comum_toml_e_pacotes_toml_validos() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     for nome in ("comum.toml", "excecoes.toml", "pacotes.toml"):
         tomllib.loads((raiz / nome).read_text("utf-8"))
+
+
+def test_segundo_pacote_vigente_leva_prefixo_nas_tabelas() -> None:
+    pacote = ld.pacotes()[("sinan", "tab_sinanonline")]
+    assert pacote.vigente and pacote.prefixo == "online_"
+    t = ld.TabelaDominio("sorodeng", "cnv", "x.zip!SORODENG.CNV", "rotulo", [])
+    destino = ld.escolher_destino(pacote, [t])
+    assert [x.tabela for x in destino.por_dataset["dominio-sinan"]] == [
+        "online_sorodeng"
+    ]

@@ -104,6 +104,9 @@ arquivo = "TAB_SINANNET"
 [[pacote]]
 sistema = "sinan"
 arquivo = "TAB_SINANONLINE"
+# Segundo pacote vigente do SINAN: prefixo nas tabelas, para nao repetir (tabela, codigo)
+# com o TAB_SINANNET (46 das 65 tabelas em comum sao identicas; ver pendencias).
+prefixo = "online_"
 
 [[pacote]]
 sistema = "siscolo"

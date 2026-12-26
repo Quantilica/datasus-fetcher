@@ -30,7 +30,7 @@ import tomllib
 import zipfile
 from collections import Counter
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from functools import cache
 from importlib.resources import files
@@ -120,6 +120,7 @@ class Pacote:
     arquivo: str
     inicio: date | None
     fim: date | None
+    prefixo: str = ""
 
     @property
     def vigente(self) -> bool:
@@ -142,6 +143,7 @@ def pacotes() -> dict[tuple[str, str], Pacote]:
             item["arquivo"].lower(),
             _data(item.get("inicio")),
             _data(item.get("fim")),
+            item.get("prefixo", ""),
         )
         saida[(pacote.sistema, pacote.arquivo)] = pacote
     return saida
@@ -504,6 +506,10 @@ def escolher_destino(pacote: Pacote, tabelas: list[TabelaDominio]) -> Destino:
             else:
                 destino.omitidas["em_comum_de_outro_sistema"] += 1
         else:
+            if pacote.prefixo:
+                # Segundo pacote vigente do sistema: o prefixo evita (tabela, código)
+                # repetido com o primeiro (ex.: SINAN online x SINAN Net).
+                t = replace(t, tabela=f"{pacote.prefixo}{t.tabela}")
             nome = f"{PREFIXO}{pacote.sistema}"
             destino.por_dataset.setdefault(nome, []).append(t)
     return destino
