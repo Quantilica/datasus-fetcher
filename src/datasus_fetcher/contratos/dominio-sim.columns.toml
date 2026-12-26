@@ -1,0 +1,71 @@
+# Contrato de colunas do dataset datasus/dominio-sim.
+
+[dataset]
+id = "dominio-sim"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "tabela"
+nome_na_fonte = ["tabela"]
+tipo = "string"
+descricao = "Nome do arquivo de origem da tabela de domínio (`.cnv` ou `.dbf` do pacote de tabelas auxiliares), em minúsculas e sem extensão."
+
+[[coluna]]
+nome = "tipo_tabela"
+nome_na_fonte = ["tipo_tabela"]
+tipo = "string"
+descricao = "`rotulo` (um rótulo por código) ou `agrupamento` (faixa, capítulo, região ou mapa hierárquico)."
+
+[[coluna]]
+nome = "codigo"
+nome_na_fonte = ["codigo"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código como aparece na coluna de dados, sempre texto. Nulo na categoria do código em branco (valor vazio na fonte)."
+
+[[coluna]]
+nome = "rotulo"
+nome_na_fonte = ["rotulo"]
+tipo = "string"
+descricao = "Descrição da categoria à qual o código pertence."
+
+[[coluna]]
+nome = "sequencia"
+nome_na_fonte = ["sequencia"]
+tipo = "int32"
+descricao = "Ordem da categoria no arquivo de origem (número de sequência do `.cnv`; posição da linha no `.dbf`)."
+
+[[coluna]]
+nome = "nivel"
+nome_na_fonte = ["nivel"]
+tipo = "int32"
+descricao = "Nível hierárquico da categoria (recuo de pontos do `.cnv` dividido por 4; 0 é o nível mais alto)."
+
+[[coluna]]
+nome = "ignorado"
+nome_na_fonte = ["ignorado"]
+tipo = "bool"
+verdadeiro = ["true"]
+falso = ["false"]
+descricao = "Categoria de \"ignorado\", \"não informado\" ou \"inválido\", pela descrição (com exceções versionadas)."
+
+[[coluna]]
+nome = "data_inicio_vigencia"
+nome_na_fonte = ["data_inicio_vigencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Início da vigência do pacote de origem; nulo quando o pacote não informa o início."
+
+[[coluna]]
+nome = "data_fim_vigencia"
+nome_na_fonte = ["data_fim_vigencia"]
+tipo = "date"
+formato = "ymd"
+descricao = "Fim da vigência do pacote de origem; nulo no pacote vigente."
+
+[[coluna]]
+nome = "arquivo_origem"
+nome_na_fonte = ["arquivo_origem"]
+tipo = "string"
+descricao = "ZIP e membro de onde a linha veio (`<zip>!<caminho do membro>`)."
