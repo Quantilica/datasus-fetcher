@@ -1,0 +1,10 @@
+9 3 L
+    131  Artropatias                                        M00-M25,
+131 132  . Artropatias infecciosas                          M00-M03,
+131 133  . Poliartropatias inflamatórias                    M05-M14,
+131 134  . Artroses                                         M15-M19,
+131 135  . Outros transtornos articulares                   M20-M25,
+    137  Dorsopatias                                        M40-M54,
+137 138  . Dorsopatias deformantes                          M40-M43,
+137 139  . Espondilopatias                                  M45-M49,
+137 140  . Outras dorsopatias                               M50-M54,

@@ -92,9 +92,10 @@ def test_continuacao_e_marcador_regional() -> None:
 def test_codigo_alfanumerico_e_faixa_com_codigo_curto() -> None:
     cnv = _cnv("SENSIVEISATB01.CNV")
     por = _por_codigo(cnv)
-    # "A37 -A379": o código curto (preenchido com espaço) e os que ele abre
-    assert por["A37"][1] == "1.01 Coqueluche"
-    assert por["A370"][1] == "1.01 Coqueluche" and por["A379"][1] == "1.01 Coqueluche"
+    # "A37 -A379": só as pontas (o código curto e o último que ele abre); os do
+    # meio (A372..A378) não existem na CID e não viram código
+    assert por["A37"][1] == "1.01 Coqueluche" and por["A379"][1] == "1.01 Coqueluche"
+    assert "A375" not in por
     assert por["G000"][1].startswith("1.10 Meningite por Haemophilus") or por["G000"]
     # o pseudo-código "----" da linha de título do grupo não vira código
     assert "----" not in por and cnv.avisos["marcador_de_grupo"] > 0
@@ -167,8 +168,8 @@ def test_binario_e_recusado() -> None:
 @pytest.mark.parametrize("arquivo", TABELAS_CNV, ids=lambda p: p.name)
 def test_nenhum_codigo_duplicado_na_tabela(arquivo: Path) -> None:
     cnv = _cnv(arquivo.name)
-    codigos = [c for c, *_ in cnv.linhas]
-    assert len(codigos) == len(set(codigos))
+    chaves = [(c, nivel) for c, _, _, nivel, _ in cnv.linhas]
+    assert len(chaves) == len(set(chaves))  # uma linha por código e nível
 
 
 @pytest.mark.parametrize("pega_antes", [True, False])
@@ -367,7 +368,7 @@ def test_convert_grava_dominios_com_vigencia(tmp_path: Path) -> None:
     assert resultado.errors == []
     quadro = scan_dataset(lake / "datasus" / "dominio-sia").collect()
     assert quadro.height == 4 + 1000 + 4 + 8
-    # uma linha por código, tabela e vigência
+    # uma linha por tabela, código, nível e vigência
     assert (
         not quadro.select("tabela", "codigo", "data_inicio_vigencia")
         .is_duplicated()
@@ -464,7 +465,11 @@ def test_dominio_colunas_zero_colunas_mapeadas() -> None:
 
 
 def test_dominio_colunas_de_contrato_sintetico() -> None:
-    quadro = ld.frame_colunas([("sintetico", _contrato_sintetico())])
+    tipos = {
+        ("dominio-sia", "sexo"): "agrupamento",
+        ("dominio-sia", "idadebas"): "rotulo",
+    }
+    quadro = ld.frame_colunas([("sintetico", _contrato_sintetico())], tipos)
     assert dict(quadro.schema) == ld.SCHEMA_COLUNAS
     linhas = quadro.to_dicts()
     assert len(linhas) == 3  # sexo (principal + agrupamento) e idade; "livre" não entra
@@ -473,15 +478,43 @@ def test_dominio_colunas_de_contrato_sintetico() -> None:
         "dominio-sia",
         "sexo",
     )
-    assert (
-        principal["nome_na_fonte"] == "PA_SEXO" and principal["tipo_tabela"] == "rotulo"
-    )
+    # o tipo é o REAL da tabela de destino, não o papel da coluna
+    assert principal["nome_na_fonte"] == "PA_SEXO"
+    assert principal["tipo_tabela"] == "agrupamento"
     agrup = next(r for r in linhas if not r["principal"])
-    assert (
-        agrup["dominio_tabela"] == "idadebas" and agrup["tipo_tabela"] == "agrupamento"
-    )
+    assert agrup["dominio_tabela"] == "idadebas" and agrup["tipo_tabela"] == "rotulo"
     idade = next(r for r in linhas if r["coluna"] == "idade")
     assert (idade["posicao"], idade["tamanho"]) == (2, 2)
+    assert idade["tipo_tabela"] is None  # a tabela não existe no lake: nulo
+
+
+def test_dominio_colunas_recusa_alvo_fora_do_esquema_de_dominio() -> None:
+    outro = CONTRATO_SINTETICO.replace(
+        "dominio-sia/sexo", "base-territorial-conversao/municipio"
+    )
+    from quantilica.analytics.schema import DataContract
+
+    try:
+        ct = DataContract.from_toml(outro)
+    except Exception as exc:  # noqa: BLE001
+        pytest.skip(str(exc))
+    with pytest.raises(ValueError, match="fora do esquema de dominio"):
+        ld.frame_colunas([("sintetico", ct)])
+
+
+def test_tipo_real_lido_do_dataset_de_dominio(tmp_path: Path) -> None:
+    from types import SimpleNamespace
+
+    bruto, lake = _bruto(tmp_path), tmp_path / "lake"
+    assert converter.convert(bruto, lake).errors == []
+
+    def writer_for(dataset_id: str, _chaves: list[str]):
+        return SimpleNamespace(dataset_dir=lake / "datasus" / dataset_id)
+
+    tipos = ld._tipos_no_lake(writer_for, [("sintetico", _contrato_sintetico())])
+    assert tipos[("dominio-sia", "idadebas")] == "agrupamento"
+    assert tipos[("dominio-sia", "sexo")] == "rotulo"
+    assert ("dominio-sia", "idade") not in tipos
 
 
 # -- contrato x .def ----------------------------------------------------------------
@@ -539,6 +572,29 @@ def test_proposta_do_mapa_com_def_real() -> None:
     assert proposta.def_arquivo == "AIH_MA.DEF"
 
 
+def test_proposta_territorio_fica_fora_do_dominio_e_tamanho_vem_do_cnv() -> None:
+    campos = ld.ler_def(
+        "SMunicipio, MUNIC, 1, CNV/AC_DIVADM.CNV\r\n"
+        "SProcedimento, PROC, 3, CNV/SEXO.CNV\r\n",
+        "x.def",
+    )
+
+    class _Campo:
+        def __init__(self, nome: str, fonte: str) -> None:
+            self.name, self.nome_na_fonte = nome, (fonte,)
+
+    class _Contrato:
+        fields = (_Campo("municipio", "MUNIC"), _Campo("proc", "PROC"))
+
+    municipio, proc = ld.propor_mapa(
+        "sia-x", _Contrato(), campos, "sia", {"sexo": "rotulo"}, {"sexo": 1}
+    )
+    assert municipio.dominio == "" and municipio.tipo_tabela == ""
+    assert municipio.externos == ("base-territorial-conversao/ac_divadm",)
+    assert proc.dominio == "dominio-sia/sexo" and proc.externos == ()
+    assert (proc.posicao, proc.tamanho) == (3, 1)  # W do .cnv, o .def só dá a posição
+
+
 def test_comum_toml_e_pacotes_toml_validos() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     for nome in ("comum.toml", "excecoes.toml", "pacotes.toml"):
@@ -553,3 +609,56 @@ def test_segundo_pacote_vigente_leva_prefixo_nas_tabelas() -> None:
     assert [x.tabela for x in destino.por_dataset["dominio-sinan"]] == [
         "online_sorodeng"
     ]
+
+
+def test_faixa_de_pontas_de_tamanhos_diferentes_nao_gera_codigo_lixo() -> None:
+    linha = "      1  Colera".ljust(60) + "A00 -A009,\r\n"
+    cnv = ler_cnv("1 1\r\n" + linha, "t")
+    assert sorted(c for c, *_ in cnv.linhas if c) == ["A00", "A009"]
+    assert expandir_faixa("A00", "A009") is None  # tamanhos diferentes: sem contador
+
+
+def test_hierarquia_macrorregiao_municipio_uma_linha_por_nivel() -> None:
+    cnv = _cnv("BR_macsaudmun.cnv")
+    assert cnv.hierarquica and not cnv.avisos_relevantes
+    macro = [(c, d) for c, _, d, n, _ in cnv.linhas if n == 0]
+    folhas = [(c, d) for c, _, d, n, _ in cnv.linhas if n == 1]
+    assert len(macro) == len(folhas) == 34  # os 34 municípios aparecem nos dois níveis
+    assert {d for _, d in macro} == {"1101 MACRORREGIONAL II (CACOAL)"}
+    assert dict(folhas)["110004"] == "CACOAL"
+    assert dict(macro)["110004"] == "1101 MACRORREGIONAL II (CACOAL)"
+    assert ld.classificar_tipo(cnv) == "agrupamento"
+
+
+def test_hierarquia_cid_grupo_e_subgrupo() -> None:
+    cnv = _cnv("CID10GRUPO_M.CNV")
+    por = {(c, n): d for c, _, d, n, _ in cnv.linhas}
+    assert por[("M01", 0)] == "Artropatias" and por[("M01", 1)] == (
+        "Artropatias infecciosas"
+    )
+    assert por[("M16", 0)] == "Artropatias" and por[("M16", 1)] == "Artroses"
+    assert {n for _, n in por} == {0, 1}
+    assert ("M04", 1) not in por  # M04 está no grupo (M00-M25) mas em nenhum subgrupo
+    assert ("M04", 0) in por
+
+
+def test_precedencia_so_vale_dentro_do_mesmo_nivel() -> None:
+    texto = (
+        "3 1\r\n"
+        "      1  Grupo                                                   0-9\r\n"
+        "  1   2  . Filho                                                 3\r\n"
+    )
+    cnv = ler_cnv(texto, "t")
+    assert sorted((c, n) for c, _, _, n, _ in cnv.linhas if c == "3") == [
+        ("3", 0),
+        ("3", 1),
+    ]
+
+
+def test_invalido_so_como_palavra_inteira() -> None:
+    from datasus_fetcher.lake_cnv import marca_ignorado
+
+    assert marca_ignorado("Inválido") and marca_ignorado("Código inválido")
+    assert marca_ignorado("Inválida") and marca_ignorado("Invalidos")
+    assert not marca_ignorado("Invalidez permanente")
+    assert not marca_ignorado("Invalidez")
