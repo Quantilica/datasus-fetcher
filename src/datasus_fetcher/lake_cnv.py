@@ -17,17 +17,27 @@ pacotes ``TAB_*``) é de largura fixa:
 
 Regras de resolução (medidas na Fase 0):
 
-- Um código vale para a categoria **mais específica**: a do token menor (literal antes
+- **Hierarquia: uma linha por nível** (decisão do dono, 26/12). Em mapa em níveis
+  (macrorregião → município, grupo → subgrupo de CID; o indicador de subtotal aponta a
+  mãe, ou a descrição vem recuada em pontos), o código ganha UMA LINHA POR NÍVEL em que
+  aparece, com a descrição da categoria daquele nível: ``nivel`` 0 é o grupo mais
+  amplo e o último é a folha. A chave de unicidade é ``(tabela, código, nível)``. Sem
+  níveis tudo é nível 0, com uma linha por código.
+- Dentro de um mesmo nível, um código vale para a categoria **mais específica**: a
+  do token menor (literal antes
   de faixa, faixa estreita antes de larga), depois a categoria menor (o folha antes do
   grupo, nos mapas hierárquicos) e, por último, a que vem primeiro no arquivo (a regra
-  do manual para duplicatas). Só o empate de token **e** de categoria entre categorias
+  do manual para duplicatas); a precedência só decide entre categorias do MESMO nível.
+  Só o empate de token **e** de categoria entre categorias
   diferentes é sobreposição irresolúvel: conta como aviso, não como erro.
 - A linha "pega-tudo" (``0-9``, ``00-99``, ``000-999``) cede a todas as outras. Acima de
   três dígitos ela não é expandida (um milhão de linhas por tabela não tem uso) e fica
   contada em ``pega_tudo_omitido``.
 - Os códigos são sempre texto. A faixa só é expandida entre extremos de mesmo tamanho
   cujas posições são todas dígito-dígito ou letra-letra (``A00-B99`` vira ``A00``,
-  ``A01``..., ``B99``).
+  ``A01``..., ``B99``). Extremos de tamanhos diferentes (``A00 -A009``: o código curto
+  e o último que ele abre) não são faixa: entram só as duas pontas, para não inventar
+  ``A002``..``A008``.
 """
 
 from __future__ import annotations
@@ -257,9 +267,10 @@ def _classificar_token(token: str) -> tuple[str, list[str] | int | None]:
             return "universal", digitos
         codigos = expandir_faixa(ini, fim)
         if codigos is None and len(fim) > len(ini) and fim.startswith(ini):
-            # ``A37 -A379``: o código curto (preenchido com espaço) e o que ele abre
-            resto = expandir_faixa(ini + "0" * (len(fim) - len(ini)), fim)
-            codigos = None if resto is None else [ini, *resto]
+            # ``A00 -A009``: o código curto (preenchido com espaço) e o último código
+            # que ele abre. Os do meio (``A002``..``A008``) podem nem existir: só as
+            # duas pontas entram; os subcódigos reais vêm das categorias filhas.
+            codigos = [ini, fim]
         if codigos is not None:
             return "faixa", codigos
         if ini.isdigit() and fim.isdigit() and len(ini) == len(fim):
@@ -474,6 +485,27 @@ def _limiares(categorias: dict[int, CnvCategoria]) -> None:
         anterior = limite
 
 
+def _resolver_por_nivel(
+    categorias: dict[int, CnvCategoria], avisos: Counter[str]
+) -> list[tuple[str, CnvCategoria]]:
+    """``(código, categoria)`` com uma linha por nível em que o código aparece.
+
+    Num mapa em níveis (grupo → subgrupo → folha) o código do município está na
+    macrorregião (nível 0) e no município (nível 1): cada nível gera a sua linha,
+    com a descrição da categoria daquele nível. O "mais específico vence" só decide
+    entre categorias do MESMO nível. Sem níveis, tudo é nível 0 e há uma linha por
+    código.
+    """
+    por_nivel: dict[int, dict[int, CnvCategoria]] = {}
+    for seq, cat in categorias.items():
+        por_nivel.setdefault(cat.nivel, {})[seq] = cat
+    saida: list[tuple[str, CnvCategoria]] = []
+    for nivel in sorted(por_nivel):
+        resolvidos = _resolver(por_nivel[nivel], avisos)
+        saida.extend((codigo, cat) for codigo, (cat, _) in resolvidos.items())
+    return saida
+
+
 def _resolver(
     categorias: dict[int, CnvCategoria], avisos: Counter[str]
 ) -> dict[str, tuple[CnvCategoria, int]]:
@@ -543,7 +575,7 @@ _IGNORADO = re.compile(
     r"^(?:\W*)(?:"
     r"ign\b|ign\.|ignorad|em branco|branco\b|nao informad|n/informad|ni\b|n\.i\b|"
     r"sem informac|informacao ignorada|nao consta|nao declarad|nao se sabe|"
-    r"desconhecid|inval|invalid|codigo invalido|nao classificad|nao especificad|"
+    r"desconhecid|invalid[oa]s?\b|codigo invalido|nao classificad|nao especificad|"
     r"nao identificad|sem registro|nao preenchid|nao respondeu|nao sabe|"
     r"ignora|dado ignorado|sem dados"
     r")"
@@ -552,23 +584,14 @@ _IGNORADO = re.compile(
 
 def _modelo_de_linhas(
     categorias: dict[int, CnvCategoria],
-    resolvidos: dict[str, tuple[CnvCategoria, int]],
+    resolvidos: list[tuple[str, CnvCategoria]],
     largura: int | None,
 ) -> list[tuple[str | None, int, str, int, bool]]:
     ordem = {seq: i for i, seq in enumerate(categorias)}
-    itens = sorted(
-        resolvidos.items(),
-        key=lambda kv: (ordem[kv[1][0].sequencia], kv[0]),
-    )
+    itens = sorted(resolvidos, key=lambda cc: (ordem[cc[1].sequencia], cc[0]))
     return [
-        (
-            codigo or None,
-            cat.sequencia,
-            cat.descricao,
-            cat.nivel,
-            cat.ignorado,
-        )
-        for codigo, (cat, _) in itens
+        (codigo or None, cat.sequencia, cat.descricao, cat.nivel, cat.ignorado)
+        for codigo, cat in itens
     ]
 
 
@@ -617,7 +640,7 @@ def ler_cnv(raw: bytes | str, tabela: str) -> CnvLida:
     categorias = _juntar(entradas, regional, avisos)
     if (m.group("suf") or "").upper() == "F":
         _limiares(categorias)
-    resolvidos = _resolver(categorias, avisos)
+    resolvidos = _resolver_por_nivel(categorias, avisos)
     hierarquica = regional or any(
         c.nivel > 0 or c.pai_de_alguem for c in categorias.values()
     )
