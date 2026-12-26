@@ -304,6 +304,8 @@ class TabelaDominio:
     avisos: Counter[str] = field(default_factory=Counter)
     assinatura: str = ""
     campo_descricao: str | None = None
+    largura: int | None = None
+    """Largura ``W`` do código (cabeçalho do ``.cnv``); ``None`` em ``.dbf``."""
 
     def contagem(self) -> int:
         """Quantas linhas (códigos) a tabela tem."""
@@ -333,6 +335,7 @@ def tabela_de_cnv(raw: bytes, tabela: str, origem: str) -> TabelaDominio:
         linhas,
         Counter(cnv.avisos),
         _assinatura(linhas),
+        largura=cnv.largura,
     )
 
 
@@ -650,17 +653,32 @@ def _gravar(  # noqa: PLR0913
 
 
 def _separar_dominio(dominio: str) -> tuple[str, str]:
+    """``<dataset>/<tabela>`` do contrato; só vale dataset no esquema de domínio."""
     dataset, _, tabela = dominio.partition("/")
+    if dataset not in DATASETS or dataset == COLUNAS or not tabela:
+        raise ValueError(
+            f"dominio {dominio!r} fora do esquema de dominio "
+            "(use dominio-comum ou dominio-<sistema>)"
+        )
     return dataset, tabela
 
 
-def linhas_colunas(dataset_id: str, contrato: Any) -> list[tuple[Any, ...]]:
+TiposDeTabela = dict[tuple[str, str], str]
+"""``(dataset de domínio, tabela)`` → ``tipo_tabela`` real, como está no lake."""
+
+
+def linhas_colunas(
+    dataset_id: str, contrato: Any, tipos: TiposDeTabela | None = None
+) -> list[tuple[Any, ...]]:
     """Linhas de ``dominio-colunas`` de um contrato de colunas.
 
     Cada coluna com ``dominio`` gera uma linha principal; cada item de
-    ``dominios_agrupamento``, uma linha ``principal = False`` com ``tipo_tabela``
-    ``agrupamento``. Coluna sem ``dominio`` não gera linha.
+    ``dominios_agrupamento``, uma linha ``principal = False``. Coluna sem ``dominio``
+    não gera linha. O ``tipo_tabela`` é o REAL da tabela de destino (``tipos``,
+    lido do dataset de domínio): a tabela de ``dominio`` pode ser ``agrupamento``
+    (hierárquica, ambígua, CID); sem a tabela nos ``tipos``, fica nulo.
     """
+    tipos = tipos or {}
     saida: list[tuple[Any, ...]] = []
     for campo in contrato.fields:
         dominio = getattr(campo, "dominio", None)
@@ -672,19 +690,21 @@ def linhas_colunas(dataset_id: str, contrato: Any) -> list[tuple[Any, ...]]:
         if dominio:
             ds, tabela = _separar_dominio(dominio)
             saida.append(
-                (dataset_id, campo.name, nome_fonte, ds, tabela, "rotulo", posicao,
-                 tamanho, True)
+                (dataset_id, campo.name, nome_fonte, ds, tabela,
+                 tipos.get((ds, tabela)), posicao, tamanho, True)
             )  # fmt: skip
         for agrupamento in agrupamentos:
             ds, tabela = _separar_dominio(agrupamento)
             saida.append(
-                (dataset_id, campo.name, nome_fonte, ds, tabela, "agrupamento",
-                 posicao, tamanho, False)
+                (dataset_id, campo.name, nome_fonte, ds, tabela,
+                 tipos.get((ds, tabela)), posicao, tamanho, False)
             )  # fmt: skip
     return saida
 
 
-def frame_colunas(contratos: Iterable[tuple[str, Any]]) -> pl.DataFrame:
+def frame_colunas(
+    contratos: Iterable[tuple[str, Any]], tipos: TiposDeTabela | None = None
+) -> pl.DataFrame:
     """``dominio-colunas`` a partir de ``(dataset, contrato)``.
 
     Funciona com zero ou mais colunas mapeadas: sem nenhuma, volta vazio com o
@@ -692,7 +712,7 @@ def frame_colunas(contratos: Iterable[tuple[str, Any]]) -> pl.DataFrame:
     """
     linhas: list[tuple[Any, ...]] = []
     for dataset_id, contrato in sorted(contratos, key=lambda x: x[0]):
-        linhas.extend(linhas_colunas(dataset_id, contrato))
+        linhas.extend(linhas_colunas(dataset_id, contrato, tipos))
     colunas = list(SCHEMA_COLUNAS)
     dados = {c: [linha[i] for linha in linhas] for i, c in enumerate(colunas)}
     return pl.DataFrame(dados, schema=SCHEMA_COLUNAS)
@@ -711,6 +731,40 @@ def _quadro_gravado(dataset_dir: Path) -> pl.DataFrame | None:
         return None
 
 
+def _tipos_no_lake(
+    writer_for: Callable[[str, list[str]], Any], contratos: list[tuple[str, Any]]
+) -> TiposDeTabela:
+    """``tipo_tabela`` das tabelas citadas pelos contratos, lido dos ``dominio-*``.
+
+    Vale o tipo da vigência corrente (fim nulo); sem ela, o de qualquer vigência.
+    """
+    alvos: set[str] = set()
+    for _, contrato in contratos:
+        for campo in contrato.fields:
+            for chave in (
+                getattr(campo, "dominio", None),
+                *(getattr(campo, "dominios_agrupamento", ()) or ()),
+            ):
+                if chave:
+                    alvos.add(_separar_dominio(chave)[0])
+    tipos: TiposDeTabela = {}
+    for dataset_id in sorted(alvos):
+        arquivos = sorted(writer_for(dataset_id, []).dataset_dir.rglob("*.parquet"))
+        if not arquivos:
+            continue
+        quadro = pl.concat(
+            [
+                pl.read_parquet(
+                    a, columns=["tabela", "tipo_tabela", "data_fim_vigencia"]
+                )
+                for a in arquivos
+            ]
+        ).sort(pl.col("data_fim_vigencia").is_not_null(), maintain_order=True)
+        for tabela, tipo in quadro.select("tabela", "tipo_tabela").iter_rows():
+            tipos.setdefault((dataset_id, tabela), tipo)
+    return tipos
+
+
 def convert_colunas(
     writer_for: Callable[[str, list[str]], Any],
     result: Any,
@@ -725,7 +779,8 @@ def convert_colunas(
             contratos.append((dataset_id, contrato_de(dataset_id)))
         except FileNotFoundError:
             continue  # dataset sem contrato de colunas: sem colunas mapeadas
-    quadro = frame_colunas(contratos)
+    tipos = _tipos_no_lake(writer_for, contratos)
+    quadro = frame_colunas(contratos, tipos)
     escritor = writer_for(COLUNAS, [])
     atual = _quadro_gravado(escritor.dataset_dir)
     if atual is not None and atual.equals(quadro):
@@ -758,10 +813,17 @@ class Proposta:
     posicao: int | None
     agrupamentos: tuple[str, ...]
     outras: int
+    tamanho: int | None = None
+    """Largura ``W`` do ``.cnv`` quando o ``.def`` dá a posição e não o tamanho."""
+    externos: tuple[str, ...] = ()
+    """Alvos fora do esquema de domínio (``<dataset>/<tabela>``), só para revisão."""
 
 
 def dataset_do_dominio(tabela: str, sistema: str) -> str:
     """Dataset onde a tabela está (ou deveria estar): comum, do sistema ou outro."""
+    externo = excecoes().get("alvo_externo", {}).get(tabela)
+    if externo:
+        return str(externo)
     if tabela in territoriais():
         return "base-territorial-conversao"
     if _CIR.match(tabela):
@@ -804,6 +866,7 @@ def propor_mapa(
     campos: Iterable[DefCampo],
     sistema: str,
     tipos: dict[str, str],
+    larguras: dict[str, int] | None = None,
 ) -> list[Proposta]:
     """Sugere ``dominio`` e ``dominios_agrupamento`` por coluna, pelo ``.def``.
 
@@ -832,9 +895,18 @@ def propor_mapa(
             linhas = por_def[escolhido].get(fonte)
             if not linhas:
                 continue
-            saida.append(_proposta(dataset_id, coluna, fonte, linhas, sistema, tipos))
+            saida.append(
+                _proposta(
+                    dataset_id, coluna, fonte, linhas, sistema, tipos, larguras or {}
+                )
+            )
             break
     return saida
+
+
+def eh_dominio(dataset: str) -> bool:
+    """Se o dataset está no esquema de domínio (e pode ser alvo de ``dominio``)."""
+    return dataset in DATASETS and dataset != COLUNAS
 
 
 def _proposta(
@@ -844,6 +916,7 @@ def _proposta(
     linhas: list[DefCampo],
     sistema: str,
     tipos: dict[str, str],
+    larguras: dict[str, int],
 ) -> Proposta:
     ordem = sorted(linhas, key=lambda c: "SLCXD".index(c.tipo))
     vistos: list[DefCampo] = []
@@ -854,27 +927,37 @@ def _proposta(
     def tabela(c: DefCampo) -> str:
         return c.arquivo.rsplit(".", 1)[0]
 
+    def alvo(c: DefCampo) -> str:
+        return f"{dataset_do_dominio(tabela(c), sistema)}/{tabela(c)}"
+
     def rotulo_do(c: DefCampo) -> bool:
         return tipos.get(tabela(c), "rotulo") == "rotulo"
 
-    principais = [c for c in vistos if rotulo_do(c)] or vistos
+    # município, território e outras fontes têm esquema próprio: não são ``dominio``
+    internos = [c for c in vistos if eh_dominio(alvo(c).partition("/")[0])]
+    externos = tuple(alvo(c) for c in vistos if c not in internos)
+    if not internos:
+        return Proposta(
+            dataset_id, coluna.name, fonte, vistos[0].arquivo_def, "", "",
+            vistos[0].posicao, (), 0, None, externos,
+        )  # fmt: skip
+    principais = [c for c in internos if rotulo_do(c)] or internos
     principal = principais[0]
-    agrupamentos = tuple(
-        f"{dataset_do_dominio(tabela(c), sistema)}/{tabela(c)}"
-        for c in vistos
-        if not rotulo_do(c)
-    )
+    agrupamentos = tuple(alvo(c) for c in internos if not rotulo_do(c))
     nome = tabela(principal)
+    tamanho = larguras.get(nome) if principal.posicao is not None else None
     return Proposta(
         dataset_id,
         coluna.name,
         fonte,
         principal.arquivo_def,
-        f"{dataset_do_dominio(nome, sistema)}/{nome}",
+        alvo(principal),
         tipos.get(nome, "rotulo"),
         principal.posicao,
         agrupamentos,
-        len(vistos) - 1 - len(agrupamentos),
+        len(internos) - 1 - len(agrupamentos),
+        tamanho,
+        externos,
     )
 
 

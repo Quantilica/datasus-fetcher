@@ -10,3 +10,9 @@
 [tipo_tabela]
 
 [ignorado]
+
+# [alvo_externo]: tabela de dominio que vive em outra fonte/esquema (o `.def` aponta
+# para ela, mas `dominio-colunas` so aceita dominio-comum/dominio-<sistema>).
+# `<tabela> = "<dataset>"`, por exemplo `tb_sigtaw = "sigtap"`. A proposta de mapa
+# lista essas colunas a parte ("dominio em outra fonte/esquema").
+[alvo_externo]

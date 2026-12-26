@@ -6,7 +6,7 @@ TabWin e imprime a sugestão em TSV, para revisão humana. NÃO altera nenhum co
 Uso (``uv run`` no worktree, com o extra ``analysis``)::
 
     python scripts/propor_mapa_dominios.py <pasta _auxiliar> [--dataset sia-pa ...]
-        [--formato tsv|diff] [--divergencias]
+        [--formato tsv|diff] [--divergencias] [--externos ARQ]
 
 ``<pasta _auxiliar>`` tem a forma do bruto: ``<sistema>/<pacote>.zip`` (por exemplo,
 ``/mnt/dados/quantilica-executor/aux-datasus`` com ``<sistema>/zips/*.zip``: passe a
@@ -78,13 +78,35 @@ def ler_campos(zips: list[Path]) -> list[ld.DefCampo]:
     return campos
 
 
-def tipos_do_pacote(zips: list[Path]) -> dict[str, str]:
-    """``tipo_tabela`` das tabelas citadas (lidas dos ``.cnv`` dos pacotes)."""
+def tipos_do_pacote(zips: list[Path]) -> tuple[dict[str, str], dict[str, int]]:
+    """``tipo_tabela`` e largura ``W`` das tabelas citadas (lidas dos pacotes)."""
     tipos: dict[str, str] = {}
+    larguras: dict[str, int] = {}
     for z in zips:
         tabelas, _ = ld.ler_pacote(z)
         tipos.update({t.tabela: t.tipo_tabela for t in tabelas})
-    return tipos
+        larguras.update({t.tabela: t.largura for t in tabelas if t.largura})
+    return tipos, larguras
+
+
+def imprimir(p: ld.Proposta, formato: str) -> None:
+    """Uma proposta, em TSV ou como diff de contrato."""
+    if formato == "tsv":
+        pos = "" if p.posicao is None else str(p.posicao)
+        tam = "" if p.tamanho is None else str(p.tamanho)
+        campos = [p.dataset, p.coluna, p.nome_na_fonte, p.def_arquivo, p.dominio]
+        campos += [p.tipo_tabela, pos, tam, ",".join(p.agrupamentos), str(p.outras)]
+        print("\t".join(campos))
+        return
+    print(f"--- contratos/{p.dataset}.columns.toml  [{p.coluna}]")
+    print(f'+dominio = "{p.dominio}"')
+    if p.posicao is not None and (p.posicao != 1 or p.tamanho is not None):
+        print(f"+dominio_posicao = {p.posicao}")
+    if p.posicao is not None and p.tamanho is not None:
+        print(f"+dominio_tamanho = {p.tamanho}")
+    if p.agrupamentos:
+        lista = ", ".join(f'"{a}"' for a in p.agrupamentos)
+        print(f"+dominios_agrupamento = [{lista}]")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -93,13 +115,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dataset", action="append", help="só estes datasets")
     ap.add_argument("--formato", choices=["tsv", "diff"], default="tsv")
     ap.add_argument("--divergencias", action="store_true", help="lista contrato × .def")
+    ap.add_argument(
+        "--externos",
+        type=Path,
+        help="grava aqui (TSV) as colunas cujo domínio está em outra fonte/esquema "
+        "(base-territorial-conversao, sigtap, ibge-referencia...); não são `dominio`",
+    )
     args = ap.parse_args(argv)
 
-    cache: dict[str, tuple[list[ld.DefCampo], dict[str, str]]] = {}
+    cache: dict[str, tuple[list[ld.DefCampo], dict[str, str], dict[str, int]]] = {}
+    externos: list[str] = []
     contagem: Counter[str] = Counter()
     total: Counter[str] = Counter()
     if args.formato == "tsv" and not args.divergencias:
-        cols = "dataset coluna nome_na_fonte def dominio tipo_tabela posicao"
+        cols = "dataset coluna nome_na_fonte def dominio tipo_tabela posicao tamanho"
         print("\t".join([*cols.split(), "dominios_agrupamento", "outras_tabelas"]))
     for dataset_id in sorted(args.dataset or META_DATASETS):
         sistema = sistema_do_dataset(dataset_id)
@@ -112,42 +141,30 @@ def main(argv: list[str] | None = None) -> int:
         total[dataset_id] = len(ct.fields)
         if sistema not in cache:
             zips = zips_vigentes(args.auxiliar, sistema)
-            cache[sistema] = (
-                ler_campos(zips),
-                tipos_do_pacote(zips) if not args.divergencias else {},
-            )
-        campos, tipos = cache[sistema]
+            tipos_e_larguras = ({}, {}) if args.divergencias else tipos_do_pacote(zips)
+            cache[sistema] = (ler_campos(zips), *tipos_e_larguras)
+        campos, tipos, larguras = cache[sistema]
         if args.divergencias:
             for linha in ld.divergencias_def(dataset_id, ct, campos):
                 print(linha)
             continue
-        for p in ld.propor_mapa(dataset_id, ct, campos, sistema, tipos):
+        for p in ld.propor_mapa(dataset_id, ct, campos, sistema, tipos, larguras):
+            externos += [
+                f"{p.dataset}\t{p.coluna}\t{p.nome_na_fonte}\t{alvo}"
+                for alvo in p.externos
+            ]
+            if not p.dominio:
+                continue  # só alvo em outra fonte: não vira `dominio`
             contagem[dataset_id] += 1
-            if args.formato == "tsv":
-                print(
-                    "\t".join(
-                        [
-                            p.dataset,
-                            p.coluna,
-                            p.nome_na_fonte,
-                            p.def_arquivo,
-                            p.dominio,
-                            p.tipo_tabela,
-                            "" if p.posicao is None else str(p.posicao),
-                            ",".join(p.agrupamentos),
-                            str(p.outras),
-                        ]
-                    )
-                )
-            else:
-                print(f"--- contratos/{dataset_id}.columns.toml  [{p.coluna}]")
-                print(f'+dominio = "{p.dominio}"')
-                if p.posicao not in (None, 1):
-                    print(f"+dominio_posicao = {p.posicao}")
-                if p.agrupamentos:
-                    lista = ", ".join(f'"{a}"' for a in p.agrupamentos)
-                    print(f"+dominios_agrupamento = [{lista}]")
+            imprimir(p, args.formato)
+    if args.externos and not args.divergencias:
+        cabecalho = "dataset\tcoluna\tnome_na_fonte\talvo_sugerido"
+        args.externos.write_text("\n".join([cabecalho, *externos, ""]), "utf-8")
     if not args.divergencias:
+        print(
+            f"# colunas com dominio em outra fonte/esquema: {len(externos)}",
+            file=sys.stderr,
+        )
         print("# colunas mapeadas por dataset (mapeadas/colunas):", file=sys.stderr)
         for dataset_id in sorted(total):
             print(
