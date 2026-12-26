@@ -619,6 +619,49 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
 - **SISPRENATAL** — Sistema de Monitoramento e Avaliação do Pré-Natal, Parto, Puerpério e Criança
   - [`sisprenatal-pn`](docs/datasets/sisprenatal-pn.md): Pré-Natal
 
+## Datas
+
+O leitor não converte datas: entrega o texto do DBF (ou o `Date` nativo, quando o DBF
+o traz) e o contrato do dataset (`contratos/*.columns.toml`) faz a conversão, numa
+camada só. Os critérios:
+
+- **Formato por era.** Cada coluna declara `formato` (um ou uma lista, tentados em
+  ordem; o que não é data válida passa ao próximo): `ymd`, `ddmmaaaa`, `dmmaaaa` (dia
+  sem o zero), `aammdd`, `aaaamm`, `aamm`, `dmy`, `dmy2`. Anos de dois dígitos usam
+  `pivo_ano` (abaixo do pivô, 20aa; senão, 19aa; nascimento do SIH-RD usa pivô 1).
+- **Faixa.** `data_minima` é `1850-01-01` para nascimento e `1975-01-01` para eventos;
+  `data_maxima = "geracao"` é a data do carimbo `@AAAAMMDD` do arquivo bruto (o
+  conversor chama `com_geracao`). Colunas de fim, vencimento, validade e previsão não
+  têm máximo. Data fora da faixa vira nula; nada é "corrigido" (ano `02`, `01` ou `00`
+  não é recuperado).
+- **Sentinelas por coluna** (`sentinelas`), medidas no bruto: valores como `99999999`
+  ou `00000000` só são nulos nas colunas em que o bruto os usa como "ignorado". Vazio e
+  branco são nulos em toda parte.
+- **Nunca recusar o arquivo.** `max_invalid_frac = 1.0` em todos os contratos: o que não
+  converte vira nulo e é contado em `cast_nulls`.
+- **Exceções que ficam texto.** Datas parciais do SIM e do SINASC (`texto_data_*`, com
+  a coluna derivada `data_*` ao lado), `data_motivo_saida` do SIA-PS e SIA-SAD (texto
+  `texto_data_motivo_saida` mais a data derivada, que aceita 8 e 6 dígitos) e as doses
+  `DT_DOSE_*` do `sinan-antr`.
+
+## Idade
+
+A idade é derivada pelo leitor (`idade.py`), uma função só, antes do contrato, seguindo
+os dados e os `.cnv` oficiais. As colunas originais continuam. Saem três colunas
+`derivada = true`: `idade_unidade` (`minutos`, `horas`, `dias`, `meses`, `anos`),
+`idade_quantidade` (quantidade na unidade, int32) e `idade_anos` (anos completos, int32;
+0 para menores de um ano). O `sia-pa` e o `po` só têm `idade_anos`.
+
+- **SIM:** três dígitos; prefixo 0 minutos (1 a 59), 1 horas (0 a 23), 2 dias (0 a 30),
+  3 meses (0 a 11), 4 anos (1 a 99), 5 cem anos mais o valor (0 a 30).
+- **SINAN:** `NU_IDADE_N` (quatro dígitos, unidade 1 a 4) tem prioridade; `NU_IDADE`
+  (letra A, M, D ou H mais três dígitos) preenche onde a primeira não vale.
+- **SIH-RD/RJ, CIH-CR, CIHA, SIA APAC e SIA-PS/SAD:** código de unidade mais valor; unidade
+  0, 9 ou nula é ignorada. No SIH-RD e no SIH-RJ, `idade_quantidade` é o `IDADE` bruto
+  (unidade 5 soma cem em `idade_anos`).
+- Código inválido (`000`, `999`, `400`, valor fora da faixa, total acima de 130 anos)
+  dá nulo; nunca se corrige.
+
 ## Fontes de Dados
 
 - Consultas online (TabNet): https://datasus.saude.gov.br/informacoes-de-saude-tabnet/

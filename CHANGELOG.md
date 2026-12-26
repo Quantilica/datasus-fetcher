@@ -7,6 +7,22 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `idade.py`: derivação única da idade (SIM, SINAN, SIH-RD/RJ, CIH-CR, CIHA, SIA APAC, SIA-PS/SAD, SIA-PA e PO) em `idade_unidade`, `idade_quantidade` e `idade_anos` (`derivada = true`; `sia-pa` e `po` só `idade_anos`). Código inválido vira nulo.
+- Contratos: `data_minima`/`data_maxima` (`1850-01-01` para nascimento, `1975-01-01` para eventos; máximo `"geracao"`, a data do `@AAAAMMDD` do bruto, via `contrato_do_arquivo`), `sentinelas` por coluna e `max_invalid_frac = 1.0` nos 133 contratos. Exige o `quantilica-analytics` que traz essas chaves (ainda não lançado; o piso da dependência não foi alterado aqui).
+- Colunas de data derivadas nas datas parciais do SIM e do SINASC e em `data_motivo_saida` do SIA-PS/SAD.
+- `scripts/paridade_conversao.py` e `scripts/paridade_diferencas.json`: paridade da conversão contra `origin/main`.
+- README: seções "Datas" e "Idade".
+
+### Alterado
+
+- Camada única de conversão: `wrangle_datasus` deixa de converter datas, decimais e inteiros (`DATE_COLUMNS`, `FLOAT_COLUMNS`, `INTEGER_COLUMNS`) e de anular a lista global `SENTINEL_NULLS`; quem converte é o contrato.
+- Colunas `texto_*` de data rebaixadas por sujeira voltam a `date` e perdem o prefixo (470 colunas renomeadas; lista em `scripts/paridade_diferencas.json`, campo `renomeadas`). `idade_valor` do `sih-rd` e `sih-rj` vira `idade_quantidade`.
+- Formatos por era corrigidos (`data_cadastro`, nascimento e autorização do gestor do SIH-RD, datas do SIM CID-09, encerramento e transferências do SINAN, competências do `sia-pa`).
+- `faixa_consultas_pre_natal` (`sinasc-dn`, `sinasc-dnex`): `int32` para `string`.
+- Sentinelas como `999999` ou `99999999` deixam de ser nulas onde o bruto as usa como código (por exemplo CEP e `sia-pa`).
+
 ## [0.26.3] - 2026-12-23
 
 ### Alterado
