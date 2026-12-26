@@ -8,7 +8,10 @@ import pytest
 pytest.importorskip("polars")
 pytest.importorskip("quantilica.analytics.lake")
 
-from datasus_fetcher import meta  # noqa: E402
+from datasus_fetcher import (
+    lake_dominios,  # noqa: E402
+    meta,  # noqa: E402
+)
 from datasus_fetcher.lake import converter  # noqa: E402
 from datasus_fetcher.lake_bases import (  # noqa: E402
     TERRITORIAL_DATASETS,
@@ -60,7 +63,7 @@ def test_datasets_declara_as_tabelas_e_nao_a_colecao_nem_os_mapas() -> None:
     assert "base-territorial" not in declarados
     assert "base-territorial-mapas" not in declarados
     assert "base-territorial-conversao" in declarados
-    assert len(declarados) == len(meta.datasets) - 2 + 22
+    assert len(declarados) == len(meta.datasets) - 2 + 22 + len(lake_dominios.DATASETS)
 
 
 def test_coleta_continua_com_a_colecao_e_os_mapas() -> None:

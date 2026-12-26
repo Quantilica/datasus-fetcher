@@ -1,0 +1,2 @@
+# Divergencias contrato x .def aceitas (uma por linha: dataset|coluna|motivo).
+# Vazia por enquanto: nenhum contrato tem `dominio` (o mapa e curado a mao na etapa 2.3).
