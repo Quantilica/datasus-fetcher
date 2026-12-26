@@ -1,0 +1,18 @@
+# Excecoes versionadas do leitor de dominios (ver lake_dominios.classificar_tipo).
+#
+# [tipo_tabela]: forca `rotulo` ou `agrupamento` para uma tabela (nome do .cnv,
+# minusculo, sem extensao). Usado nos ambiguos da Fase 0 (fracao de categorias de um
+# so codigo entre 0,5 e 0,9), que a heuristica manda para `agrupamento`.
+#
+# [ignorado]: "<tabela>:<codigo>" ou "<tabela>:*" -> true/false; sobrepoe o criterio
+# da descricao (comeca por Ign, Em branco, Nao informado...).
+
+[tipo_tabela]
+
+[ignorado]
+
+# [alvo_externo]: tabela de dominio que vive em outra fonte/esquema (o `.def` aponta
+# para ela, mas `dominio-colunas` so aceita dominio-comum/dominio-<sistema>).
+# `<tabela> = "<dataset>"`, por exemplo `tb_sigtaw = "sigtap"`. A proposta de mapa
+# lista essas colunas a parte ("dominio em outra fonte/esquema").
+[alvo_externo]

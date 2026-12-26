@@ -1,0 +1,11 @@
+; CNV utilizado para arquivos TA
+; houve versões do SIA/APAC que o Carater de Atendimento era opcional,
+; isto e, poderia conter BRANCOS
+07 2 L
+     01  ELETIVO                                            01
+     02  URGENCIA                                           02
+     03  ACIDENTE NO LOCAL DE TRABALHO OU A SERV. DA EMPRESA03
+     04  ACIDENTE NO TRAJETO PARA O TRABALHO                04
+     05  OUTROS TIPOS DE ACIDENTE DE TRÂNSITO               05
+     06  OUTROS TIPOS LESÕES/ENVENENAMENTOS(AGENT.FIS./QUIM.06
+     07  CARATER DE ATENDIMENTO NÃO INFORMADO               00,  ,
