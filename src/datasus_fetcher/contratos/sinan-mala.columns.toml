@@ -4,6 +4,7 @@
 id = "sinan-mala"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_municipio_notificacao"
@@ -20,9 +21,12 @@ chave_cruzamento = true
 descricao = "Unidade de saúde ou outra fonte notificadora."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -67,6 +71,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -120,9 +126,12 @@ tipo = "string"
 descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_investigacao_anterior"
+nome = "data_investigacao_anterior"
 nome_na_fonte = ["ANT_DT_INV"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação."
 
 [[coluna]]
@@ -414,15 +423,23 @@ tipo = "string"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_obito_conclusao"
+nome = "data_obito_conclusao"
 nome_na_fonte = ["CON_DT_OBI"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_encerramento_conclusao"
+nome = "data_encerramento_conclusao"
 nome_na_fonte = ["CON_DT_ENC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
@@ -464,6 +481,31 @@ tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
@@ -486,6 +528,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação. Informe a data do início da investigação."
 
 [[coluna]]
@@ -574,6 +618,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Encerramento. Data do encerramento da investigação."
 
 [[coluna]]
@@ -581,42 +627,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]

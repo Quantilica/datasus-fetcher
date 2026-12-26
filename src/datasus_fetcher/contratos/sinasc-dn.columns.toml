@@ -4,6 +4,7 @@
 id = "sinasc-dn"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "numero_sequencial_registro"
@@ -21,7 +22,20 @@ descricao = "Cartório de registro civil do nascimento (inferido do nome do camp
 nome = "texto_data_registro_cartorio"
 nome_na_fonte = ["DATA_CART"]
 tipo = "string"
-descricao = "Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada)."
+sentinelas = ["00000000"]
+descricao = "Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_registro_cartorio_legado`."
+
+[[coluna]]
+nome = "data_registro_cartorio_legado"
+nome_na_fonte = ["DATA_CART_DATA"]
+tipo = "date"
+formato = "ymd"
+sentinelas = ["00000000"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DATA_CART"]
+descricao = "Data derivada de `texto_data_registro_cartorio`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_local_ocorrencia_legado"
@@ -52,7 +66,18 @@ descricao = "Estabelecimento de ocorrência do nascimento (leiaute antigo) (infe
 nome = "texto_data_nascimento_legado"
 nome_na_fonte = ["DATA_NASC"]
 tipo = "string"
-descricao = "Data de nascimento (leiaute antigo; equivale a `DTNASC`)."
+descricao = "Data de nascimento (leiaute antigo; equivale a `DTNASC`). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento_legado`."
+
+[[coluna]]
+nome = "data_nascimento_legado"
+nome_na_fonte = ["DATA_NASC_DATA"]
+tipo = "date"
+formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DATA_NASC"]
+descricao = "Data derivada de `texto_data_nascimento_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "sexo"
@@ -278,14 +303,25 @@ descricao = "Tipo de parto."
 [[coluna]]
 nome = "faixa_consultas_pre_natal"
 nome_na_fonte = ["CONSULTAS"]
-tipo = "int32"
+tipo = "string"
 descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "texto_data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "string"
-descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
+descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DTNASC_DATA"]
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTNASC"]
+descricao = "Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_raca_cor"
@@ -329,6 +365,8 @@ nome = "data_registro_cartorio"
 nome_na_fonte = ["DTREGCART"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -347,7 +385,9 @@ descricao = "Hora do nascimento."
 nome = "data_cadastro"
 nome_na_fonte = ["DTCADASTRO"]
 tipo = "date"
-formato = "ddmmaaaa"
+formato = ["ddmmaaaa", "dmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro do óbito."
 
 [[coluna]]
@@ -367,6 +407,8 @@ nome = "data_recebimento"
 nome_na_fonte = ["DTRECEBIM"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do recebimento."
 
 [[coluna]]
@@ -380,6 +422,8 @@ nome = "data_recebimento_original_legado"
 nome_na_fonte = ["DTRECORIG"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de recebimento original do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -402,9 +446,12 @@ tipo = "string"
 descricao = "Última série escolar concluída pela mãe."
 
 [[coluna]]
-nome = "texto_data_nascimento_mae"
+nome = "data_nascimento_mae"
 nome_na_fonte = ["DTNASCMAE"]
-tipo = "string"
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da mãe."
 
 [[coluna]]
@@ -442,6 +489,8 @@ nome = "data_ultima_menstruacao"
 nome_na_fonte = ["DTULTMENST"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da última menstruação (DUM)."
 
 [[coluna]]
@@ -509,6 +558,8 @@ nome = "data_recebimento_original"
 nome_na_fonte = ["DTRECORIGA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo Criado no Tratamento para Data do recebimento original."
 
 [[coluna]]
@@ -546,6 +597,8 @@ nome = "data_declaracao"
 nome_na_fonte = ["DTDECLARAC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da declaração de nascido vivo."
 
 [[coluna]]

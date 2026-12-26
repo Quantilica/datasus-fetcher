@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 152
+    colunas: 154
   unidades_de_medida: null
   dados_pessoais:
   - coluna: dt_nasc
@@ -141,7 +141,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -152,6 +152,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `data_nascimento` | `DT_NASC` | data | Data de nascimento. Data de nascimento do paciente. | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -254,23 +257,23 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `tpfezestox` | `TPFEZESTOX` | texto | Tipo de Toxina Fezes. Se houver presença de toxina nas fezes, informar o tipo de toxina botulínica. | — | — |
 | `st_ali1col` | `ST_ALI1COL` | texto | Coletou Material ? Alimento 1. Informar se foi coletado alimento suspeito 1 para análise. | — | — |
 | `descricao_ali1out` | `DS_ALI1OUT` | texto | Material coletado Especificar Alimento 1. Especificar alimento suspeito 1 encaminhado para análise. | — | — |
-| `texto_data_ali1col` | `DT_ALI1COL` | texto | Data da coleta Alimento 1. Informar a data da coleta do alimento 1. | — | — |
+| `data_ali1col` | `DT_ALI1COL` | data | Data da coleta Alimento 1. Informar a data da coleta do alimento 1. | — | — |
 | `resalim1` | `RESALIM1` | texto | Resultado Alimento 1. Informar o resultado da análise do alimento 1. | — | — |
 | `tipo_ali1tox` | `TP_ALI1TOX` | texto | Tipo de Toxina Alimento 1. Se houver presença de toxina no alimento 1, informar o tipo de toxina botulínica. | — | — |
 | `st_ali2col` | `ST_ALI2COL` | texto | Coletou Material? Alimento 2. Informar se foi coletado alimento suspeito 2 para análise. | — | — |
 | `descricao_ali2out` | `DS_ALI2OUT` | texto | Material coletado Especificar Alimento 2. Especificar alimento suspeito 2 encaminhado para análise. | — | — |
-| `texto_data_ali2col` | `DT_ALI2COL` | texto | Data da coleta Alimento 2. Informar a data da coleta do alimento 2. | — | — |
+| `data_ali2col` | `DT_ALI2COL` | data | Data da coleta Alimento 2. Informar a data da coleta do alimento 2. | — | — |
 | `st_ali2res` | `ST_ALI2RES` | texto | Situação do alimento (campo do surto de doenças transmitidas por alimentos) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `tipo_ali2to` | `TP_ALI2TO` | texto | Tipo de Toxina Alimento 2. Se houver presença de toxina no alimento 2, informar o tipo de toxina botulínica. | — | — |
 | `tipo_colout` | `TP_COLOUT` | texto | Coletou Material ? Outros. Informar e especificar se houve coleta de outro alimento ou material clínico para pesquisa de toxina botulínica ou presença de esporos de Clostridium botulinum (ex. lavado intestinal, lavado gástrico, vísceras, tecido de feridas). | — | — |
 | `descricao_outro` | `DS_OUTRO` | texto | Material coletado Outros especificar. Especificar o material coletado. | — | — |
-| `texto_data_colout` | `DT_COLOUT` | texto | Data da coleta Outro. Informar a data da coleta deste outro material coletado. | — | — |
+| `data_colout` | `DT_COLOUT` | data | Data da coleta Outro. Informar a data da coleta deste outro material coletado. | — | — |
 | `resalimout` | `RESALIMOUT` | texto | Resultado Outro. Informar o resultado da análise do outro material. | — | — |
 | `tipo_toxoutr` | `TP_TOXOUTR` | texto | Tipo de Toxina Outro. Se houver presença de toxina, informar o tipo de toxina botulínica. | — | — |
 | `tipo_liquor` | `TP_LIQUOR` | texto | Exames complementares Líquor. Informar se líquor foi coletado. | — | — |
 | `numero_celula` | `NU_CELULA` | texto | Exames complementares número de células/mm3. Informar o número de células/ mm3. | — | — |
 | `numero_protei` | `NU_PROTEI` | texto | Exames complementares Proteínas mg%. Informar o número de Proteínas mg%. | — | — |
-| `texto_data_liquor` | `DT_LIQUOR` | texto | Exames complementares Data da Coleta. Informar a data da coleta do líquor. | — | — |
+| `data_liquor` | `DT_LIQUOR` | data | Exames complementares Data da Coleta. Informar a data da coleta do líquor. | — | — |
 | `tipo_sensiti` | `TP_SENSITI` | texto | Neurocondução Sensitiva. Informar resultado da Neurocondução Sensitiva. | — | — |
 | `tipo_motora` | `TP_MOTORA` | texto | Neurocondução Motora. Informar resultado da Neurocondução Motora. | — | — |
 | `tipo_repete` | `TP_REPETE` | texto | Estimulação repetitiva. Informar resultado da Estimulação repetitiva. | — | — |
@@ -281,12 +284,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Informar a data de encerramento da investigação do caso. Lembrar que é necessário o acompanhamento do paciente até ele receber alta médica. | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_trnasrm` | `DT_TRNASRM` | texto | Data de transmissão do registro (nome gravado com erro de grafia na fonte) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_trnasrm` | `DT_TRNASRM` | data | Data de transmissão do registro (nome gravado com erro de grafia na fonte) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |

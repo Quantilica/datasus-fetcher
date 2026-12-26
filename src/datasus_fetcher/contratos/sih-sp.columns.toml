@@ -4,6 +4,7 @@
 id = "sih-sp"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_uf_estabelecimento"
@@ -48,6 +49,8 @@ nome = "data_internacao"
 nome_na_fonte = ["SP_DTINTER"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da internação."
 
 [[coluna]]
@@ -55,6 +58,8 @@ nome = "data_saida"
 nome_na_fonte = ["SP_DTSAIDA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de saída."
 
 [[coluna]]

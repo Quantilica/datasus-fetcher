@@ -4,6 +4,7 @@
 id = "sinasc-dnex"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_origem_registro"
@@ -95,7 +96,7 @@ descricao = "Tipo de parto."
 [[coluna]]
 nome = "faixa_consultas_pre_natal"
 nome_na_fonte = ["CONSULTAS"]
-tipo = "int32"
+tipo = "string"
 descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -103,6 +104,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
 
 [[coluna]]
@@ -152,7 +155,9 @@ descricao = "Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignor
 nome = "data_cadastro"
 nome_na_fonte = ["DTCADASTRO"]
 tipo = "date"
-formato = "ddmmaaaa"
+formato = ["ddmmaaaa", "dmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro do óbito."
 
 [[coluna]]
@@ -179,6 +184,8 @@ nome = "data_recebimento"
 nome_na_fonte = ["DTRECEBIM"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do recebimento."
 
 [[coluna]]
@@ -192,6 +199,8 @@ nome = "data_recebimento_original"
 nome_na_fonte = ["DTRECORIGA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo Criado no Tratamento para Data do recebimento original."
 
 [[coluna]]
@@ -230,6 +239,8 @@ nome = "data_nascimento_mae"
 nome_na_fonte = ["DTNASCMAE"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da mãe."
 
 [[coluna]]
@@ -267,6 +278,8 @@ nome = "data_ultima_menstruacao"
 nome_na_fonte = ["DTULTMENST"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da última menstruação (DUM)."
 
 [[coluna]]
@@ -334,6 +347,8 @@ nome = "data_declaracao"
 nome_na_fonte = ["DTDECLARAC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da declaração de nascido vivo."
 
 [[coluna]]

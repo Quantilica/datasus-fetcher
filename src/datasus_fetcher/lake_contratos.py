@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Collection
+from datetime import date
 from functools import cache
 from importlib.resources import files
 from pathlib import Path
@@ -26,6 +28,30 @@ def contrato(dataset_id: str) -> DataContract:
             f"contrato de colunas ausente para {dataset_id!r}: {resource}"
         )
     return DataContract.from_toml(resource.read_text(encoding="utf-8"))
+
+
+_VERSAO = re.compile(r"@(\d{8})(?=\.|$)")
+
+
+def geracao_do_arquivo(bruto: Path | str) -> date | None:
+    """Data de geração do arquivo bruto, a do carimbo ``@AAAAMMDD`` do nome.
+
+    É a data em que o DATASUS publicou o arquivo; nenhuma data de evento dele pode
+    passar dela (``data_maxima = "geracao"`` nos contratos). ``None`` se o nome não
+    tem carimbo válido (então a coluna fica sem máxima).
+    """
+    achado = _VERSAO.search(Path(bruto).name)
+    if achado is None:
+        return None
+    try:
+        return date(int(achado[1][:4]), int(achado[1][4:6]), int(achado[1][6:]))
+    except ValueError:
+        return None
+
+
+def contrato_do_arquivo(dataset_id: str, bruto: Path | str) -> DataContract:
+    """Contrato de ``dataset_id`` com a geração de ``bruto`` (``com_geracao``)."""
+    return contrato(dataset_id).com_geracao(geracao_do_arquivo(bruto))
 
 
 def conform_staged_parquet(

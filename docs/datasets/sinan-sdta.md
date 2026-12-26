@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 107
+    colunas: 106
   unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
@@ -127,7 +127,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. | — | — |
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. 3. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |

@@ -14,6 +14,8 @@ dbfread = pytest.importorskip("dbfread")
 
 from datasus_fetcher import reader  # noqa: E402
 
+from ._conformar import conformar  # noqa: E402
+
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
@@ -23,33 +25,85 @@ def _frame(**cols):
 
 def test_competencia_aaaamm_vira_primeiro_dia_do_mes():
     df = reader.read_dbc(FIXTURES / "PSBA1212.dbc", dataset="sia-ps")
-    assert df.schema["dt_process"] == pl.Date
-    assert set(df["dt_atend"].to_list()) == {dt.date(2012, 11, 1), dt.date(2012, 12, 1)}
+    assert df.schema["dt_process"] == pl.String  # o contrato é que converte
+    out, _ = conformar(df, "sia-ps", limpar=False)
+    assert out.schema["competencia_processamento"] == pl.Date
+    assert set(out["competencia_atendimento"].to_list()) == {
+        dt.date(2012, 11, 1),
+        dt.date(2012, 12, 1),
+    }
 
 
 def test_sisprenatal_competencia():
     df = reader.read_dbc(FIXTURES / "PNAL1201.dbc", dataset="sisprenatal-pn")
-    assert df["dt_atend"].to_list() == [dt.date(2012, 1, 1)] * df.height
+    out, _ = conformar(df, "sisprenatal-pn", limpar=False)
+    assert out["data_atendimento"].to_list() == [dt.date(2012, 1, 1)] * df.height
 
 
 def test_resp_ddmmaaaa():
     df = reader.read_dbc(FIXTURES / "RESPAM15.dbc", dataset="resp")
-    assert df.schema["dt_nasc"] == pl.Date
-    assert dt.date(2018, 5, 2) in df["dt_nasc"].to_list()  # "02052018"
+    out, _ = conformar(df, "resp", limpar=False)
+    assert out.schema["data_nascimento"] == pl.Date
+    assert dt.date(2018, 5, 2) in out["data_nascimento"].to_list()  # "02052018"
 
 
 def test_sih_antigo_aammdd():
-    df = reader.wrangle_datasus(
+    out, nulos = conformar(
         _frame(DT_INTER=["920826", "20120105"], DT_SAIDA=["920901", None]),
-        dataset="sih-rd",
+        "sih-rd",
     )
-    assert df["dt_inter"].to_list() == [dt.date(1992, 8, 26), dt.date(2012, 1, 5)]
-    assert df["dt_saida"].to_list() == [dt.date(1992, 9, 1), None]
+    assert out["data_internacao"].to_list() == [
+        dt.date(1992, 8, 26),
+        dt.date(2012, 1, 5),
+    ]
+    assert out["data_saida"].to_list() == [dt.date(1992, 9, 1), None]
+    assert nulos == {}
 
 
-def test_data_invalida_continua_erro():
-    with pytest.raises(ValueError, match="DT_INTER"):
-        reader.wrangle_datasus(_frame(DT_INTER=["20121345"]), dataset="sih-rd")
+def test_sih_nascimento_e_autorizacao_do_gestor_por_era():
+    out, _ = conformar(
+        _frame(
+            NASC=["231102", "19840105", "000000"],
+            GESTOR_DT=["19990131", "05022004", "00000000"],
+        ),
+        "sih-rd",
+    )
+    # AAMMDD antigo: século 19 (``pivo_ano = 1``); ``000000`` não é data.
+    assert out["data_nascimento"].to_list() == [
+        dt.date(1923, 11, 2),
+        dt.date(1984, 1, 5),
+        None,
+    ]
+    # aaaammdd e ddmmaaaa na mesma coluna; ``00000000`` é a sentinela declarada
+    assert out["data_autorizacao_gestor"].to_list() == [
+        dt.date(1999, 1, 31),
+        dt.date(2004, 2, 5),
+        None,
+    ]
+
+
+def test_data_invalida_vira_nulo_e_nao_recusa():
+    out, nulos = conformar(
+        _frame(DT_INTER=["20121345", "20220103", "20220231"]), "sih-rd"
+    )
+    assert out["data_internacao"].to_list() == [None, dt.date(2022, 1, 3), None]
+    assert nulos == {"data_internacao": 2}
+
+
+def test_data_fora_da_faixa_vira_nulo():
+    # mínima 1975 nos eventos; máxima = geração do arquivo (``@20120131``)
+    out, nulos = conformar(
+        _frame(DT_INTER=["19741231", "19750101", "20120131", "20120201"]),
+        "sih-rd",
+        bruto="sih-rd_201201-ac@20120131.dbc",
+    )
+    assert out["data_internacao"].to_list() == [
+        None,
+        dt.date(1975, 1, 1),
+        dt.date(2012, 1, 31),
+        None,
+    ]
+    assert nulos == {"data_internacao": 2}
 
 
 def test_campo_d_so_com_asteriscos_vira_nulo(tmp_path: Path):
@@ -98,20 +152,27 @@ def test_decimal_alem_da_precisao_declarada_alarga_a_precisao():
 
 def test_dd_mm_aaaa_com_barras():
     # DT_NASC do SIA-PO
-    out = reader.wrangle_datasus(_frame(DT_NASC=["29/05/1960", None]), dataset="po")
-    assert out["dt_nasc"].to_list() == [dt.date(1960, 5, 29), None]
+    out, _ = conformar(_frame(DT_NASC=["29/05/1960", None]), "po")
+    assert out["data_nascimento"].to_list() == [dt.date(1960, 5, 29), None]
 
 
 def test_inteiro_so_com_letras_vira_nulo():
     out = reader.wrangle_datasus(
-        _frame(ANO=["2000", "EA", "..", "4."]), dataset="sinan-dift"
+        _frame(ANO=["2000", "EA", "..", "1998."]), dataset="sinan-deng"
     )
-    assert out["ano"].to_list() == [2000, None, None, 4]
+    # sem dígito é lixo e vira nulo; o ponto final solto sai
+    assert out["ano_dengue_anterior"].to_list() == [2000, None, None, 1998]
 
 
-def test_inteiro_em_outro_formato_segue_erro():
-    with pytest.raises(ValueError, match="ANO"):
-        reader.wrangle_datasus(_frame(ANO=["2000", "20o0"]), dataset="sinan-deng")
+def test_inteiro_em_outro_formato_vira_nulo_sem_erro():
+    out = reader.wrangle_datasus(_frame(ANO=["2000", "20o0"]), dataset="sinan-deng")
+    assert out["ano_dengue_anterior"].to_list() == [2000, None]
+
+
+def test_texto_nao_numerico_no_inteiro_do_contrato_vira_nulo():
+    out, nulos = conformar(_frame(DIAS_PERM=["4", "4a", " "]), "sih-rd")
+    assert out["dias_permanencia"].to_list() == [4, None, None]
+    assert nulos == {"dias_permanencia": 1}
 
 
 def test_campo_d_cortado_vira_nulo_e_numero_com_aspas_e_lido():
@@ -133,8 +194,9 @@ def test_campo_d_cortado_vira_nulo_e_numero_com_aspas_e_lido():
 
 def test_zero_em_coluna_de_data_numerica_vira_nulo():
     df = pl.DataFrame({"DT_DIGITA": [0, 20240105]})
-    out = reader.wrangle_datasus(df, dataset="sinan-sdta")
-    assert out["dt_digita"].to_list() == [None, dt.date(2024, 1, 5)]
+    out, nulos = conformar(df, "sinan-sdta")
+    assert out["data_digitacao"].to_list() == [None, dt.date(2024, 1, 5)]
+    assert nulos == {"data_digitacao": 1}
 
 
 def test_colunas_com_nome_de_particao_no_sinan():
@@ -148,7 +210,7 @@ def test_colunas_com_nome_de_particao_no_sinan():
         "uf_hospital"
     ]
     out = reader.wrangle_datasus(_frame(ANO=["2012"]), dataset="sih-er")
-    assert out["ano"].to_list() == [2012]
+    assert out["ano"].to_list() == ["2012"]  # o contrato é que converte
 
 
 def test_ano_dengue_anterior_fora_da_faixa_vira_nulo():

@@ -4,6 +4,7 @@
 id = "sinan-coqu"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -19,9 +20,12 @@ chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -68,6 +72,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -88,6 +94,31 @@ nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
@@ -150,42 +181,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]
@@ -223,6 +280,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação. Data completa do inicio da investigação iniciada (Data da primeira ação desenvolvida após o conhecimento do caso)."
 
 [[coluna]]
@@ -257,15 +316,21 @@ tipo = "string"
 descricao = "N º de doses de vacina tríplice (dpt) ou tetravalente (dtp + hib). Número de doses da vacina que o paciente recebeu. (informação em cartão de vacina)."
 
 [[coluna]]
-nome = "texto_data_ult_dos"
+nome = "data_ult_dos"
 nome_na_fonte = ["DT_ULT_DOS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Da Ultima Dose. Data da última dose da vacina tríplice (DTP) que o paciente recebeu. Não deve ser menor ou igual a data de nascimento."
 
 [[coluna]]
-nome = "texto_data_catarra"
+nome = "data_catarra"
 nome_na_fonte = ["DT_CATARRA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do Inicio da Tosse. Data do início da tosse. Essa data deverá ser inferior a 14 dias a data de notificação."
 
 [[coluna]]
@@ -377,9 +442,12 @@ tipo = "string"
 descricao = "Ocorreu Hospitalização. Informa se o paciente foi hospitalizado."
 
 [[coluna]]
-nome = "texto_data_interna"
+nome = "data_interna"
 nome_na_fonte = ["DT_INTERNA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Da Internação. data de internação, caso tenha ocorrido."
 
 [[coluna]]
@@ -401,9 +469,12 @@ tipo = "string"
 descricao = "Utilizou Antibiótico. Informa se o paciente fez uso de Antibióticos/antimicrobian os no tratamento."
 
 [[coluna]]
-nome = "texto_data_adm_ant"
+nome = "data_adm_ant"
 nome_na_fonte = ["DT_ADM_ANT"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data De Adm. Do Antibiótico. Data da administração do antibiótico/antimicrobiano."
 
 [[coluna]]
@@ -413,9 +484,12 @@ tipo = "string"
 descricao = "Coleta De Material Da Nasofaringe. Informa se foi realizada a coleta de material da nasofaringe."
 
 [[coluna]]
-nome = "texto_data_coleta"
+nome = "data_coleta"
 nome_na_fonte = ["DT_COLETA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Da Coleta Do Material. Data da coleta do material da nasofaringe."
 
 [[coluna]]
@@ -495,6 +569,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do Óbito."
 
 [[coluna]]
@@ -502,6 +578,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do Encerramento. Data do encerramento do caso."
 
 [[coluna]]

@@ -27,7 +27,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 33
+    colunas: 32
   dados_pessoais:
   - coluna: cpf_cnpj
     categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
@@ -145,9 +145,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_habilitacao` | `SGRUPHAB` | texto | Código da habilitação. | — | — |
 | `competencia_inicial` | `CMPT_INI` | data | Competência inicial. | — | — |
 | `competencia_final` | `CMPT_FIM` | data | Competência final. | — | — |
-| `texto_data_portaria` | `DTPORTAR` | texto | Data da portaria. | — | — |
+| `data_portaria` | `DTPORTAR` | data | Data da portaria. | — | — |
 | `texto_portaria` | `PORTARIA` | texto | Portaria. | — | — |
-| `texto_mes_ano_portaria` | `MAPORTAR` | texto | Campo DT_PORTARIA formatado como AAAAMM. | — | — |
+| `competencia_portaria` | `MAPORTAR` | data | Campo DT_PORTARIA formatado como AAAAMM. | — | — |
 | `competencia` | `COMPETEN` | data | Ano e Mês de competência da informação (AAAAMM). | — | — |
 | `codigo_natureza_juridica` | `NAT_JUR` | texto | Natureza Jurídica. | — | — |
 | `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |

@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinasc-dn",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -22,6 +22,12 @@
       "nome": "texto_data_registro_cartorio",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "data_registro_cartorio_legado",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {
@@ -52,6 +58,12 @@
       "nome": "texto_data_nascimento_legado",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "data_nascimento_legado",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {
@@ -273,13 +285,19 @@
     {
       "nome": "faixa_consultas_pre_natal",
       "tipos": [
-        "int32"
+        "string"
       ]
     },
     {
       "nome": "texto_data_nascimento",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "data_nascimento",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {
@@ -391,9 +409,9 @@
       ]
     },
     {
-      "nome": "texto_data_nascimento_mae",
+      "nome": "data_nascimento_mae",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

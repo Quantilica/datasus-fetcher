@@ -4,6 +4,7 @@
 id = "cnes-rc"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -158,6 +159,8 @@ nome = "competencia_inicial"
 nome_na_fonte = ["CMPT_INI"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência inicial."
 
 [[coluna]]
@@ -165,24 +168,33 @@ nome = "competencia_final"
 nome_na_fonte = ["CMPT_FIM"]
 tipo = "date"
 formato = "aaaamm"
+sentinelas = ["999999"]
+data_minima = "1975-01-01"
 descricao = "Competência final."
 
 [[coluna]]
-nome = "texto_data_portaria"
+nome = "data_portaria"
 nome_na_fonte = ["DTPORTAR"]
-tipo = "string"
+tipo = "date"
+formato = "dmy"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da portaria."
 
 [[coluna]]
 nome = "texto_portaria"
 nome_na_fonte = ["PORTARIA"]
 tipo = "string"
+sentinelas = ["999999"]
 descricao = "Portaria."
 
 [[coluna]]
-nome = "texto_mes_ano_portaria"
+nome = "competencia_portaria"
 nome_na_fonte = ["MAPORTAR"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo DT_PORTARIA formatado como AAAAMM."
 
 [[coluna]]
@@ -190,6 +202,8 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]

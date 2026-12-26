@@ -1,6 +1,5 @@
 """Field offsets, exact decimals and strict conversions in the DBF reader."""
 
-import datetime as dt
 import struct
 from decimal import Decimal
 from pathlib import Path
@@ -18,6 +17,8 @@ from datasus_fetcher.reader import (
     wrangle_datasus,
 )
 from datasus_fetcher.wrangling import parse_filename_metadata
+
+from ._conformar import conformar
 
 pytestmark = pytest.mark.skipif(
     not _HAS_ANALYTICS, reason="Requer datasus-fetcher[analysis]"
@@ -143,8 +144,9 @@ def test_wrangle_keeps_codes_and_sim_dates_as_text():
     assert df["raca_cor"].to_list() == ["01", "04", "99"]
     assert df["idade"].to_list() == ["487", "203", "999"]
     assert df["dtobito"].to_list() == ["31122020", "1996", "011996"]
-    assert df["dt_inter"].to_list() == [dt.date(2022, 1, 3), None, dt.date(2022, 1, 31)]
-    assert df["dias_perm"].to_list() == [4, 0, None]
+    # sem conversão no leitor: o contrato converte (e anula o que não é data)
+    assert df["dt_inter"].to_list() == ["20220103", "00000000", "20220131"]
+    assert df["dias_perm"].to_list() == ["4", "0", None]
 
 
 def test_wrangle_keeps_exact_decimal_monetary_columns(tmp_path):
@@ -156,15 +158,22 @@ def test_wrangle_keeps_exact_decimal_monetary_columns(tmp_path):
 @pytest.mark.parametrize(
     ("column", "valid", "invalid"),
     [
-        ("DT_INTER", "20220103", "20220231"),
-        ("DIAS_PERM", "0", "4a"),
-        ("VAL_TOT", "10,50", "10,5x"),
+        ("data_internacao", "20220103", "20220231"),
+        ("dias_permanencia", "0", "4a"),
+        ("valor_total", "10,50", "10,5x"),
     ],
 )
-def test_wrangle_raises_instead_of_nulling_invalid_values(column, valid, invalid):
-    raw = pl.DataFrame({column: [valid, invalid]})
-    with pytest.raises(ValueError, match=f"{column}: 1 valor"):
-        wrangle_datasus(raw)
+def test_contrato_anula_valor_invalido_em_vez_de_recusar(column, valid, invalid):
+    """Uma camada só: o valor que não converte vira nulo e é contado, sem erro."""
+    source = {
+        "data_internacao": "DT_INTER",
+        "dias_permanencia": "DIAS_PERM",
+        "valor_total": "VAL_TOT",
+    }[column]
+    out, nulos = conformar(pl.DataFrame({source: [valid, invalid]}), "sih-rd")
+    assert out[column].null_count() == 1
+    assert out[column][0] is not None
+    assert nulos == {column: 1}
 
 
 @pytest.mark.parametrize(

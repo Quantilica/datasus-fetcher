@@ -4,6 +4,7 @@
 id = "cnes-ep"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -544,15 +545,21 @@ tipo = "string"
 descricao = "Tipo do Segmento: 1–Urbano 2–Rural."
 
 [[coluna]]
-nome = "texto_competencia_ativacao"
+nome = "competencia_ativacao"
 nome_na_fonte = ["DT_ATIVA"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Data de ATIVAÇÃO da Equipe."
 
 [[coluna]]
-nome = "texto_competencia_desativacao"
+nome = "competencia_desativacao"
 nome_na_fonte = ["DT_DESAT"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Data de DESATIVAÇÃO da Equipe."
 
 [[coluna]]
@@ -608,6 +615,8 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "1 – Temporário 2 - Definitivo Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]

@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 63
+    colunas: 65
   unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
@@ -121,7 +121,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -131,6 +131,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -160,9 +163,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_obito` | `DT_OBITO` | data | Data de óbito. | — | — |
 | `con_classi` | `CON_CLASSI` | texto | Classificação da forma clínica. | — | — |
 | `lab_esfr` | `LAB_ESFR` | texto | Exame Bacteriológico Esfregaço. | — | — |
-| `texto_data_s1` | `DT_S1` | texto | Data da Coleta S1. | — | — |
+| `data_s1` | `DT_S1` | data | Data da Coleta S1. | — | — |
 | `lab_hemo` | `LAB_HEMO` | texto | Exame Bacteriológico Hemocultura. | — | — |
-| `texto_data_s2` | `DT_S2` | texto | Data da Coleta S2. | — | — |
+| `data_s2` | `DT_S2` | data | Data da Coleta S2. | — | — |
 | `elisa1` | `ELISA1` | texto | Resultado da Sorologia para ELISA – S1. | — | — |
 | `elisa2` | `ELISA2` | texto | Resultado da Sorologia para ELISA – S2. | — | — |
 | `hemo_igm` | `HEMO_IGM` | texto | Resultado da Hemoaglutinação - IgM. | — | — |
@@ -172,12 +175,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_focal` | `CO_FOCAL` | texto | Instituído controle focal?. | — | — |
 | `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência. | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Campo ANO_NASC do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Campo DT_TRANSDM do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Campo DT_TRANSRM do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Campo DT_TRANSRS do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Campo DT_TRANSSE do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Campo DT_TRANSSM do dataset sinan-pest. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Campo DT_TRANSUS do dataset sinan-pest. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Campo DT_TRANSDM do dataset sinan-pest. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Campo DT_TRANSRM do dataset sinan-pest. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Campo DT_TRANSRS do dataset sinan-pest. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Campo DT_TRANSSE do dataset sinan-pest. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Campo DT_TRANSSM do dataset sinan-pest. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Campo DT_TRANSUS do dataset sinan-pest. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Campo NU_LOTE_H do dataset sinan-pest. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Campo NU_LOTE_V do dataset sinan-pest. | — | — |
 | `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |

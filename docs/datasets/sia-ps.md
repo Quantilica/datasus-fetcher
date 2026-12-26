@@ -29,7 +29,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 47
+    colunas: 50
   dados_pessoais:
   - coluna: cnpjcpf
     categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa
@@ -149,13 +149,17 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_nascimento` | `DTNASC` | data | Data de nascimento do paciente. | — | — |
 | `codigo_unidade_idade` | `TPIDADEPAC` | texto | Tipo da Idade do paciente em anos, meses ou dias. Calculado a partir da data de nascimento. | — | — |
 | `idade_paciente_texto` | `IDADEPAC` | texto | Idade do paciente. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `TPIDADEPAC` e `IDADEPAC`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `TPIDADEPAC` e `IDADEPAC`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `TPIDADEPAC` e `IDADEPAC`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_nacionalidade_paciente` | `NACION_PAC` | texto | Nacionalidade do paciente. | — | — |
 | `sexo` | `SEXOPAC` | texto | Sexo do paciente. | — | — |
 | `codigo_raca_cor` | `RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
 | `codigo_etnia` | `ETNIA` | texto | Conteúdo definido conforme Portaria SAS Nº 508, de 28 de Setembro de 2010. Anexo I. Preencher somente se o campo RACACOR for 05 - Indígena. A partir da competência Out/2010. | — | — |
 | `codigo_municipio_residencia_paciente` | `MUNPAC` | texto | Código da Unidade da Federação + Código do Município de residência do paciente ou do estabelecimento, caso não se tenha a identificação do paciente, o que ocorre no (BPA). | — | — |
 | `codigo_motivo_saida` | `MOT_COB` | texto | Motivo de Saída/Permanência. | — | — |
-| `data_motivo_saida` | `DT_MOTCOB` | data | Data da ocorrência no caso de alta, transferência ou óbito. | — | — |
+| `texto_data_motivo_saida` | `DT_MOTCOB` | texto | Data da ocorrência no caso de alta, transferência ou óbito, como veio: AAAAMMDD, AAMMDD (arquivos recentes), data parcial e, em arquivos antigos, códigos digitados no campo errado (`F2`, `E145`). A data válida está em `data_motivo_saida`. | — | — |
+| `data_motivo_saida` | `DT_MOTCOB_DATA` | data | Data da ocorrência no caso de alta, transferência ou óbito, derivada de `texto_data_motivo_saida` (AAAAMMDD ou AAMMDD): nula quando o texto é um código ou não é data. | — | — |
 | `codigo_carater_atendimento` | `CATEND` | texto | Caráter de Atendimento. | — | — |
 | `cid_principal` | `CIDPRI` | texto | CID Principal. | — | — |
 | `cid_causas_associadas` | `CIDASSOC` | texto | CID Causas Associadas. | — | — |

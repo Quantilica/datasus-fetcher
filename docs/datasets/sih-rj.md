@@ -28,7 +28,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 91
+    colunas: 94
   unidades_de_medida:
     dias_uti_mes_inicial: dias
     dias_uti_mes_anterior: dias
@@ -199,7 +199,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `indicador_vdrl` | `IND_VDRL` | texto | Indica exame VDRL. | — | — |
 | `codigo_municipio_movimento` | `MUNIC_MOV` | texto | Município do Estabelecimento. | — | — |
 | `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade. | — | — |
-| `idade_valor` | `IDADE` | inteiro | Idade. | — | — |
+| `idade_quantidade` | `IDADE` | inteiro | Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos; `idade_anos` já traz o total). Nome anterior: `idade_valor`. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de Permanência. | dias | — |
 | `obito` | `MORTE` | lógico | Indica Óbito. | — | — |
 | `codigo_nacionalidade` | `NACIONAL` | texto | Código da nacionalidade do paciente. | — | — |
@@ -222,7 +224,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_gestor` | `GESTOR_COD` | texto | Motivo de autorização da AIH pelo Gestor. | — | — |
 | `tipo_gestor` | `GESTOR_TP` | texto | Tipo de gestor. | — | — |
 | `cpf_gestor` | `GESTOR_CPF` | texto | Número do CPF do Gestor. | — | — |
-| `texto_data_autorizacao_gestor` | `GESTOR_DT` | texto | Data da autorização dada pelo Gestor (aaaammdd). | — | — |
+| `data_autorizacao_gestor` | `GESTOR_DT` | data | Data da autorização dada pelo Gestor (AAAAMMDD; em parte dos arquivos de 2004, DDMMAAAA). | — | — |
 | `codigo_cnes` | `CNES` | texto | Código CNES do hospital. | — | — |
 | `cnpj_mantenedora` | `CNPJ_MANT` | texto | CNPJ da mantenedora. | — | — |
 | `indicador_infeccao_hospitalar` | `INFEHOSP` | texto | Status de infecção hospitalar. | — | — |

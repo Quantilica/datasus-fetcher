@@ -28,7 +28,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 34
+    colunas: 33
   dados_pessoais:
   - coluna: cpf_cnpj
     categoria: CPF ou CNPJ (do estabelecimento ou do prestador; pode ser CPF de pessoa

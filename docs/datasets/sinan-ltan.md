@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 116
+    colunas: 118
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -126,7 +126,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
 | `codigo_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
@@ -143,7 +143,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
 | `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `data_investigacao_anterior` | `ANT_DT_INV` | data | Data da investigação. | — | — |
 | `id_ocupaca` | `ID_OCUPACA` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Leishmaniose Tegumentar Americana (`ID_OCUPACA`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `cli_cutane` | `CLI_CUTANE` | texto | Presença de lesão Cutânea. Informar o tipo de lesão que o paciente apresenta. | — | — |
 | `cli_mucosa` | `CLI_MUCOSA` | texto | Presença de lesão mucosa. Informar o tipo de lesão que o paciente apresenta. | — | — |
@@ -154,7 +154,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `lab_histop` | `LAB_HISTOP` | texto | Histopatologia. Informar o resultado do exame histopatológico. | — | — |
 | `clas_tipo` | `CLAS_TIPO_` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `clas_forma` | `CLAS_FORMA` | texto | Forma Clínica. Informar a forma clínica. | — | — |
-| `texto_data_inic_tr` | `DT_INIC_TR` | texto | Data do Início do Tratamento. Informar a data do início do tratamento. | — | — |
+| `data_inic_tr` | `DT_INIC_TR` | data | Data do Início do Tratamento. Informar a data do início do tratamento. | — | — |
 | `tra_droga` | `TRA_DROGA_` | texto | Droga Inicial Administrada. Informar o medicamento prescrito para o tratamento inicial. | — | — |
 | `tra_peso` | `TRA_PESO` | texto | Peso. Informar o peso do paciente em Kg. | — | — |
 | `tra_dose` | `TRA_DOSE` | texto | Dose Prescrita em mg/kg/dia Sb+5. Informar a dose prescrita para o tratamento do paciente. | — | — |
@@ -188,23 +188,26 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `con_munici` | `CON_MUNICI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_MUNICI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_obito_conclusao` | `CON_DT_OBI` | data | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_encerramento_conclusao` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Leishmaniose Tegumentar Americana (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
 | `semana_epidemiologica_diagnostico` | `SEM_DIAG` | texto | Semana epidemiológica dos primeiros sintomas/ diagnósticos. (campo interno). Semanas do calendário epidemiológico padronizado. | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
 | `codigo_regional_residencia` | `ID_RG_RESI` | texto | (campo interno). Regional de saúde onde está localizado o município de residência do paciente por ocasião da notificação. | — | — |
 | `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
@@ -226,9 +229,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_obito` | `DT_OBITO` | data | Data do Óbito. Informar a data do óbito. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do Encerramento. Informar a data do encerramento do caso. | — | — |
 | `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
-| `texto_data_desc1` | `DT_DESC1` | texto | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
-| `texto_data_desc2` | `DT_DESC2` | texto | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
-| `texto_data_desc3` | `DT_DESC3` | texto | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
+| `data_desc1` | `DT_DESC1` | data | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
+| `data_desc2` | `DT_DESC2` | data | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
+| `data_desc3` | `DT_DESC3` | data | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
 | `codigo_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1. | — | — |
 | `codigo_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2. | — | — |
 | `codigo_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3. | — | — |

@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 82
+    colunas: 81
   dados_pessoais:
   - coluna: dt_nasc
     categoria: data de nascimento

@@ -102,7 +102,7 @@ Descrições do layout oficial do ZIP quando o campo consta dele, do informe `ba
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `codigo_municipio_ibge_6` | `CO_MUNICIP` | texto | Código IBGE do município sem o dígito verificador (6 dígitos); nulo no registro de município ignorado nacional (999999 tratado como sentinela). | — | — |
+| `codigo_municipio_ibge_6` | `CO_MUNICIP` | texto | Código IBGE do município sem o dígito verificador (6 dígitos); `999999` é o município ignorado nacional e fica como código. | — | — |
 | `codigo_municipio_ibge` | `CO_MUNICDV` | texto | Código IBGE do município com o dígito verificador (7 dígitos); chave única da tabela. | — | — |
 | `situacao` | `CO_STATUS` | texto | Situação do registro (ATIVO, REG ADM, TRANS, IGNR, EXTIN ou IGNOR). | — | — |
 | `tipo_unidade` | `CO_TIPO` | texto | Tipo da unidade territorial (na versão conferida repete a coluna situacao). | — | — |

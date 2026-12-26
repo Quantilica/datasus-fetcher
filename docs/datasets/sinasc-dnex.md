@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 63
+    colunas: 62
   unidades_de_medida:
     peso_nascer_gramas: g
   dados_pessoais:
@@ -155,7 +155,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_semanas_gestacao_faixa` | `GESTACAO` | texto | Faixas de semanas de gestação. | — | — |
 | `codigo_tipo_gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez. | — | — |
 | `codigo_tipo_parto` | `PARTO` | texto | Tipo de parto. | — | — |
-| `faixa_consultas_pre_natal` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `faixa_consultas_pre_natal` | `CONSULTAS` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `data_nascimento` | `DTNASC` | data | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
 | `texto_hora_nascimento` | `HORANASC` | texto | Hora do nascimento. | — | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |

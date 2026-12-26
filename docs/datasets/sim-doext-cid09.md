@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 52
+    colunas: 56
   dados_pessoais:
   - coluna: datanasc
     categoria: data de nascimento
@@ -137,13 +137,18 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_cartorio` | `CARTORIO` | texto | Cartório de registro civil onde o óbito foi registrado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `numero_registro_legado` | `REGISTRO` | texto | Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_registro_legado` | `DATAREG` | texto | Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_registro_legado` | `DATAREG` | data | Data do registro do óbito (AAMMDD, leiaute antigo; o valor de 4 dígitos, AAMM, é parcial e vira nulo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
-| `texto_data_obito_legado` | `DATAOBITO` | texto | Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`). | — | — |
+| `texto_data_obito_legado` | `DATAOBITO` | texto | Data do óbito (AAMMDD, leiaute antigo). Texto original (AAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito_legado`. | — | — |
+| `data_obito_legado` | `DATAOBITO_DATA` | data | Data derivada de `texto_data_obito_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_estado_civil_legado` | `ESTCIVIL` | texto | Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`). | — | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
-| `texto_data_nascimento_legado` | `DATANASC` | texto | Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`). | — | — |
+| `texto_data_nascimento_legado` | `DATANASC` | texto | Data de nascimento do falecido (AAAAMMDD, leiaute antigo). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento_legado`. | — | — |
+| `data_nascimento_legado` | `DATANASC_DATA` | data | Data derivada de `texto_data_nascimento_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_local_ocorrencia` | `LOCOCOR` | texto | Local de ocorrência do óbito. | — | — |
 | `codigo_registro_legado` | `CODIGO` | texto | Código do leiaute antigo do SIM sem definição na documentação consultada. | — | — |
 | `codigo_municipio_ocorrencia_legado` | `MUNIOCOR` | texto | Município de ocorrência do óbito (leiaute antigo; equivale a `CODMUNOCOR`). | — | — |

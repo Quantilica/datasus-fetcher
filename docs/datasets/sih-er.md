@@ -28,7 +28,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 13
+    colunas: 14
   unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []

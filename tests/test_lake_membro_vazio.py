@@ -73,6 +73,7 @@ def test_wrangle_do_quadro_vazio_minuscula_os_nomes() -> None:
 
     assert limpo.height == 0
     assert limpo.columns == ["uf_zi", "qt_diarias"]
+    assert limpo.schema["qt_diarias"] == pl.Int64
 
 
 def test_periodo_com_uf_sem_registros_e_gravado(tmp_path: Path) -> None:

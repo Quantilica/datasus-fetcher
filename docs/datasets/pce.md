@@ -27,7 +27,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 41
+    colunas: 40
   unidades_de_medida:
     quantidade_populacao_trabalhada: quantidade
     quantidade_predios_visitados: quantidade

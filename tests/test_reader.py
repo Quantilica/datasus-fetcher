@@ -49,7 +49,7 @@ def test_read_dbf_and_dbc(tmp_path: Path):
 
 
 def test_wrangle_datasus_rules():
-    """Test detailed wrangling rules: null sentinels, codes, dates, numbers."""
+    """Regras do leitor: aparar, vazio vira nulo, códigos como texto, nada mais."""
     df_raw = pl.DataFrame(
         {
             "MUNIC_RES": ["355030 ", " 080001", "999999"],
@@ -72,27 +72,22 @@ def test_wrangle_datasus_rules():
     assert df_clean["munic_res"].to_list() == ["355030", "080001"]
     assert df_clean["cid10"].to_list() == ["A90", "J18.0"]
 
-    # 3. Datas convertidas para pl.Date (sentinela 00000000 vira None)
-    import datetime as dt
+    # 3. Datas, valores e contagens saem como texto aparado: quem converte é o
+    # contrato; o ``00000000`` só vira nulo se a coluna o declarar em ``sentinelas``.
+    assert df_clean["dt_inter"].to_list() == ["20240115", "00000000"]
+    assert df_clean["val_tot"].to_list() == ["1520,50", "0.00"]
+    assert df_clean["dias_perm"].to_list() == ["5", "10"]
 
-    dates = df_clean["dt_inter"].to_list()
-    assert dates[0] == dt.date(2024, 1, 15)
-    assert dates[1] is None
-
-    # 4. Valores monetários convertidos para pl.Float64
-    vals = df_clean["val_tot"].to_list()
-    assert vals[0] == 1520.50
-    assert vals[1] == 0.0
-
-    # 5. Inteiros convertidos para pl.Int64
-    dias = df_clean["dias_perm"].to_list()
-    assert dias[0] == 5
-    assert dias[1] == 10
-
-    # 6. Strings limpas e espaços em branco virando None
+    # 4. Strings limpas e espaços em branco virando None
     textos = df_clean["outro_texto"].to_list()
     assert textos[0] == "Exemplo"
     assert textos[1] is None
+
+
+def test_wrangle_nao_anula_codigo_de_ignorado():
+    """``999999`` (município ignorado do SIA-PA) volta como código."""
+    df = wrangle_datasus(pl.DataFrame({"PA_MUNPCN": ["999999", "", " 355030"]}))
+    assert df["pa_munpcn"].to_list() == ["999999", None, "355030"]
 
 
 def test_write_parquet(tmp_path: Path):

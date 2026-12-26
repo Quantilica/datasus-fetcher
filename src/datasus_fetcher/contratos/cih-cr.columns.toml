@@ -4,6 +4,7 @@
 id = "cih-cr"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "ano"
@@ -42,6 +43,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["NASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento do paciente."
 
 [[coluna]]
@@ -76,6 +79,8 @@ nome = "data_internacao"
 nome_na_fonte = ["DT_INTER"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de internação do paciente."
 
 [[coluna]]
@@ -83,6 +88,8 @@ nome = "data_saida"
 nome_na_fonte = ["DT_SAIDA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de saída do paciente."
 
 [[coluna]]
@@ -135,6 +142,31 @@ nome = "idade_valor"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 descricao = "Valor da idade na unidade indicada por codigo_unidade_idade."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "dias_permanencia"

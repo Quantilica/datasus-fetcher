@@ -55,7 +55,11 @@ from datasus_fetcher import (
     meta,
     reader,  # noqa: F401  (``lake.reader`` is part of what the tests patch)
 )
-from datasus_fetcher.lake_contratos import conform_staged_parquet, contrato
+from datasus_fetcher.lake_contratos import (
+    conform_staged_parquet,
+    contrato,
+    contrato_do_arquivo,
+)
 from datasus_fetcher.wrangling import parse_filename_metadata
 
 if TYPE_CHECKING:
@@ -569,7 +573,9 @@ class LakeConverter:
                     _write_member(path, item.dataset_id, out)
                     if contract is not None:
                         member_meta[path] = conform_staged_parquet(
-                            out, contract, partition_keys=conform_keys
+                            out,
+                            contrato_do_arquivo(item.dataset_id, path),
+                            partition_keys=conform_keys,
                         )
                 except Exception as exc:
                     out.unlink(missing_ok=True)

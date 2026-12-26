@@ -4,6 +4,7 @@
 id = "sia-ps"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes_executante"
@@ -68,6 +69,8 @@ nome = "competencia_processamento"
 nome_na_fonte = ["DT_PROCESS"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e mês de Processamento da produção (AAAAMM)."
 
 [[coluna]]
@@ -75,6 +78,8 @@ nome = "competencia_atendimento"
 nome_na_fonte = ["DT_ATEND"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e mês do Atendimento (AAAAMM)."
 
 [[coluna]]
@@ -88,6 +93,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento do paciente."
 
 [[coluna]]
@@ -101,6 +108,31 @@ nome = "idade_paciente_texto"
 nome_na_fonte = ["IDADEPAC"]
 tipo = "string"
 descricao = "Idade do paciente."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `TPIDADEPAC` e `IDADEPAC`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `TPIDADEPAC` e `IDADEPAC`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Anos completos, derivados de `TPIDADEPAC` e `IDADEPAC`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "codigo_nacionalidade_paciente"
@@ -140,11 +172,23 @@ tipo = "string"
 descricao = "Motivo de Saída/Permanência."
 
 [[coluna]]
-nome = "data_motivo_saida"
+nome = "texto_data_motivo_saida"
 nome_na_fonte = ["DT_MOTCOB"]
+tipo = "string"
+descricao = "Data da ocorrência no caso de alta, transferência ou óbito, como veio: AAAAMMDD, AAMMDD (arquivos recentes), data parcial e, em arquivos antigos, códigos digitados no campo errado (`F2`, `E145`). A data válida está em `data_motivo_saida`."
+
+[[coluna]]
+nome = "data_motivo_saida"
+nome_na_fonte = ["DT_MOTCOB_DATA"]
 tipo = "date"
-formato = "ymd"
-descricao = "Data da ocorrência no caso de alta, transferência ou óbito."
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+sentinelas = ["00000000", "99999999"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DT_MOTCOB"]
+descricao = "Data da ocorrência no caso de alta, transferência ou óbito, derivada de `texto_data_motivo_saida` (AAAAMMDD ou AAMMDD): nula quando o texto é um código ou não é data."
 
 [[coluna]]
 nome = "codigo_carater_atendimento"
@@ -177,6 +221,8 @@ nome = "data_inicio_atendimento"
 nome_na_fonte = ["DT_INICIO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Início do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -184,6 +230,7 @@ nome = "data_fim_atendimento"
 nome_na_fonte = ["DT_FIM"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de Fim do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -259,6 +306,8 @@ nome = "data_inicio_periodo"
 nome_na_fonte = ["INICIO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Início do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -266,6 +315,7 @@ nome = "data_fim_periodo"
 nome_na_fonte = ["FIM"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de Fim do Atendimento (DDMMAAAA)."
 
 [[coluna]]

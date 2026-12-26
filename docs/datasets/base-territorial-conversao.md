@@ -24,7 +24,7 @@ dataset:
     estado: convertido
     particoes: []
     chave: []
-    colunas: 7
+    colunas: 6
   unidades_de_medida:
     sequencia: 'número inteiro: contagem ou código numérico (ver Descrição)'
     nivel: 'número inteiro: contagem ou código numérico (ver Descrição)'

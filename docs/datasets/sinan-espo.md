@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 19
+    colunas: 18
   unidades_de_medida: null
   dados_pessoais: nenhum
   eras: []
@@ -116,13 +116,13 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `id_notific` | `ID_NOTIFIC` | inteiro | Código (tipo, identificação ou classificação) registrado na ficha de Esporotricose (Epizootia) (`ID_NOTIFIC`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
-| `texto_data_ini_epi` | `DT_INI_EPI` | texto | Data de início da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_ini_epi` | `DT_INI_EPI` | data | Data de início da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `tipo_zn_oco` | `TP_ZN_OCO` | texto | Zona de ocorrência da epizootia (urbana, rural ou periurbana) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `tipo_amb_oco` | `TP_AMB_OCO` | texto | Ambiente de ocorrência da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `descricao_out_amb` | `DS_OUT_AMB` | texto | Descrição de outro ambiente de ocorrência da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |

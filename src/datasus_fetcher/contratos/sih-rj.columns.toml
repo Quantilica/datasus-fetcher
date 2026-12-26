@@ -4,6 +4,7 @@
 id = "sih-rj"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_uf_gestao"
@@ -67,6 +68,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["NASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento do paciente (aaaammdd)."
 
 [[coluna]]
@@ -266,14 +269,20 @@ descricao = "Valor total, em dólar."
 nome = "data_internacao"
 nome_na_fonte = ["DT_INTER"]
 tipo = "date"
-formato = "ymd"
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER`."
 
 [[coluna]]
 nome = "data_saida"
 nome_na_fonte = ["DT_SAIDA"]
 tipo = "date"
-formato = "ymd"
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de saída, no formato aaaammdd."
 
 [[coluna]]
@@ -334,10 +343,27 @@ tipo = "string"
 descricao = "Unidade de medida da idade."
 
 [[coluna]]
-nome = "idade_valor"
+nome = "idade_quantidade"
 nome_na_fonte = ["IDADE"]
 tipo = "int32"
-descricao = "Idade."
+descricao = "Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos; `idade_anos` já traz o total). Nome anterior: `idade_valor`."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["COD_IDADE", "IDADE"]
+descricao = "Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "dias_permanencia"
@@ -476,10 +502,13 @@ tipo = "string"
 descricao = "Número do CPF do Gestor."
 
 [[coluna]]
-nome = "texto_data_autorizacao_gestor"
+nome = "data_autorizacao_gestor"
 nome_na_fonte = ["GESTOR_DT"]
-tipo = "string"
-descricao = "Data da autorização dada pelo Gestor (aaaammdd)."
+tipo = "date"
+formato = ["ymd", "ddmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+descricao = "Data da autorização dada pelo Gestor (AAAAMMDD; em parte dos arquivos de 2004, DDMMAAAA)."
 
 [[coluna]]
 nome = "codigo_cnes"

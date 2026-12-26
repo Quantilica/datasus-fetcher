@@ -4,6 +4,7 @@
 id = "sinan-aidc"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -19,9 +20,12 @@ chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -55,6 +59,8 @@ nome = "data_diagnostico"
 nome_na_fonte = ["DT_DIAG"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
 
 [[coluna]]
@@ -68,6 +74,31 @@ nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
 descricao = "Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
@@ -216,9 +247,12 @@ tipo = "string"
 descricao = "Evidência laboratorial de infecção pelo HIV Teste de triagem. Resultado do teste de triagem Anti-HIV após os 18 meses de vida."
 
 [[coluna]]
-nome = "texto_data_tria_11"
+nome = "data_tria_11"
 nome_na_fonte = ["DT_TRIA_11"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da coleta do Teste de triagem. Informar a data da coleta do Teste de triagem."
 
 [[coluna]]
@@ -264,9 +298,12 @@ tipo = "string"
 descricao = "Evidência laboratorial de infecção pelo HIV (1º teste de detecção de ácido nucléico)."
 
 [[coluna]]
-nome = "texto_data_pcr_1"
+nome = "data_pcr_1"
 nome_na_fonte = ["DT_PCR_1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da coleta do 1° Teste de detecção de ácido nucléico. Informar a data da coleta do 1° Teste de detecção de ácido nucléico."
 
 [[coluna]]
@@ -276,9 +313,12 @@ tipo = "string"
 descricao = "Evidência laboratorial de."
 
 [[coluna]]
-nome = "texto_data_pcr_2"
+nome = "data_pcr_2"
 nome_na_fonte = ["DT_PCR_2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da coleta do 2° Teste de detecção de ácido nucléico. Informar a data da coleta do 2° Teste de detecção de ácido nucléico."
 
 [[coluna]]
@@ -288,9 +328,12 @@ tipo = "string"
 descricao = "Evidência laboratorial de infecção pelo HIV (3º teste de detecção de ácido nucléico)."
 
 [[coluna]]
-nome = "texto_data_pcr_3"
+nome = "data_pcr_3"
 nome_na_fonte = ["DT_PCR_3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da coleta do 3° Teste de detecção de ácido nucléico. Informar a data da coleta do 3° Teste de detecção de ácido nucléico."
 
 [[coluna]]

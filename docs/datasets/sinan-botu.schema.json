@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinan-botu",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -19,9 +19,9 @@
       ]
     },
     {
-      "nome": "texto_data_notificacao",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -82,6 +82,24 @@
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -697,9 +715,9 @@
       ]
     },
     {
-      "nome": "texto_data_ali1col",
+      "nome": "data_ali1col",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -727,9 +745,9 @@
       ]
     },
     {
-      "nome": "texto_data_ali2col",
+      "nome": "data_ali2col",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -757,9 +775,9 @@
       ]
     },
     {
-      "nome": "texto_data_colout",
+      "nome": "data_colout",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -793,9 +811,9 @@
       ]
     },
     {
-      "nome": "texto_data_liquor",
+      "nome": "data_liquor",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -859,39 +877,39 @@
       ]
     },
     {
-      "nome": "texto_data_transferencia_unidade",
+      "nome": "data_transferencia_unidade",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_distrito_municipal",
+      "nome": "data_transferencia_distrito_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_municipal",
+      "nome": "data_transferencia_secretaria_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_trnasrm",
+      "nome": "data_trnasrm",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_regional_saude",
+      "nome": "data_transferencia_regional_saude",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_estadual",
+      "nome": "data_transferencia_secretaria_estadual",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

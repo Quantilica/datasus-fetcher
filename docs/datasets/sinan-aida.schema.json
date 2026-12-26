@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinan-aida",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -19,9 +19,9 @@
       ]
     },
     {
-      "nome": "texto_data_notificacao",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -64,6 +64,24 @@
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -199,9 +217,9 @@
       ]
     },
     {
-      "nome": "texto_data_confirm",
+      "nome": "data_confirm",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -223,9 +241,9 @@
       ]
     },
     {
-      "nome": "texto_data_rapido",
+      "nome": "data_rapido",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

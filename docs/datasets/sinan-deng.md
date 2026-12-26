@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 197
+    colunas: 199
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -139,7 +139,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
 | `codigo_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
@@ -156,14 +156,14 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
 | `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Dengue (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Dengue (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `data_investigacao_anterior` | `ANT_DT_INV` | data | Data da investigação. | — | — |
 | `ocupacao` | `OCUPACAO` | texto | Ocupação do paciente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `dengue` | `DENGUE` | texto | Indica caso de dengue (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `ano_dengue_anterior` | `ANO_DENGUE_ANTERIOR` | inteiro | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `vacinado` | `VACINADO` | texto | Vacinado contra Febre Amarela. re_amarela. | — | — |
-| `texto_data_dose` | `DT_DOSE` | texto | Registro de vacinação (`DT_DOSE`). | — | — |
+| `data_dose` | `DT_DOSE` | data | Registro de vacinação (`DT_DOSE`). | — | — |
 | `febre` | `FEBRE` | texto | Sinais clínicos (Febre). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
-| `texto_data_febre` | `DT_FEBRE` | texto | Data do inicio da febre. Data do início da febre. | — | — |
+| `data_febre` | `DT_FEBRE` | data | Data do inicio da febre. Data do início da febre. | — | — |
 | `duracao` | `DURACAO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `laco` | `LACO` | texto | Sinais clínicos (Prova do laço). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
 | `cefaleia` | `CEFALEIA` | texto | Sinais clínicos (Cefaleia). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
@@ -196,23 +196,23 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `insuficien` | `INSUFICIEN` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `outro_s_2` | `OUTRO_S` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `outro_s_d` | `OUTRO_S_D` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
-| `texto_data_choque` | `DT_CHOQUE` | texto | Data registrada na ficha de Dengue (`DT_CHOQUE`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_choque` | `DT_CHOQUE` | data | Data registrada na ficha de Dengue (`DT_CHOQUE`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `hospitaliz` | `HOSPITALIZ` | texto | Ocorreu Hospitalização?. | — | — |
-| `texto_data_interna` | `DT_INTERNA` | texto | Data Da Internação. Informar a data de internação do paciente. | — | — |
+| `data_interna` | `DT_INTERNA` | data | Data Da Internação. Informar a data de internação do paciente. | — | — |
 | `codigo_uf_hospital` | `UF_HOSPITAL` | texto | UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake). | — | — |
 | `campo_municipio` | `MUNICIPIO` | texto | Municipio Do Hospital. VARCHAR (6). | — | — |
-| `texto_data_col_hem` | `DT_COL_HEM` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HEM`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_col_hem` | `DT_COL_HEM` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HEM`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `hema_maior` | `HEMA_MAIOR` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
-| `texto_data_col_plq` | `DT_COL_PLQ` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PLQ`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_col_plq` | `DT_COL_PLQ` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PLQ`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `palq_maior` | `PALQ_MAIOR` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
-| `texto_data_col_he2` | `DT_COL_HE2` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HE2`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_col_he2` | `DT_COL_HE2` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HE2`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `hema_menor` | `HEMA_MENOR` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
-| `texto_data_col_pl2` | `DT_COL_PL2` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PL2`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_col_pl2` | `DT_COL_PL2` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PL2`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `plaq_menor` | `PLAQ_MENOR` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
-| `texto_data_soro1` | `DT_SORO1` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO1`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_soro2` | `DT_SORO2` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO2`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_soror1` | `DT_SOROR1` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR1`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_soror2` | `DT_SOROR2` | texto | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR2`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_soro1` | `DT_SORO1` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO1`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_soro2` | `DT_SORO2` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO2`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_soror1` | `DT_SOROR1` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR1`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_soror2` | `DT_SOROR2` | data | Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR2`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `s1_igm` | `S1_IGM` | texto | Exame sorológico: Resultado 1ª amostra. sultado_1. | — | — |
 | `s1_igg` | `S1_IGG` | texto | Resultado dos Exames Sorológicos IgG – S1. Resultado da 3ª sorologia - IgG - S1. | — | — |
 | `s2_igm` | `S2_IGM` | texto | Exame sorológico: Resultado 2ª amostra. sultado_2. | — | — |
@@ -239,8 +239,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `con_inf_pa` | `CON_INF_PA` | texto | Dado de conclusão do caso na ficha de Dengue (`CON_INF_PA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Dengue (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Dengue (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Dengue (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Dengue (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_obito_conclusao` | `CON_DT_OBI` | data | Dado de conclusão do caso na ficha de Dengue (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_encerramento_conclusao` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Dengue (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `in_vincula` | `IN_VINCULA` | texto | Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado. | — | — |
 | `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `in_aids` | `IN_AIDS` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Dengue (`IN_AIDS`); o dicionário consultado não define o campo isoladamente. | — | — |
@@ -248,6 +248,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo/doença. Especifica a suspeição do agravo. | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
 | `data_investigacao` | `DT_INVEST` | data | Data da Investigação. Informar a data da investigação. | — | — |
@@ -267,19 +270,19 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `hipertensa` | `HIPERTENSA` | texto | Doenças pré- existentes (Hipertensão arterial). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
 | `acido_pept` | `ACIDO_PEPT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `auto_imune` | `AUTO_IMUNE` | texto | Doenças pré- existentes (Doenças auto-imunes). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
-| `texto_data_chik_s1` | `DT_CHIK_S1` | texto | Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1. | — | — |
-| `texto_data_chik_s2` | `DT_CHIK_S2` | texto | Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2. | — | — |
-| `texto_data_prnt` | `DT_PRNT` | texto | Exame PRNT Data da Coleta. Data da Coleta Exame PRNT. | — | — |
+| `data_chik_s1` | `DT_CHIK_S1` | data | Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1. | — | — |
+| `data_chik_s2` | `DT_CHIK_S2` | data | Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2. | — | — |
+| `data_prnt` | `DT_PRNT` | data | Exame PRNT Data da Coleta. Data da Coleta Exame PRNT. | — | — |
 | `res_chiks1` | `RES_CHIKS1` | texto | Exame sorológico (IgM) Chikungunya Soro 1 Resultado. Resultado do Exame Sorológico (IgM) soro 1 para Chikunugnya. | — | — |
 | `res_chiks2` | `RES_CHIKS2` | texto | Exame sorológico (IgM) Chikungunya Soro 2 Resultado. Resultado do Exame Sorológico (IgM) soro 2 para Chikunugnya. | — | — |
 | `resul_prnt` | `RESUL_PRNT` | texto | Exame PRNT Resultado. Resultado do Exame Sorológico (IgM) PRNT. | — | — |
-| `texto_data_soro` | `DT_SORO` | texto | Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue. | — | — |
+| `data_soro` | `DT_SORO` | data | Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue. | — | — |
 | `resul_soro` | `RESUL_SORO` | texto | Exame sorológico (IgM) Dengue Resultado. Resultado do Exame Sorológico (IgM) Dengue. | — | — |
-| `texto_data_ns1` | `DT_NS1` | texto | Exame NS1 Data da Coleta. dt_coleta_NS1. | — | — |
+| `data_ns1` | `DT_NS1` | data | Exame NS1 Data da Coleta. dt_coleta_NS1. | — | — |
 | `resul_ns1` | `RESUL_NS1` | texto | Exame NS1 Resultado. Tp_result_NS1. | — | — |
-| `texto_data_viral` | `DT_VIRAL` | texto | Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral. | — | — |
+| `data_viral` | `DT_VIRAL` | data | Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral. | — | — |
 | `resul_vi_n` | `RESUL_VI_N` | texto | Isolamento Viral Resultado. Resultado Exame de Isolamento Viral. | — | — |
-| `texto_data_pcr` | `DT_PCR` | texto | RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR. | — | — |
+| `data_pcr` | `DT_PCR` | data | RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR. | — | — |
 | `resul_pcr_2` | `RESUL_PCR_` | texto | RT-PCR Resultado. Resultado do Exame de RT-PCR. | — | — |
 | `sorotipo` | `SOROTIPO` | texto | Sorotipo. | — | — |
 | `histopa_n` | `HISTOPA_N` | texto | Histopatologia Resultado. | — | — |
@@ -304,7 +307,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `alrm_letar` | `ALRM_LETAR` | texto | Dengue com sinais de alarme (Letargia ou irritabilidade). Informar qual sinal de alarme foi encontrado. | — | — |
 | `alrm_hepat` | `ALRM_HEPAT` | texto | Dengue com sinais de alarme (Hepatomegalia). Informar qual sinal de alarme foi encontrado. | — | — |
 | `alrm_liq` | `ALRM_LIQ` | texto | Dengue com sinais de alarme (Acúmulo de líquidos). Informar qual sinal de alarme foi encontrado. | — | — |
-| `texto_data_alrm` | `DT_ALRM` | texto | Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
+| `data_alrm` | `DT_ALRM` | data | Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
 | `grav_pulso` | `GRAV_PULSO` | texto | Dengue grave (Pulso débil ou indectável). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_conv` | `GRAV_CONV` | texto | Dengue grave (PA convergente). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_ench` | `GRAV_ENCH` | texto | Dengue grave (Tempo de enchimento capilar). Informar qual sinal de gravidade foi encontrado. | — | — |
@@ -320,7 +323,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `grav_mioc` | `GRAV_MIOC` | texto | Dengue grave (Miocardite). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_consc` | `GRAV_CONSC` | texto | Dengue grave (Alteração da consciência). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_orgao` | `GRAV_ORGAO` | texto | Dengue grave (Outros órgãos). Informar qual sinal de gravidade foi encontrado. | — | — |
-| `texto_data_grav` | `DT_GRAV` | texto | Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
+| `data_grav` | `DT_GRAV` | data | Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
 | `mani_hemor` | `MANI_HEMOR` | texto | Manifestação clínica registrada na ficha de Dengue (`MANI_HEMOR`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `laco_n` | `LACO_N` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `plasmatico` | `PLASMATICO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |

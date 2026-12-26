@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sismama-hm",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -71,6 +71,12 @@
       "nome": "codigo_regiao_laboratorio",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "ano",
+      "tipos": [
+        "int32"
       ]
     },
     {

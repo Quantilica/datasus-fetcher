@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 84
+    colunas: 86
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -128,7 +128,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -139,6 +139,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -149,12 +152,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
 | `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
@@ -166,8 +169,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `fc_contato` | `FC_CONTATO` | texto | Contato Com Caso Suspeito Ou Confirmado De Coqueluche (Até 14 Dias Antes Do Início Dos Sinais E Sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 14 dias, anterior ao início dos Sintomas. | — | — |
 | `out_contat` | `OUT_CONTAT` | texto | Se Outro Contato, Especificar. Outro local de contato além dos referidos no campo LO_CONTATO. | — | — |
 | `codigo_vac_n` | `CS_VAC_N` | texto | N º de doses de vacina tríplice (dpt) ou tetravalente (dtp + hib). Número de doses da vacina que o paciente recebeu. (informação em cartão de vacina). | — | — |
-| `texto_data_ult_dos` | `DT_ULT_DOS` | texto | Data Da Ultima Dose. Data da última dose da vacina tríplice (DTP) que o paciente recebeu. Não deve ser menor ou igual a data de nascimento. | — | — |
-| `texto_data_catarra` | `DT_CATARRA` | texto | Data do Inicio da Tosse. Data do início da tosse. Essa data deverá ser inferior a 14 dias a data de notificação. | — | — |
+| `data_ult_dos` | `DT_ULT_DOS` | data | Data Da Ultima Dose. Data da última dose da vacina tríplice (DTP) que o paciente recebeu. Não deve ser menor ou igual a data de nascimento. | — | — |
+| `data_catarra` | `DT_CATARRA` | data | Data do Inicio da Tosse. Data do início da tosse. Essa data deverá ser inferior a 14 dias a data de notificação. | — | — |
 | `codigo_tosse_e` | `CS_TOSSE_E` | texto | Sinais e Sintomas (Tosse). Informa se o paciente apresentou tosse. | — | — |
 | `codigo_tosse_p` | `CS_TOSSE_P` | texto | Sinais e Sintomas (Tosse Paroxística). Informa se o paciente apresentou tosse paroxísitica(tosse súbita incontrolável com tossidas rápidas e curtas(5 a 10) em uma única expiração. | — | — |
 | `codigo_crise` | `CS_CRISE` | texto | Sinais e Sintomas Respiração Ruidosa Ao Final Da Crise De Tosse (Guincho). Informa se o paciente apresentou respiração ruidosa ao final da crise de tosse (guincho). | — | — |
@@ -186,13 +189,13 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_out_com` | `CS_OUT_COM` | texto | Complicações (Outras). Informa se o paciente apresentou outras complicações que não as listadas anteriormente. | — | — |
 | `nome_out_com` | `NM_OUT_COM` | texto | Outras Complicações (Especificar). Especifica outras complicações, além das referidas. | — | — |
 | `codigo_hospita` | `CS_HOSPITA` | texto | Ocorreu Hospitalização. Informa se o paciente foi hospitalizado. | — | — |
-| `texto_data_interna` | `DT_INTERNA` | texto | Data Da Internação. data de internação, caso tenha ocorrido. | — | — |
+| `data_interna` | `DT_INTERNA` | data | Data Da Internação. data de internação, caso tenha ocorrido. | — | — |
 | `cod_uf_hos` | `COD_UF_HOS` | texto | Uf. sigla da UF onde o paciente foi internado. | — | — |
 | `cod_mun_ho` | `COD_MUN_HO` | texto | Município Do Hospital. Códigos dos municípios do IBGE. | — | — |
 | `codigo_antibio` | `CS_ANTIBIO` | texto | Utilizou Antibiótico. Informa se o paciente fez uso de Antibióticos/antimicrobian os no tratamento. | — | — |
-| `texto_data_adm_ant` | `DT_ADM_ANT` | texto | Data De Adm. Do Antibiótico. Data da administração do antibiótico/antimicrobiano. | — | — |
+| `data_adm_ant` | `DT_ADM_ANT` | data | Data De Adm. Do Antibiótico. Data da administração do antibiótico/antimicrobiano. | — | — |
 | `codigo_coleta` | `CS_COLETA` | texto | Coleta De Material Da Nasofaringe. Informa se foi realizada a coleta de material da nasofaringe. | — | — |
-| `texto_data_coleta` | `DT_COLETA` | texto | Data Da Coleta Do Material. Data da coleta do material da nasofaringe. | — | — |
+| `data_coleta` | `DT_COLETA` | data | Data Da Coleta Do Material. Data da coleta do material da nasofaringe. | — | — |
 | `codigo_cultura` | `CS_CULTURA` | texto | Resultado Da Cultura. resultado da cultura do material da nasofaringe(Bordetella pertussis). | — | — |
 | `med_iden_c` | `MED_IDEN_C` | texto | Realizada Identificação Dos Comunicantes Íntimos. Informar se foram identificados comunicantes íntimos (os comunicantes podem ser identificados na residência, creche, escola, orfanatos, quartéis e outros locais que possibilitam o contato íntimo com o caso). | — | — |
 | `med_quan_c` | `MED_QUAN_C` | inteiro | Se Sim, Quantos?. Número de comunicantes íntimos. | — | — |

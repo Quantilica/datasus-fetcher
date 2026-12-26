@@ -14,13 +14,11 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from .constants import (
     CODE_COLUMNS,
-    DATE_COLUMNS,
-    FLOAT_COLUMNS,
-    INTEGER_COLUMNS,
-    SENTINEL_NULLS,
+    DATAS_DERIVADAS,
     SINAN_DENG_RENAMES,
     SINAN_RENAMES,
 )
+from .idade import derivar_idade
 
 if TYPE_CHECKING:
     import polars as pl
@@ -1035,42 +1033,6 @@ def _empty_frame(dbf_path: Path) -> pl.DataFrame:
     return pl.DataFrame(schema=schema)
 
 
-# Datasets cujas datas de 8 dígitos são DDMMAAAA (as do SIM ficam texto, ver constants).
-DDMMYYYY_DATASETS = frozenset({"resp"})
-
-
-def _parse_date(expr: pl.Expr, dataset: str | None) -> pl.Expr:
-    """Data de um campo texto, pelo formato que o DATASUS usa em cada caso.
-
-    - 8 dígitos: ``AAAAMMDD`` (``DDMMAAAA`` nos ``DDMMYYYY_DATASETS``);
-    - 6 dígitos no SIH (até meados dos anos 1990): ``AAMMDD``;
-    - 6 dígitos nos demais (competência do SIA-PS, SIA-SAD, SISPRENATAL): ``AAAAMM``,
-      lido como o dia 1º do mês;
-    - 10 caracteres com barras: ``DD/MM/AAAA`` (``DT_NASC`` do SIA-PO).
-
-    O que não casar vira nulo aqui, e a checagem estrita de ``wrangle_datasus``
-    transforma isso em erro.
-    """
-    import polars as pl
-
-    text = expr.cast(pl.String)
-    size = text.str.len_chars()
-    eight = "%d%m%Y" if dataset in DDMMYYYY_DATASETS else "%Y%m%d"
-    if dataset is not None and dataset.startswith("sih"):
-        six = text.str.to_date("%y%m%d", strict=False)
-    else:
-        six = (text + "01").str.to_date("%Y%m%d", strict=False)
-    return (
-        pl.when(size == 8)
-        .then(text.str.to_date(eight, strict=False))
-        .when(size == 6)
-        .then(six)
-        .when(size == 10)
-        .then(text.str.to_date("%d/%m/%Y", strict=False))
-        .otherwise(None)
-    )
-
-
 # Dengue reintroduzida no Brasil em 1981-1982 (Boa Vista): antes disso não há
 # dengue anterior a registrar.
 _FIRST_DENGUE_YEAR = 1981
@@ -1110,6 +1072,50 @@ def _column_renames(dataset: str | None) -> dict[str, str]:
     return dict(SINAN_RENAMES)
 
 
+def _datas_derivadas(df: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
+    """Copia os campos de data que ganham uma data derivada (``DATAS_DERIVADAS``)."""
+    import polars as pl
+
+    if dataset is None:
+        return df
+    nomes = {c.upper(): c for c in df.columns}
+    copias = [
+        pl.col(nomes[origem]).alias(destino)
+        for origem, destino in DATAS_DERIVADAS.get(dataset, {}).items()
+        if origem in nomes
+    ]
+    return df.with_columns(copias) if copias else df
+
+
+def _ano_dengue_anterior(expr: pl.Expr, dtype: Any) -> pl.Expr:
+    """``ANO`` do SINAN-DENG (ano da dengue anterior) como inteiro, com o século.
+
+    Não é conversão de formato (o contrato é ``int32``), é reparo de digitação do SINAN
+    Windows: sem nenhum dígito (``EA``, ``..``) é lixo e vira nulo; o ponto final solto
+    (``4.``) sai; o ano de 2 dígitos (``01``, ``99``) ganha o século (até 50 é 20xx,
+    acima 19xx). O que cair fora de 1981 até o ano da notificação é anulado depois
+    (``_plausible_previous_dengue``).
+    """
+    import polars as pl
+
+    if dtype == pl.String:
+        expr = (
+            pl.when(~expr.str.contains(r"\d"))
+            .then(None)
+            .otherwise(expr.str.strip_suffix("."))
+        )
+    digits = expr.cast(pl.String).str.strip_chars().str.len_chars()
+    expr = expr.cast(pl.Int64, strict=False)
+    two = digits == 2
+    return (
+        pl.when(two & (expr <= 50))
+        .then(expr + 2000)
+        .when(two)
+        .then(expr + 1900)
+        .otherwise(expr)
+    )
+
+
 def wrangle_datasus(
     df: pl.DataFrame,
     dataset: str | None = None,
@@ -1118,25 +1124,21 @@ def wrangle_datasus(
 ) -> pl.DataFrame:
     """Apply canonical wrangling rules to raw DATASUS DataFrames.
 
-    - Trims whitespace from string columns.
-    - Converts legacy sentinel values ("", "NA", "999999", etc.) to null.
+    O leitor limpa; quem converte tipo é o contrato do dataset (uma camada só):
+
+    - Trims whitespace from string columns; empty text becomes null. Nenhum outro valor
+      vira nulo aqui: as ``sentinelas`` de cada coluna são declaradas no contrato.
     - Preserves administrative/diagnostic and categorical code columns as
       clean strings with leading zeros.
-    - Parses YYYYMMDD date columns (``DATE_COLUMNS``) to pl.Date. Columns
-      that already arrive as dates (``D`` fields of the .dbf, as in the SINAN)
-      are kept; datetimes are truncated to the date. The SIM DDMMYYYY date
-      fields stay as text: some are partial (see constants).
-    - Keeps exact ``Decimal`` monetary columns (numeric DBF fields with
-      decimals, see ``read_dbf``); text monetary columns become pl.Float64.
-    - Converts counts to pl.Int64 (letters-only values, typing garbage, become null).
+    - Datas, valores monetários e contagens saem como chegam (texto ou o tipo
+      nativo do DBF: ``D``, ``N``): o ``formato`` do contrato as converte, e o que
+      não converte vira nulo lá, sem recusar o arquivo.
+    - Deriva a idade (``idade.derivar_idade``) e copia os campos de data parcial que
+      ganham uma ``data_*`` derivada (``DATAS_DERIVADAS``).
     - Renames SINAN columns named like a lake partition (``UF`` becomes
       ``UF_HOSPITAL``; in dengue, ``ANO`` becomes ``ANO_DENGUE_ANTERIOR``).
     - Lowercases column names for modern analytical querying.
     - Appends optional partition metadata columns (e.g. uf, ano, mes).
-
-    Conversions are strict: a value that is not a sentinel and does not parse
-    raises ``ValueError`` (naming the column and showing examples) instead of
-    becoming null.
 
     Args:
         df: Input raw Polars DataFrame.
@@ -1147,10 +1149,7 @@ def wrangle_datasus(
             (e.g. partition keys).
 
     Returns:
-        Cleaned and strictly typed Polars DataFrame.
-
-    Raises:
-        ValueError: If a date, monetary or count value does not parse.
+        Cleaned Polars DataFrame.
     """
     import polars as pl
 
@@ -1168,101 +1167,29 @@ def wrangle_datasus(
         df = df.rename(
             {c: renames[c.upper()] for c in df.columns if c.upper() in renames}
         )
+    df = derivar_idade(df, dataset)
+    df = _datas_derivadas(df, dataset)
 
     exprs: list[pl.Expr] = []
-    cleaned: dict[str, pl.Expr] = {}  # coluna de entrada -> valor já limpo
-    converted: dict[str, str] = {}  # coluna de saída -> coluna de entrada
-    sentinels = list(SENTINEL_NULLS)
-
     for col in df.columns:
         u_col = col.upper()
         expr = pl.col(col)
         dtype = df[col].dtype
 
-        # Sanitizar strings e sentinelas
         if dtype == pl.String:
+            # Aparar e anular o vazio: a conformação do contrato não apara texto.
             expr = expr.str.strip_chars()
-            # replace é cerca de 2x mais rápido que when/is_in para o mesmo resultado.
-            expr = expr.replace(sentinels, None)
-        cleaned[col] = expr
-        target_name = col.lower() if lowercase else col
+            expr = pl.when(expr == "").then(None).otherwise(expr)
 
         if u_col in CODE_COLUMNS:
             # Preservar estritamente como string UTF-8 limpa
             expr = expr.cast(pl.String)
-        elif u_col in DATE_COLUMNS:
-            if dtype == pl.Date or dtype == pl.Null:
-                # Campo tipo D do .dbf (SINAN): o leitor já entrega data.
-                expr = expr.cast(pl.Date)
-            elif isinstance(dtype, pl.Datetime):
-                expr = expr.dt.date()
-            else:
-                # Zero numa coluna de data numérica (DT_DIGITA do SINAN-SDTA
-                # preliminar) é "sem data".
-                expr = (
-                    pl.when(expr.cast(pl.String).str.contains(r"^0+$"))
-                    .then(None)
-                    .otherwise(expr)
-                )
-                cleaned[col] = expr
-                expr = _parse_date(expr, dataset)
-                converted[target_name] = col
-        elif u_col in FLOAT_COLUMNS:
-            if isinstance(dtype, pl.Decimal):
-                pass  # já exato (read_dbf)
-            elif dtype == pl.String:
-                expr = expr.str.replace(",", ".").cast(pl.Float64, strict=False)
-                converted[target_name] = col
-            else:
-                expr = expr.cast(pl.Float64)
-        elif u_col in INTEGER_COLUMNS:
-            if dtype == pl.String:
-                # Sem nenhum dígito ("EA", ".." no ANO do SINAN-DENG) é lixo de
-                # digitação, não um número em outro formato: vira nulo. O ponto
-                # final solto ("4.") sai.
-                expr = (
-                    pl.when(~expr.str.contains(r"\d"))
-                    .then(None)
-                    .otherwise(expr.str.strip_suffix("."))
-                )
-                cleaned[col] = expr
-            digits = expr.cast(pl.String).str.strip_chars().str.len_chars()
-            expr = expr.cast(pl.Int64, strict=False)
-            if u_col == "ANO_DENGUE_ANTERIOR":
-                # O SINAN Windows grava esse ano às vezes com 2 dígitos ("01",
-                # "99"): até 50 é 20xx, acima, 19xx. O que cair fora de 1981 até
-                # o ano da notificação é anulado depois (_plausible_previous_dengue).
-                two = digits == 2
-                expr = (
-                    pl.when(two & (expr <= 50))
-                    .then(expr + 2000)
-                    .when(two)
-                    .then(expr + 1900)
-                    .otherwise(expr)
-                )
-            converted[target_name] = col
+        elif u_col == "ANO_DENGUE_ANTERIOR":
+            expr = _ano_dengue_anterior(expr, dtype)
 
-        exprs.append(expr.alias(target_name))
+        exprs.append(expr.alias(col.lower() if lowercase else col))
 
-    result = df.select(exprs)
-
-    # Conversão estrita: o que não era nulo (nem sentinela) e virou nulo é erro.
-    if converted:
-        # Só as colunas convertidas: limpar as demais de novo não serve à checagem.
-        sources = list(dict.fromkeys(converted.values()))
-        before = df.select([cleaned[source].alias(source) for source in sources])
-        problems = []
-        for target, source in converted.items():
-            lost = before[source].is_not_null() & result[target].is_null()
-            if lost.any():
-                examples = before.filter(lost)[source].unique().head(5).to_list()
-                problems.append(
-                    f"{source}: {int(lost.sum())} valor(es), ex. {examples}"
-                )
-        if problems:
-            raise ValueError("Valores fora do formato esperado: " + "; ".join(problems))
-
-    result = _plausible_previous_dengue(result)
+    result = _plausible_previous_dengue(df.select(exprs))
 
     # Descartar registros marcados como deletados no formato dBase
     del_cols = [c for c in result.columns if c.lower() == "_deleted"]

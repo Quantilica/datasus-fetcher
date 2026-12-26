@@ -27,7 +27,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 30
+    colunas: 29
   unidades_de_medida: null
   dados_pessoais:
   - coluna: cpf_cnpj

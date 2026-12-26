@@ -4,6 +4,7 @@
 id = "sih-er"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "sequencia"
@@ -35,14 +36,20 @@ descricao = "Número da AIH rejeitada."
 nome = "data_internacao"
 nome_na_fonte = ["DT_INTER"]
 tipo = "date"
-formato = "ymd"
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de internação (AAAAMMDD, convertida para data); o informe técnico a grafa `DI_INTER`."
 
 [[coluna]]
 nome = "data_saida"
 nome_na_fonte = ["DT_SAIDA"]
 tipo = "date"
-formato = "ymd"
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de saída, no formato aaaammdd."
 
 [[coluna]]

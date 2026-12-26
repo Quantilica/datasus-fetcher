@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "cnes-ep",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -542,15 +542,15 @@
       ]
     },
     {
-      "nome": "texto_competencia_ativacao",
+      "nome": "competencia_ativacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_competencia_desativacao",
+      "nome": "competencia_desativacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 109
+    colunas: 111
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -132,7 +132,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
 | `codigo_suspeit` | `CS_SUSPEIT` | texto | Tipo suspeito 1 - Sarampo / 2 - Rubéola. Identifica se a suspeita na notificação foi de sarampo ou rubéola. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -143,6 +143,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -153,22 +156,22 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
 | `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
 | `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
 | `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
 | `data_investigacao` | `DT_INVEST` | data | Data da investigação. Data em que ocorreu a investigação – informar a Data da 1ª visita ao paciente. | — | — |
 | `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação. Atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio). | — | — |
 | `codigo_vacina` | `CS_VACINA` | texto | Tomou vacina contra sarampo e rubéola (dupla ou triviral). Informa se o paciente já foi vacinado ou não, contra sarampo e rubéola (vacina dupla ou tríplice viral), após verificar documentação/caderneta. | — | — |
-| `texto_data_dose_n` | `DT_DOSE_N` | texto | Data da ultima dose. data da última dose da vacina contra tríplice viral ou dupla viral que o paciente tomou. | — | — |
+| `data_dose_n` | `DT_DOSE_N` | data | Data da ultima dose. data da última dose da vacina contra tríplice viral ou dupla viral que o paciente tomou. | — | — |
 | `codigo_fonte` | `CS_FONTE` | texto | Contato com caso suspeito ou confirmado de sarampo ou rubéola (até 23 dias antes do início dos sinais e sintomas). local em que o paciente teve contato c/ suspeito ou confirmado de sarampo ou rubéola (até 23 dias antes do início dos sinais e sintomas). | — | — |
-| `texto_data_inicio` | `DT_INICIO_` | texto | Data do inicio do exantema (manchas vermelhas no corpo). Data do início do exantema. | — | — |
-| `texto_data_febre` | `DT_FEBRE` | texto | Data do inicio da febre. Data do início da febre. | — | — |
+| `data_inicio` | `DT_INICIO_` | data | Data do inicio do exantema (manchas vermelhas no corpo). Data do início do exantema. | — | — |
+| `data_febre` | `DT_FEBRE` | data | Data do inicio da febre. Data do início da febre. | — | — |
 | `id_tosse` | `ID_TOSSE` | texto | Outros sinais e sintomas (tosse). Informa se o paciente apresentou tosse. | — | — |
 | `id_coriza` | `ID_CORIZA` | texto | Outros sinais e sintomas (coriza, nariz escorrendo). Informa se o paciente apresentou coriza. | — | — |
 | `id_conjunt` | `ID_CONJUNT` | texto | Outros sinais e sintomas (conjuntivite, olhos avermelhados). Informa se o paciente apresentou conjuntivite. | — | — |
@@ -176,11 +179,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `id_ganglio` | `ID_GANGLIO` | texto | Outros sinais e sintomas (presença de gânglios retroauriculares/occ ipitais, caroço atrás da orelha). Informa se o paciente apresentou presença de gânglios retroauriculares/occipitais. | — | — |
 | `id_retro` | `ID_RETRO` | texto | Outros sinais e sintomas (dor retro- auricular, dor acima dos olhos). Informa se o paciente apresentou dor retro auricular. | — | — |
 | `id_hospit` | `ID_HOSPIT` | texto | Ocorreu hospitalização. | — | — |
-| `texto_data_interna` | `DT_INTERNA` | texto | Data da internação. Informa a data de internação, caso tenha ocorrido. | — | — |
+| `data_interna` | `DT_INTERNA` | data | Data da internação. Informa a data de internação, caso tenha ocorrido. | — | — |
 | `uf_h` | `UF_H` | texto | UF. Informe a sigla da UF onde o paciente foi internado. | — | — |
 | `nome_mun_hos` | `NM_MUN_HOS` | texto | Nome do município do hospital (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_col_1` | `DT_COL_1` | texto | Exame sorológico (data da coleta da 1ª amostra s1). Data coleta da 1ª sorologia. | — | — |
-| `texto_data_col_2` | `DT_COL_2` | texto | Exame sorológico (data da coleta da 2ª amostra – s2). Data da coleta da 2ª amostra para sorologia. | — | — |
+| `data_col_1` | `DT_COL_1` | data | Exame sorológico (data da coleta da 1ª amostra s1). Data coleta da 1ª sorologia. | — | — |
+| `data_col_2` | `DT_COL_2` | data | Exame sorológico (data da coleta da 2ª amostra – s2). Data da coleta da 2ª amostra para sorologia. | — | — |
 | `id_s1_igm` | `ID_S1_IGM` | texto | Resultado do exame IgM s1 para sarampo. Resultado da 1ª amostra para sorologia para sarampo – IgM. | — | — |
 | `id_s1_igg` | `ID_S1_IGG` | texto | Resultado do exame IgG s1 para sarampo. Resultado da 1ª sorologia para sarampo – IgG. | — | — |
 | `id_s1_igm_2` | `ID_S1_IGM_` | texto | Resultado do exame IgM s1 para rubéola. Resultado da 1ª sorologia para rubéola - IgM. | — | — |
@@ -221,9 +224,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. evolução do caso confirmado. | — | — |
 | `data_obito` | `DT_OBITO` | data | Data do óbito. Data em que ocorreu o óbito. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento do caso. | — | — |
-| `texto_data_desc1` | `DT_DESC1` | texto | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
-| `texto_data_desc2` | `DT_DESC2` | texto | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
-| `texto_data_desc3` | `DT_DESC3` | texto | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
+| `data_desc1` | `DT_DESC1` | data | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
+| `data_desc2` | `DT_DESC2` | data | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
+| `data_desc3` | `DT_DESC3` | data | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
 | `codigo_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1. | — | — |
 | `codigo_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2. | — | — |
 | `codigo_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3. | — | — |

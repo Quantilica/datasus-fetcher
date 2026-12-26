@@ -4,6 +4,7 @@
 id = "sinan-chik"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -19,9 +20,12 @@ chave_cruzamento = true
 descricao = "Agravo/doença. Especifica a suspeição do agravo."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -68,6 +72,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -88,6 +94,31 @@ nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
@@ -144,6 +175,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Investigação. Informar a data da investigação."
 
 [[coluna]]
@@ -280,21 +313,30 @@ tipo = "string"
 descricao = "Doenças pré- existentes (Doenças auto-imunes). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
-nome = "texto_data_chik_s1"
+nome = "data_chik_s1"
 nome_na_fonte = ["DT_CHIK_S1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1."
 
 [[coluna]]
-nome = "texto_data_chik_s2"
+nome = "data_chik_s2"
 nome_na_fonte = ["DT_CHIK_S2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2."
 
 [[coluna]]
-nome = "texto_data_prnt"
+nome = "data_prnt"
 nome_na_fonte = ["DT_PRNT"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame PRNT Data da Coleta. Data da Coleta Exame PRNT."
 
 [[coluna]]
@@ -316,9 +358,12 @@ tipo = "string"
 descricao = "Exame PRNT Resultado. Resultado do Exame Sorológico (IgM) PRNT."
 
 [[coluna]]
-nome = "texto_data_soro"
+nome = "data_soro"
 nome_na_fonte = ["DT_SORO"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue."
 
 [[coluna]]
@@ -328,9 +373,12 @@ tipo = "string"
 descricao = "Exame sorológico (IgM) Dengue Resultado. Resultado do Exame Sorológico (IgM) Dengue."
 
 [[coluna]]
-nome = "texto_data_ns1"
+nome = "data_ns1"
 nome_na_fonte = ["DT_NS1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame NS1 Data da Coleta. dt_coleta_NS1."
 
 [[coluna]]
@@ -340,9 +388,12 @@ tipo = "string"
 descricao = "Exame NS1 Resultado. Tp_result_NS1."
 
 [[coluna]]
-nome = "texto_data_viral"
+nome = "data_viral"
 nome_na_fonte = ["DT_VIRAL"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral."
 
 [[coluna]]
@@ -352,9 +403,12 @@ tipo = "string"
 descricao = "Isolamento Viral Resultado. Resultado Exame de Isolamento Viral."
 
 [[coluna]]
-nome = "texto_data_pcr"
+nome = "data_pcr"
 nome_na_fonte = ["DT_PCR"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR."
 
 [[coluna]]
@@ -388,9 +442,12 @@ tipo = "string"
 descricao = "Ocorreu Hospitalização?."
 
 [[coluna]]
-nome = "texto_data_interna"
+nome = "data_interna"
 nome_na_fonte = ["DT_INTERNA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Da Internação. Informar a data de internação do paciente."
 
 [[coluna]]
@@ -466,6 +523,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do Óbito. Informar a data do óbito."
 
 [[coluna]]
@@ -473,6 +532,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Do Encerramento. Informar a data do encerramento do caso."
 
 [[coluna]]
@@ -530,9 +591,12 @@ tipo = "string"
 descricao = "Dengue com sinais de alarme (Acúmulo de líquidos). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
-nome = "texto_data_alrm"
+nome = "data_alrm"
 nome_na_fonte = ["DT_ALRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado."
 
 [[coluna]]
@@ -626,9 +690,12 @@ tipo = "string"
 descricao = "Dengue grave (Outros órgãos). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
-nome = "texto_data_grav"
+nome = "data_grav"
 nome_na_fonte = ["DT_GRAV"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado."
 
 [[coluna]]
@@ -732,6 +799,8 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]

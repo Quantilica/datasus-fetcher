@@ -4,6 +4,7 @@
 id = "cnes-st"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -172,9 +173,12 @@ tipo = "string"
 descricao = "Número do contrato/convênio MUNICIPAL do vínculo com o SUS."
 
 [[coluna]]
-nome = "texto_competencia_publicacao_municipal"
+nome = "data_publicacao_municipal"
 nome_na_fonte = ["DT_PUBLM"]
-tipo = "string"
+tipo = "date"
+formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM)."
 
 [[coluna]]
@@ -184,9 +188,12 @@ tipo = "string"
 descricao = "Número do contrato/convênio ESTADUAL do vínculo com o SUS."
 
 [[coluna]]
-nome = "texto_competencia_publicacao_estadual"
+nome = "data_publicacao_estadual"
 nome_na_fonte = ["DT_PUBLE"]
-tipo = "string"
+tipo = "date"
+formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM)."
 
 [[coluna]]
@@ -200,6 +207,8 @@ nome = "data_expedicao_alvara"
 nome_na_fonte = ["DT_EXPED"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de da expedição do alvará (AAAAMM)."
 
 [[coluna]]
@@ -221,9 +230,12 @@ tipo = "string"
 descricao = "Classificação da avaliação do estabelecimento segundo o Manual de Acreditação Hospitalar do MS."
 
 [[coluna]]
-nome = "texto_competencia_acreditacao"
+nome = "competencia_acreditacao"
 nome_na_fonte = ["DT_ACRED"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Acreditação (AAAAMM)."
 
 [[coluna]]
@@ -237,6 +249,8 @@ nome = "competencia_avaliacao_pnass"
 nome_na_fonte = ["DT_PNASS"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Avaliação PNASS (AAAAMM)."
 
 [[coluna]]
@@ -1204,6 +1218,8 @@ nome = "competencia_ultima_atualizacao"
 nome_na_fonte = ["DT_ATUAL"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência da última atualização informada pelo estabelecimento (AAAAMM)."
 
 [[coluna]]
@@ -1211,6 +1227,8 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]

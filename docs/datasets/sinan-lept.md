@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 178
+    colunas: 180
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -127,7 +127,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
@@ -153,14 +153,14 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `ant_cb_lam` | `ANT_CB_LAM` | texto | Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Água ou lama de enchente. | — | — |
 | `ant_cb_lav` | `ANT_CB_LAV` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Leptospirose (`ANT_CB_LAV`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `ant_ocupac` | `ANT_OCUPAC` | texto | Ocupação do paciente (antecedente epidemiológico). | — | — |
-| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `data_investigacao_anterior` | `ANT_DT_INV` | data | Data da investigação. | — | — |
 | `cli_icteri` | `CLI_ICTERI` | texto | Sinais e sintomas – Icterícia. | — | — |
 | `cli_outras` | `CLI_OUTRAS` | texto | Complicações Existiram (Outras). Informa se a complicação foram outras que não as especificadas acima. | — | — |
 | `cli_mening` | `CLI_MENING` | texto | Sinais e sintomas – Meningismo. | — | — |
 | `cli_hemorr` | `CLI_HEMORR` | texto | Sinais e sintomas – Outras Hemorragias. | — | — |
 | `cli_cardia` | `CLI_CARDIA` | texto | Sinais e sintomas – Alterações cardíacas. | — | — |
 | `cli_respir` | `CLI_RESPIR` | texto | Sinais e sintomas – Alterações respiratórias. | — | — |
-| `texto_data_atendimento_clinico` | `CLI_DT_ATE` | texto | Data de Atendimento. | — | — |
+| `data_atendimento_clinico` | `CLI_DT_ATE` | data | Data de Atendimento. | — | — |
 | `ant_animai` | `ANT_ANIMAI` | texto | Casos anteriores de leptospirose no local provável de infecção nos últimos 2 meses Casos Animais. | — | — |
 | `ant_humano` | `ANT_HUMANO` | texto | Casos anteriores de leptospirose no local provável de infecção nos últimos 2 meses Casos Humanos. | — | — |
 | `ant_cb_out` | `ANT_CB_OUT` | texto | Situações de risco ocorrida nos 30 dias que antecederam os primeiros sintomas Outras. | — | — |
@@ -220,23 +220,26 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `con_terren` | `CON_TERREN` | texto | Dado de conclusão do caso na ficha de Leptospirose (`CON_TERREN`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_enchen` | `CON_ENCHEN` | texto | Dado de conclusão do caso na ficha de Leptospirose (`CON_ENCHEN`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_roedor` | `CON_ROEDOR` | texto | Dado de conclusão do caso na ficha de Leptospirose (`CON_ROEDOR`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_encerramento_conclusao` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_obito_conclusao` | `CON_DT_OBI` | data | Dado de conclusão do caso na ficha de Leptospirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `nduplic` | `NDUPLIC` | texto | Indicador de duplicidade do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `in_vincula` | `IN_VINCULA` | texto | Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado. | — | — |
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
 | `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
@@ -273,7 +276,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `res_isol` | `RES_ISOL` | texto | Isolamento – Resultado. | — | — |
 | `dtimuno` | `DTIMUNO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `res_imuno` | `RES_IMUNO` | texto | Imunohistoquímica – Resultado. | — | — |
-| `texto_data_pcr` | `DT_PCR` | texto | RT-PCR – Data da Coleta. Data da Coleta deverá ser maior ou igual à Data dos Primeiros Sintomas. | — | — |
+| `data_pcr` | `DT_PCR` | data | RT-PCR – Data da Coleta. Data da Coleta deverá ser maior ou igual à Data dos Primeiros Sintomas. | — | — |
 | `res_pcr` | `RES_PCR` | texto | RT-PCR – Resultado. | — | — |
 | `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação Final. | — | — |
 | `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de confirmação ou Descarte. | — | — |
@@ -285,10 +288,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. | — | — |
 | `data_obito` | `DT_OBITO` | data | Data do Óbito. Data da ocorrência do óbito. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do Encerramento. Data do encerramento da investigação. | — | — |
-| `texto_data_risco1` | `DT_RISCO1` | texto | Informações complementares Data 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
-| `texto_data_risco2` | `DT_RISCO2` | texto | Informações complementares Data 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
-| `texto_data_risco3` | `DT_RISCO3` | texto | Informações complementares Data 3. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
-| `texto_data_risco4` | `DT_RISCO4` | texto | Informações complementares Data 4. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que. | — | — |
+| `data_risco1` | `DT_RISCO1` | data | Informações complementares Data 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
+| `data_risco2` | `DT_RISCO2` | data | Informações complementares Data 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
+| `data_risco3` | `DT_RISCO3` | data | Informações complementares Data 3. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
+| `data_risco4` | `DT_RISCO4` | data | Informações complementares Data 4. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que. | — | — |
 | `codigo_mun_r1` | `CO_MUN_R1` | texto | Informações complementares Município 1. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
 | `codigo_mun_r2` | `CO_MUN_R2` | texto | Informações complementares Município 2. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |
 | `codigo_mun_r3` | `CO_MUN_R3` | texto | Informações complementares Município 3. Data e endereço se esteve em situação de risco ocorrida nos 30 dias que antecederam os primeiros sintomas. | — | — |

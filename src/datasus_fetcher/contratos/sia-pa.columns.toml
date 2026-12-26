@@ -4,6 +4,7 @@
 id = "sia-pa"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "sigla_tipo_gestao"
@@ -25,10 +26,14 @@ chave_cruzamento = true
 descricao = "Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6."
 
 [[coluna]]
-nome = "texto_competencia_referencia"
+nome = "competencia_referencia"
 nome_na_fonte = ["PA_DATREF"]
-tipo = "string"
-descricao = "Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+tipo = "date"
+formato = ["aaaamm", "aamm"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+descricao = "Data de referência da produção (competência; AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_procedimento_legado"
@@ -80,10 +85,14 @@ tipo = "string"
 descricao = "Tipo de Prestador."
 
 [[coluna]]
-nome = "texto_competencia_processamento"
+nome = "competencia_processamento"
 nome_na_fonte = ["PA_DATPR"]
-tipo = "string"
-descricao = "Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada)."
+tipo = "date"
+formato = ["aaaamm", "aamm"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+descricao = "Data de processamento da produção (AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "valor_produzido"
@@ -232,6 +241,8 @@ nome = "competencia_movimento"
 nome_na_fonte = ["PA_MVM"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Processamento / Movimento (AAAAMM)."
 
 [[coluna]]
@@ -239,6 +250,8 @@ nome = "competencia_realizacao"
 nome_na_fonte = ["PA_CMP"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Realização do Procedimento / Competência (AAAAMM)."
 
 [[coluna]]
@@ -339,6 +352,15 @@ nome = "idade_paciente_texto"
 nome_na_fonte = ["PA_IDADE"]
 tipo = "string"
 descricao = "Idade do paciente em anos."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["PA_IDADE"]
+descricao = "Anos completos, derivados de `PA_IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "idade_minima_texto"

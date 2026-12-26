@@ -28,7 +28,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 39
+    colunas: 40
   unidades_de_medida:
     valor_ato: R$
   dados_pessoais:

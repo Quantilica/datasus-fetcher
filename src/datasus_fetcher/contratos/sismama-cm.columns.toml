@@ -4,6 +4,7 @@
 id = "sismama-cm"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_uf_residencia_paciente"
@@ -86,6 +87,8 @@ nome = "competencia"
 nome_na_fonte = ["DT_ID_COMP"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência do exame (AAAAMM), convertida para o primeiro dia do mês."
 
 [[coluna]]

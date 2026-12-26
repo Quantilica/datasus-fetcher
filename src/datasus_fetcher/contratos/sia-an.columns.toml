@@ -4,12 +4,15 @@
 id = "sia-an"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "competencia_movimento"
 nome_na_fonte = ["AP_MVM"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Processamento / Movimento (AAAAMM)."
 
 [[coluna]]
@@ -43,6 +46,8 @@ nome = "competencia_atendimento"
 nome_na_fonte = ["AP_CMP"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Atendimento ao paciente / Competência (AAAAMM)."
 
 [[coluna]]
@@ -117,6 +122,31 @@ tipo = "string"
 descricao = "Número da Idade."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["AP_COIDADE", "AP_NUIDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `AP_COIDADE` e `AP_NUIDADE`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["AP_COIDADE", "AP_NUIDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `AP_COIDADE` e `AP_NUIDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["AP_COIDADE", "AP_NUIDADE"]
+descricao = "Anos completos, derivados de `AP_COIDADE` e `AP_NUIDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "sexo"
 nome_na_fonte = ["AP_SEXO"]
 tipo = "string"
@@ -164,6 +194,7 @@ nome = "data_inicio_validade"
 nome_na_fonte = ["AP_DTINIC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de INÍCIO validade (AAAAMMDD)."
 
 [[coluna]]
@@ -171,6 +202,7 @@ nome = "data_fim_validade"
 nome_na_fonte = ["AP_DTFIM"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de FIM validade (AAAAMMDD)."
 
 [[coluna]]
@@ -226,6 +258,8 @@ nome = "data_ocorrencia"
 nome_na_fonte = ["AP_DTOCOR"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Ocorrência que substitui a data de FIM de validade."
 
 [[coluna]]
@@ -255,9 +289,13 @@ chave_cruzamento = true
 descricao = "Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde)."
 
 [[coluna]]
-nome = "texto_data_solicitacao"
+nome = "data_solicitacao"
 nome_na_fonte = ["AP_DTSOLIC"]
-tipo = "string"
+tipo = "date"
+formato = "ymd"
+sentinelas = ["00000000"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Solicitação (AAAAMMDD)."
 
 [[coluna]]
@@ -265,6 +303,9 @@ nome = "data_autorizacao"
 nome_na_fonte = ["AP_DTAUT"]
 tipo = "date"
 formato = "ymd"
+sentinelas = ["00000000"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Autorização (AAAAMMDD)."
 
 [[coluna]]
@@ -299,6 +340,8 @@ nome = "data_primeira_dialise"
 nome_na_fonte = ["AN_DTPDR"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data (AAAAMMDD) da PRIMEIRA diálise realizada."
 
 [[coluna]]

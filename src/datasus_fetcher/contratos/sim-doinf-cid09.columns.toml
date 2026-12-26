@@ -4,6 +4,7 @@
 id = "sim-doinf-cid09"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "numero_sequencial_registro"
@@ -24,10 +25,14 @@ tipo = "string"
 descricao = "Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
-nome = "texto_data_registro_legado"
+nome = "data_registro_legado"
 nome_na_fonte = ["DATAREG"]
-tipo = "string"
-descricao = "Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+tipo = "date"
+formato = "aammdd"
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+descricao = "Data do registro do óbito (AAMMDD, leiaute antigo; o valor de 4 dígitos, AAMM, é parcial e vira nulo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_tipo_obito"
@@ -39,7 +44,19 @@ descricao = "Tipo do óbito Óbito fetal: morte antes da expulsão ou da extraç
 nome = "texto_data_obito_legado"
 nome_na_fonte = ["DATAOBITO"]
 tipo = "string"
-descricao = "Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`)."
+descricao = "Data do óbito (AAMMDD, leiaute antigo). Texto original (AAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito_legado`."
+
+[[coluna]]
+nome = "data_obito_legado"
+nome_na_fonte = ["DATAOBITO_DATA"]
+tipo = "date"
+formato = "aammdd"
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DATAOBITO"]
+descricao = "Data derivada de `texto_data_obito_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_estado_civil_legado"
@@ -57,13 +74,51 @@ descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais com
 nome = "texto_data_nascimento_legado"
 nome_na_fonte = ["DATANASC"]
 tipo = "string"
-descricao = "Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`)."
+sentinelas = ["00000000"]
+descricao = "Data de nascimento do falecido (AAAAMMDD, leiaute antigo). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento_legado`."
+
+[[coluna]]
+nome = "data_nascimento_legado"
+nome_na_fonte = ["DATANASC_DATA"]
+tipo = "date"
+formato = "ymd"
+sentinelas = ["00000000"]
+data_minima = "1850-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DATANASC"]
+descricao = "Data derivada de `texto_data_nascimento_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "codigo_local_ocorrencia"

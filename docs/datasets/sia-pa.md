@@ -149,7 +149,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `sigla_tipo_gestao` | `PA_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado. | — | — |
 | `codigo_municipio_gestao` | `PA_GESTAO` | texto | Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual. | — | — |
 | `codigo_cnes_executante` | `PA_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6. | — | — |
-| `texto_competencia_referencia` | `PA_DATREF` | texto | Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia_referencia` | `PA_DATREF` | data | Data de referência da produção (competência; AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_procedimento_legado` | `PA_CODPRO` | texto | Código do procedimento (tabela de procedimentos do leiaute antigo, anterior à SIGTAP) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_especialidade` | `PA_CODESP` | texto | Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `tipo_procedimento` | `PA_TIPPRO` | texto | Tipo de procedimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -158,7 +158,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `quantidade_aprovada` | `PA_QTDAPR` | inteiro | Quantidade Aprovada do procedimento. | — | — |
 | `codigo_situacao_producao` | `PA_INDICA` | texto | Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial. | — | — |
 | `codigo_tipo_prestador` | `PA_TIPPRE` | texto | Tipo de Prestador. | — | — |
-| `texto_competencia_processamento` | `PA_DATPR` | texto | Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia_processamento` | `PA_DATPR` | data | Data de processamento da produção (AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `valor_produzido` | `PA_VALPRO` | decimal | Valor Produzido (APRESENTADO). | R$ | — |
 | `valor_aprovado` | `PA_VALAPR` | decimal | Valor Aprovado do procedimento. | R$ | — |
 | `codigo_municipio_estabelecimento` | `PA_UFMUN` | texto | Unidade da Federação + Código do Município onde está localizado o estabelecimento. | — | — |
@@ -199,6 +199,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cid_causas_associadas` | `PA_CIDCAS` | texto | CID Causas Associadas (APAC). | — | — |
 | `codigo_carater_atendimento` | `PA_CATEND` | texto | Caráter de Atendimento (APAC ou BPA-I). | — | — |
 | `idade_paciente_texto` | `PA_IDADE` | texto | Idade do paciente em anos. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `PA_IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `idade_minima_texto` | `IDADEMIN` | texto | Idade mínima do paciente para realização do procedimento. | — | — |
 | `idade_maxima_texto` | `IDADEMAX` | texto | Idade máxima do paciente para realização do procedimento. | — | — |
 | `indicador_compatibilidade_idade` | `PA_FLIDADE` | texto | Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO. | — | — |

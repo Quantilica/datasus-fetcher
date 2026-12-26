@@ -27,7 +27,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 101
+    colunas: 105
   dados_pessoais:
   - coluna: dtnasc
     categoria: data de nascimento
@@ -153,10 +153,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
-| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. | — | — |
+| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito`. | — | — |
+| `data_obito` | `DTOBITO_DATA` | data | Data derivada de `texto_data_obito`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_naturalidade` | `NATURAL` | texto | Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País. | — | — |
-| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `DTNASC_DATA` | data | Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
 | `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
 | `codigo_estado_civil` | `ESTCIV` | texto | Situação conjugal do falecido informada pelos familiares. | — | — |
@@ -197,11 +202,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_origem_registro` | `ORIGEM` | texto | Origem do registro: 01 Oracle; 02 banco estadual disponibilizado via FTP; 03 banco SEADE; 9 ignorado. | — | — |
 | `texto_hora_obito` | `HORAOBITO` | texto | Horário do óbito. | — | — |
 | `codigo_municipio_svo_iml` | `COMUNSVOIM` | texto | Código do município do SVO ou do IML. | — | — |
-| `texto_data_atestado` | `DTATESTADO` | texto | Data em que o atestado foi assinado. | — | — |
+| `data_atestado` | `DTATESTADO` | data | Data em que o atestado foi assinado. | — | — |
 | `indicador_obito_investigado` | `TPPOS` | texto | Óbito investigado. | — | — |
 | `data_investigacao` | `DTINVESTIG` | data | Data da investigação do óbito. | — | — |
 | `cid_causa_basica_original` | `CAUSABAS_O` | texto | Causa básica informada antes da resseleção. | — | — |
-| `data_cadastro` | `DTCADASTRO` | data | Data do cadastro do óbito. | — | — |
+| `data_cadastro` | `DTCADASTRO` | data | Data do cadastro do óbito (DDMMAAAA; o dia sem o zero à esquerda, `1092014`, também é lido). | — | — |
 | `codigo_fonte_investigacao` | `FONTEINV` | texto | Fonte de investigação. | — | — |
 | `data_recebimento` | `DTRECEBIM` | data | Data do recebimento. | — | — |
 | `data_recebimento_original_legado` | `DTRECORIG` | data | Data de recebimento original do registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -245,7 +250,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_bairro_ocorrencia` | `CODBAIOCOR` | texto | Código do bairro de ocorrência do óbito. | — | — |
 | `codigo_cartorio_registro` | `CODCART` | texto | Código do cartório de registro do óbito. | — | — |
 | `codigo_municipio_cartorio` | `CODMUNCART` | texto | Código IBGE do município do cartório de registro. | — | — |
-| `texto_data_registro_cartorio` | `DTREGCART` | texto | Data do registro do óbito no cartório (DDMMAAAA), preservada como texto por eventuais inconsistências históricas. | — | — |
+| `data_registro_cartorio` | `DTREGCART` | data | Data do registro do óbito no cartório (DDMMAAAA), preservada como texto por eventuais inconsistências históricas. | — | — |
 | `indicador_diferenca_data_exportacao` | `EXPDIFDATA` | texto | Indicador de diferença de datas de exportação no leiaute histórico. | — | — |
 | `numero_dn` | `NUMERODN` | texto | Número da Declaração de Nascido Vivo (DN) vinculada ao óbito. | — | — |
 | `numero_registro_cartorio` | `NUMREGCART` | texto | Número do registro do óbito no cartório. | — | — |

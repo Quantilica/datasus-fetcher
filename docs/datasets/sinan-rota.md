@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 74
+    colunas: 76
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -132,7 +132,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
 | `codigo_suspeit` | `CS_SUSPEIT` | texto | Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos). | — | — |
 | `codigo_mening` | `CS_MENING` | texto | Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -142,6 +142,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_primeiros_sintomas` | `DT_SIN_PRI` | data | Data dos primeiros sintomas / Diagnóstico. | — | — |
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
@@ -161,15 +164,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `leite` | `LEITE` | texto | Aleitamento Materno. | — | — |
 | `tipo_leite` | `TIPO_LEITE` | texto | Tipo de leite consumido pela criança (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `vacina` | `VACINA` | texto | Vacina contra Rotavírus. | — | — |
-| `texto_data_1vac` | `DT_1VAC` | texto | Data da aplicação 1ª dose. e_1. | — | — |
+| `data_1vac` | `DT_1VAC` | data | Data da aplicação 1ª dose. e_1. | — | — |
 | `lote1` | `LOTE1` | texto | Lote da vacina 1ª dose. Número do lote da vacina 1ª dose. | — | — |
 | `lab_prod1` | `LAB_PROD1` | texto | Laboratório produtor 1ª dose. se_1. | — | — |
-| `texto_data_2vac` | `DT_2VAC` | texto | Data da aplicação 2ª dose. e_2. | — | — |
+| `data_2vac` | `DT_2VAC` | data | Data da aplicação 2ª dose. e_2. | — | — |
 | `lote2` | `LOTE2` | texto | Lote da vacina 2ª dose. Número do lote da vacina 2ª dose. | — | — |
 | `lab_prod2` | `LAB_PROD2` | texto | Laboratório produtor 2ª dose. se_2. | — | — |
 | `vop_vorh` | `VOP_VORH` | texto | Vacina oral contra poliomielite/rotavírus humano: registro de doses (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_vop` | `DT_VOP` | texto | Data da última dose de VOP. | — | — |
-| `texto_data_fezes` | `DT_FEZES` | texto | Data da coleta da amostra de fezes. Data da coleta de Fezes. | — | — |
+| `data_vop` | `DT_VOP` | data | Data da última dose de VOP. | — | — |
+| `data_fezes` | `DT_FEZES` | data | Data da coleta da amostra de fezes. Data da coleta de Fezes. | — | — |
 | `rota_r` | `ROTA_R` | texto | Resultado do teste para rotavírus (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `genot_g` | `GENOT_G` | texto | Qual o genótipo G:. Nome do genótipo G. | — | — |
 | `genot_p` | `GENOT_P` | texto | Qual o genótipo P:. Nome do genótipo P. | — | — |
@@ -181,7 +184,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `nome_paras` | `NOME_PARAS` | texto | Se sim, qual parasita. | — | — |
 | `medicament` | `MEDICAMENT` | texto | Uso de medicamento antes da coleta. | — | — |
 | `out_medic` | `OUT_MEDIC` | texto | Se sim, qual?. Nome de outro medicamento antes da coleta. | — | — |
-| `texto_data_envio` | `DT_ENVIO` | texto | Data de envio da amostra ao LACEN. _lacen. | — | — |
+| `data_envio` | `DT_ENVIO` | data | Data de envio da amostra ao LACEN. _lacen. | — | — |
 | `acondic` | `ACONDIC` | texto | Acondicionamento da amostra. nto_amostra. | — | — |
 | `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
 | `codigo_criterio_confirmacao` | `CRITERIO` | texto | Critério de Confirmação/ Descarte. | — | — |
@@ -191,12 +194,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |

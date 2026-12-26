@@ -2,21 +2,9 @@
 
 from __future__ import annotations
 
-# Sentinel values representing missing or null entries in DATASUS DBF files
-SENTINEL_NULLS = {
-    "",
-    " ",
-    "  ",
-    "   ",
-    "NA",
-    "null",
-    "NULL",
-    "None",
-    "none",
-    "999999",
-    "99999999",
-    "00000000",
-}
+# Não há lista global de valores que viram nulo: vazio e espaços viram nulo em toda
+# coluna de texto (``wrangle_datasus``) e cada coluna do contrato declara as suas
+# ``sentinelas`` (``999999`` é o município "ignorado" do SIA-PA, não ausência).
 
 # Administrative and classification codes that MUST be preserved as clean
 # strings with leading zeros
@@ -107,73 +95,34 @@ CODE_COLUMNS = {
     "ESCOL",
 }
 
-# Columns containing dates: YYYYMMDD text (SIH, CNES...) or ``D`` fields of
-# the .dbf (SINAN), which the reader already returns as dates. Both end up as
-# pl.Date in wrangle_datasus.
-DATE_COLUMNS = {
-    "DT_INTER",
-    "DT_SAIDA",
-    "DT_NASC",
-    "DT_OBITO",
-    "DT_NOTIF",
-    "DT_SIN_PRI",
-    "DT_DIGITA",
-    "DT_INVEST",
-    "DT_INTERNA",
-    "DT_DESL",
-    "DT_ENVIO",
-    "DT_PROCESS",
-    "DT_CAD",
-    "DT_ATEND",
-    "DT_OCOR",
-    "DATA",
-    "DT_REG",
-}
+# Datas, valores monetários e contagens NÃO têm mais lista aqui: o leitor entrega
+# o texto (ou o tipo nativo do DBF) e o contrato do dataset converte, pelo
+# ``formato`` de cada coluna. Os campos de data do SIM (DTOBITO, DTNASC...) são
+# DDMMAAAA texto e ficam como texto no contrato quando podem ser parciais (1996 a
+# 2005: só o ano, ou mês e ano), com uma ``data_*`` derivada (``DATAS_DERIVADAS``).
 
-# The SIM date fields (DTOBITO, DTNASC, DTATESTADO...) are DDMMYYYY text and
-# are deliberately left as text: from 1996 to 2005 hundreds of values per year
-# are partial (year only, "1996", or month and year, "011996"), and a few are
-# not dates ("00101976", "09202003"). Parsing them would turn those into null.
-
-# Columns containing monetary values (SUS reimbursements, hospital expenses)
-FLOAT_COLUMNS = {
-    "VAL_TOT",
-    "VAL_UTI",
-    "VAL_SH",
-    "VAL_SP",
-    "VAL_SADT",
-    "VAL_RN",
-    "VAL_ACOMP",
-    "VAL_ORTP",
-    "VAL_SANGUE",
-    "VAL_SADT_E",
-    "VAL_SH_FED",
-    "VAL_SP_FED",
-    "VAL_SH_GES",
-    "VAL_SP_GES",
-    "VAL_UCI",
-    "VAL_TOT_U",
-    "VAL_LIQ",
-    "VAL_BRUT",
-    "VAL_BASE",
-    "VAL_PROC",
-    "VAL_COBR",
-    "VAL_APROV",
-    "VAL_REAJ",
-}
-
-# Columns containing integer counts. QTDFILVIVO and QTDFILMORT (SIM, SINASC)
-# are left as text on purpose: "99" means "unknown", not 99 children, and the
-# files carry a few non-numeric values ("XX" in SIM 1996 GO, "9." in 2002 SP).
-INTEGER_COLUMNS = {
-    "DIAS_PERM",
-    "QT_DIARIAS",
-    "QTDE_PROC",
-    "QTD_FILHOS",
-    "CONSULTAS",
-    "ANO",
-    "ANO_DENGUE_ANTERIOR",
-    "MES",
+#: Campos de texto copiados, no leitor, para um campo de origem próprio, de onde o
+#: contrato tira uma data derivada (a coluna texto_* com o valor original fica).
+#: Por dataset: campo da fonte -> nome do campo derivado (derivada_de e
+#: nome_na_fonte dos contratos; tests/test_idade_derivadas.py confere).
+DATAS_DERIVADAS: dict[str, dict[str, str]] = {
+    "sia-ps": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
+    "sia-sad": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
+    "sim-do-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-do-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sim-doext-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-doext-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sim-dofet-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-dofet-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sim-doinf-cid09": {"DATAOBITO": "DATAOBITO_DATA", "DATANASC": "DATANASC_DATA"},
+    "sim-doinf-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sim-domat-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sim-dorext-cid10": {"DTOBITO": "DTOBITO_DATA", "DTNASC": "DTNASC_DATA"},
+    "sinasc-dn": {
+        "DATA_CART": "DATA_CART_DATA",
+        "DATA_NASC": "DATA_NASC_DATA",
+        "DTNASC": "DTNASC_DATA",
+    },
 }
 
 

@@ -4,6 +4,7 @@
 id = "siscolo-hc"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_unidade_solicitante"
@@ -54,6 +55,8 @@ nome = "data_nascimento_paciente"
 nome_na_fonte = ["DT_PAC_NAS"]
 tipo = "date"
 formato = "dmy"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
@@ -105,6 +108,8 @@ nome = "competencia"
 nome_na_fonte = ["DT_ID_COMP"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência do exame (AAAAMM), convertida para o primeiro dia do mês."
 
 [[coluna]]
@@ -268,6 +273,8 @@ nome = "data_exame_histopatologico"
 nome_na_fonte = ["DT_HIS_EXA"]
 tipo = "date"
 formato = "dmy"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
@@ -275,6 +282,8 @@ nome = "data_recebimento_histopatologico"
 nome_na_fonte = ["DT_HIS_REC"]
 tipo = "date"
 formato = "dmy"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]

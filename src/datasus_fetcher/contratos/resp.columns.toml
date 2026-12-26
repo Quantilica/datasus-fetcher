@@ -4,6 +4,7 @@
 id = "resp"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_sequencial"
@@ -16,6 +17,8 @@ nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de preenchimento do formulário de notificação."
 
 [[coluna]]
@@ -35,6 +38,8 @@ nome = "data_nascimento_mae"
 nome_na_fonte = ["DT_NASCMAE"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da gestante ou mãe."
 
 [[coluna]]
@@ -86,7 +91,9 @@ descricao = "Sexo da criança, recém-nascido, feto ou natimorto (1 masculino, 2
 nome = "data_nascimento"
 nome_na_fonte = ["DT_NASC"]
 tipo = "date"
-formato = "ymd"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da criança, recém-nascido ou feto."
 
 [[coluna]]
@@ -185,6 +192,8 @@ nome = "data_sintoma"
 nome_na_fonte = ["DT_SINTOMA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data provável de início dos sintomas da gestante ou mãe."
 
 [[coluna]]
@@ -422,6 +431,8 @@ nome = "data_ultrassom"
 nome_na_fonte = ["DT_USS"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ultrassonografia realizada na gestação."
 
 [[coluna]]
@@ -435,6 +446,8 @@ nome = "data_transfontanela"
 nome_na_fonte = ["DT_TRANSF"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ultrassonografia transfontanela."
 
 [[coluna]]
@@ -448,6 +461,8 @@ nome = "data_tomografia"
 nome_na_fonte = ["DT_TC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da tomografia computadorizada."
 
 [[coluna]]
@@ -461,6 +476,8 @@ nome = "data_ressonancia"
 nome_na_fonte = ["DT_RS"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ressonância magnética."
 
 [[coluna]]
@@ -493,7 +510,9 @@ descricao = "Evolução para óbito (1 sim, 2 não, 9 ignorado)."
 nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
-formato = "ymd"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito."
 
 [[coluna]]
@@ -525,6 +544,8 @@ nome = "data_ultima_alteracao"
 nome_na_fonte = ["DT_ULT_ALT"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da última atualização do registro."
 
 [[coluna]]

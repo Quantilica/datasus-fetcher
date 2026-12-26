@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 99
+    colunas: 101
   unidades_de_medida:
     peso_nascer_gramas: g
   dados_pessoais:
@@ -154,12 +154,14 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_cartorio` | `CARTORIO` | texto | Cartório de registro civil do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_registro_cartorio` | `DATA_CART` | texto | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_registro_cartorio` | `DATA_CART` | texto | Data de registro no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_registro_cartorio_legado`. | — | — |
+| `data_registro_cartorio_legado` | `DATA_CART_DATA` | data | Data derivada de `texto_data_registro_cartorio`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_local_ocorrencia_legado` | `LOCAL_OCOR` | texto | Local de ocorrência do nascimento (leiaute antigo; equivale a `LOCNASC`). | — | — |
 | `codigo_municipio_ocorrencia_legado` | `MUNI_OCOR` | texto | Município de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_coordenadoria_ocorrencia` | `CRS_OCOR` | texto | Coordenadoria Regional de Saúde (CRS) de ocorrência do nascimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_estabelecimento_ocorrencia_legado` | `ESTAB_OCOR` | texto | Estabelecimento de ocorrência do nascimento (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_nascimento_legado` | `DATA_NASC` | texto | Data de nascimento (leiaute antigo; equivale a `DTNASC`). | — | — |
+| `texto_data_nascimento_legado` | `DATA_NASC` | texto | Data de nascimento (leiaute antigo; equivale a `DTNASC`). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento_legado`. | — | — |
+| `data_nascimento_legado` | `DATA_NASC_DATA` | data | Data derivada de `texto_data_nascimento_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
 | `peso_nascer_gramas` | `PESO` | inteiro | Peso ao nascer em gramas. | g | — |
 | `codigo_raca_cor_legado` | `RACCOR` | texto | Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -196,8 +198,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_municipio_residencia` | `CODMUNRES` | texto | Código do município de residência. Em caso de óbito fetal, considerar o município de residência da mãe. | — | — |
 | `codigo_tipo_gravidez` | `GRAVIDEZ` | texto | Tipo de gravidez. | — | — |
 | `codigo_tipo_parto` | `PARTO` | texto | Tipo de parto. | — | — |
-| `faixa_consultas_pre_natal` | `CONSULTAS` | inteiro | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `faixa_consultas_pre_natal` | `CONSULTAS` | texto | Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `DTNASC_DATA` | data | Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
 | `codigo_anomalia_congenita` | `IDANOMAL` | texto | Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado). | — | — |
 | `cid_anomalia_congenita` | `CODANOMAL` | texto | Código da anomalia congênita (CID-10, capítulo Q). | — | — |
@@ -216,7 +219,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_naturalidade_mae` | `NATURALMAE` | texto | Naturalidade da mãe (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_municipio_naturalidade_mae` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | — | — |
 | `serie_escolaridade_mae` | `SERIESCMAE` | texto | Última série escolar concluída pela mãe. | — | — |
-| `texto_data_nascimento_mae` | `DTNASCMAE` | texto | Data de nascimento da mãe. | — | — |
+| `data_nascimento_mae` | `DTNASCMAE` | data | Data de nascimento da mãe. | — | — |
 | `codigo_raca_cor_mae` | `RACACORMAE` | texto | Raça/cor da mãe. | — | — |
 | `gestacoes_anteriores_codigo` | `QTDGESTANT` | texto | Número de gestações anteriores. | — | — |
 | `partos_normais_codigo` | `QTDPARTNOR` | texto | Número de partos vaginais anteriores. | — | — |

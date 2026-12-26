@@ -28,7 +28,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 76
+    colunas: 78
   unidades_de_medida:
     valor_apac_aprovado: R$
   dados_pessoais:
@@ -152,6 +152,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cns_paciente` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente. | — | — |
 | `codigo_unidade_idade` | `AP_COIDADE` | texto | Código da Idade do paciente. | — | — |
 | `idade_valor_texto` | `AP_NUIDADE` | texto | Número da Idade. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `AP_COIDADE` e `AP_NUIDADE`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `AP_COIDADE` e `AP_NUIDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `AP_COIDADE` e `AP_NUIDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `AP_SEXO` | texto | Sexo do paciente. | — | — |
 | `codigo_raca_cor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
 | `codigo_municipio_residencia_paciente` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente. | — | — |
@@ -174,7 +177,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_carater_atendimento` | `AP_CATEND` | texto | Caráter do Atendimento. | — | — |
 | `numero_apac_anterior` | `AP_APACANT` | texto | Número APAC Anterior. | — | — |
 | `codigo_cnes_solicitante` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
-| `texto_data_solicitacao` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD). | — | — |
+| `data_solicitacao` | `AP_DTSOLIC` | data | Data da Solicitação (AAAAMMDD). | — | — |
 | `data_autorizacao` | `AP_DTAUT` | data | Data da Autorização (AAAAMMDD). | — | — |
 | `cid_causas_associadas` | `AP_CIDCAS` | texto | CID Causas Associadas. | — | — |
 | `cid_principal` | `AP_CIDPRI` | texto | CID Principal. | — | — |
@@ -188,7 +191,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_identificacao_patologica` | `AR_DTIDEN` | data | Data da identificação patológica do caso (AAAAMMDD). | — | — |
 | `radio_indicador_tratamento_anterior` | `AR_TRANTE` | texto | Tratamentos anteriores (S = Sim; N = Não). | — | — |
 | `radio_cid_tratamento_anterior_1` | `AR_CIDINI1` | texto | CID 1º Tratamento anterior. | — | — |
-| `radio_texto_data_inicio_tratamento_anterior_1` | `AR_DTINI1` | texto | Data de INÍCIO (AAAAMMDD) 1º tratamento anterior. | — | — |
+| `radio_data_inicio_tratamento_anterior_1` | `AR_DTINI1` | data | Data de INÍCIO (AAAAMMDD) 1º tratamento anterior. | — | — |
 | `radio_cid_tratamento_anterior_2` | `AR_CIDINI2` | texto | CID 2º Tratamento anterior. | — | — |
 | `data_inicio_tratamento_anterior_2` | `AR_DTINI2` | data | Data de INÍCIO (AAAAMMDD) 2º tratamento anterior. | — | — |
 | `radio_cid_tratamento_anterior_3` | `AR_CIDINI3` | texto | CID 3º Tratamento anterior. | — | — |

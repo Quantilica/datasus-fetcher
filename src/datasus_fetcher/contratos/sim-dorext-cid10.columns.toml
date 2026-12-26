@@ -4,6 +4,7 @@
 id = "sim-dorext-cid10"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_origem_registro"
@@ -21,7 +22,18 @@ descricao = "Tipo do óbito Óbito fetal: morte antes da expulsão ou da extraç
 nome = "texto_data_obito"
 nome_na_fonte = ["DTOBITO"]
 tipo = "string"
-descricao = "Data em que occoreu o óbito."
+descricao = "Data em que occoreu o óbito. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito`."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DTOBITO_DATA"]
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTOBITO"]
+descricao = "Data derivada de `texto_data_obito`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "texto_hora_obito"
@@ -46,13 +58,49 @@ descricao = "Código do município de naturalidade do falecido."
 nome = "texto_data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "string"
-descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
+descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DTNASC_DATA"]
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTNASC"]
+descricao = "Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
@@ -306,9 +354,12 @@ chave_cruzamento = true
 descricao = "Código do município do SVO ou do IML."
 
 [[coluna]]
-nome = "texto_data_atestado"
+nome = "data_atestado"
 nome_na_fonte = ["DTATESTADO"]
-tipo = "string"
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data em que o atestado foi assinado."
 
 [[coluna]]
@@ -346,6 +397,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DTINVESTIG"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação do óbito."
 
 [[coluna]]
@@ -359,7 +412,9 @@ descricao = "Causa básica informada antes da resseleção."
 nome = "data_cadastro"
 nome_na_fonte = ["DTCADASTRO"]
 tipo = "date"
-formato = "ddmmaaaa"
+formato = ["ddmmaaaa", "dmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro do óbito."
 
 [[coluna]]
@@ -403,6 +458,8 @@ nome = "data_recebimento"
 nome_na_fonte = ["DTRECEBIM"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do recebimento."
 
 [[coluna]]
@@ -417,6 +474,8 @@ nome = "data_recebimento_original"
 nome_na_fonte = ["DTRECORIGA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo Criado no Tratamento para Data do recebimento original."
 
 [[coluna]]
@@ -469,6 +528,8 @@ nome = "data_cadastro_investigacao"
 nome_na_fonte = ["DTCADINV"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro de investigação."
 
 [[coluna]]
@@ -482,6 +543,8 @@ nome = "data_conclusao_investigacao"
 nome_na_fonte = ["DTCONINV"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da conclusão da investigação."
 
 [[coluna]]
@@ -514,6 +577,8 @@ nome = "data_cadastro_investigacao_infantil"
 nome_na_fonte = ["DTCADINF"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Quando preenchido indica se a investigação foi realizada."
 
 [[coluna]]
@@ -527,6 +592,8 @@ nome = "data_conclusao_caso"
 nome_na_fonte = ["DTCONCASO"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de conclusão do caso."
 
 [[coluna]]
