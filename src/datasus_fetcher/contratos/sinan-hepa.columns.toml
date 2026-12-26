@@ -315,7 +315,7 @@ nome = "data_acident"
 nome_na_fonte = ["DT_ACIDENT"]
 tipo = "date"
 formato = ["ymd", "dmy"]
-data_minima = "1975-01-01"
+data_minima = "1900-01-01"
 data_maxima = "geracao"
 descricao = "Data do Acidente ou Transfusão ou Transplante. Informar data do acidente com material biológico ou data da transfusão de sangue/derivados ou data do transplante."
 
