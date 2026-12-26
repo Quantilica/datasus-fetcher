@@ -1,0 +1,131 @@
+# Pacotes de tabelas auxiliares (`_auxiliar/<sistema>/<arquivo>@<carimbo>.zip`) e a vigencia.
+#
+# `arquivo`: nome do ZIP sem extensao nem carimbo (a comparacao ignora a caixa).
+# Pacote historico: periodo no nome (`TAB_SIA_199407-199910` = 1994-07-01 a 1999-10-31).
+# Pacote vigente: sem `fim`. O `inicio` do vigente vem da pasta do FTP (`200801_` em
+# `SIASUS/200801_/Auxiliar`) quando a pasta o traz; sem ele fica nulo (nota da Fase 0,
+# secao 2.2). Fora desta lista (nao convertidos): TAB_POP (IBGE, decisao pendente),
+# NASC_NOV_TAB (espelho de Arq_Para_Tabulacao_A_Partir_1996, fora das pastas de
+# `meta.auxiliary_tables`), Docs_*, rar e PDFs.
+
+[[pacote]]
+sistema = "sia"
+arquivo = "TAB_SIA"
+inicio = "2008-01-01"
+
+[[pacote]]
+sistema = "sia"
+arquivo = "TAB_SIA_199407-199910"
+inicio = "1994-07-01"
+fim = "1999-10-31"
+
+[[pacote]]
+sistema = "sia"
+arquivo = "TAB_SIA_199911-200307"
+inicio = "1999-11-01"
+fim = "2003-07-31"
+
+[[pacote]]
+sistema = "sia"
+arquivo = "TAB_SIA_200308-200712"
+inicio = "2003-08-01"
+fim = "2007-12-31"
+
+[[pacote]]
+sistema = "sih"
+arquivo = "TAB_SIH"
+inicio = "2008-01-01"
+
+[[pacote]]
+sistema = "sih"
+arquivo = "TAB_SIH_199201-199712"
+inicio = "1992-01-01"
+fim = "1997-12-31"
+
+[[pacote]]
+sistema = "sih"
+arquivo = "TAB_SIH_199801-200307"
+inicio = "1998-01-01"
+fim = "2003-07-31"
+
+[[pacote]]
+sistema = "sih"
+arquivo = "TAB_SIH_200308-200712"
+inicio = "2003-08-01"
+fim = "2007-12-31"
+
+[[pacote]]
+sistema = "sim"
+arquivo = "OBITOS_CID10_TAB"
+inicio = "1996-01-01"
+
+[[pacote]]
+sistema = "sim"
+arquivo = "OBITOS_CID9_TAB"
+inicio = "1979-01-01"
+fim = "1995-12-31"
+
+[[pacote]]
+sistema = "sinasc"
+arquivo = "Arq_Para_Tabulacao_A_Partir_1996"
+inicio = "1996-01-01"
+
+[[pacote]]
+sistema = "sinasc"
+arquivo = "Arq_Para_Tabulacao_Ate_1995"
+inicio = "1994-01-01"
+fim = "1995-12-31"
+
+[[pacote]]
+sistema = "cnes"
+arquivo = "TAB_CNES"
+inicio = "2005-08-01"
+
+[[pacote]]
+sistema = "ciha"
+arquivo = "TAB_CIHA"
+inicio = "2011-01-01"
+
+[[pacote]]
+sistema = "cih"
+arquivo = "TAB_CIH"
+inicio = "2008-01-01"
+fim = "2010-12-31"
+
+[[pacote]]
+sistema = "cmd"
+arquivo = "Tab_CMD"
+inicio = "2017-01-01"
+
+[[pacote]]
+sistema = "sinan"
+arquivo = "TAB_SINANNET"
+
+[[pacote]]
+sistema = "sinan"
+arquivo = "TAB_SINANONLINE"
+
+[[pacote]]
+sistema = "siscolo"
+arquivo = "TAB_SISCOLO4"
+
+[[pacote]]
+sistema = "sismama"
+arquivo = "TAB_SISMAMA"
+
+[[pacote]]
+sistema = "sisprenatal"
+arquivo = "TAB_SISPRENATAL"
+inicio = "2012-01-01"
+
+[[pacote]]
+sistema = "pce"
+arquivo = "tab_pce"
+
+[[pacote]]
+sistema = "po"
+arquivo = "PAINEL_ONCOLOGIA"
+
+[[pacote]]
+sistema = "resp"
+arquivo = "tabresp"
