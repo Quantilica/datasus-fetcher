@@ -394,6 +394,22 @@ def test_convert_pula_o_que_esta_em_dia(tmp_path: Path) -> None:
     assert de_novo.errors == [] and de_novo.converted == 0 and de_novo.skipped >= 3
 
 
+def test_dominio_colunas_declara_que_foi_gerado(tmp_path: Path) -> None:
+    from quantilica.analytics.lake_audit import lake_audit
+
+    bruto, lake = _bruto(tmp_path), tmp_path / "lake"
+    converter.convert(bruto, lake)
+    (arquivo,) = (lake / "datasus" / "dominio-colunas").rglob("*.parquet")
+    assert pl.read_parquet_metadata(arquivo)["quantilica.generated_from"] == "contratos"
+    relatorio = lake_audit(lake, converters={})
+    assert [f for f in relatorio.findings if f.category == "sem_proveniencia"] == []
+
+    # gravado antes da declaração: igual no conteúdo, mas é regravado
+    pl.read_parquet(arquivo).write_parquet(arquivo)
+    assert converter.convert(bruto, lake).converted == 1
+    assert pl.read_parquet_metadata(arquivo)["quantilica.generated_from"] == "contratos"
+
+
 def test_convert_filtra_por_dataset(tmp_path: Path) -> None:
     bruto, lake = _bruto(tmp_path), tmp_path / "lake"
     converter.convert(bruto, lake, datasets=["dominio-sih"])

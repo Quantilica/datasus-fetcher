@@ -48,6 +48,8 @@ from datasus_fetcher.lake_cnv import (
 SOURCE_ID = "datasus"
 COMUM = "dominio-comum"
 COLUNAS = "dominio-colunas"
+#: Chave do rodapé que diz do que um Parquet sem arquivo bruto foi gerado.
+_GERADO_DE = "quantilica.generated_from"
 PREFIXO = "dominio-"
 #: Sistemas com ``dominio-<sistema>`` (ordem: a da prioridade de fonte do comum).
 SISTEMAS: tuple[str, ...] = (
@@ -719,11 +721,17 @@ def frame_colunas(
 
 
 def _quadro_gravado(dataset_dir: Path) -> pl.DataFrame | None:
-    """O ``dominio-colunas`` já no lake (sem a coluna ``_origem``), ou ``None``."""
+    """O ``dominio-colunas`` já no lake (sem a coluna ``_origem``), ou ``None``.
+
+    Arquivo sem ``quantilica.generated_from`` no rodapé também dá ``None``: sem a
+    declaração a auditoria do lake o reprova, então ele é regravado.
+    """
     arquivos = sorted(dataset_dir.rglob(f"{COLUNAS}*.parquet"))
     if not arquivos:
         return None
     try:
+        if any(not pl.read_parquet_metadata(a).get(_GERADO_DE) for a in arquivos):
+            return None
         return pl.concat([pl.read_parquet(a) for a in arquivos]).select(
             list(SCHEMA_COLUNAS)
         )
@@ -792,6 +800,7 @@ def convert_colunas(
         file_key_name=COLUNAS,
         contract=contrato_de(COLUNAS),
         converter=converter,
+        generated_from="contratos",
     )
     result.converted += 1
 

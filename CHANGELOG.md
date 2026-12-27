@@ -14,6 +14,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Colunas de data derivadas nas datas parciais do SIM e do SINASC e em `data_motivo_saida` do SIA-PS/SAD.
 - `scripts/paridade_conversao.py` e `scripts/paridade_diferencas.json`: paridade da conversão contra `origin/main`.
 - README: seções "Datas" e "Idade".
+- `dominio-colunas` declara no rodapé que foi gerado dos contratos (`quantilica.generated_from`), o que a auditoria do lake exige de um Parquet sem arquivo bruto.
 
 ### Alterado
 
