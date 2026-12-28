@@ -7,6 +7,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Removido
+
+- `sync`: as opções `--convert` e `--parquet-dir` (conversão para Parquet avulso logo após o download; `--parquet-dir` já estava depreciada). Para converter o que foi baixado, use `datasus-fetcher convert` (Lake Hive Parquet) ou `datasus-fetcher pipeline` (download e conversão em lote). A função `convert_directory` e o comando `decompress` de pasta não mudam.
+
 ## [0.26.3] - 2026-12-23
 
 ### Alterado
