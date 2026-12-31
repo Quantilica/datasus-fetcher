@@ -208,7 +208,6 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "laco"
 nome_na_fonte = ["LACO"]
 tipo = "string"
-dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Prova do laço). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]

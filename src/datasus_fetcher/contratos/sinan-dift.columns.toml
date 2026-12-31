@@ -597,7 +597,6 @@ descricao = "Se Sim, Quantos?. número de comunicantes íntimos identificados."
 nome = "med_caso_s"
 nome_na_fonte = ["MED_CASO_S"]
 tipo = "string"
-dominio = "dominio-sinan/012ign"
 descricao = "Quantos casos secundários foram confirmados entre os comunicantes."
 
 [[coluna]]

@@ -416,7 +416,6 @@ descricao = "Município de hospitalização."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classintox"
 descricao = "Classificação final."
 
 [[coluna]]

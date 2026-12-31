@@ -72,7 +72,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SIM. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 318 colunas de 10 conjuntos apontam para este.
+Reúne as tabelas próprias do SIM. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 296 colunas de 10 conjuntos apontam para este.
 
 343 tabelas (216 de rótulo e 127 de agrupamento) e 517514 linhas, dos pacotes `OBITOS_CID10_TAB.zip`, `OBITOS_CID9_TAB.zip` (medido em 2026-12-31).
 

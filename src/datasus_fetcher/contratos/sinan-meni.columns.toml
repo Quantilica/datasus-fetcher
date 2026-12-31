@@ -519,7 +519,6 @@ descricao = "Doenças Pré-Existentes (Outro) Especificar. xistente_outro."
 nome = "ant_cont_n"
 nome_na_fonte = ["ANT_CONT_N"]
 tipo = "string"
-dominio = "dominio-sinan/localconmen"
 descricao = "Antecedente epidemiológico ou exposição registrado na ficha de Meningite (`ANT_CONT_N`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]

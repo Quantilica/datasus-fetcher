@@ -275,7 +275,6 @@ descricao = "Hábitos Drogas psicoativas. Hábito do paciente em uso de Drogas P
 nome = "fuma"
 nome_na_fonte = ["FUMA"]
 tipo = "string"
-dominio = "dominio-sinan/sim_nao"
 descricao = "Hábito de fumar. O paciente possui o Hábito de fumar."
 
 [[coluna]]

@@ -478,7 +478,6 @@ descricao = "Critério de Confirmação/Descarte."
 nome = "id_dg_des"
 nome_na_fonte = ["ID_DG_DES"]
 tipo = "string"
-dominio = "dominio-sinan/critrubenet"
 descricao = "Diagnóstico de descarte."
 
 [[coluna]]

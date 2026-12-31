@@ -91,7 +91,6 @@ descricao = "Código IBGE do município de residência presente em parte dos arq
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
-dominio = "dominio-resp/sexo"
 descricao = "Sexo da criança, recém-nascido, feto ou natimorto (1 masculino, 2 feminino, 9 ignorado)."
 
 [[coluna]]

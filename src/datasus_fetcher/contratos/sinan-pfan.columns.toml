@@ -474,28 +474,24 @@ descricao = "Manifestação clínica registrada na ficha de Paralisia Flácida A
 nome = "loca_mie_n"
 nome_na_fonte = ["LOCA_MIE_N"]
 tipo = "string"
-dominio = "dominio-sinan/distprox"
 descricao = "Localização MIE. Informar a localização da deficiência no membro inferior esquerdo."
 
 [[coluna]]
 nome = "loca_mse_n"
 nome_na_fonte = ["LOCA_MSE_N"]
 tipo = "string"
-dominio = "dominio-sinan/distprox"
 descricao = "Localização MSE. Informar a localização da deficiência no membro superior esquerdo."
 
 [[coluna]]
 nome = "loca_mid_n"
 nome_na_fonte = ["LOCA_MID_N"]
 tipo = "string"
-dominio = "dominio-sinan/distprox"
 descricao = "Localização MID. Informar a localização da deficiência no membro inferior direito."
 
 [[coluna]]
 nome = "loca_msd_n"
 nome_na_fonte = ["LOCA_MSD_N"]
 tipo = "string"
-dominio = "dominio-sinan/distprox"
 descricao = "Localização MSD. Informar a localização da deficiência no membro superior direito."
 
 [[coluna]]
@@ -842,27 +838,18 @@ descricao = "Data do resultado. Data do resultado da amostra."
 nome = "lab_res_f1"
 nome_na_fonte = ["LAB_RES_F1"]
 tipo = "string"
-dominio = "dominio-sinan/p1p2p3ne"
-dominio_posicao = 1
-dominio_tamanho = 1
 descricao = "Resultado. Informar o resultado liberado pelo LRR."
 
 [[coluna]]
 nome = "lab_res_f2"
 nome_na_fonte = ["LAB_RES_F2"]
 tipo = "string"
-dominio = "dominio-sinan/p1p2p3ne"
-dominio_posicao = 1
-dominio_tamanho = 1
 descricao = "Dado de exame laboratorial registrado na ficha de Paralisia Flácida Aguda (`LAB_RES_F2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "lab_res_f3"
 nome_na_fonte = ["LAB_RES_F3"]
 tipo = "string"
-dominio = "dominio-sinan/p1p2p3ne"
-dominio_posicao = 1
-dominio_tamanho = 1
 descricao = "Dado de exame laboratorial registrado na ficha de Paralisia Flácida Aguda (`LAB_RES_F3`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]

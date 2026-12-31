@@ -666,7 +666,6 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "rel_sexual"
 nome_na_fonte = ["REL_SEXUAL"]
 tipo = "string"
-dominio = "dominio-sinan/rel_sex_viol"
 descricao = "Relação da vítima com o provável autor da violência (`REL_SEXUAL`)."
 
 [[coluna]]
@@ -813,7 +812,6 @@ descricao = "Suspeita de uso de álcool."
 nome = "enc_saude"
 nome_na_fonte = ["ENC_SAUDE"]
 tipo = "string"
-dominio = "dominio-sinan/enc_saude"
 descricao = "Encaminhamento - Rede da Saúde. Informar se houve encaminhamento no setor da rede da saúdel."
 
 [[coluna]]

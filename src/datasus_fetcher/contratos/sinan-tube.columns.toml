@@ -648,7 +648,6 @@ descricao = "Populações Especiais População em situação de rua. Informar s
 nome = "pop_saude"
 nome_na_fonte = ["POP_SAUDE"]
 tipo = "string"
-dominio = "dominio-sinan/sim_nao"
 descricao = "Populações Especiais Profissional de saúde. tp_pop_saúde."
 
 [[coluna]]

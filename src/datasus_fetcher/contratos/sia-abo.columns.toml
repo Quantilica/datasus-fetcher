@@ -195,7 +195,6 @@ descricao = "Indica se a UF de residência do paciente é diferente da UF de loc
 nome = "indicador_municipio_diferente"
 nome_na_fonte = ["AP_MNDIF"]
 tipo = "string"
-dominio = "dominio-sia/invasao"
 descricao = "Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente."
 
 [[coluna]]

@@ -191,7 +191,6 @@ descricao = "História de uso de sangue ou hemoderivados nos últimos 120 dias."
 nome = "controle"
 nome_na_fonte = ["CONTROLE"]
 tipo = "string"
-dominio = "dominio-sinan/sim_nao"
 descricao = "Existência de controle sorológico na Unidade de Hemoterapia. varchar (1)."
 
 [[coluna]]

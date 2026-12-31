@@ -67,7 +67,6 @@ sim-do-cid09	codigo_obito_fetal_2_legado	dominio-sim/obitofe2	0.1615	1.0000	1.00
 sim-do-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.7138	1.0000	1.0000
 sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.2219	1.0000	1.0000
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.6069	0.6069	0.6069	00800:546482 00600:41188 61200:39070 62100:27676 54000:24112
-sim-do-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas	0.9459	0.9963	0.9963	A:8008
 sim-doext-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.2320	1.0000	1.0000
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6386	1.0000	1.0000
 sim-doext-cid09	codigo_atestante	dominio-sim/atestant	0.8324	1.0000	1.0000
@@ -98,10 +97,8 @@ sim-dofet-cid10	codigo_necropsia	dominio-sim/necrops	0.9810	1.0000	1.0000	Q:1
 sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	0.9821	0.9821	0.9996	0:15016 4:336
 sim-dofet-cid10	codigo_obito_puerperio	dominio-sim/obitopue	0.9876	0.9876	0.9876	8:2
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.6187	0.6187	0.6274	00800:138198 008:44114 00600:10588 000:10072 61200:9751
-sim-dofet-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas	0.9564	0.9977	0.9977	A:2066
 sim-dofet-cid10	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3052	1.0000	1.0000
 sim-dofet-cid10	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.8669	1.0000	1.0000
-sim-dofet-cid10	filhos_mortos_legado	dominio-sim/numfilh	0.9872	0.9872	0.9837	1:620 2:89 3:18 5:9 9:9
 sim-doinf-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.0019	1.0000	1.0000
 sim-doinf-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6499	1.0000	1.0000
 sim-doinf-cid09	codigo_atestante	dominio-sim/atestant	0.5955	1.0000	1.0000
@@ -112,7 +109,6 @@ sim-doinf-cid09	codigo_necropsia	dominio-sim/necrops	0.3736	1.0000	1.0000
 sim-doinf-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3713	1.0000	1.0000
 sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.3682	1.0000	1.0000
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.5791	0.5791	0.5791	00800:272036 00600:20555 61200:19397 62100:13699 54000:11994
-sim-doinf-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas	0.9446	0.9963	0.9963	A:4004
 sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	0.9608	0.9608	0.9609	8:1594 0:3
 sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.9359	0.9359	0.9359	00800:3 39400:1 62100:1
 sim-dorext-cid10	codigo_pais_residencia	dominio-sim/pais	0.9895	0.9895	0.9982	0:52 999:4 208:2 215:1 218:1
@@ -178,3 +174,4 @@ sismama-cm	codigo_nodulo_palpavel	dominio-sismama/cclinodu	0.6630	0.6630	1.0000	
 sismama-cm	codigo_resultado_benigno	dominio-sismama/cresbenig	0.4332	0.4332	0.9979	0:66901 9:106
 sismama-cm	codigo_resultado_derrame_papilar	dominio-sismama/cresderpap	0.3697	0.3697	1.0000	0:74522
 sismama-cm	codigo_resultado_paaf	dominio-sismama/presulpaaf	0.4933	0.4933	1.0000	0:59911
+sismama-hm	codigo_neoplasia_maligna	dominio-sismama/cneomalig	0.9733	0.9733	0.9657	000:1734 006:1567 007:79 008:74 003:67

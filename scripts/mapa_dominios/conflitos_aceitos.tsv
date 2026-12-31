@@ -2,7 +2,7 @@
 # Colunas com curinga (fnmatch); vale a primeira linha que casar. O teste falha se
 # aparecer divergência sem linha aqui ou se uma linha deixar de casar.
 dataset	coluna	dominio	candidata	motivo
-sia-*	*cid*	dominio-sia/s_cid	tab_sia*/cid	resíduo: a tabela vigente rotula C610, C200, C560, N182 e afins como CID não identificado (4 milhões de 7,5 bilhões de linhas do SIA-PA); a tabela cid de 2007 e antes rotula a categoria
+sia-*	*cid*	dominio-sia/s_cid	tab_sia*/cid	a tabela de 2007 e antes rotula a categoria de códigos (C610, C200, C560, N182 e afins) que a vigente não nomeia; o conversor retira da vigente o "CID não identificado" desses códigos, que ficam sem rótulo
 sia-pa	codigo_especialidade	dominio-sia/ativprof	tab_sia_199407-199910/atvprf02	resíduo: 49, 56, 47 e 94 a 99 eram atividade indevida em 1994-1995 (37 mil de 600 milhões de linhas); os demais só mudam a redação
 *	*cid*	*/cid*	*/cid*	granularidade: outro nível da mesma CID (categoria, subcategoria, capítulo)
 *	*cid*	*/cid10*	*/c*	granularidade: outro nível da mesma CID (categoria, subcategoria, capítulo)
@@ -149,8 +149,6 @@ sim-doinf-cid10	codigo_fonte_investigacao	dominio-sim/fonteinv	anos/codigos	pree
 sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/cobertura	preenchimento: 1996-1999 marca pouco o campo (zero e 8 sem rótulo); 1, 2, 3 e 9 seguem coerentes
-sim-*	codigo_semanas_gestacao_faixa	dominio-sim/semanas	anos/codigos	não verificado: 1996-1998 traz 7 e 8 (sem rótulo) no lugar de 3 e 4; 1, 2, 5, 6 e 9 têm distribuição coerente
-sim-*	codigo_semanas_gestacao_faixa	dominio-sim/semanas	anos/cobertura	não verificado: 1996-1998 traz 7 e 8 (sem rótulo) no lugar de 3 e 4; 1, 2, 5, 6 e 9 têm distribuição coerente
 sim-*	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	evento: cada versão do seletor de causa vale em uma época
 sinan-coqu	med_caso_s	dominio-sinan/012ign	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinan-ltan	tra_droga	dominio-sinan/antimo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
@@ -161,7 +159,6 @@ sinan-ltan	lab_histop	dominio-sinan/compalta	anos/codigos	preenchimento: muda ne
 sinan-leiv	codigo_criterio_confirmacao	dominio-sinan/confdesc	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinan-meni	codigo_criterio_confirmacao	dominio-sinan/critmennet	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinan-coqu	codigo_vac_n	dominio-sinan/doses	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
-sinan-viol	enc_saude	dominio-sinan/enc_saude	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinan-zika	codigo_criterio_confirmacao	dominio-sinan/confdesca	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos
 sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos
 sinan-chag	codigo_raca_cor	dominio-sinan/raca	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos

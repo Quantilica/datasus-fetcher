@@ -275,8 +275,6 @@ nome = "codigo_neoplasia_maligna"
 nome_na_fonte = ["C_NEO_MALI"]
 tipo = "string"
 dominio = "dominio-sismama/cneomalig"
-dominio_posicao = 1
-dominio_tamanho = 2
 descricao = "Campo do laudo do SISMAMA (`C_NEO_MALI`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]

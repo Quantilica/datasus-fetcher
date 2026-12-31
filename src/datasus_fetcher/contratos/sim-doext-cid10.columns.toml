@@ -67,7 +67,7 @@ nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 dominio = "dominio-sim/idade"
-dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidadp5", "dominio-sim/fxidawho", "dominio-sim/fxinfan1"]
+dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidadp5", "dominio-sim/fxidawho"]
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
 
 [[coluna]]
@@ -183,14 +183,12 @@ descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Cl
 nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos vivos."
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
 
 [[coluna]]
@@ -204,7 +202,6 @@ descricao = "Tipo de gravidez."
 nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
-dominio = "dominio-sim/semanas"
 descricao = "Faixas de semanas de gestação."
 
 [[coluna]]

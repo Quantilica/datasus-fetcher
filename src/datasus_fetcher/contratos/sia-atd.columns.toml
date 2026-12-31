@@ -26,7 +26,6 @@ descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habil
 nome = "codigo_municipio_gestao"
 nome_na_fonte = ["AP_GESTAO"]
 tipo = "string"
-dominio = "dominio-sia/municbr"
 descricao = "Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual."
 
 [[coluna]]
@@ -199,7 +198,6 @@ descricao = "Indica se a UF de residência do paciente é diferente da UF de loc
 nome = "indicador_municipio_diferente"
 nome_na_fonte = ["AP_MNDIF"]
 tipo = "string"
-dominio = "dominio-sia/invasao"
 descricao = "Indica se o município de residência do paciente é diferente do município de localização do estabelecimento: 0 = mesmo município; 1 = município diferente."
 
 [[coluna]]

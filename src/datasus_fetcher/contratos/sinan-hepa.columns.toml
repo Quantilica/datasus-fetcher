@@ -121,9 +121,6 @@ descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
-dominio = "dominio-sinan/gestante"
-dominio_posicao = 1
-dominio_tamanho = 1
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]

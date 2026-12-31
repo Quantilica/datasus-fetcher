@@ -104,7 +104,7 @@ nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 dominio = "dominio-sim/idade"
-dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidawho", "dominio-sim/fxinfan1"]
+dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidawho"]
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
 
 [[coluna]]

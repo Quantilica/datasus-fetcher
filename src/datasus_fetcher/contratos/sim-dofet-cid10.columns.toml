@@ -81,7 +81,7 @@ nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
 dominio = "dominio-sim/idade"
-dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidadp5", "dominio-sim/fxidawho", "dominio-sim/fxinfan1"]
+dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidadp5", "dominio-sim/fxidawho"]
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
 
 [[coluna]]
@@ -214,28 +214,24 @@ descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
 nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
 
 [[coluna]]
 nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos vivos."
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
 
 [[coluna]]
 nome = "filhos_mortos_legado"
 nome_na_fonte = ["FILHMORT"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`)."
 
 [[coluna]]
@@ -248,7 +244,6 @@ descricao = "Semanas de gestação (leiaute antigo; equivale a `GESTACAO`)."
 nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
-dominio = "dominio-sim/semanas"
 descricao = "Faixas de semanas de gestação."
 
 [[coluna]]
@@ -643,7 +638,6 @@ descricao = "Data do cadastro de investigação."
 nome = "tipo_obito_ocorrencia"
 nome_na_fonte = ["TPOBITOCOR"]
 tipo = "string"
-dominio = "dominio-sim/invest_mod_sn"
 descricao = "Momento do óbito em relação à gestação, parto ou puerpério (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

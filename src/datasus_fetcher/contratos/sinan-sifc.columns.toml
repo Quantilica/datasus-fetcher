@@ -298,7 +298,6 @@ descricao = "Data."
 nome = "labc_igg"
 nome_na_fonte = ["LABC_IGG"]
 tipo = "string"
-dominio = "dominio-sinan/reage"
 descricao = "Teste treponêmi co após 18 meses."
 
 [[coluna]]
@@ -370,7 +369,6 @@ descricao = "Esquema de Tratament o – Outro Esquema."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
-dominio = "dominio-sinan/vivoobit"
 descricao = "Evolução do caso."
 
 [[coluna]]

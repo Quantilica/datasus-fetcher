@@ -621,6 +621,7 @@ resp	codigo_teste_rapido_igg_zika_rn	RNTR_IGG_Z	sem_def
 resp	codigo_teste_rapido_igm_zika	TR_IGM_Z	sem_def
 resp	codigo_teste_rapido_igm_zika_rn	RNTR_IGM_Z	sem_def
 resp	codigo_tipo_deteccao	TPDETECCAO	sem_def
+resp	sexo	SEXO	tabela_nao_confere	dominio-resp/sexo: 1 e 2 saem invertidos em relação ao dicionário do RESP	domínio por época no contrato (decisão do responsável)
 resp	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sia-ab	bariatrica_ano_acompanhamento	AB_ANOACOM	quantidade
 sia-ab	bariatrica_codigo_procedimento_aih	AB_PROCAIH	duvidosa_cobertura_baixa	dominio-comum/tb_sigtaw cobertura 0.289; sem rótulo 000000NNSN:20023 0  0  NNSN:18318 NNSN:13070	dominio-comum/tb_sigtaw
@@ -645,6 +646,7 @@ sia-ab	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territori
 sia-ab	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ab	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-ab	idade_valor_texto	AP_NUIDADE	quantidade
+sia-ab	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-ab	numero_apac	AP_AUTORIZ	identificador
 sia-ab	numero_apac_anterior	AP_APACANT	identificador
 sia-ab	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
@@ -676,6 +678,7 @@ sia-abo	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-abo	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-abo	idade_valor_texto	AP_NUIDADE	quantidade
 sia-abo	indicador_comorbidades	AP_COMORB	sem_def
+sia-abo	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-abo	numero_apac	AP_AUTORIZ	identificador
 sia-abo	numero_apac_anterior_legado	AP_APACAN	identificador
 sia-abo	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
@@ -703,6 +706,7 @@ sia-acf	fistula_indicador_pulso	ACF_PULSO	duvidosa_cobertura_baixa	dominio-sia/s
 sia-acf	fistula_indicador_uso_cateter	ACF_USOCAT	duvidosa_cobertura_baixa	dominio-sia/simnao2 cobertura 0.000; sem rótulo S:240592 N:177229	dominio-sia/simnao2
 sia-acf	fistula_indicador_veia_visivel	ACF_VEIAVI	duvidosa_cobertura_baixa	dominio-sia/simnao2 cobertura 0.000; sem rótulo S:242157 N:175664	dominio-sia/simnao2
 sia-acf	idade_valor_texto	AP_NUIDADE	quantidade
+sia-acf	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-acf	numero_apac	AP_AUTORIZ	identificador
 sia-acf	numero_apac_anterior	AP_APACANT	identificador
 sia-acf	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
@@ -720,6 +724,7 @@ sia-ad	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territori
 sia-ad	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ad	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-ad	idade_valor_texto	AP_NUIDADE	quantidade
+sia-ad	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-ad	numero_apac	AP_AUTORIZ	identificador
 sia-ad	numero_apac_anterior	AP_APACANT	identificador
 sia-ad	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
@@ -781,6 +786,7 @@ sia-aq	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territori
 sia-aq	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-aq	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-aq	idade_valor_texto	AP_NUIDADE	quantidade
+sia-aq	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-aq	numero_apac	AP_AUTORIZ	identificador
 sia-aq	numero_apac_anterior	AP_APACANT	identificador
 sia-aq	quimio_codigo_grau_histopatologico	AQ_GRAHIS	duvidosa_cobertura_baixa	dominio-sia/grau_his cobertura 0.252; sem rótulo 2:6760103 00:5266639 0:4076076	dominio-sia/grau_his
@@ -802,6 +808,7 @@ sia-ar	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territori
 sia-ar	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ar	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-ar	idade_valor_texto	AP_NUIDADE	quantidade
+sia-ar	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-ar	numero_apac	AP_AUTORIZ	identificador
 sia-ar	numero_apac_anterior	AP_APACANT	identificador
 sia-ar	radio_codigo_grau_histopatologico	AR_GRAHIS	duvidosa_cobertura_baixa	dominio-sia/grau_his cobertura 0.292; sem rótulo 2:427552 00:363099 3:248745	dominio-sia/grau_his
@@ -818,6 +825,7 @@ sia-atd	cns_paciente	AP_CNSPCN	identificador
 sia-atd	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-atd	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-atd	codigo_etnia	AP_ETNIA	sem_def
+sia-atd	codigo_municipio_gestao	AP_GESTAO	tabela_nao_confere	dominio-sia/municbr: UF0000 é gestão estadual (Informe Técnico SIASUS 2019-07) e sai como Município ignorado	tabela de gestão com UF0000 = gestão estadual
 sia-atd	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-atd	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-atd	dialise_albumina_texto	ATD_ALBUMI	sem_def
@@ -829,6 +837,7 @@ sia-atd	dialise_ktv_semanal_texto	ATD_KTVSEM	sem_def
 sia-atd	dialise_pth_texto	ATD_PTH	sem_def
 sia-atd	dialise_tru_texto	ATD_TRU	sem_def
 sia-atd	idade_valor_texto	AP_NUIDADE	quantidade
+sia-atd	indicador_municipio_diferente	AP_MNDIF	tabela_nao_confere	dominio-sia/invasao: 1 sai como 'Sim (houve invasão)' e marca o mesmo município (campo quebrado na fonte, cerca de 79 milhões de linhas)	nenhuma: defeito do dado de origem
 sia-atd	numero_apac	AP_AUTORIZ	identificador
 sia-atd	numero_apac_anterior	AP_APACANT	identificador
 sia-atd	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
@@ -1047,8 +1056,11 @@ sim-do-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-do-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000; sem rótulo .0000:12 00.00:8 --700:4	dominio-sim/grupocup
 sim-do-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-do-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 32 mil de 60 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
+sim-do-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-do-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-do-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
+sim-do-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-do-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-do-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-do-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-do-cid10	numero_crm_medico	CRM	identificador
@@ -1126,8 +1138,11 @@ sim-doext-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-doext-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000; sem rótulo 00+00:2 00.00:2	dominio-sim/grupocup
 sim-doext-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-doext-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 1,9 mil de 5 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
+sim-doext-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-doext-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doext-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
+sim-doext-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-doext-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-doext-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doext-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-doext-cid10	numero_crm_medico	CRM	identificador
@@ -1224,10 +1239,15 @@ sim-dofet-cid10	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio
 sim-dofet-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-dofet-cid10	codigo_raca_cor	RACACOR	duvidosa_cobertura_baixa	dominio-sim/racacor cobertura 0.352; sem rótulo 9:64862	dominio-sim/racacor
 sim-dofet-cid10	codigo_registro_legado	CODIGO	sem_def
+sim-dofet-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid10	codigo_tipo_parto_legado	TIPOPARTO	duvidosa_cobertura_parcial	dominio-sim/parto cobertura 0.798; sem rótulo 0:6407 3:736 4:269	dominio-sim/parto
 sim-dofet-cid10	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: coluna no leiaute da CID-9 (1 = homicídio, 3 = acidente); a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-dofet-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
+sim-dofet-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-dofet-cid10	filhos_mortos_legado	FILHMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-dofet-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-dofet-cid10	filhos_vivos_legado	FILHVIVOS	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-dofet-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-dofet-cid10	numero_crm_medico	CRM	identificador
 sim-dofet-cid10	numero_exportacao	NUMEXPORT	identificador
@@ -1244,6 +1264,7 @@ sim-dofet-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-dofet-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-dofet-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-dofet-cid10	tipo_assinatura	TPASSINA	coluna_vazia
+sim-dofet-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	dominio-sim/invest_mod_sn: a tabela só marca que houve investigação: 9 (óbito fora das circunstâncias) sai como Investigado	domínio do momento do óbito (dicionário do SIM)
 sim-dofet-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.457; sem rótulo 3.2.30:151680 3.2.02:32748 3.2.50:3991	dominio-sim/versao
 sim-doinf-cid09	codigo_area_residencia_legado	AREARES	sem_def
 sim-doinf-cid09	codigo_bairro_residencia_legado	BAIRES	sem_def
@@ -1306,8 +1327,11 @@ sim-doinf-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-doinf-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-doinf-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-doinf-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 1,4 mil de 2,2 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
+sim-doinf-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doinf-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
+sim-doinf-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-doinf-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-doinf-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doinf-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-doinf-cid10	numero_crm_medico	CRM	identificador
@@ -1322,6 +1346,7 @@ sim-doinf-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-doinf-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-doinf-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-doinf-cid10	tipo_assinatura	TPASSINA	coluna_vazia
+sim-doinf-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	dominio-sim/invest_mod_sn: a tabela só marca que houve investigação: 9 (óbito fora das circunstâncias) sai como Investigado	domínio do momento do óbito (dicionário do SIM)
 sim-doinf-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.454; sem rótulo 3.2.30:177370 3.2.02:39473 3.2.50:5003	dominio-sim/versao
 sim-domat-cid10	cid_atestado	ATESTADO	multivalor
 sim-domat-cid10	cid_causa_basica_original	CAUSABAS_O	sem_def
@@ -1349,8 +1374,11 @@ sim-domat-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-domat-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000	dominio-sim/grupocup
 sim-domat-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-domat-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 16 de 44 linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
+sim-domat-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-domat-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-domat-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
+sim-domat-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-domat-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-domat-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-domat-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-domat-cid10	numero_crm_medico	CRM	identificador
@@ -1387,8 +1415,11 @@ sim-dorext-cid10	codigo_morte_parto	MORTEPARTO	sem_def
 sim-dorext-cid10	codigo_municipio_residencia	CODMUNRES	outra_fonte	cir-pendente/cirac
 sim-dorext-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-dorext-cid10	codigo_origem_registro	ORIGEM	sem_def
+sim-dorext-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-dorext-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
 sim-dorext-cid10	digito_verificador_do	NUMERODV	sem_def
+sim-dorext-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
+sim-dorext-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-dorext-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-dorext-cid10	numero_do	NUMERODO	quantidade	dominio-sim/modeldonum (só faixas)
 sim-dorext-cid10	numero_lote	NUMEROLOTE	identificador
@@ -1751,6 +1782,7 @@ sinan-chag	con_outra	CON_OUTRA	sem_def
 sinan-chag	con_provav	CON_PROVAV	sem_def
 sinan-chag	con_triat	CON_TRIAT	sem_def
 sinan-chag	confirmad	CONFIRMAD	sem_def
+sinan-chag	controle	CONTROLE	tabela_nao_confere	dominio-sinan/sim_nao: 3 é não se aplica e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-chag	dosagem	DOSAGEM	sem_def
 sinan-chag	droga	DROGA	sem_def
 sinan-chag	duracao	DURACAO	quantidade
@@ -1955,6 +1987,7 @@ sinan-deng	imunoh_n	IMUNOH_N	sem_def
 sinan-deng	in_aids	IN_AIDS	coluna_vazia
 sinan-deng	in_vincula	IN_VINCULA	coluna_vazia
 sinan-deng	insuficien	INSUFICIEN	sem_def
+sinan-deng	laco	LACO	tabela_nao_confere	dominio-sinan/sim_nao: 3 é não realizada e sai como Ign/Branco (1,3 milhão de linhas)	domínio por época no contrato (decisão do responsável)
 sinan-deng	laco_n	LACO_N	sem_def
 sinan-deng	mani_hemor	MANI_HEMOR	sem_def
 sinan-deng	manifesta	MANIFESTA	sem_def
@@ -2064,6 +2097,7 @@ sinan-dift	codigo_uf_residencia	SG_UF	sem_def		dominio-sinan/ufccodig
 sinan-dift	codigo_unidade_notificadora	ID_UNIDADE	duvidosa_cobertura_baixa	dominio-sinan/unidanet cobertura 0.487; sem rótulo 0000477:17 2248190:17 2491710:16	dominio-sinan/unidanet
 sinan-dift	flxrecebi	FLXRECEBI	coluna_vazia
 sinan-dift	lab_data_c	LAB_DATA_C	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
+sinan-dift	med_caso_s	MED_CASO_S	tabela_nao_confere	dominio-sinan/012ign: 1, 2 e 3 estão deslocados em relação ao dicionário	domínio por época no contrato (decisão do responsável)
 sinan-dift	med_materi	MED_MATERI	sem_def
 sinan-dift	med_preven	MED_PREVEN	sem_def
 sinan-dift	migrado_w	MIGRADO_W	coluna_vazia
@@ -2361,6 +2395,7 @@ sinan-hant	tra_uf	TRA_UF	sem_def		dominio-sinan/ufsigla
 sinan-hant	tra_vasoat	TRA_VASOAT	sem_def
 sinan-hepa	agua_alime	AGUA_ALIME	sem_def
 sinan-hepa	antihcv	ANTIHCV	sem_def
+sinan-hepa	codigo_gestante	CS_GESTANT	tabela_nao_confere	dominio-sinan/gestante: o dado vem com dois dígitos (06, 02, 01) e o recorte de um caractere rotula 96% como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-hepa	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:89628 1607:37355 1342:17741	dominio-sinan/regionet
 sinan-hepa	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:80155 1607:34385 1342:17800	dominio-sinan/regionet
 sinan-hepa	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -2467,6 +2502,7 @@ sinan-iexo	ativida_3	ATIVIDA_3	sem_def
 sinan-iexo	circun_des	CIRCUN_DES	sem_def
 sinan-iexo	circunstan	CIRCUNSTAN	sem_def
 sinan-iexo	cnae	CNAE	duvidosa_cobertura_baixa	dominio-sinan/cnaenet cobertura 0.000; sem rótulo 0:2543976 574:3858 538:2366	dominio-sinan/cnaenet
+sinan-iexo	codigo_classificacao_final	CLASSI_FIN	tabela_nao_confere	dominio-sinan/classintox: 8 não está no dicionário, convive com o 9 e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-iexo	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-iexo	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:207749 1449:93631 1356:86861	dominio-sinan/regionet
 sinan-iexo	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:206809 1449:93198 1356:86820	dominio-sinan/regionet
@@ -2789,6 +2825,8 @@ sinan-ltan	semana_epidemiologica_primeiros_sintomas	SEM_PRI	duvidosa_cobertura_p
 sinan-ltan	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sinan-ltan	tipo_notificacao	TP_NOT	sem_def
 sinan-ltan	tra_ampola	TRA_AMPOLA	sem_def
+sinan-ltan	tra_dose	TRA_DOSE	tabela_nao_confere	dominio-sinan/fxdose: 6 não está no dicionário (1,4% das linhas, 2000-2006) e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
+sinan-ltan	tra_outr_n	TRA_OUTR_N	tabela_nao_confere	dominio-sinan/antimo1: a tabela está deslocada em relação ao dicionário em todos os códigos	domínio por época no contrato (decisão do responsável)
 sinan-ltan	tra_outra	TRA_OUTRA_	sem_def
 sinan-ltan	tra_peso	TRA_PESO	quantidade
 sinan-mala	amalaria	AMALARIA	sem_def
@@ -2861,6 +2899,7 @@ sinan-mala	transfu	TRANSFU	sem_def
 sinan-mala	ufinterna	UFINTERNA	sem_def
 sinan-mala	uftransfu	UFTRANSFU	sem_def
 sinan-mala	utransfu	UTRANSFU	sem_def
+sinan-meni	ant_cont_n	ANT_CONT_N	tabela_nao_confere	dominio-sinan/localconmen: pelo dicionário 7 é sem história de contato e 8 é outro país; 7 sai como Outro	domínio por época no contrato (decisão do responsável)
 sinan-meni	ant_dose_3	ANT_DOSE_3	sem_def
 sinan-meni	ant_dtul_3	ANT_DTUL_3	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-meni	ant_dtul_4	ANT_DTUL_4	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000; sem rótulo 2027-03-10:1 2031-05-12:1 2031-10-08:1	dominio-sinan/anos
@@ -2942,6 +2981,7 @@ sinan-ment	coletiva	COLETIVA	sem_def
 sinan-ment	condut_des	CONDUT_DES	sem_def
 sinan-ment	conduta	CONDUTA	sem_def
 sinan-ment	diag_esp	DIAG_ESP	tabela_ausente	dominio-sinan/agravnet
+sinan-ment	fuma	FUMA	tabela_nao_confere	dominio-sinan/sim_nao: 3 é ex-fumante e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-ment	individual	INDIVIDUAL	sem_def
 sinan-ment	muda_trab	MUDA_TRAB	sem_def
 sinan-ment	nenhum	NENHUM	sem_def
@@ -3025,6 +3065,7 @@ sinan-pair	tptempo	TPTEMPO	sem_def		dominio-sinan/tptempotrab
 sinan-pair	trab_doe	TRAB_DOE	sem_def
 sinan-pair	tube	TUBE	sem_def
 sinan-pair	zumbido	ZUMBIDO	sem_def
+sinan-pest	codigo_criterio_confirmacao	CRITERIO	tabela_nao_confere	dominio-sinan/confdesca: pelo dicionário 2 é clínico e 3 indeterminado; saem como clínico-epidemiológico e clínico	domínio por época no contrato (decisão do responsável)
 sinan-pest	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-pest	codigo_focal	CO_FOCAL	sem_def
 sinan-pest	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1523:113 1521:22 1520:7	dominio-sinan/regionet
@@ -3082,7 +3123,14 @@ sinan-pfan	lab_dt_nle	LAB_DT_NLE	duvidosa_so_agrupa	dominio-sinan/anos cobertura
 sinan-pfan	lab_dt_r1	LAB_DT_R1	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-pfan	lab_dt_re1	LAB_DT_RE1	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-pfan	lab_e_d_1	LAB_E_D_1	duvidosa_cobertura_baixa	dominio-sinan/diagnoscopia cobertura 0.006; sem rótulo OUTROS:584 NEUROPATIA PERIFERICA DESMIELI:285 NEUROPATIA PERIFERICA AXONAL M:86	dominio-sinan/diagnoscopia
+sinan-pfan	lab_res_f1	LAB_RES_F1	tabela_nao_confere	dominio-sinan/p1p2p3ne: 4, 7, 8 e 9 divergem do dicionário	domínio por época no contrato (decisão do responsável)
+sinan-pfan	lab_res_f2	LAB_RES_F2	tabela_nao_confere	dominio-sinan/p1p2p3ne: 4, 7, 8 e 9 divergem do dicionário	domínio por época no contrato (decisão do responsável)
+sinan-pfan	lab_res_f3	LAB_RES_F3	tabela_nao_confere	dominio-sinan/p1p2p3ne: 4, 7, 8 e 9 divergem do dicionário	domínio por época no contrato (decisão do responsável)
 sinan-pfan	lab_result	LAB_RESULT	sem_def
+sinan-pfan	loca_mid_n	LOCA_MID_N	tabela_nao_confere	dominio-sinan/distprox: 3 é todo o membro e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
+sinan-pfan	loca_mie_n	LOCA_MIE_N	tabela_nao_confere	dominio-sinan/distprox: 3 é todo o membro e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
+sinan-pfan	loca_msd_n	LOCA_MSD_N	tabela_nao_confere	dominio-sinan/distprox: 3 é todo o membro e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
+sinan-pfan	loca_mse_n	LOCA_MSE_N	tabela_nao_confere	dominio-sinan/distprox: 3 é todo o membro e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-pfan	migrado_w	MIGRADO_W	sem_def		dominio-sinan/migrado
 sinan-pfan	numero_lote_horizontal	NU_LOTE_H	identificador
 sinan-pfan	numero_lote_i	NU_LOTE_I	identificador
@@ -3271,6 +3319,7 @@ sinan-sifc	cli_osteo	CLI_OSTEO	sem_def
 sinan-sifc	cli_outro	CLI_OUTRO	sem_def
 sinan-sifc	cli_pseudo	CLI_PSEUDO	sem_def		dominio-sinan/sim_nao
 sinan-sifc	cli_rinite	CLI_RINITE	sem_def
+sinan-sifc	codigo_evolucao	EVOLUCAO	tabela_nao_confere	dominio-sinan/vivoobit: 4 é aborto e 5 é natimorto; saem como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-sifc	codigo_idade	NU_IDADE_N	quantidade	dominio-sinan/fxripsa3net (só faixas)
 sinan-sifc	codigo_ocupacao	ID_OCUPA_N	componente_de_codigo	dominio-sinan/ocupanet
 sinan-sifc	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1497:19542 1331:16703 1519:13652	dominio-sinan/regionet
@@ -3283,6 +3332,7 @@ sinan-sifc	lab_dt3	LAB_DT3	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000
 sinan-sifc	labc_dt	LABC_DT	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-sifc	labc_dt_1	LABC_DT_1	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000; sem rótulo 2030-10-12:2 2029-10-12:1 2029-11-12:1	dominio-sinan/anos
 sinan-sifc	labc_dt_2	LABC_DT_2	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000; sem rótulo 2027-12-02:1 2151-11-03:1 2181-12-09:1	dominio-sinan/anos
+sinan-sifc	labc_igg	LABC_IGG	tabela_nao_confere	dominio-sinan/reage: 4 é não se aplica e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-sifc	lesoes	LESOES	sem_def
 sinan-sifc	semana_epidemiologica_diagnostico	SEM_DIAG	coluna_vazia
 sinan-sifc	semana_epidemiologica_notificacao	SEM_NOT	duvidosa_so_agrupa	dominio-sinan/semanaep cobertura 0.998; sem rótulo 1243:9 1244:8 1247:7	dominio-sinan/semanaep
@@ -3325,6 +3375,7 @@ sinan-src	codigo_urina	CS_URINA	sem_def
 sinan-src	descricao_resu_ou	DS_RESU_OU	texto_livre
 sinan-src	dg_out_n	DG_OUT_N	sem_def
 sinan-src	dscardiop	DSCARDIOP	sem_def
+sinan-src	id_dg_des	ID_DG_DES	tabela_nao_confere	dominio-sinan/critrubenet: 2 e 3 estão trocados em relação ao dicionário	domínio por época no contrato (decisão do responsável)
 sinan-src	numero_lote_horizontal	NU_LOTE_H	identificador
 sinan-src	numero_lote_vertical	NU_LOTE_V	identificador
 sinan-src	periodo	PERIODO	sem_def
@@ -3455,6 +3506,7 @@ sinan-tube	in_vincula	IN_VINCULA	sem_def
 sinan-tube	migrado_w	MIGRADO_W	tabela_nao_confere	dominio-sinan/migrado: os anos migrados do SINAN anterior (2001-2006) trazem 1, que a tabela rotula como Não	dicionário de dados do agravo
 sinan-tube	mun_transf	MUN_TRANSF	componente_de_codigo	dominio-sinan/rmetrbr
 sinan-tube	outras_des	OUTRAS_DES	sem_def
+sinan-tube	pop_saude	POP_SAUDE	tabela_nao_confere	dominio-sinan/sim_nao: 3 não está no dicionário (cerca de 2% das linhas de 2013-2019) e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-tube	sigla_uf_2	SG_UF_2	sem_def
 sinan-tube	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sinan-tube	tipo_notificacao	TP_NOT	sem_def
@@ -3486,10 +3538,12 @@ sinan-viol	cons_espec	CONS_ESPEC	sem_def
 sinan-viol	def_espec	DEF_ESPEC	sem_def
 sinan-viol	enc_espec	ENC_ESPEC	sem_def
 sinan-viol	enc_mpu	ENC_MPU	sem_def
+sinan-viol	enc_saude	ENC_SAUDE	codificacao_por_epoca	dominio-sinan/enc_saude: 1 e 2 são categorias antigas até 2014 e Sim/Não de 2022 em diante; a tabela é uma só	domínio por época no contrato (decisão do responsável)
 sinan-viol	lesao_espe	LESAO_ESPE	sem_def
 sinan-viol	local_espe	LOCAL_ESPE	sem_def
 sinan-viol	nduplic	NDUPLIC	coluna_vazia
 sinan-viol	rel_espec	REL_ESPEC	sem_def
+sinan-viol	rel_sexual	REL_SEXUAL	tabela_nao_confere	dominio-sinan/rel_sex_viol: 8 é não se aplica e sai como Ign/Branco	domínio por época no contrato (decisão do responsável)
 sinan-viol	semana_epidemiologica_notificacao	SEM_NOT	duvidosa_so_agrupa	dominio-sinan/semanaep cobertura 0.998; sem rótulo 42:272 40:269 45:265	dominio-sinan/semanaep
 sinan-viol	semana_epidemiologica_primeiros_sintomas	SEM_PRI	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000; sem rótulo 206102:1 206840:1 208043:1	dominio-sinan/anos
 sinan-viol	sex_espec	SEX_ESPEC	sem_def

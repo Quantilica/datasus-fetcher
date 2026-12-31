@@ -67,7 +67,7 @@ Este conjunto não vem do FTP: o conversor o gera a partir das chaves `dominio`,
 
 ## Conteúdo
 
-3453 vínculos: 2952 principais (um por coluna codificada, em 106 conjuntos) e 501 de agrupamento.
+3391 vínculos: 2898 principais (um por coluna codificada, em 106 conjuntos) e 493 de agrupamento.
 
 Uma ligação só é declarada quando o `.def` do TabWin do conjunto aponta a tabela e os valores do lake a confirmam. As colunas sem ligação têm o motivo na lista versionada `scripts/mapa_dominios/sem_dominio.tsv` do repositório, e as ligações com menos de 99% dos registros rotulados, em `ressalvas.tsv`.
 

@@ -243,7 +243,6 @@ descricao = "Peso. Informar o peso do paciente em Kg."
 nome = "tra_dose"
 nome_na_fonte = ["TRA_DOSE"]
 tipo = "string"
-dominio = "dominio-sinan/fxdose"
 descricao = "Dose Prescrita em mg/kg/dia Sb+5. Informar a dose prescrita para o tratamento do paciente."
 
 [[coluna]]
@@ -657,7 +656,6 @@ descricao = "Tipo de Entrada. Informar o tipo de entrada do caso."
 nome = "tra_outr_n"
 nome_na_fonte = ["TRA_OUTR_N"]
 tipo = "string"
-dominio = "dominio-sinan/antimo1"
 descricao = "Outra Droga Utilizada, na Falência do Tratamento Inicial. Informar qual droga foi utilizada na falência do tratamento inicial."
 
 [[coluna]]

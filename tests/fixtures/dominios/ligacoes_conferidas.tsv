@@ -296,7 +296,6 @@ resp	codigo_regiao_residencia	dominio-resp/regiao			45643	45642
 resp	codigo_uf_residencia	dominio-resp/uf			45643	45642
 resp	codigo_uf_residencia	dominio-resp/ufreg			45643	45642
 resp	codigo_municipio_residencia	dominio-resp/municbr			45643	45642
-resp	sexo	dominio-resp/sexo			45643	45643
 resp	codigo_microcefalia	dominio-resp/microcefal			45643	45643
 resp	codigo_gravidez	dominio-resp/gravidez			45643	45643
 resp	codigo_classificacao_feto	dominio-resp/class_feto			38959	38959
@@ -326,7 +325,6 @@ sia-ab	sexo	dominio-sia/sexo			231034	231034
 sia-ab	codigo_raca_cor	dominio-sia/raca_cor			231034	231034
 sia-ab	codigo_nacionalidade	dominio-sia/ufnacio			231034	231022
 sia-ab	indicador_uf_diferente	dominio-sia/invasao			231034	231034
-sia-ab	indicador_municipio_diferente	dominio-sia/invasao			231034	231034
 sia-ab	tipo_atendimento	dominio-sia/tp_atend			231034	231034
 sia-ab	tipo_apac	dominio-sia/tp_apac			231034	231033
 sia-ab	codigo_motivo_saida	dominio-sia/motsaipe			231034	231034
@@ -349,7 +347,6 @@ sia-abo	sexo	dominio-sia/sexo			561884	561884
 sia-abo	codigo_raca_cor	dominio-sia/raca_cor			561884	561884
 sia-abo	codigo_nacionalidade	dominio-sia/ufnacio			561869	561853
 sia-abo	indicador_uf_diferente	dominio-sia/invasao			561884	561884
-sia-abo	indicador_municipio_diferente	dominio-sia/invasao			561884	561884
 sia-abo	tipo_atendimento_legado	dominio-sia/tp_atend			561884	561884
 sia-abo	tipo_apac	dominio-sia/tp_apac			561884	561830
 sia-abo	codigo_motivo_saida	dominio-sia/motsaipe			561884	561884
@@ -388,7 +385,6 @@ sia-acf	sexo	dominio-sia/sexo			417821	417821
 sia-acf	codigo_raca_cor	dominio-sia/raca_cor			417821	417821
 sia-acf	codigo_nacionalidade	dominio-sia/ufnacio			417813	417284
 sia-acf	indicador_uf_diferente	dominio-sia/invasao			417821	417821
-sia-acf	indicador_municipio_diferente	dominio-sia/invasao			417821	417821
 sia-acf	tipo_apac	dominio-sia/tp_apac			417821	417821
 sia-acf	codigo_motivo_saida	dominio-sia/motsaipe			417821	417821
 sia-acf	indicador_obito	dominio-sia/obito			417821	417821
@@ -397,7 +393,7 @@ sia-acf	indicador_permanencia	dominio-sia/permanen			417821	417821
 sia-acf	indicador_alta	dominio-sia/alta			417821	417821
 sia-acf	indicador_transferencia	dominio-sia/transfer			417821	417821
 sia-acf	codigo_carater_atendimento	dominio-sia/carat_at			417821	417821
-sia-acf	cid_causas_associadas	dominio-sia/s_cid			417821	417821
+sia-acf	cid_causas_associadas	dominio-sia/s_cid			417821	417783
 sia-acf	cid_principal	dominio-sia/s_cid			417821	417821
 sia-acf	cid_secundario	dominio-sia/s_cid			417821	417821
 sia-acf	codigo_natureza_juridica	dominio-sia/natjurc			360437	360437
@@ -411,7 +407,6 @@ sia-ad	sexo	dominio-sia/sexo			62527203	62527054
 sia-ad	codigo_raca_cor	dominio-sia/raca_cor			62527199	62526662
 sia-ad	codigo_nacionalidade	dominio-sia/ufnacio			62527021	62429110
 sia-ad	indicador_uf_diferente	dominio-sia/invasao			62527203	62527203
-sia-ad	indicador_municipio_diferente	dominio-sia/invasao			62527203	62527203
 sia-ad	tipo_atendimento	dominio-sia/tp_atend			62527203	62527203
 sia-ad	tipo_apac	dominio-sia/tp_apac			62527203	62526386
 sia-ad	codigo_motivo_saida	dominio-sia/motsaipe			62527203	62527203
@@ -421,9 +416,9 @@ sia-ad	indicador_permanencia	dominio-sia/permanen			62527203	62527203
 sia-ad	indicador_alta	dominio-sia/alta			62527203	62527203
 sia-ad	indicador_transferencia	dominio-sia/transfer			62527203	62527203
 sia-ad	codigo_carater_atendimento	dominio-sia/carat_at			58974182	58974182
-sia-ad	cid_causas_associadas	dominio-sia/s_cid			62527203	62527158
-sia-ad	cid_principal	dominio-sia/s_cid			62527203	62527082
-sia-ad	cid_secundario	dominio-sia/s_cid			62527152	62527130
+sia-ad	cid_causas_associadas	dominio-sia/s_cid			62527203	62527021
+sia-ad	cid_principal	dominio-sia/s_cid			62527203	62526951
+sia-ad	cid_secundario	dominio-sia/s_cid			62527152	62526569
 sia-ad	codigo_natureza_juridica	dominio-sia/natjurc			33624246	33624246
 sia-ad	codigo_natureza_juridica	dominio-sia/natjur			33624246	33624246
 sia-am	sigla_tipo_gestao	dominio-sia/tp_gestao			399463028	399463028
@@ -445,8 +440,8 @@ sia-am	indicador_alta	dominio-sia/alta			399463028	399463028
 sia-am	indicador_transferencia	dominio-sia/transfer			399463028	399463028
 sia-am	codigo_carater_atendimento	dominio-sia/carat_at			387619577	387619577
 sia-am	cid_causas_associadas	dominio-sia/s_cid			399463028	399463028
-sia-am	cid_principal	dominio-sia/s_cid			399463028	399334007
-sia-am	cid_secundario	dominio-sia/s_cid			399463028	399462928
+sia-am	cid_principal	dominio-sia/s_cid			399463028	398697114
+sia-am	cid_secundario	dominio-sia/s_cid			399463028	399462393
 sia-am	medicamento_altura_cm_texto	dominio-sia/altura			399463028	391361240
 sia-am	medicamento_indicador_transplante	dominio-sia/transpl			399463028	399463028
 sia-am	medicamento_quantidade_transplantes_texto	dominio-sia/qdt_tran			398875940	398323682
@@ -491,7 +486,6 @@ sia-aq	sexo	dominio-sia/sexo			63506474	63506468
 sia-aq	codigo_raca_cor	dominio-sia/raca_cor			63506473	63506473
 sia-aq	codigo_nacionalidade	dominio-sia/ufnacio			63506340	63440443
 sia-aq	indicador_uf_diferente	dominio-sia/invasao			63506474	63506474
-sia-aq	indicador_municipio_diferente	dominio-sia/invasao			63506474	63506474
 sia-aq	tipo_atendimento	dominio-sia/tp_atend			63506474	63506474
 sia-aq	tipo_apac	dominio-sia/tp_apac			63506474	63502817
 sia-aq	codigo_motivo_saida	dominio-sia/motsaipe			63506474	63506474
@@ -504,7 +498,7 @@ sia-aq	codigo_carater_atendimento	dominio-sia/carat_at			62829829	62829829
 sia-aq	cid_causas_associadas	dominio-sia/s_cid			63506474	63506375
 sia-aq	cid_principal	dominio-sia/s_cid			63506474	63506166
 sia-aq	cid_secundario	dominio-sia/s_cid			63506474	63506452
-sia-aq	quimio_cid_topografia	dominio-sia/s_cid			21849994	21842932
+sia-aq	quimio_cid_topografia	dominio-sia/s_cid			21849994	21842783
 sia-aq	quimio_codigo_linfonodos_invadidos	dominio-sia/linf_inv			63502819	63502819
 sia-aq	quimio_codigo_estadio	dominio-sia/estadio			55774502	55774502
 sia-aq	quimio_indicador_tratamento_anterior	dominio-sia/tra_ante			63506474	38648444
@@ -533,7 +527,6 @@ sia-ar	sexo	dominio-sia/sexo			4114317	4114317
 sia-ar	codigo_raca_cor	dominio-sia/raca_cor			4114317	4114317
 sia-ar	codigo_nacionalidade	dominio-sia/ufnacio			4114302	4113659
 sia-ar	indicador_uf_diferente	dominio-sia/invasao			4114317	4114317
-sia-ar	indicador_municipio_diferente	dominio-sia/invasao			4114317	4114317
 sia-ar	tipo_atendimento	dominio-sia/tp_atend			4114317	4114317
 sia-ar	codigo_motivo_saida	dominio-sia/motsaipe			4114317	4114317
 sia-ar	indicador_obito	dominio-sia/obito			4114317	4114317
@@ -545,7 +538,7 @@ sia-ar	codigo_carater_atendimento	dominio-sia/carat_at			4039161	4039161
 sia-ar	cid_causas_associadas	dominio-sia/s_cid			4114317	4114317
 sia-ar	cid_principal	dominio-sia/s_cid			4114317	4114317
 sia-ar	cid_secundario	dominio-sia/s_cid			4114317	4114317
-sia-ar	radio_cid_topografia	dominio-sia/s_cid			2503109	2502205
+sia-ar	radio_cid_topografia	dominio-sia/s_cid			2503109	2502166
 sia-ar	radio_codigo_linfonodos_invadidos	dominio-sia/linf_inv			4114316	4114316
 sia-ar	radio_codigo_estadio	dominio-sia/estadio			3709312	3709312
 sia-ar	radio_indicador_tratamento_anterior	dominio-sia/tra_ante			2725526	2725409
@@ -560,7 +553,6 @@ sia-ar	radio_cid_topografico_3	dominio-sia/s_cid			82237	82237
 sia-ar	codigo_natureza_juridica	dominio-sia/natjurc			2001497	2001497
 sia-ar	codigo_natureza_juridica	dominio-sia/natjur			2001497	2001497
 sia-atd	sigla_tipo_gestao	dominio-sia/tp_gestao			16976510	16976510
-sia-atd	codigo_municipio_gestao	dominio-sia/municbr			16976510	16976510
 sia-atd	codigo_procedimento_principal	dominio-comum/tb_sigtaw			16976419	16976419
 sia-atd	codigo_municipio_estabelecimento	dominio-sia/municbr			16976510	16976510
 sia-atd	codigo_tipo_estabelecimento	dominio-sia/tp_estab			16976510	16946765
@@ -571,7 +563,6 @@ sia-atd	codigo_raca_cor	dominio-sia/raca_cor			16976510	16976510
 sia-atd	codigo_municipio_residencia_paciente	dominio-sia/municbr			16976510	16976510
 sia-atd	codigo_nacionalidade	dominio-sia/ufnacio			16976281	16947049
 sia-atd	indicador_uf_diferente	dominio-sia/invasao			16976510	16976510
-sia-atd	indicador_municipio_diferente	dominio-sia/invasao			16976510	16976510
 sia-atd	tipo_apac	dominio-sia/tp_apac			16976510	16976419
 sia-atd	codigo_motivo_saida	dominio-sia/motsaipe			16976510	16976510
 sia-atd	indicador_obito	dominio-sia/obito			16976510	16976510
@@ -580,7 +571,7 @@ sia-atd	indicador_permanencia	dominio-sia/permanen			16976510	16976510
 sia-atd	indicador_alta	dominio-sia/alta			16976510	16976510
 sia-atd	indicador_transferencia	dominio-sia/transfer			16976510	16976510
 sia-atd	codigo_carater_atendimento	dominio-sia/carat_at			16976510	16976510
-sia-atd	cid_causas_associadas	dominio-sia/s_cid			16976510	16976510
+sia-atd	cid_causas_associadas	dominio-sia/s_cid			16976510	16976266
 sia-atd	cid_principal	dominio-sia/s_cid			16976510	16976510
 sia-atd	cid_secundario	dominio-sia/s_cid			16976510	16976510
 sia-atd	dialise_codigo_caracteristica	dominio-sia/atd_caract			16976419	16976419
@@ -599,8 +590,8 @@ sia-pa	codigo_especialidade	dominio-sia/ativprof			596416686	596401843
 sia-pa	codigo_situacao_producao	dominio-sia/indica			7941032545	7940815916
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres			7941032545	2032147146
 sia-pa	codigo_faixa_etaria	dominio-sia/fxetaria			458326266	458325722
-sia-pa	cid_principal	dominio-sia/s_cid			7678764656	7677676968
-sia-pa	cid_secundario	dominio-sia/s_cid			7634960426	7634396506
+sia-pa	cid_principal	dominio-sia/s_cid			7678764656	7673696815
+sia-pa	cid_secundario	dominio-sia/s_cid			7634960426	7633409639
 sia-pa	codigo_nh	dominio-sia/niv_hier			315589456	315589456
 sia-pa	codigo_regra_contratual	dominio-sia/regra_c			7344615859	7344615859
 sia-pa	indicador_incremento_urgencia	dominio-sia/incremento			7344615859	7344615858
@@ -616,7 +607,7 @@ sia-pa	indicador_encerramento	dominio-sia/encerram			7344615859	7344615859
 sia-pa	indicador_permanencia	dominio-sia/permanen			7344615859	7344615859
 sia-pa	indicador_alta	dominio-sia/alta			7344615859	7344615859
 sia-pa	indicador_transferencia	dominio-sia/transfer			7344615859	7344615859
-sia-pa	cid_causas_associadas	dominio-sia/s_cid			7191564431	7191564220
+sia-pa	cid_causas_associadas	dominio-sia/s_cid			7191564431	7191560954
 sia-pa	codigo_carater_atendimento	dominio-sia/carat_at			7344610258	7344610258
 sia-pa	idade_paciente_texto	dominio-sia/idade			7344615859	7344615859
 sia-pa	indicador_compatibilidade_idade	dominio-sia/fl_idade			7344615859	7344615859
@@ -650,7 +641,7 @@ sia-sad	sexo	dominio-sia/sexo			3519906	3519906
 sia-sad	codigo_raca_cor	dominio-sia/raca_cor			3519906	3519906
 sia-sad	codigo_motivo_saida	dominio-sia/motsaipe			3519906	3519906
 sia-sad	codigo_carater_atendimento	dominio-sia/carat_at			3519906	3519906
-sia-sad	cid_principal	dominio-sia/s_cid			3171385	3170802
+sia-sad	cid_principal	dominio-sia/s_cid			3171385	3170775
 sia-sad	cid_causas_associadas	dominio-sia/s_cid			1135410	1135410
 sia-sad	codigo_origem_paciente	dominio-sia/origem			3519906	3519906
 sia-sad	indicador_cobertura_esf	dominio-sia/cobertura			3519906	3519906
@@ -781,7 +772,6 @@ sim-do-cid09	codigo_idade	dominio-sim/fxidad5			27386446	27386446
 sim-do-cid09	codigo_idade	dominio-sim/fxidad9			27386446	27386446
 sim-do-cid09	codigo_idade	dominio-sim/fxidadp			27386446	27386446
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho			27386446	27386446
-sim-do-cid09	codigo_idade	dominio-sim/fxinfan1			27386446	27386446
 sim-do-cid09	codigo_naturalidade	dominio-sim/natural			27313170	27313040
 sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez			6921630	1535858
 sim-do-cid09	codigo_assistencia_medica	dominio-sim/assmedic			27088986	18884146
@@ -805,17 +795,13 @@ sim-do-cid10	codigo_idade	dominio-sim/fxidad9			73392896	73392896
 sim-do-cid10	codigo_idade	dominio-sim/fxidadp			73392896	73392896
 sim-do-cid10	codigo_idade	dominio-sim/fxidadp5			73392896	73392896
 sim-do-cid10	codigo_idade	dominio-sim/fxidawho			73392896	73392896
-sim-do-cid10	codigo_idade	dominio-sim/fxinfan1			73392896	73392896
 sim-do-cid10	sexo	dominio-sim/sexo			73450518	73450518
 sim-do-cid10	codigo_estado_civil	dominio-sim/estciv			68835330	68835324
 sim-do-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6	73453628	73453628
 sim-do-cid10	codigo_local_ocorrencia	dominio-sim/lococor			73372774	73372522
 sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6	73453628	73453618
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			2021418	1226730
-sim-do-cid10	filhos_vivos_codigo	dominio-sim/numfilh			2287944	2286040
-sim-do-cid10	filhos_mortos_codigo	dominio-sim/numfilh			2314696	2313950
 sim-do-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			2262586	2262504
-sim-do-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2193928	2075222
 sim-do-cid10	codigo_tipo_parto	dominio-sim/parto			2257296	2257226
 sim-do-cid10	codigo_obito_parto	dominio-sim/oparto			1809926	1809924
 sim-do-cid10	codigo_obito_gravidez	dominio-sim/obitogra			4081908	4081838
@@ -858,7 +844,6 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidad5			1543548	1543548
 sim-doext-cid09	codigo_idade	dominio-sim/fxidad9			1543548	1543548
 sim-doext-cid09	codigo_idade	dominio-sim/fxidadp			1543548	1543548
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho			1543548	1543548
-sim-doext-cid09	codigo_idade	dominio-sim/fxinfan1			1543548	1543548
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural			1538427	1538411
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez			201244	5000
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic			1523972	973137
@@ -880,17 +865,13 @@ sim-doext-cid10	codigo_idade	dominio-sim/fxidad9			4173551	4173551
 sim-doext-cid10	codigo_idade	dominio-sim/fxidadp			4173551	4173551
 sim-doext-cid10	codigo_idade	dominio-sim/fxidadp5			4173551	4173551
 sim-doext-cid10	codigo_idade	dominio-sim/fxidawho			4173551	4173551
-sim-doext-cid10	codigo_idade	dominio-sim/fxinfan1			4173551	4173551
 sim-doext-cid10	sexo	dominio-sim/sexo			4184734	4184734
 sim-doext-cid10	codigo_estado_civil	dominio-sim/estciv			3972736	3972736
 sim-doext-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6	4184850	4184850
 sim-doext-cid10	codigo_local_ocorrencia	dominio-sim/lococor			4176706	4176642
 sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6	4184850	4184848
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			24175	17668
-sim-doext-cid10	filhos_vivos_codigo	dominio-sim/numfilh			38379	38363
-sim-doext-cid10	filhos_mortos_codigo	dominio-sim/numfilh			51751	51744
 sim-doext-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			178840	178819
-sim-doext-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			178401	177784
 sim-doext-cid10	codigo_tipo_parto	dominio-sim/parto			178691	178671
 sim-doext-cid10	codigo_obito_parto	dominio-sim/oparto			174431	174431
 sim-doext-cid10	codigo_obito_gravidez	dominio-sim/obitogra			378250	378231
@@ -931,7 +912,6 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidad5			185524	185524
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidad9			185524	185524
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidadp			185524	185524
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho			185524	185524
-sim-dofet-cid09	codigo_idade	dominio-sim/fxinfan1			185524	185524
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural			171991	171940
 sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez			824966	607440
 sim-dofet-cid09	codigo_assistencia_medica	dominio-sim/assmedic			822482	500538
@@ -954,17 +934,11 @@ sim-dofet-cid10	codigo_idade	dominio-sim/fxidad9			92423	92418
 sim-dofet-cid10	codigo_idade	dominio-sim/fxidadp			92423	92418
 sim-dofet-cid10	codigo_idade	dominio-sim/fxidadp5			92423	92418
 sim-dofet-cid10	codigo_idade	dominio-sim/fxidawho			92423	92418
-sim-dofet-cid10	codigo_idade	dominio-sim/fxinfan1			92423	92418
 sim-dofet-cid10	codigo_local_ocorrencia	dominio-sim/lococor			988683	988627
 sim-dofet-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6	990422	990422
 sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6	990422	990395
 sim-dofet-cid10	codigo_naturalidade	dominio-sim/nat1213			673415	673401
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			720932	446005
-sim-dofet-cid10	filhos_vivos_legado	dominio-sim/numfilh			55197	54645
-sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/numfilh			758296	757559
-sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/numfilh			740842	739908
-sim-dofet-cid10	filhos_mortos_legado	dominio-sim/numfilh			59062	58308
-sim-dofet-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			909488	869815
 sim-dofet-cid10	codigo_tipo_gravidez_legado	dominio-sim/gravidez			72286	62664
 sim-dofet-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			922312	918766
 sim-dofet-cid10	codigo_tipo_parto	dominio-sim/parto			917549	913179
@@ -991,7 +965,6 @@ sim-dofet-cid10	indicador_obito_investigado	dominio-sim/investig			407443	407443
 sim-dofet-cid10	codigo_fonte_investigacao	dominio-sim/fonteinv			238633	238633
 sim-dofet-cid10	indicador_do_epidemiologica	dominio-sim/donova			443179	443179
 sim-dofet-cid10	indicador_do_nova	dominio-sim/donova			443314	443314
-sim-dofet-cid10	tipo_obito_ocorrencia	dominio-sim/invest_mod_sn			17222	17222
 sim-dofet-cid10	codigo_municipio_naturalidade	dominio-sim/municbr			290049	290049
 sim-dofet-cid10	semanas_gestacao_codigo	dominio-sim/sgestac			381033	381033
 sim-dofet-cid10	tipo_morte_ocorrencia	dominio-sim/omufer			16	16
@@ -1045,10 +1018,7 @@ sim-doinf-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6	1385128	1385
 sim-doinf-cid10	codigo_local_ocorrencia	dominio-sim/lococor			1381895	1381890
 sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6	1385128	1385128
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			939604	544093
-sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/numfilh			1010637	1009687
-sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/numfilh			865458	865085
 sim-doinf-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			1113287	1113280
-sim-doinf-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			1068709	1009466
 sim-doinf-cid10	codigo_tipo_parto	dominio-sim/parto			1111325	1111324
 sim-doinf-cid10	codigo_obito_parto	dominio-sim/oparto			888789	888788
 sim-doinf-cid10	codigo_obito_gravidez	dominio-sim/obitogra			61671	61667
@@ -1069,7 +1039,6 @@ sim-doinf-cid10	indicador_obito_investigado	dominio-sim/investig			522299	522299
 sim-doinf-cid10	codigo_fonte_investigacao	dominio-sim/fonteinv			314286	314286
 sim-doinf-cid10	indicador_do_epidemiologica	dominio-sim/donova			524853	524853
 sim-doinf-cid10	indicador_do_nova	dominio-sim/donova			525000	525000
-sim-doinf-cid10	tipo_obito_ocorrencia	dominio-sim/invest_mod_sn			24892	24892
 sim-doinf-cid10	codigo_municipio_naturalidade	dominio-sim/municbr			379900	379900
 sim-doinf-cid10	semanas_gestacao_codigo	dominio-sim/sgestac			414263	414263
 sim-doinf-cid10	tipo_morte_ocorrencia	dominio-sim/omufer			22201	22201
@@ -1091,17 +1060,13 @@ sim-domat-cid10	codigo_idade	dominio-sim/fxidad9			50743	50743
 sim-domat-cid10	codigo_idade	dominio-sim/fxidadp			50743	50743
 sim-domat-cid10	codigo_idade	dominio-sim/fxidadp5			50743	50743
 sim-domat-cid10	codigo_idade	dominio-sim/fxidawho			50743	50743
-sim-domat-cid10	codigo_idade	dominio-sim/fxinfan1			50743	50743
 sim-domat-cid10	sexo	dominio-sim/sexo			50781	50781
 sim-domat-cid10	codigo_estado_civil	dominio-sim/estciv			48708	48708
 sim-domat-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6	50781	50781
 sim-domat-cid10	codigo_local_ocorrencia	dominio-sim/lococor			50729	50729
 sim-domat-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6	50781	50781
 sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			78	73
-sim-domat-cid10	filhos_vivos_codigo	dominio-sim/numfilh			177	177
-sim-domat-cid10	filhos_mortos_codigo	dominio-sim/numfilh			383	383
 sim-domat-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			1748	1748
-sim-domat-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			1757	1756
 sim-domat-cid10	codigo_tipo_parto	dominio-sim/parto			1746	1746
 sim-domat-cid10	codigo_obito_parto	dominio-sim/oparto			1741	1741
 sim-domat-cid10	codigo_obito_gravidez	dominio-sim/obitogra			41412	41412
@@ -1142,7 +1107,6 @@ sim-dorext-cid10	codigo_idade	dominio-sim/fxidad9			5748	5748
 sim-dorext-cid10	codigo_idade	dominio-sim/fxidadp			5748	5748
 sim-dorext-cid10	codigo_idade	dominio-sim/fxidadp5			5748	5748
 sim-dorext-cid10	codigo_idade	dominio-sim/fxidawho			5748	5748
-sim-dorext-cid10	codigo_idade	dominio-sim/fxinfan1			5748	5748
 sim-dorext-cid10	sexo	dominio-sim/sexo			6005	6005
 sim-dorext-cid10	codigo_raca_cor	dominio-sim/racacor			5577	5577
 sim-dorext-cid10	codigo_estado_civil	dominio-sim/estciv			4980	4980
@@ -1156,11 +1120,8 @@ sim-dorext-cid10	codigo_estabelecimento	dominio-sim/esfera25			4357	4345
 sim-dorext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr			6005	6005
 sim-dorext-cid10	codigo_escolaridade_mae	dominio-sim/instruc			658	658
 sim-dorext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002			578	578
-sim-dorext-cid10	filhos_vivos_codigo	dominio-sim/numfilh			650	650
-sim-dorext-cid10	filhos_mortos_codigo	dominio-sim/numfilh			609	609
 sim-dorext-cid10	codigo_tipo_gravidez	dominio-sim/gravidez			696	696
 sim-dorext-cid10	semanas_gestacao_codigo	dominio-sim/sgestac			604	604
-sim-dorext-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			605	605
 sim-dorext-cid10	codigo_tipo_parto	dominio-sim/parto			696	696
 sim-dorext-cid10	codigo_obito_parto	dominio-sim/oparto			685	685
 sim-dorext-cid10	tipo_morte_ocorrencia	dominio-sim/omufer			522	522
@@ -1525,7 +1486,6 @@ sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	1	6	87612	87612
 sinan-chag	codigo_pais_residencia	dominio-sinan/paisnet			87636	65292
 sinan-chag	presenca	dominio-sinan/sim_nao_ig_bra			76283	76283
 sinan-chag	historia	dominio-sinan/sim_nao			75815	75815
-sinan-chag	controle	dominio-sinan/sim_nao			69351	69351
 sinan-chag	manipula	dominio-sinan/sim_naoap			71857	71857
 sinan-chag	assintoma	dominio-sinan/sim_nao			72209	72209
 sinan-chag	febre	dominio-sinan/sim_nao			47373	47373
@@ -1735,7 +1695,6 @@ sinan-deng	sexo	dominio-sinan/sexo			27099383	27099383
 sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	1	6	27097343	27097310
 sinan-deng	codigo_pais_residencia	dominio-sinan/paisnet			27099704	24304178
 sinan-deng	febre	dominio-sinan/sim_nao			17947547	17947547
-sinan-deng	laco	dominio-sinan/sim_nao			17418973	17418972
 sinan-deng	cefaleia	dominio-sinan/sim_nao			17943404	17943404
 sinan-deng	exantema	dominio-sinan/sim_nao			17860260	17860260
 sinan-deng	mialgia	dominio-sinan/sim_nao			17920724	17920724
@@ -1862,7 +1821,6 @@ sinan-dift	lab_cultur	dominio-sinan/posnegdi			1012	1012
 sinan-dift	lab_provas	dominio-sinan/posnegnr			111	111
 sinan-dift	tra_antibi	dominio-sinan/sim_nao			907	907
 sinan-dift	med_iden_c	dominio-sinan/sim_nao			998	998
-sinan-dift	med_caso_s	dominio-sinan/012ign			659	659
 sinan-dift	codigo_classificacao_final	dominio-sinan/classifi			1120	1120
 sinan-dift	codigo_criterio_confirmacao	dominio-sinan/confdescdif			877	877
 sinan-dift	codigo_evolucao	dominio-sinan/evodif			938	938
@@ -2108,7 +2066,6 @@ sinan-hepa	codigo_idade	dominio-sinan/fxidad9net			664654	659853
 sinan-hepa	codigo_idade	dominio-sinan/fxidad10net			664654	659853
 sinan-hepa	codigo_idade	dominio-sinan/fxidad13net			664654	659853
 sinan-hepa	sexo	dominio-sinan/sexo			664654	664654
-sinan-hepa	codigo_gestante	dominio-sinan/gestante	1	1	664654	664654
 sinan-hepa	codigo_raca_cor	dominio-sinan/raca			664654	664654
 sinan-hepa	codigo_escolaridade	dominio-sinan/escolarnet			664654	664654
 sinan-hepa	codigo_municipio_residencia	dominio-sinan/municbr			664520	664520
@@ -2342,7 +2299,6 @@ sinan-iexo	uf_emp	dominio-sinan/ufccodig			2231520	2231520
 sinan-iexo	uf_emp	dominio-sinan/ufcodigo			2231520	2231520
 sinan-iexo	mun_emp	dominio-sinan/municbr			2226395	2226394
 sinan-iexo	mun_hosp	dominio-sinan/municbr			790878	790768
-sinan-iexo	codigo_classificacao_final	dominio-sinan/classintox			2692417	2692417
 sinan-iexo	codigo_criterio_confirmacao	dominio-sinan/confdescc			2453448	2453448
 sinan-iexo	codigo_evolucao	dominio-sinan/evointox			2492420	2492420
 sinan-iexo	cat	dominio-sinan/sim_naoap			2278469	2278469
@@ -2463,7 +2419,6 @@ sinan-ltan	lab_irm	dominio-sinan/posnegnr			562384	562384
 sinan-ltan	lab_histop	dominio-sinan/compalta			562376	562376
 sinan-ltan	clas_forma	dominio-sinan/cutamuco			562553	562553
 sinan-ltan	tra_droga	dominio-sinan/antimo			499883	499883
-sinan-ltan	tra_dose	dominio-sinan/fxdose			367693	367692
 sinan-ltan	codigo_agravo	dominio-sinan/listcompnet4			368223	368223
 sinan-ltan	codigo_idade	dominio-sinan/idadedetnet			368223	368162
 sinan-ltan	codigo_idade	dominio-sinan/fxidad2net			368223	368222
@@ -2475,7 +2430,6 @@ sinan-ltan	codigo_idade	dominio-sinan/fxltanet			368223	368163
 sinan-ltan	codigo_gestante	dominio-sinan/gestante			368213	368213
 sinan-ltan	codigo_escolaridade	dominio-sinan/escolarnet			332132	332132
 sinan-ltan	cli_co_hiv	dominio-sinan/sim_nao			367676	367676
-sinan-ltan	tra_outr_n	dominio-sinan/antimo1			246580	246580
 sinan-ltan	codigo_criterio_confirmacao	dominio-sinan/confdescb			367976	367976
 sinan-ltan	con_class	dominio-sinan/classltanet			321456	321456
 sinan-ltan	codigo_autoctone	dominio-sinan/autoctone			368205	368205
@@ -2541,7 +2495,6 @@ sinan-meni	ant_tube	dominio-sinan/sim_nao			478317	478317
 sinan-meni	ant_trauma	dominio-sinan/sim_nao			480836	480836
 sinan-meni	ant_inf_ho	dominio-sinan/sim_nao			480541	480541
 sinan-meni	ant_outro	dominio-sinan/sim_nao			462949	462949
-sinan-meni	ant_cont_n	dominio-sinan/localconmen			477782	477782
 sinan-meni	ant_secund	dominio-sinan/sim_nao			8586	8586
 sinan-meni	ate_hospit	dominio-sinan/sim_nao			512105	512105
 sinan-meni	lab_puncao	dominio-sinan/sim_nao			506423	506423
@@ -2570,7 +2523,6 @@ sinan-ment	mun_emp	dominio-sinan/municbr			34273	34273
 sinan-ment	alcool	dominio-sinan/sim_nao			34804	34804
 sinan-ment	psico_farm	dominio-sinan/sim_nao			35125	35125
 sinan-ment	drogas	dominio-sinan/sim_nao			34598	34598
-sinan-ment	fuma	dominio-sinan/sim_nao			35537	35537
 sinan-ment	capes	dominio-sinan/sim_nao			36194	36194
 sinan-ment	cat	dominio-sinan/sim_naoap			39436	39436
 sinan-ment	codigo_evolucao	dominio-sinan/evodrt			37408	37408
@@ -2614,7 +2566,6 @@ sinan-pest	codigo_escolaridade	dominio-sinan/escolarnet			140	140
 sinan-pest	codigo_municipio_residencia	dominio-sinan/municbr			158	158
 sinan-pest	codigo_pais_residencia	dominio-sinan/paisnet			158	158
 sinan-pest	codigo_ocupacao	dominio-sinan/ocupanet			99	99
-sinan-pest	codigo_criterio_confirmacao	dominio-sinan/confdesca			135	135
 sinan-pest	codigo_classificacao_final	dominio-sinan/classifi			155	155
 sinan-pest	codigo_uf_infeccao	dominio-sinan/ufccodig			26	26
 sinan-pest	codigo_uf_infeccao	dominio-sinan/ufcodigo			26	26
@@ -2656,10 +2607,6 @@ sinan-pfan	cli_f_mie	dominio-sinan/dimiause			9850	9850
 sinan-pfan	cli_f_mse	dominio-sinan/dimiause			9850	9850
 sinan-pfan	cli_f_mid	dominio-sinan/dimiause			9850	9850
 sinan-pfan	cli_f_msd	dominio-sinan/dimiause			9850	9850
-sinan-pfan	loca_mie_n	dominio-sinan/distprox			9181	9181
-sinan-pfan	loca_mse_n	dominio-sinan/distprox			7634	7634
-sinan-pfan	loca_mid_n	dominio-sinan/distprox			9191	9191
-sinan-pfan	loca_msd_n	dominio-sinan/distprox			7638	7638
 sinan-pfan	cli_respir	dominio-sinan/sim_nao			9673	9673
 sinan-pfan	cli_cervic	dominio-sinan/sim_nao			9660	9660
 sinan-pfan	cli_face	dominio-sinan/sim_nao			9491	9491
@@ -2700,9 +2647,6 @@ sinan-pfan	ate_uf	dominio-sinan/ufsigla			8612	8612
 sinan-pfan	ate_munici	dominio-sinan/municbr			8628	8628
 sinan-pfan	lab_q_f	dominio-sinan/sufinsuf			6457	6457
 sinan-pfan	lab_con_f	dominio-sinan/tempadeq			6370	6370
-sinan-pfan	lab_res_f1	dominio-sinan/p1p2p3ne	1	1	7138	7138
-sinan-pfan	lab_res_f2	dominio-sinan/p1p2p3ne	1	1	1089	1089
-sinan-pfan	lab_res_f3	dominio-sinan/p1p2p3ne	1	1	913	913
 sinan-pfan	lab_celebr	dominio-sinan/sim_nao			3365	3365
 sinan-pfan	lab_medula	dominio-sinan/sim_nao			3361	3361
 sinan-pfan	lab_intest	dominio-sinan/sim_nao			3363	3363
@@ -2865,13 +2809,11 @@ sinan-sifc	lab_conf	dominio-sinan/reage			334314	334314
 sinan-sifc	ant_tratad	dominio-sinan/sim_nao			334314	334314
 sinan-sifc	ant_muni_c	dominio-sinan/municbr			325231	325228
 sinan-sifc	labc_sangu	dominio-sinan/reativo			334313	334313
-sinan-sifc	labc_igg	dominio-sinan/reage			334314	334314
 sinan-sifc	labc_liquo	dominio-sinan/reage			334313	334312
 sinan-sifc	labc_titul	dominio-sinan/sim_naonre			334314	334314
 sinan-sifc	labc_evide	dominio-sinan/sim_naonre			334314	334314
 sinan-sifc	labc_liq_1	dominio-sinan/sim_naonre			334314	334314
 sinan-sifc	tra_diag_t	dominio-sinan/sim_naonre			334313	334313
-sinan-sifc	codigo_evolucao	dominio-sinan/vivoobit			334314	334314
 sinan-sifc	evo_diag_n	dominio-sinan/diagsifc			334314	334314
 sinan-sifg	codigo_agravo	dominio-sinan/listcompnet4			804888	804888
 sinan-sifg	codigo_municipio_notificacao	dominio-sinan/municbr			804888	804888
@@ -2922,7 +2864,6 @@ sinan-src	isolamento	dominio-sinan/sim_nao			1824	1824
 sinan-src	diag_mae	dominio-sinan/confsrc			588	588
 sinan-src	codigo_classificacao_final	dominio-sinan/clasrc			1960	1960
 sinan-src	codigo_criterio_confirmacao	dominio-sinan/confdescsrc			1911	1911
-sinan-src	id_dg_des	dominio-sinan/critrubenet			740	740
 sinan-src	codigo_evolucao	dominio-sinan/curaobit			1703	1703
 sinan-teta	codigo_agravo	dominio-sinan/listcompnet4			11711	11711
 sinan-teta	codigo_municipio_notificacao	dominio-sinan/municbr			11711	11711
@@ -3100,7 +3041,6 @@ sinan-tube	situa_12_m	dominio-sinan/sit12mes			235813	149603
 sinan-tube	situa_ence	dominio-sinan/encerra			2269861	2220792
 sinan-tube	pop_liber	dominio-sinan/sim_nao			2344603	2344603
 sinan-tube	pop_rua	dominio-sinan/sim_nao			2342176	2342176
-sinan-tube	pop_saude	dominio-sinan/sim_nao			2311676	2311676
 sinan-tube	pop_imig	dominio-sinan/sim_nao			2340714	2340714
 sinan-tube	benef_gov	dominio-sinan/sim_nao			2132110	2132110
 sinan-tube	test_molec	dominio-sinan/tmr_tb			2314787	2314787
@@ -3204,7 +3144,6 @@ sinan-viol	cons_outr	dominio-sinan/sim_nao_viol			584004	584004
 sinan-viol	lesao_nat	dominio-sinan/nat_les_viol			683401	683399
 sinan-viol	lesao_corp	dominio-sinan/les_corp_viol			687367	687366
 sinan-viol	num_envolv	dominio-sinan/env_viol			5281521	5281521
-sinan-viol	rel_sexual	dominio-sinan/rel_sex_viol			697608	697608
 sinan-viol	rel_pai	dominio-sinan/sim_nao			5192037	5192020
 sinan-viol	rel_mae	dominio-sinan/sim_nao			5199886	5199886
 sinan-viol	rel_pad	dominio-sinan/sim_nao			5176868	5176868
@@ -3224,7 +3163,6 @@ sinan-viol	rel_propri	dominio-sinan/sim_nao			5193791	5193791
 sinan-viol	rel_outros	dominio-sinan/sim_nao			5182964	5182964
 sinan-viol	autor_sexo	dominio-sinan/autor_sexo			5319464	5319464
 sinan-viol	autor_alco	dominio-sinan/sim_nao			5281200	5281200
-sinan-viol	enc_saude	dominio-sinan/enc_saude			674161	674161
 sinan-viol	enc_tutela	dominio-sinan/sim_nao			630261	630261
 sinan-viol	enc_vara	dominio-sinan/sim_nao			616791	616791
 sinan-viol	enc_abrigo	dominio-sinan/sim_nao			602686	602686
@@ -3446,7 +3384,7 @@ sismama-hm	codigo_intervalo_resultado_entrega	dominio-comum/intresultado			13551
 sismama-hm	codigo_intervalo_tempo_exame	dominio-comum/inttempoexame			135516	135516
 sismama-hm	codigo_resultado_procedimento_cirurgico	dominio-sismama/cclimatproc			135516	135516
 sismama-hm	codigo_microcalcificacao	dominio-sismama/cclilinfo			135516	135516
-sismama-hm	codigo_neoplasia_maligna	dominio-sismama/cneomalig	1	2	135516	135516
+sismama-hm	codigo_neoplasia_maligna	dominio-sismama/cneomalig			135516	131903
 sismama-hm	codigo_histologia_grau	dominio-sismama/chisgrau			135516	135516
 sismama-hm	codigo_histologia_margem	dominio-sismama/chismarg			135516	135516
 sisprenatal-pn	codigo_uf	dominio-sisprenatal/uf			5591213	5591213

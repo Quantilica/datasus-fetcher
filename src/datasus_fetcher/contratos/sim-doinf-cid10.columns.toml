@@ -185,14 +185,12 @@ descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Cl
 nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos vivos."
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
 
 [[coluna]]
@@ -206,7 +204,6 @@ descricao = "Tipo de gravidez."
 nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
-dominio = "dominio-sim/semanas"
 descricao = "Faixas de semanas de gestação."
 
 [[coluna]]
@@ -499,7 +496,6 @@ descricao = "Data do cadastro de investigação."
 nome = "tipo_obito_ocorrencia"
 nome_na_fonte = ["TPOBITOCOR"]
 tipo = "string"
-dominio = "dominio-sim/invest_mod_sn"
 descricao = "Momento do óbito em relação à gestação, parto ou puerpério (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

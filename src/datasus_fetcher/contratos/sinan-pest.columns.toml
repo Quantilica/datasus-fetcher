@@ -233,7 +233,6 @@ descricao = "Caso Tratado."
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
-dominio = "dominio-sinan/confdesca"
 descricao = "Critério de confirmação/descarte."
 
 [[coluna]]
