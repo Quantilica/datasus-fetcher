@@ -102,9 +102,10 @@ CODE_COLUMNS = {
 # 2005: só o ano, ou mês e ano), com uma ``data_*`` derivada (``DATAS_DERIVADAS``).
 
 #: Campo de nascimento que o arquivo antigo traz em ``AAMMDD`` (seis dígitos): o leitor
-#: antepõe ``19``, pois o pivô de ano do contrato não consegue mandar o ano ``00`` para
-#: 1900 (SIH-RD, 1992 a 1997).
-NASCIMENTO_SECULO_19: dict[str, str] = {"sih-rd": "NASC"}
+#: antepõe o século, pois o pivô de ano do contrato não consegue mandar o ano ``00``
+#: para 1900 nem reconhecer quem nasceu antes de 1900 (SIH-RD, 1992 a 1997). O campo é a
+#: cópia de ``DATAS_DERIVADAS``: o texto original fica em ``texto_data_nascimento``.
+NASCIMENTO_AAMMDD: dict[str, str] = {"sih-rd": "NASC_DATA"}
 
 #: Campos de texto copiados, no leitor, para um campo de origem próprio, de onde o
 #: contrato tira uma data derivada (a coluna texto_* com o valor original fica).
@@ -120,6 +121,7 @@ DATAS_DERIVADAS: dict[str, dict[str, str]] = {
     "cnes-rc": {"DTPORTAR": "DTPORTAR_DATA", "MAPORTAR": "MAPORTAR_DATA"},
     "sia-ps": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
     "sia-sad": {"DT_MOTCOB": "DT_MOTCOB_DATA"},
+    "sih-rd": {"NASC": "NASC_DATA"},
     "sim-do-cid09": {
         "DATAOBITO": "DATAOBITO_DATA",
         "DATANASC": "DATANASC_DATA",

@@ -192,11 +192,9 @@ def test_sih_idade_quantidade_e_derivada_como_nos_outros_sistemas(dataset):
         ("sia-ar", ("AP_COIDADE", "AP_NUIDADE")),
         ("sia-ps", ("TPIDADEPAC", "IDADEPAC")),
         ("sia-sad", ("TPIDADEPAC", "IDADEPAC")),
-        ("ciha", ("COD_IDADE", "IDADE")),
-        ("cih-cr", ("COD_IDADE", "IDADE")),
     ],
 )
-def test_sia_cih_e_ciha_seguem_a_regra_do_sih(dataset, campos):
+def test_sia_segue_a_regra_do_sih(dataset, campos):
     saida = _idades(
         dataset,
         **{campos[0]: ["4", "3", "5", None], campos[1]: ["65", "08", "12", "1"]},
@@ -207,6 +205,36 @@ def test_sia_cih_e_ciha_seguem_a_regra_do_sih(dataset, campos):
         ("anos", 112, 112),
         (None, None, None),
     ]
+
+
+@pytest.mark.parametrize("dataset", ["ciha", "cih-cr"])
+def test_cih_e_ciha_nao_inventam_o_que_a_fonte_trunca(dataset):
+    # dias e meses vêm com ``00``; na unidade 5 sobra só a dezena (11 = 110 a 119)
+    saida = _idades(
+        dataset,
+        COD_IDADE=["4", "2", "3", "5", "5", "0", None],
+        IDADE=["65", "00", "00", "10", "11", "00", "1"],
+    )
+    assert saida == [
+        ("anos", 65, 65),
+        ("dias", None, 0),
+        ("meses", None, 0),
+        ("anos", None, None),
+        ("anos", None, None),
+        (None, None, None),
+        (None, None, None),
+    ]
+
+
+def test_sia_pa_zero_e_nao_informada_ate_julho_de_2008():
+    quadro = _quadro(
+        PA_MVM=["200801", "200807", "200807", "200807", "200807", "200808", "201001"],
+        PA_DOCORIG=["C", "P", "I", None, "C", "C", "C"],
+        PA_IDADE=["000", "000", "000", "000", "001", "000", "000"],
+    )
+    out = idade.derivar_idade(quadro, "sia-pa")
+    assert out["IDADE_ANOS"].to_list() == [None, None, 0, None, 1, 0, 0]
+    assert out["PA_IDADE"].to_list() == quadro["PA_IDADE"].to_list()
 
 
 @pytest.mark.parametrize("dataset", ["sia-pa", "po"])

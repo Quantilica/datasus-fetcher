@@ -1316,29 +1316,21 @@
   },
   "sih-rd": {
    "renomeadas": {
-    "texto_data_nascimento": "data_nascimento",
     "texto_data_autorizacao_gestor": "data_autorizacao_gestor"
    },
    "tipo": {
-    "data_nascimento": [
-     "string",
-     "date"
-    ],
     "data_autorizacao_gestor": [
      "string",
      "date"
     ]
    },
    "novas": [
+    "data_nascimento",
     "idade_unidade",
     "idade_quantidade",
     "idade_anos"
    ],
    "faixa": {
-    "data_nascimento": [
-     "1850-01-01",
-     "geracao"
-    ],
     "data_internacao": [
      "1975-01-01",
      "geracao"

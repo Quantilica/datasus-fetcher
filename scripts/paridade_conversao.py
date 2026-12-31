@@ -436,7 +436,7 @@ def campos_idade(ds: str) -> tuple[str, tuple[str, ...]] | None:
         return "sinan", ("nu_idade_n", "nu_idade")
     for rx, campos in _DOIS.items():
         if re.match(rx, ds):
-            return "dois", campos
+            return ("truncada" if ds in ("cih-cr", "ciha") else "dois"), campos
     if ds == "sia-pa":
         return "anos", ("pa_idade",)
     if ds == "po":
@@ -470,12 +470,17 @@ def idade_esperada(
             if r[2] is not None:
                 return r
         return None, None, None
+    # "dois" (SIH, SIA APAC) e "truncada" (CIH, CIHA)
     u = _inteiro(valores[0], 1)
     q = None
     t = "" if valores[1] is None else str(valores[1]).strip()
     if re.fullmatch(r"[0-9]+", t):
         q = int(t)
-    return _decodificar(u, q, sim_sinan=False, cem=True, meses=12)
+    unidade, qtd, anos = _decodificar(u, q, sim_sinan=False, cem=True, meses=12)
+    if familia == "truncada" and u != 4:
+        # IDADE de dois dígitos: sem quantidade de dias e meses; em 100+, só a dezena
+        return unidade, None, None if u == 5 else anos
+    return unidade, qtd, anos
 
 
 # --------------------------------------------------------------------------------------

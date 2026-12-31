@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from .constants import (
     CODE_COLUMNS,
     DATAS_DERIVADAS,
-    NASCIMENTO_SECULO_19,
+    NASCIMENTO_AAMMDD,
     SINAN_DENG_RENAMES,
     SINAN_RENAMES,
 )
@@ -1088,18 +1088,40 @@ def _datas_derivadas(df: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
     return df.with_columns(copias) if copias else df
 
 
-def _seculo_19(expr: pl.Expr) -> pl.Expr:
-    """``AAMMDD`` de seis dígitos vira ``19AAMMDD``: o nascimento é sempre do século 19.
+def _nascimento_com_seculo(df: pl.DataFrame, campo: str) -> pl.Expr:
+    """Nascimento ``AAMMDD`` com o século (SIH-RD, 1992 a 1997); 8 dígitos não mudam.
 
-    O pivô de ano do contrato (1 a 99) manda o ano ``00`` para 2000, o que põe o
-    nascimento depois da internação nos arquivos de 1992 a 1997.
+    O século é 19, salvo se o nascimento cair depois da saída (``DT_SAIDA``). Aí é 18
+    quando a idade informada confirma (com um ano de folga) e nulo quando não confirma:
+    a data é impossível. O nascimento anterior à saída nunca muda, nem com idade 99: são
+    recém-nascidos com a idade errada na fonte.
     """
     import polars as pl
 
+    nomes = {c.upper(): c for c in df.columns}
+    nasc = pl.col(campo).str.strip_chars()
+    curto = nasc.str.contains(r"^[0-9]{6}$")
+    com_19 = pl.lit("19") + nasc
+    saida_nome, idade_nome = nomes.get("DT_SAIDA"), nomes.get("IDADE_ANOS")
+    if saida_nome is None or idade_nome is None or df[saida_nome].dtype != pl.String:
+        return pl.when(curto).then(com_19).otherwise(nasc)
+
+    # Os arquivos com nascimento de seis dígitos são do século 20: a saída também.
+    saida = pl.col(saida_nome).str.strip_chars()
+    saida = pl.when(saida.str.contains(r"^[0-9]{6}$")).then(pl.lit("19") + saida)
+    dia_nasc = com_19.cast(pl.Int64, strict=False)
+    dia_saida = saida.cast(pl.Int64, strict=False)
+    depois = (dia_nasc > dia_saida).fill_null(False)
+    # Diferença de datas AAAAMMDD dividida por 10.000 = anos completos.
+    anos_18 = (dia_saida - (dia_nasc - 1_000_000)) // 10_000
+    confirma = ((anos_18 - pl.col(idade_nome)).abs() <= 1).fill_null(False)
     return (
-        pl.when(expr.str.contains(r"^[0-9]{6}$"))
-        .then(pl.lit("19") + expr)
-        .otherwise(expr)
+        pl.when(~curto)
+        .then(nasc)
+        .when(~depois)
+        .then(com_19)
+        .when(confirma)
+        .then(pl.lit("18") + nasc)
     )
 
 
@@ -1202,8 +1224,9 @@ def wrangle_datasus(
             expr = expr.cast(pl.String)
         elif u_col == "ANO_DENGUE_ANTERIOR":
             expr = _ano_dengue_anterior(expr, dtype)
-        elif dtype == pl.String and u_col == NASCIMENTO_SECULO_19.get(dataset or ""):
-            expr = _seculo_19(expr)
+        elif dtype == pl.String and u_col == NASCIMENTO_AAMMDD.get(dataset or ""):
+            expr = _nascimento_com_seculo(df, col)
+            expr = pl.when(expr == "").then(None).otherwise(expr)
 
         exprs.append(expr.alias(col.lower() if lowercase else col))
 

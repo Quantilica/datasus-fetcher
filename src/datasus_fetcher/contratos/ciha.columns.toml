@@ -164,7 +164,7 @@ nome_na_fonte = ["IDADE_QUANTIDADE"]
 tipo = "int32"
 derivada = true
 derivada_de = ["COD_IDADE", "IDADE"]
-descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE`. Só há quantidade em anos, até 99: a fonte não informa quantos dias ou meses e, a partir de 100 anos, guarda só a dezena da idade. Nula nesses casos e se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "idade_anos"
@@ -173,7 +173,7 @@ tipo = "int32"
 unidade = "anos"
 derivada = true
 derivada_de = ["COD_IDADE", "IDADE"]
-descricao = "Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+descricao = "Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível e a partir de 100 anos (`codigo_unidade_idade` 5), em que `idade_valor` guarda só a dezena (10 = 100 a 109 anos)."
 
 [[coluna]]
 nome = "dias_permanencia"

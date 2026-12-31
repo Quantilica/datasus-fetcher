@@ -82,6 +82,30 @@ def test_sih_nascimento_e_autorizacao_do_gestor_por_era():
     ]
 
 
+def test_sih_nascimento_aammdd_ganha_o_seculo_pela_saida_e_pela_idade():
+    casos = [
+        # (NASC, DT_SAIDA, COD_IDADE, IDADE, esperado)
+        ("231102", "920901", "4", "68", dt.date(1923, 11, 2)),
+        ("990310", "920901", "4", "93", dt.date(1899, 3, 10)),  # a idade confirma
+        ("921130", "920901", "4", "99", dt.date(1892, 11, 30)),  # 98 ou 99: um de folga
+        ("990310", "920901", "4", "40", None),  # impossível e sem confirmação
+        ("990310", "920901", "0", "00", None),
+        # recém-nascido com a idade errada na fonte: a data está certa
+        ("920830", "920901", "4", "99", dt.date(1992, 8, 30)),
+        ("000000", "920901", "4", "50", None),
+        ("920900", "920901", "2", "05", None),
+        ("990310", None, "4", "93", dt.date(1999, 3, 10)),  # sem saída, não há como ver
+        ("19770900", "19980105", "4", "20", None),  # parcial: só o texto
+        ("19770912", "19980105", "4", "20", dt.date(1977, 9, 12)),
+    ]
+    nasc, saida, cod, valor, esperado = zip(*casos, strict=True)
+    out, _ = conformar(
+        _frame(NASC=nasc, DT_SAIDA=saida, COD_IDADE=cod, IDADE=valor), "sih-rd"
+    )
+    assert out["data_nascimento"].to_list() == list(esperado)
+    assert out["texto_data_nascimento"].to_list() == list(nasc)
+
+
 def test_data_invalida_vira_nulo_e_nao_recusa():
     out, nulos = conformar(
         _frame(DT_INTER=["20121345", "20220103", "20220231"]), "sih-rd"

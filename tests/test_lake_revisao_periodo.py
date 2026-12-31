@@ -53,7 +53,10 @@ FIM_DE_FLUXO = bytes.fromhex("000601ff")
 #: do mapa: um erro de digitação no mapa deixa o período sem a revisão, sem erro algum.
 MARCADOS: dict[str, list[str]] = {
     "sih-sp": ["200710", "200909"],
-    "sia-pa": ["200409"],
+    "sia-pa": [
+        "200409", "200801", "200802", "200803", "200804", "200805", "200806",
+        "200807",
+    ],
     "siscolo-cc": [
         "200703", "200705", "200706", "200801", "200803", "200804",
         "200811", "201408", "201412", "201501", "201502", "201504",
@@ -184,8 +187,8 @@ def test_so_os_periodos_marcados_sao_regravados_limpos_e_carimbados(
 
     # sem ``--force`` e com o mapa real: regrava os marcados, e só eles. Cada período
     # tem dois membros: o ``sih-sp`` regrava 2 períodos (4) e pula o vizinho (2), o
-    # ``sia-pa`` 1 (2) e 1 (2), o ``siscolo-cc`` 12 (24) e 1 (2).
-    esperado = {"sih-sp": (4, 2), "sia-pa": (2, 2), "siscolo-cc": (24, 2)}
+    # ``sia-pa`` 8 (16) e 1 (2), o ``siscolo-cc`` 12 (24) e 1 (2).
+    esperado = {"sih-sp": (4, 2), "sia-pa": (16, 2), "siscolo-cc": (24, 2)}
     for dataset, (convertidos, pulados) in esperado.items():
         res = converter.convert(raw, lake, datasets=[dataset])
         assert (res.converted, res.skipped, res.errors) == (convertidos, pulados, [])
@@ -199,8 +202,9 @@ def test_so_os_periodos_marcados_sao_regravados_limpos_e_carimbados(
             relativo = str(novo.relative_to(pasta))
             assert depois[relativo] != antes[dataset][relativo], novo
             assert not _tem_o_defeito(novo), pq.read_schema(novo).names
-            assert _revisoes_dos_membros(novo) == {2}
-            assert _rodape(novo)["quantilica.converter_revision"] == "2"
+            revisao = lake_module.REVISAO_POR_PERIODO[dataset][f"{dataset}_{aaaamm}"]
+            assert _revisoes_dos_membros(novo) == {revisao}
+            assert _rodape(novo)["quantilica.converter_revision"] == str(revisao)
             membros = json.loads(_rodape(novo)["quantilica.members"])
             assert sorted(membros) == [f"{dataset}_{aaaamm}-{uf}" for uf in MEMBROS]
             tabela = pq.read_table(novo)
@@ -355,7 +359,7 @@ def test_o_mapa_por_periodo_e_coerente() -> None:
         dataset: [f"{dataset}_{aaaamm}" for aaaamm in sorted(meses)]
         for dataset, meses in MARCADOS.items()
     }
-    assert sum(len(periodos) for periodos in mapa.values()) == 15
+    assert sum(len(periodos) for periodos in mapa.values()) == 22
 
     catalogo = set(lake_module.meta.datasets)
     chave = re.compile(r"^(?P<dataset>[a-z0-9-]+)_(?P<ano>\d{4})(?P<mes>\d{2})$")

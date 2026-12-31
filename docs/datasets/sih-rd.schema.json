@@ -50,6 +50,12 @@
       ]
     },
     {
+      "nome": "texto_data_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
       "nome": "data_nascimento",
       "tipos": [
         "date32[day]"

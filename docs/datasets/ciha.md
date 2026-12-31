@@ -148,8 +148,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade (0 ignorada, 2 dias, 3 meses, 4 anos, 5 anos acima de 100). | — | — |
 | `idade_valor` | `IDADE` | texto | Valor da idade na unidade indicada por codigo_unidade_idade. | — | — |
 | `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível. | — | — |
-| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
-| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE`. Só há quantidade em anos, até 99: a fonte não informa quantos dias ou meses e, a partir de 100 anos, guarda só a dezena da idade. Nula nesses casos e se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível e a partir de 100 anos (`codigo_unidade_idade` 5), em que `idade_valor` guarda só a dezena (10 = 100 a 109 anos). | anos | — |
 | `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de permanência na internação. | dias | — |
 | `obito` | `MORTE` | lógico | Indica se a saída do paciente ocorreu por óbito. | — | — |
 | `codigo_nacionalidade` | `NACIONAL` | texto | Código de nacionalidade do paciente (vazio nas versões conferidas). | — | — |

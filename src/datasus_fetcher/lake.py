@@ -152,6 +152,8 @@ REVISAO_DO_CONVERSOR: dict[str, int] = {
 #   2: a UF sem registros (a revisão 2 acima) em quinze períodos publicados com o
 #      defeito: ``sih-sp`` 2007/10 (membro vazio ``ap``) e 2009/09 (``ac``), ``sia-pa``
 #      2004/09 (``ma``) e doze de ``siscolo-cc``.
+#   3: ``sia-pa`` de janeiro a julho de 2008, em que a idade ``000`` é "não informada" e
+#      saía como zero ano (``idade._PA_ZERO_IGNORADO``).
 REVISAO_POR_PERIODO: dict[str, dict[str, int]] = {
     "sih-sp": {
         "sih-sp_200710": 2,
@@ -159,6 +161,13 @@ REVISAO_POR_PERIODO: dict[str, dict[str, int]] = {
     },
     "sia-pa": {
         "sia-pa_200409": 2,
+        "sia-pa_200801": 3,
+        "sia-pa_200802": 3,
+        "sia-pa_200803": 3,
+        "sia-pa_200804": 3,
+        "sia-pa_200805": 3,
+        "sia-pa_200806": 3,
+        "sia-pa_200807": 3,
     },
     "siscolo-cc": {
         "siscolo-cc_200703": 2,

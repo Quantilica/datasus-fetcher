@@ -183,7 +183,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cnpj_hospital` | `CGC_HOSP` | texto | CNPJ do Estabelecimento. | — | — |
 | `numero_aih` | `N_AIH` | texto | Número da AIH. | — | — |
 | `codigo_identificacao_aih` | `IDENT` | texto | Identificação do tipo da AIH. | — | — |
-| `data_nascimento` | `NASC` | data | Data de nascimento do paciente (AAAAMMDD; nos arquivos de 1992 a 1997, AAMMDD, que o leitor lê como 19AAMMDD: o nascimento é do século 19). | — | — |
+| `texto_data_nascimento` | `NASC` | texto | Data de nascimento do paciente como veio: AAAAMMDD, ou AAMMDD nos arquivos de 1992 a 1997. Pode ser parcial (dia `00`, comum em 1998) ou só zeros (não informada). A data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `NASC_DATA` | data | Data de nascimento do paciente, derivada de `texto_data_nascimento`; nula quando o texto é parcial ou não é data. Nos arquivos de 1992 a 1997 (AAMMDD) o ano é 19AA; se o nascimento cair depois da saída, é 18AA quando a idade informada confirma e nulo quando não confirma. | — | — |
 | `sexo` | `SEXO` | texto | Sexo do paciente. | — | — |
 | `dias_uti_total_legado` | `UTI_TOTAL` | inteiro | Total de dias de UTI (leiaute antigo, anterior à separação por tipo de UTI) (inferido do nome do campo; sem definição na documentação oficial consultada). | dias | — |
 | `codigo_procedimento_realizado` | `PROC_REA` | texto | Procedimento realizado. | — | — |

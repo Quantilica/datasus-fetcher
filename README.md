@@ -669,9 +669,17 @@ os dados e os `.cnv` oficiais. As colunas originais continuam. Saem três coluna
 - **SINAN:** `NU_IDADE_N` (quatro dígitos, unidade 1 a 4; os centenários são `4100` a
   `4130`, o SINAN não tem o prefixo 5) tem prioridade; `NU_IDADE`
   (letra A, M, D ou H mais três dígitos) preenche onde a primeira não vale.
-- **SIH-RD/RJ, CIH-CR, CIHA, SIA APAC e SIA-PS/SAD:** código de unidade mais valor; unidade
+- **SIH-RD/RJ, SIA APAC e SIA-PS/SAD:** código de unidade mais valor; unidade
   0, 9 ou nula é ignorada. A unidade 5 soma cem (`COD_IDADE` 5 e `IDADE` 5 são 105 anos); 12 meses vale
   (`IDADEDET.CNV`, `312`). O `IDADE` bruto do SIH fica em `idade_valor`.
+- **CIH-CR e CIHA:** `IDADE` tem dois dígitos e perde informação. Em dias e meses a fonte não diz
+  quantos: `idade_quantidade` nula, `idade_anos = 0`. Na unidade 5 sobra só a dezena (`10` = 100 a
+  109 anos): `idade_quantidade` e `idade_anos` nulas; a idade exata sai de `data_nascimento` e da
+  data do atendimento.
+- **SIA-PA, janeiro a julho de 2008:** `000` é "não informada" (a fonte passou a usar `999` em
+  agosto) e dá `idade_anos` nula, salvo no registro individualizado
+  (`codigo_instrumento_registro = I`). Parte dos menores de um ano desses meses fica nula junto;
+  o original está em `idade_paciente_texto`.
 - `400` (SIM) e `4000` (SINAN), "menor de 1 ano, unidade ignorada": `idade_anos = 0`, unidade e
   quantidade nulas.
 - Código inválido (`000`, `999`, valor fora da faixa, total acima de 130 anos)

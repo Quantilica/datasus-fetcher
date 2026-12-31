@@ -14,6 +14,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Colunas de data derivadas nas datas parciais do SIM e do SINASC e em `data_motivo_saida` do SIA-PS/SAD.
 - `scripts/paridade_conversao.py` e `scripts/paridade_diferencas.json`: paridade da conversão contra `origin/main`.
 - README: seções "Datas" e "Idade".
+- `scripts/coerencia_idade.py`: confere a idade de um lake convertido contra nascimento e evento, e a fração de idade zero por mês do `sia-pa`; a paridade repete a regra do leitor e não via esses erros.
 - `dominio-colunas` declara no rodapé que foi gerado dos contratos (`quantilica.generated_from`), o que a auditoria do lake exige de um Parquet sem arquivo bruto.
 
 ### Alterado
@@ -22,7 +23,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Colunas `texto_*` de data rebaixadas por sujeira voltam a `date` e perdem o prefixo (470 colunas renomeadas; lista em `scripts/paridade_diferencas.json`, campo `renomeadas`). `sih-rd` e `sih-rj` mantêm o `IDADE` bruto em `idade_valor` e ganham `idade_quantidade` como coluna derivada nova (igual aos demais sistemas: `COD_IDADE` 5 e `IDADE` 5 dão 105).
 - Formatos por era corrigidos (`data_cadastro`, nascimento e autorização do gestor do SIH-RD, datas do SIM CID-09, encerramento e transferências do SINAN, competências do `sia-pa`).
 - `sinan-*`: idades de 100 a 130 anos (`4100` a `4130`) valem; `400` (SIM) e `4000` (SINAN) dão `idade_anos = 0`.
-- `sih-rd`: o nascimento de seis dígitos (arquivos de 1992 a 1997) é lido como século 19.
+- `sih-rd`: o nascimento de seis dígitos (arquivos de 1992 a 1997) é lido como 19AA; se cair depois da saída, como 18AA quando a idade informada confirma e nulo quando não confirma. O texto original fica em `texto_data_nascimento` e `data_nascimento` passa a ser derivada dele (as datas parciais de 1998, como `19770900`, não se perdem).
+- `cih-cr` e `ciha`: `idade_quantidade` nula em dias, meses e a partir de 100 anos, e `idade_anos` nula a partir de 100 anos, porque a fonte trunca o campo.
+- `sia-pa`, janeiro a julho de 2008: idade `000` é "não informada" e dá `idade_anos` nula, salvo no registro individualizado (`I`). Revisão 3 do conversor só nesses sete períodos.
 - `data_minima = 1900-01-01` nas datas de vida do paciente anteriores ao sistema (vacina, tratamento e cirurgia anteriores, diálise, diagnóstico, primeiros sintomas, alvará, portaria e publicação).
 - `cnes-*`: `competencia_desativacao` (`cnes-ep`), `data_portaria` e `competencia_portaria` ficam texto (`texto_*`) e ganham a derivada com o nome anterior, nula para `900001` e ano 9000. `sim-*-cid09`: `data_registro_legado` idem (`texto_data_registro_legado`).
 - `faixa_consultas_pre_natal` (`sinasc-dn`, `sinasc-dnex`): `int32` para `string`.

@@ -51,13 +51,21 @@ tipo = "string"
 descricao = "Identificação do tipo da AIH."
 
 [[coluna]]
-nome = "data_nascimento"
+nome = "texto_data_nascimento"
 nome_na_fonte = ["NASC"]
+tipo = "string"
+descricao = "Data de nascimento do paciente como veio: AAAAMMDD, ou AAMMDD nos arquivos de 1992 a 1997. Pode ser parcial (dia `00`, comum em 1998) ou só zeros (não informada). A data completa está em `data_nascimento`."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["NASC_DATA"]
 tipo = "date"
 formato = "ymd"
 data_minima = "1850-01-01"
 data_maxima = "geracao"
-descricao = "Data de nascimento do paciente (AAAAMMDD; nos arquivos de 1992 a 1997, AAMMDD, que o leitor lê como 19AAMMDD: o nascimento é do século 19)."
+derivada = true
+derivada_de = ["NASC", "DT_SAIDA", "COD_IDADE", "IDADE"]
+descricao = "Data de nascimento do paciente, derivada de `texto_data_nascimento`; nula quando o texto é parcial ou não é data. Nos arquivos de 1992 a 1997 (AAMMDD) o ano é 19AA; se o nascimento cair depois da saída, é 18AA quando a idade informada confirma e nulo quando não confirma."
 
 [[coluna]]
 nome = "sexo"

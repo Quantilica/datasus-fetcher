@@ -29,6 +29,7 @@ A regra segue o dado e o ``.cnv`` oficial de cada sistema (``IDADE.CNV`` do SIM,
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -67,6 +68,16 @@ _SO_ANOS = (
     (re.compile(r"^sia-pa$"), "PA_IDADE"),
     (re.compile(r"^po$"), "IDADE"),
 )
+
+#: CIH e CIHA: ``IDADE`` tem dois dígitos e perde o último da idade de três. Na unidade
+#: 5 sobra só a dezena (``10`` = 100 a 109 anos, ``11`` = 110 a 119; 615 mil linhas
+#: conferidas com nascimento e atendimento, nenhuma fora) e em dias e meses vem ``00``.
+_IDADE_TRUNCADA = frozenset({"cih-cr", "ciha"})
+
+#: SIA-PA, janeiro a julho de 2008 (``PA_MVM``): ``000`` é "idade não informada", que a
+#: fonte passou a escrever ``999`` em agosto (de 2,1 milhões de zeros por mês para 138
+#: mil). O registro individualizado (``PA_DOCORIG`` = ``I``) não tem o defeito.
+_PA_ZERO_IGNORADO = tuple(f"2008{mes:02d}" for mes in range(1, 8))
 
 #: SINAN sem campo de idade (o contrato não tem as colunas derivadas).
 SINAN_SEM_IDADE = frozenset({"sinan-espo", "sinan-ntra", "sinan-sdta"})
@@ -208,6 +219,48 @@ def _so_anos(campo: pl.Expr) -> pl.Expr:
     return pl.when(valor <= ANOS_MAXIMO).then(valor).cast(pl.Int32)
 
 
+def _sem_quantidade_truncada(
+    unidade: pl.Expr, nome: pl.Expr, total: pl.Expr, anos: pl.Expr
+) -> tuple[pl.Expr, pl.Expr, pl.Expr]:
+    """CIH e CIHA: anula o que ``IDADE`` truncado não diz (ver ``_IDADE_TRUNCADA``).
+
+    A unidade fica. Dias e meses perdem a quantidade (os anos continuam 0); 100 anos ou
+    mais perde a quantidade e os anos.
+    """
+    import polars as pl
+
+    total = pl.when(unidade == 4).then(total)
+    anos = pl.when((unidade == 5).fill_null(False)).then(None).otherwise(anos)
+    return nome, total, anos.cast(pl.Int32)
+
+
+def _pa_zero_ignorado(
+    idade: pl.Expr, movimento: pl.Expr | None, instrumento: pl.Expr | None
+) -> pl.Expr:
+    """SIA-PA: ``000`` vira nulo onde é "não informada" (``_PA_ZERO_IGNORADO``)."""
+    import polars as pl
+
+    if movimento is None:
+        return idade
+    ignorado = (idade == 0) & _texto(movimento).is_in(_PA_ZERO_IGNORADO)
+    if instrumento is not None:
+        ignorado = ignorado & (_texto(instrumento).fill_null("") != "I")
+    return pl.when(ignorado.fill_null(False)).then(None).otherwise(idade)
+
+
+def _derivar_so_anos(
+    frame: pl.DataFrame, dataset: str, col: Callable[[str], pl.Expr | None]
+) -> pl.DataFrame:
+    """``derivar_idade`` do SIA-PA e do PO, que só têm os anos."""
+    campo = next(c for rx, c in _SO_ANOS if rx.match(dataset))
+    if (expr := col(campo)) is None:
+        return frame
+    idade = _so_anos(expr)
+    if dataset == "sia-pa":
+        idade = _pa_zero_ignorado(idade, col("PA_MVM"), col("PA_DOCORIG"))
+    return frame.with_columns(idade.alias(ANOS))
+
+
 def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
     """``frame`` com as colunas de idade derivadas do campo bruto de ``dataset``.
 
@@ -228,10 +281,7 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
         return pl.col(real) if real is not None else None
 
     if fam == "so_anos":
-        campo = next(c for rx, c in _SO_ANOS if rx.match(dataset))
-        if (expr := col(campo)) is None:
-            return frame
-        return frame.with_columns(_so_anos(expr).alias(ANOS))
+        return _derivar_so_anos(frame, dataset, col)
 
     partes: list[tuple[pl.Expr, pl.Expr, bool]] = []  # (unidade, quantidade, cem)
     detalhado = fam == "dois_campos"
@@ -267,6 +317,8 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
             meses_ate=_MESES_MAXIMO_DETALHADO if detalhado else 11,
             menor_de_um_ano=not detalhado,
         )
+        if dataset in _IDADE_TRUNCADA:
+            n, t, a = _sem_quantidade_truncada(unidade, n, t, a)
         if nome is None:
             nome, total, anos = n, t, a
         else:
