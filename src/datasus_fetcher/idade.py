@@ -319,7 +319,7 @@ def derivar_idade(frame: pl.DataFrame, dataset: str | None) -> pl.DataFrame:
         )
         if dataset in _IDADE_TRUNCADA:
             n, t, a = _sem_quantidade_truncada(unidade, n, t, a)
-        if nome is None:
+        if nome is None or total is None or anos is None:
             nome, total, anos = n, t, a
         else:
             usa_anterior = anos.is_not_null()
