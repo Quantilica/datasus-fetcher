@@ -32,7 +32,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Formatos por era corrigidos (`data_cadastro`, nascimento e autorização do gestor do SIH-RD, datas do SIM CID-09, encerramento e transferências do SINAN, competências do `sia-pa`).
 - `sinan-*`: idades de 100 a 130 anos (`4100` a `4130`) valem; `400` (SIM) e `4000` (SINAN) dão `idade_anos = 0`.
 - `sih-rd`: o nascimento de seis dígitos (arquivos de 1992 a 1997) é lido como 19AA; se cair depois da saída, como 18AA quando a idade informada confirma e nulo quando não confirma. O texto original fica em `texto_data_nascimento` e `data_nascimento` passa a ser derivada dele (as datas parciais de 1998, como `19770900`, não se perdem).
-- `cih-cr` e `ciha`: `idade_quantidade` nula em dias, meses e a partir de 100 anos, e `idade_anos` nula a partir de 100 anos, porque a fonte trunca o campo.
+- `cih-cr` e `ciha`: `idade_quantidade` nula em dias, meses e a partir de 100 anos, e `idade_anos` nula a partir de 100 anos, porque a fonte trunca o campo. Revisão 1 do conversor nos dois, para o build regravar o que já estava no lake.
 - `sia-pa`, janeiro a julho de 2008: idade `000` é "não informada" e dá `idade_anos` nula, salvo no registro individualizado (`I`). Revisão 3 do conversor só nesses sete períodos.
 - `data_minima = 1900-01-01` nas datas de vida do paciente anteriores ao sistema (vacina, tratamento e cirurgia anteriores, diálise, diagnóstico, primeiros sintomas, alvará, portaria e publicação).
 - `cnes-*`: `competencia_desativacao` (`cnes-ep`), `data_portaria` e `competencia_portaria` ficam texto (`texto_*`) e ganham a derivada com o nome anterior, nula para `900001` e ano 9000. `sim-*-cid09`: `data_registro_legado` idem (`texto_data_registro_legado`).

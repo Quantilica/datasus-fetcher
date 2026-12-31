@@ -99,6 +99,11 @@ SOURCE_ID = "datasus"
 #      propósito (reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos
 #      períodos): os períodos deles com o defeito estão em ``REVISAO_POR_PERIODO``.
 #
+#   1 de ``DATASETS_REVISAO_IDADE`` (``cih-cr`` e ``ciha``): a quantidade em dias ou
+#      meses e a idade a partir de 100 anos, que a fonte trunca, passaram a nulas
+#      (``idade._IDADE_TRUNCADA``). A assinatura do contrato não mudou, e sem a revisão
+#      o build dava os dois por em dia, com a idade errada.
+#
 #   1 dos ``dominio-*`` (``REVISAO_DOS_DOMINIOS``): o ZIP e o contrato não mudam quando
 #      mudam o leitor de ``.cnv`` ou as listas de ``dominios/``; suba-a junto
 #      (``tests/test_lake_dominios.py`` confere o hash das listas).
@@ -134,10 +139,12 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
         "sismama-hm",
     }
 )
+DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
 REVISAO_DOS_DOMINIOS = 1
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
+    **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_IDADE)},
     # depois da 1: o dataset que está nas duas fica com a 2
     **{dataset: 2 for dataset in sorted(DATASETS_REVISAO_2)},
 }

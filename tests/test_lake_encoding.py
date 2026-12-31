@@ -17,6 +17,7 @@ from quantilica.analytics.lake import check_dataset, scan_dataset  # noqa: E402
 
 import datasus_fetcher.lake as lake_module  # noqa: E402
 from datasus_fetcher import _decode_pool, lake_bases, lake_contratos  # noqa: E402
+from datasus_fetcher.idade import _IDADE_TRUNCADA  # noqa: E402
 from datasus_fetcher.lake import (  # noqa: E402
     DATASETS_REVISAO_1,
     REVISAO_DO_CONVERSOR,
@@ -147,6 +148,8 @@ REVISAO_1_FIXOS = {
     "sinasc-dn", "sim-do-cid09", "sim-do-cid10", "sim-doinf-cid10",
     "sim-dofet-cid10", "sim-doext-cid10", "resp",
 }  # fmt: skip
+#: Os da revisão 1 da idade truncada pela fonte.
+REVISAO_1_IDADE = {"cih-cr", "ciha"}
 #: Os da revisão 2 (UF sem registros): três ``sinan-*`` que já estavam na 1 e quatro
 #: que não declaravam revisão.
 SETE_DA_REVISAO_2 = {
@@ -165,7 +168,11 @@ def _sinan() -> set[str]:
 
 def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
     afetados = {d for d in REVISAO_DO_CONVERSOR if not d.startswith("dominio-")}
-    assert afetados == DATASETS_REVISAO_1 | lake_module.DATASETS_REVISAO_2
+    assert afetados == (
+        DATASETS_REVISAO_1
+        | lake_module.DATASETS_REVISAO_2
+        | lake_module.DATASETS_REVISAO_IDADE
+    )
     assert set(REVISAO_DO_CONVERSOR.values()) == {1, 2}
     # todo id do mapa existe, e o mapa traz todos os ``sinan-*``
     assert afetados <= set(lake_module.meta.datasets)
@@ -178,7 +185,7 @@ def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
 
 
 def test_o_mapa_final_e_o_anterior_mais_os_sete_em_revisao_2():
-    anterior = dict.fromkeys(REVISAO_1_FIXOS | _sinan(), 1)
+    anterior = dict.fromkeys(REVISAO_1_FIXOS | REVISAO_1_IDADE | _sinan(), 1)
     sem_dominios = {
         d: r for d, r in REVISAO_DO_CONVERSOR.items() if not d.startswith("dominio-")
     }
@@ -194,6 +201,13 @@ def test_o_mapa_final_e_o_anterior_mais_os_sete_em_revisao_2():
     assert REVISAO_DO_CONVERSOR["resp"] == REVISAO_DO_CONVERSOR["sih-rj"] == 1
     # os três de reconversão cara seguem fora do mapa
     assert not set(FORA_DO_MAPA) & set(REVISAO_DO_CONVERSOR)
+
+
+def test_a_idade_truncada_declara_revisao():
+    """Sem revisão, o build dá por em dia o Parquet gravado com a idade errada."""
+    assert lake_module.DATASETS_REVISAO_IDADE == REVISAO_1_IDADE == _IDADE_TRUNCADA
+    for dataset in REVISAO_1_IDADE:
+        assert lake_module.revisao_do_periodo(dataset, f"{dataset}_201101") == 1
 
 
 def test_os_datasets_da_revisao_2_existem_no_catalogo():
