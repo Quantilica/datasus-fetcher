@@ -269,6 +269,30 @@ def route_file(path: Path) -> tuple[str | None, dict[str, Any]]:
     return resolve_dataset_id(path, meta_dict), meta_dict
 
 
+_PRELIMINAR = "_preliminar"
+
+
+def _vigentes(tabulares: list[Path]) -> set[Path]:
+    """Os brutos que valem: a versão mais nova de cada um, e o definitivo.
+
+    O preliminar (``X_2025-ac_preliminar@d.dbc``) sai quando há o definitivo do mesmo
+    período e UF na mesma pasta (``X_2025-ac@d.dbc``), qualquer que seja a data dos
+    dois: são os mesmos registros, e guardar ambos conta cada um duas vezes.
+    """
+
+    def chave(path: Path) -> tuple[Path, str]:
+        return path.parent, path.name.partition(".")[0].partition("@")[0].lower()
+
+    atuais = set(select_current(tabulares))
+    chaves = {chave(p) for p in atuais}
+    return {
+        p
+        for p in atuais
+        if not (nome := chave(p)[1]).endswith(_PRELIMINAR)
+        or (p.parent, nome.removesuffix(_PRELIMINAR)) not in chaves
+    }
+
+
 def _is_sidecar(path: Path) -> bool:
     """Se o arquivo é sidecar de manifest ou resto ``.tmp``, não dado bruto."""
     return path.name.endswith((".manifest.json", ".tmp"))
@@ -417,11 +441,12 @@ class LakeConverter:
             return result
 
         # Duas versões do mesmo bruto na pasta (``X@d1.dbc`` e ``X@d2.dbc``) têm a
-        # mesma chave de membro: vale a mais nova e a antiga nem é decodificada.
+        # mesma chave de membro: vale a mais nova e a antiga nem é decodificada. O
+        # preliminar que já tem definitivo também fica de fora.
         superadas: list[Path] = []
         if input_dir.is_dir():
             tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
-            current = set(select_current(tabular))
+            current = _vigentes(tabular)
             # Conjunto, não lista: a pasta tem centenas de milhares de brutos e a
             # busca linear fazia esta linha custar O(n²) (uma hora por dataset).
             tabulares = set(tabular)
@@ -586,7 +611,8 @@ class LakeConverter:
         52 million rows by 62 columns in a month).
 
         The rows a file had in the Parquet stay if it is left out
-        (``prune=False``), as do members whose raw file is gone. A period the
+        (``prune=False``), as do members whose raw file is gone; only a preliminary
+        member whose final version is in the period leaves it. A period the
         writer refuses because the members' columns or types differ is written
         again, still in one pass and still from temporary Parquet files, with
         ``schema`` declaring for each column the type DuckDB gives it when the
@@ -728,7 +754,9 @@ class LakeConverter:
                         members,
                         partitions=item.partitions,
                         converter=converter_tag,
-                        prune=False,
+                        prune=LakeConverter._so_sobram_preliminares(
+                            item, [p for p, _m in remaining]
+                        ),
                         sort_by=[*remaining[0][1], ORIGIN_COLUMN],
                         schema=declared,
                     )
@@ -916,6 +944,27 @@ class LakeConverter:
         shape the union (a file from an older converter has other names, a
         ``_deleted`` column and other types).
         """
+        members = LakeConverter._existing_members(item)
+        return bool(members - {file_key(path) for path in writing})
+
+    @staticmethod
+    def _so_sobram_preliminares(item: _Group, paths: list[Path]) -> bool:
+        """Se o Parquet do período só tem a mais preliminares já com definitivo.
+
+        É o único caso em que o membro fora desta rodada sai do Parquet: as linhas dele
+        são as do definitivo (:func:`_vigentes`), que está em ``paths``. Havendo
+        qualquer outro membro a mais (o bruto sumiu ou não abriu), nada sai.
+        """
+        chaves = {file_key(path) for path in paths}
+        sobra = LakeConverter._existing_members(item) - chaves
+        return bool(sobra) and all(
+            k.endswith(_PRELIMINAR) and k.removesuffix(_PRELIMINAR) in chaves
+            for k in sobra
+        )
+
+    @staticmethod
+    def _existing_members(item: _Group) -> set[str]:
+        """The members the footer of the period's file lists (none if unreadable)."""
         import pyarrow as pa
         import pyarrow.parquet as pq
 
@@ -924,15 +973,13 @@ class LakeConverter:
             / f"{item.group}.parquet"
         )
         if not existing.is_file():
-            return False
+            return set()
         try:
             footer = pq.read_schema(existing).metadata or {}
             members = json.loads(footer[b"quantilica.members"])
         except (OSError, KeyError, ValueError, pa.ArrowException):
-            return False
-        if not isinstance(members, dict):
-            return False
-        return bool(set(members) - {file_key(path) for path in writing})
+            return set()
+        return set(members) if isinstance(members, dict) else set()
 
     @staticmethod
     def _united_schema(
@@ -1010,8 +1057,8 @@ class LakeConverter:
         - ``.dbc``/``.dbf``: o dataset de ``route_file`` (sem dataset
           identificável, o item fica sem destino nem motivo, como o erro de
           ``convert``); as versões anteriores de um mesmo bruto
-          (``X@20260906.dbc`` ao lado de ``X@20261016.dbc``) vêm como
-          ``"superado"``;
+          (``X@20260906.dbc`` ao lado de ``X@20261016.dbc``) e o preliminar que já
+          tem definitivo vêm como ``"superado"``;
         - ``.zip`` de base auxiliar (população do IBGE, base territorial,
           conversão do TabWin): o dataset da pasta; as versões anteriores do mesmo
           ZIP (população e conversão) e os ZIPs de ``base-territorial`` anteriores
@@ -1047,7 +1094,7 @@ class LakeConverter:
         base_zips: list[tuple[Path, str, None]] = []
         zip_slots: dict[Path, int] = {}
         tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
-        vigentes = set(select_current(tabular)) if not input_dir.is_file() else None
+        vigentes = _vigentes(tabular) if not input_dir.is_file() else None
         for path in files:
             suffix = path.suffix.lower()
             if suffix in {".dbc", ".dbf"}:
