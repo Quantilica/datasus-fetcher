@@ -241,7 +241,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Informar dia, mês e ano da data do encerramento do caso. | — | — |
 | `dsfonte` | `DSFONTE` | texto | Provavel Fonte / Mecanismo de Infecção - Outros. Varcahar(30). | — | — |
 | `codigo_classificacao_final` | `CLASSI_FIN` | texto | Classificação final. | — | — |
-| `forma` | `FORMA` | texto | Especificar forma clínica. Informar no quadrado do campo 43 os CÓDIGOS 1 se a classificação da forma anátomo-clínica for intestinal, 2 se a forma hepato intestinal, 3 se hepato esplênica, 4 se foram aguda 3 5 para outra forma. | — | — |
+| `forma` | `FORMA` | texto | Forma clínica da hepatite: 1 aguda, 2 crônica ou portador assintomático, 3 fulminante, 4 inconclusivo. O dado traz dois dígitos (01 a 04; 99 é ignorado). | — | — |
 | `hav` | `HAV` | texto | Resultado do marcador do vírus da hepatite A (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `hbv` | `HBV` | texto | Resultado do marcador do vírus da hepatite B (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `hcv` | `HCV` | texto | Resultado do marcador do vírus da hepatite C (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |

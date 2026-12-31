@@ -119,7 +119,6 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
-dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -153,7 +152,6 @@ descricao = "Ocupação do paciente (inferido do nome do campo; sem definição 
 nome = "presenca"
 nome_na_fonte = ["PRESENCA"]
 tipo = "string"
-dominio = "dominio-sinan/sim_nao_ig_bra"
 descricao = "Presença de vestígios de triatomídeos Intra- Domicílio."
 
 [[coluna]]

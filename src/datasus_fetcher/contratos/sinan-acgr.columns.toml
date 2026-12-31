@@ -177,7 +177,6 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
-dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]

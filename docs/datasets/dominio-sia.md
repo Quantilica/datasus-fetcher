@@ -73,7 +73,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 Reúne as tabelas próprias do SIA/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 303 colunas de 12 conjuntos apontam para este.
 
-432 tabelas (369 de rótulo e 63 de agrupamento) e 2401955 linhas, dos pacotes `TAB_SIA.zip`, `TAB_SIA_199407-199910.zip`, `TAB_SIA_199911-200307.zip`, `TAB_SIA_200308-200712.zip` (medido em 2026-12-31).
+432 tabelas (369 de rótulo e 63 de agrupamento) e 2401952 linhas, dos pacotes `TAB_SIA.zip`, `TAB_SIA_199407-199910.zip`, `TAB_SIA_199911-200307.zip`, `TAB_SIA_200308-200712.zip` (medido em 2026-12-31).
 
 Tabela hierárquica tem uma linha por nível para o mesmo código (`nivel`, 0 é o mais amplo). Pacote encerrado entra com a sua vigência (`data_inicio_vigencia` a `data_fim_vigencia`); o pacote vigente tem o fim nulo.
 

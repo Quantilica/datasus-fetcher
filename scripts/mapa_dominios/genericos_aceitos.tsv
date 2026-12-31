@@ -45,7 +45,6 @@ sinan-antr	codigo_gestante	dominio-sinan/gestante	7	antirrábico: 7 no lugar do 
 sinan-antr	codigo_raca_cor	dominio-sinan/raca	6	antirrábico: 6 no lugar do 9 em 2011-2019, pela distribuição por ano
 sinan-antr	ferimento	dominio-sinan/unicmultnet	4	antirrábico: 4 no lugar do 9 em 2011-2019, pela distribuição por ano
 sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4*	o rótulo inclui "Outros": agrupamento de idade infantil, o resto cai nele
-sinan-chag	presenca	dominio-sinan/sim_nao_ig_bra	3	dicionário de Chagas traz o 3 como negativa além do 2; a tabela diz não se aplica
 sinan-viol	*	dominio-sinan/sim_nao_viol	8	8 é não se aplica na ficha de violência
 sinan-viol	*	dominio-sinan/les_corp_viol	88	Dicionário de violência: 88 é não se aplica
 sinan-viol	*	dominio-sinan/nat_les_viol	88	Dicionário de violência: 88 é não se aplica
@@ -54,7 +53,6 @@ sinan-iexo	cat	dominio-sinan/sim_naoap	3	dicionário de intoxicação exógena: 
 sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	4	Dicionário de tuberculose: 4 é não se aplica
 sinan-antr	observacao	dominio-sinan/sim_nao	0	zero não é categoria do campo: é não preenchido
 sinan-hans	baciloscop	dominio-sinan/posneg	0	zero não é categoria do campo: é não preenchido
-sinan-hepa	forma	dominio-sinan/hepagcrnet	0	zero não é categoria do campo: é não preenchido
 sinan-tube	institucio	dominio-sinan/institutb	0	zero não é categoria do campo: é não preenchido
 sinan-tube	teste_tube	dominio-sinan/naoreato	0	zero não é categoria do campo: é não preenchido
 sinan-tube	extrapu2_n	dominio-sinan/extrapulnet	0	zero não é categoria do campo: é não preenchido

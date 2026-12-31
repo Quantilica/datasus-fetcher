@@ -23,6 +23,8 @@ sia-aq	quimio_codigo_medicamento_9	dominio-sia/med_onc	0.9810	0.9810	1.0000	000:
 sia-aq	quimio_indicador_tratamento_anterior	dominio-sia/tra_ante	0.6086	0.6086	1.0000	0:24858030
 sia-ar	codigo_tipo_prestador	dominio-sia/tipopres	0.4752	0.4752	1.0000	00:2159020
 sia-atd	codigo_tipo_prestador	dominio-sia/tipopres	0.0867	0.0867	1.0000	00:15504834
+sia-pa	cid_principal	dominio-sia/s_cid	0.9788	0.9788	0.9978	0:157734010 C610:2196253 U099:835188 N185:823621 C200:284795
+sia-pa	cid_secundario	dominio-sia/s_cid	0.9718	0.9718	0.9901	0:213751870 C610:780251 M807:238593 C200:80753 M986:60638
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	0.2559	0.2894	1.0000	00:5642783662 99:1938 10:261 36:26 70:4
 sia-sad	codigo_mantida_individual	dominio-sia/mant_ind	0.9740	0.9740	0.9740	U:91755
 sih-rd	cid_associado	dominio-sih/cid10_3d	0.0064	0.0064	0.9718	0000:164105440 0I10:9714 0I64:2095 0A09:1447 0E86:1192
@@ -117,7 +119,6 @@ sinan-antr	tra_antigo	dominio-sinan/at90ap90	0.4626	0.4626	1.0000	0:577806
 sinan-botu	codigo_ocupacao	dominio-sinan/ocupanet	0.9849	0.9849	0.9847	9999.9:3 100.01:1 5211.3:1
 sinan-chag	codigo_municipio_infeccao	dominio-sinan/municbr	0.6807	0.6807	1.0000	0:3752
 sinan-chag	codigo_pais_infeccao	dominio-sinan/paisnet	0.1243	0.1243	1.0000	0:56913
-sinan-chag	codigo_pais_residencia	dominio-sinan/paisnet	0.7450	0.7450	0.7450	800:22339 253:3 001:2
 sinan-chik	campo_municipio	dominio-sinan/municbr	0.5107	0.5107	1.0000	0:64693 ???-*[:1 ?h???:1 ??+J?n:1
 sinan-chik	codigo_municipio_infeccao	dominio-sinan/municbr	0.9281	0.9281	1.0000	0:66583 510183:4 Z!???:1 o??Y??:1 ?N????:1
 sinan-chik	codigo_pais_infeccao	dominio-sinan/paisnet	0.7915	0.7915	1.0000	0:230405 /N:9 G?'?:1 {??F:1 ???2:1
@@ -127,7 +128,6 @@ sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	0.8273	0.8273	0.82
 sinan-deng	codigo_municipio_infeccao	dominio-sinan/municbr	0.9765	0.9765	1.0000	0:376896 510183:28 310692:1 31520:1 47:1
 sinan-deng	codigo_ocupacao	dominio-sinan/ocupanet	0.9522	0.9522	0.9767	0:158691 10001:121050 999990:8589 100:4049 9999:1618
 sinan-deng	codigo_pais_infeccao	dominio-sinan/paisnet	0.9586	0.9586	0.9993	0:669774 BRAS:11196 /N:33
-sinan-deng	codigo_pais_residencia	dominio-sinan/paisnet	0.8968	0.8968	0.8968	800:2784092 BRAS:11218 253:80 001:57 033:13
 sinan-deng	codigo_uf_infeccao	dominio-sinan/ufccodig	0.9773	0.9773	1.0000	0:365734 ES:40 BA:4 MG:4 GO:2
 sinan-esqu	codigo_pais_infeccao	dominio-sinan/paisnet	0.7602	0.7602	1.0000	0:39990
 sinan-exan	codigo_pais_infeccao	dominio-sinan/paisnet	0.1723	0.1723	1.0000	0:213033
@@ -138,16 +138,11 @@ sinan-hans	codigo_ocupacao	dominio-sinan/ocupanet	0.9561	0.9561	0.9986	0:20725 9
 sinan-hans	epis_racio	dominio-sinan/reacional	0.9676	0.9676	1.0000	0:19104
 sinan-hans	id_unid_at	dominio-sinan/unidinvest	0.9802	0.9802	0.9804	4002814:872 5428:404 2985381:354 9613323:326 12092:314
 sinan-hant	codigo_pais_infeccao	dominio-sinan/paisnet	0.1235	0.1235	1.0000	0:21178
-sinan-hant	codigo_pais_residencia	dominio-sinan/paisnet	0.9689	0.9689	0.9689	800:777
 sinan-leiv	codigo_ocupacao	dominio-sinan/ocupanet	0.8973	0.8973	0.8970	2424:2261 2425:913 1368:571 2426:410 1552:222
 sinan-leiv	codigo_pais_infeccao	dominio-sinan/paisnet	0.3069	0.3069	1.0000	0:122578
-sinan-leiv	codigo_pais_residencia	dominio-sinan/paisnet	0.8240	0.8240	0.8240	800:37755 033:15 253:5 001:1
 sinan-lept	codigo_pais_infeccao	dominio-sinan/paisnet	0.2149	0.2149	1.0000	0:269493
-sinan-lept	codigo_pais_residencia	dominio-sinan/paisnet	0.7966	0.7966	0.7966	800:87741 001:8 033:3 002:2 016:2
 sinan-ltan	codigo_pais_infeccao	dominio-sinan/paisnet	0.9289	0.9289	1.0000	0:26187 GUIA:1
-sinan-ltan	codigo_pais_residencia	dominio-sinan/paisnet	0.6505	0.6505	0.6505	800:197752 253:149 033:141 058:5 087:5
 sinan-mala	codigo_pais_infeccao	dominio-sinan/paisnet	0.2898	0.2898	1.0000	0:41996
-sinan-mala	codigo_pais_residencia	dominio-sinan/paisnet	0.8337	0.8337	0.8337	800:11579 004:62 072:38 117:37 245:32
 sinan-pest	codigo_pais_infeccao	dominio-sinan/paisnet	0.1646	0.1646	1.0000	0:132
 sinan-raiv	codigo_pais_infeccao	dominio-sinan/paisnet	0.0792	0.0792	1.0000	0:1592
 sinan-sdta	codigo_criterio_confirmacao	dominio-sinan/confdescsurto	0.9613	0.9613	0.9613	C:204 L:169 I:165
@@ -156,7 +151,6 @@ sinan-teta	codigo_pais_infeccao	dominio-sinan/paisnet	0.3894	0.3894	1.0000	0:714
 sinan-tetn	codigo_pais_infeccao	dominio-sinan/paisnet	0.6346	0.6346	1.0000	0:19
 sinan-toxc	codigo_pais_infeccao	dominio-sinan/paisnet	0.4105	0.4105	1.0000	0:21234
 sinan-toxg	codigo_pais_infeccao	dominio-sinan/paisnet	0.5888	0.5888	1.0000	0:35796
-sinan-tube	codigo_pais_residencia	dominio-sinan/paisnet	0.9525	0.9525	1.0000	0:102956
 sinan-tube	situa_12_m	dominio-sinan/sit12mes	0.6344	0.6344	1.0000	0:86210
 sinan-tube	situa_9_m	dominio-sinan/cuabobt9net	0.6879	0.6879	1.0000	0:461903
 sinan-tube	situa_ence	dominio-sinan/encerra	0.9784	0.9784	1.0000	0:49069

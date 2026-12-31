@@ -1480,6 +1480,7 @@ sinan-acgr	cid_acid	CID_ACID	tabela_ausente	dominio-sinan/agravnet
 sinan-acgr	cid_lesao	CID_LESAO	tabela_ausente	dominio-sinan/agravnet
 sinan-acgr	cnae	CNAE	duvidosa_cobertura_parcial	dominio-sinan/cnaenet cobertura 0.567; sem rótulo 41204:52810 47113:38693 01610:24212	dominio-sinan/cnaenet
 sinan-acgr	cnae_prin	CNAE_PRIN	duvidosa_cobertura_parcial	dominio-sinan/cnaenet cobertura 0.629; sem rótulo 41204:1040 43991:894 81214:555	dominio-sinan/cnaenet
+sinan-acgr	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-acgr	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:379000 1342:120551 1608:120386	dominio-sinan/regionet
 sinan-acgr	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:351902 1608:116818 1342:116798	dominio-sinan/regionet
 sinan-acgr	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -1762,6 +1763,7 @@ sinan-chag	cefaleia	CEFALEIA	sem_def		dominio-sinan/sim_nao
 sinan-chag	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-chag	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-chag	codigo_escolar	CS_ESCOLAR	sem_def
+sinan-chag	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-chag	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1489:12902 1484:7423 1496:4271	dominio-sinan/regionet
 sinan-chag	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1489:13234 1484:4947 1496:4694	dominio-sinan/regionet
 sinan-chag	codigo_uf_infeccao	COUFINF	duvidosa_cobertura_parcial	dominio-sinan/ufsigla cobertura 0.681; sem rótulo 0:3750	dominio-sinan/ufsigla
@@ -1828,6 +1830,7 @@ sinan-chag	outro_esp	OUTRO_ESP	sem_def
 sinan-chag	outro_sin	OUTRO_SIN	sem_def	o campo só está no .def de outro conjunto (InfluenzaNET.def)	sim_nao
 sinan-chag	parasito	PARASITO	sem_def
 sinan-chag	poliadeno	POLIADENO	sem_def
+sinan-chag	presenca	PRESENCA	tabela_nao_confere	dominio-sinan/sim_nao_ig_bra: 3 é não realizado no dicionário e sai como Não se aplica	tabela própria com 3 = não realizado
 sinan-chag	quantos	QUANTOS	sem_def
 sinan-chag	rai_result	RAI_RESULT	sem_def
 sinan-chag	raiox	RAIOX	sem_def
@@ -1949,6 +1952,7 @@ sinan-deng	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-deng	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-deng	codigo_flxret	CS_FLXRET	sem_def
 sinan-deng	codigo_idade	NU_IDADE_N	duvidosa_so_agrupa	dominio-sinan/idadedetnet cobertura 0.999; sem rótulo 4000:2637 0:337 23:309	dominio-sinan/idadedetnet
+sinan-deng	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-deng	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:1613931 1331:935066 1342:861994	dominio-sinan/regionet
 sinan-deng	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:1607431 1331:887636 1342:855890	dominio-sinan/regionet
 sinan-deng	codigo_uf_hospital	UF_HOSPITAL	sem_def
@@ -2299,6 +2303,7 @@ sinan-ftif	vinc_out	VINC_OUT	sem_def
 sinan-ftif	vomitos	VOMITOS	sem_def
 sinan-hans	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-hans	codigo_flxret	CS_FLXRET	coluna_vazia
+sinan-hans	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-hans	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1497:49780 1494:28336 1578:25326	dominio-sinan/regionet
 sinan-hans	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1497:48608 1494:28541 1578:24458	dominio-sinan/regionet
 sinan-hans	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -2335,6 +2340,7 @@ sinan-hant	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-hant	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-hant	codigo_mening	CS_MENING	coluna_vazia
 sinan-hant	codigo_ocupacao	ID_OCUPA_N	componente_de_codigo	dominio-sinan/ocupanet
+sinan-hant	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-hant	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1779:1511 1548:1145 1553:949	dominio-sinan/regionet
 sinan-hant	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1548:1167 1348:889 1553:851	dominio-sinan/regionet
 sinan-hant	codigo_suspeit	CS_SUSPEIT	coluna_vazia
@@ -2548,6 +2554,7 @@ sinan-leiv	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-leiv	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-leiv	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-leiv	codigo_flxret	CS_FLXRET	coluna_vazia
+sinan-leiv	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-leiv	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:13467 001:8706 1519:8293	dominio-sinan/regionet
 sinan-leiv	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:12022 1519:5558 1975:5231	dominio-sinan/regionet
 sinan-leiv	codigo_uf_1	CO_UF_1	sem_def
@@ -2634,6 +2641,7 @@ sinan-lept	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-lept	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-lept	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-lept	codigo_flxret	CS_FLXRET	coluna_vazia
+sinan-lept	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-lept	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 001:27472 1331:21709 1356:21260	dominio-sinan/regionet
 sinan-lept	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 001:24212 1356:20702 1331:20265	dominio-sinan/regionet
 sinan-lept	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -2772,6 +2780,7 @@ sinan-ltan	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-ltan	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-ltan	codigo_flxret	CS_FLXRET	coluna_vazia
 sinan-ltan	codigo_ocupacao	ID_OCUPA_N	duvidosa_cobertura_parcial	dominio-sinan/ocupanet cobertura 0.850; sem rótulo 1368:7159 2424:7023 2425:3331	dominio-sinan/ocupanet
+sinan-ltan	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-ltan	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 005:17727 1492:17110 5584:12451	dominio-sinan/regionet
 sinan-ltan	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1492:17696 1384:13632 1385:13236	dominio-sinan/regionet
 sinan-ltan	codigo_uf_des3	CO_UF_DES3	coluna_vazia
@@ -2846,6 +2855,7 @@ sinan-mala	cloroq	CLOROQ	sem_def
 sinan-mala	cloroqi	CLOROQI	sem_def
 sinan-mala	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-mala	codigo_outro	CD_OUTRO	sem_def
+sinan-mala	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-mala	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1508:3571 1510:3321 001:3183	dominio-sinan/regionet
 sinan-mala	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1508:3531 1510:3029 1385:2617	dominio-sinan/regionet
 sinan-mala	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -3496,6 +3506,7 @@ sinan-tube	bacilosc_e	BACILOSC_E	sem_def
 sinan-tube	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-tube	codigo_flxret	CS_FLXRET	coluna_vazia
 sinan-tube	codigo_ocupacao	ID_OCUPA_N	duvidosa_cobertura_baixa	dominio-sinan/ocupanet cobertura 0.000; sem rótulo 0:176505 99:172043 71:38730	dominio-sinan/ocupanet
+sinan-tube	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-tube	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 0:399929 1497:99650 1331:88666	dominio-sinan/regionet
 sinan-tube	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 0:403083 1497:95451 1331:85286	dominio-sinan/regionet
 sinan-tube	extrapu1_n	EXTRAPU1_N	duvidosa_cobertura_parcial	dominio-sinan/extrapulnet cobertura 0.712; sem rótulo .:657183	dominio-sinan/extrapulnet

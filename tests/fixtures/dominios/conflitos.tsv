@@ -1254,9 +1254,11 @@ sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	2111373459	2003-2
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199407-199910/cid	140175	1999-1999
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199911-200307/cid	5410196	1999-2003
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_200308-200712/cid	7221422	2003-2007
+sia-pa	cid_principal	dominio-sia/s_cid	anos/cobertura	281009986	2004-2007
 sia-pa	cid_secundario	dominio-sia/s_cid	tab_sia_199407-199910/cid	662	1999-1999
 sia-pa	cid_secundario	dominio-sia/s_cid	tab_sia_199911-200307/cid	157359	1999-2003
 sia-pa	cid_secundario	dominio-sia/s_cid	tab_sia_200308-200712/cid	397824	2003-2007
+sia-pa	cid_secundario	dominio-sia/s_cid	anos/cobertura	256555727	2004-2007
 sia-pa	codigo_carater_atendimento	dominio-sia/carat_at	anos/codigos	2933589154	2023-2026
 sia-pa	codigo_raca_cor	dominio-sia/raca_cor	anos/codigos	2318176744	2024-2026
 sia-pa	codigo_natureza_juridica	dominio-comum/esferajurc	tab_sia/natjur	5946088417	2014-2026
@@ -4928,7 +4930,6 @@ sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municp
 sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municro	12	2015-2015
 sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	29	2002-2022
 sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	5	2013-2025
-sinan-chag	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	22345	2000-2006
 sinan-chag	manipula	dominio-sinan/sim_naoap	anos/codigos	6743	2012-2013
 sinan-chag	codigo_idade	dominio-sinan/fxripsa6net	tab_sinannet/idadedetnet	65285	2007-2025
 sinan-chag	codigo_idade	dominio-sinan/fxidad5net	tab_sinannet/idadedetnet	65285	2007-2025
@@ -5099,7 +5100,6 @@ sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municr
 sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	3079	2002-2026
 sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsp	7718	2000-2026
 sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	178	2000-2026
-sinan-deng	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	2784469	2000-2006
 sinan-deng	febre	dominio-sinan/sim_nao	anos/codigos	693219	2016-2016
 sinan-deng	artralgia	dominio-sinan/sim_nao	anos/codigos	2300196	2000-2006
 sinan-deng	campo_municipio	dominio-sinan/municbr	tab_sinannet/municba	4	2003-2011
@@ -5317,7 +5317,6 @@ sinan-hans	tpalta_n	dominio-sinan/saidahans	anos/codigos	3074	2026-2026
 sinan-hant	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municmg	10	2004-2017
 sinan-hant	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municsc	3	2009-2011
 sinan-hant	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municsp	2	2019-2020
-sinan-hant	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	541	2004-2006
 sinan-hant	codigo_idade	dominio-sinan/fxripsa6net	tab_sinannet/idadedetnet	24210	2007-2026
 sinan-hant	codigo_idade	dominio-sinan/fxidad5net	tab_sinannet/idadedetnet	24210	2007-2026
 sinan-hant	codigo_idade	dominio-sinan/fxidad9net	tab_sinannet/idadedetnet	24210	2007-2026
@@ -5376,6 +5375,8 @@ sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	tab_sinannet/clas
 sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	tab_sinannet/classfa	594444	2007-2023
 sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	tab_sinannet/classpfa	598176	2007-2023
 sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	anos/codigos	305297	2008-2014
+sinan-hepa	forma	dominio-sinan/hepagcrnet	tab_sinannet/hepagcrnet	555954	2007-2023
+sinan-hepa	forma	dominio-sinan/hepagcrnet	anos/codigos	35222	2007-2007
 sinan-hiva	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municmg	11	2014-2023
 sinan-hiva	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municpb	4	2017-2023
 sinan-hiva	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municpe	26	2017-2024
@@ -5558,7 +5559,6 @@ sinan-leiv	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municr
 sinan-leiv	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	1	2017-2017
 sinan-leiv	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsp	5	2013-2025
 sinan-leiv	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	53	2003-2026
-sinan-leiv	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	37789	2000-2006
 sinan-leiv	codigo_idade	dominio-sinan/fxripsa6net	tab_sinannet/idadedetnet	176774	2007-2026
 sinan-leiv	codigo_idade	dominio-sinan/fxidad5net	tab_sinannet/idadedetnet	176774	2007-2026
 sinan-leiv	codigo_idade	dominio-sinan/fxidad9net	tab_sinannet/idadedetnet	176774	2007-2026
@@ -5588,7 +5588,6 @@ sinan-lept	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municr
 sinan-lept	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	120	2000-2026
 sinan-lept	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsp	55	2000-2025
 sinan-lept	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	3	2014-2025
-sinan-lept	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	87780	2000-2006
 sinan-lept	ant_cb_out	dominio-sinan/sim_nao	anos/codigos	13951	2000-2001
 sinan-lept	codigo_idade	dominio-sinan/fxripsa6net	tab_sinannet/idadedetnet	343758	2007-2026
 sinan-lept	codigo_idade	dominio-sinan/fxidad5net	tab_sinannet/idadedetnet	343758	2007-2026
@@ -5637,7 +5636,6 @@ sinan-ltan	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municr
 sinan-ltan	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	14	2001-2018
 sinan-ltan	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsp	7	2000-2025
 sinan-ltan	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	33	2000-2026
-sinan-ltan	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	198443	2000-2006
 sinan-ltan	lab_histop	dominio-sinan/compalta	anos/codigos	17728	2000-2000
 sinan-ltan	tra_droga	dominio-sinan/antimo	anos/codigos	30350	2024-2026
 sinan-ltan	codigo_uf_infeccao	dominio-sinan/ufccodig	tab_sinannet/ufcodigo	336285	2007-2026
@@ -5659,7 +5657,6 @@ sinan-mala	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municr
 sinan-mala	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsc	8	2004-2025
 sinan-mala	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municsp	11	2004-2023
 sinan-mala	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municto	1	2004-2004
-sinan-mala	codigo_pais_residencia	dominio-sinan/paisnet	anos/cobertura	12026	2004-2006
 sinan-mala	codigo_idade	dominio-sinan/fxripsa6net	tab_sinannet/idadedetnet	59130	2007-2026
 sinan-mala	codigo_idade	dominio-sinan/fxidad5net	tab_sinannet/idadedetnet	59130	2007-2026
 sinan-mala	codigo_idade	dominio-sinan/fxidad9net	tab_sinannet/idadedetnet	59130	2007-2026

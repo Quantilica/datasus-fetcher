@@ -441,7 +441,7 @@ sia-am	indicador_transferencia	dominio-sia/transfer			399463028	399463028
 sia-am	codigo_carater_atendimento	dominio-sia/carat_at			387619577	387619577
 sia-am	cid_causas_associadas	dominio-sia/s_cid			399463028	399463028
 sia-am	cid_principal	dominio-sia/s_cid			399463028	398697114
-sia-am	cid_secundario	dominio-sia/s_cid			399463028	399462393
+sia-am	cid_secundario	dominio-sia/s_cid			399463028	399447963
 sia-am	medicamento_altura_cm_texto	dominio-sia/altura			399463028	391361240
 sia-am	medicamento_indicador_transplante	dominio-sia/transpl			399463028	399463028
 sia-am	medicamento_quantidade_transplantes_texto	dominio-sia/qdt_tran			398875940	398323682
@@ -495,7 +495,7 @@ sia-aq	indicador_permanencia	dominio-sia/permanen			63506474	63506474
 sia-aq	indicador_alta	dominio-sia/alta			63506474	63506474
 sia-aq	indicador_transferencia	dominio-sia/transfer			63506474	63506474
 sia-aq	codigo_carater_atendimento	dominio-sia/carat_at			62829829	62829829
-sia-aq	cid_causas_associadas	dominio-sia/s_cid			63506474	63506375
+sia-aq	cid_causas_associadas	dominio-sia/s_cid			63506474	63506359
 sia-aq	cid_principal	dominio-sia/s_cid			63506474	63506166
 sia-aq	cid_secundario	dominio-sia/s_cid			63506474	63506452
 sia-aq	quimio_cid_topografia	dominio-sia/s_cid			21849994	21842783
@@ -590,8 +590,8 @@ sia-pa	codigo_especialidade	dominio-sia/ativprof			596416686	596401843
 sia-pa	codigo_situacao_producao	dominio-sia/indica			7941032545	7940815916
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres			7941032545	2032147146
 sia-pa	codigo_faixa_etaria	dominio-sia/fxetaria			458326266	458325722
-sia-pa	cid_principal	dominio-sia/s_cid			7678764656	7673696815
-sia-pa	cid_secundario	dominio-sia/s_cid			7634960426	7633409639
+sia-pa	cid_principal	dominio-sia/s_cid			7678764656	7515962803
+sia-pa	cid_secundario	dominio-sia/s_cid			7634960426	7419657767
 sia-pa	codigo_nh	dominio-sia/niv_hier			315589456	315589456
 sia-pa	codigo_regra_contratual	dominio-sia/regra_c			7344615859	7344615859
 sia-pa	indicador_incremento_urgencia	dominio-sia/incremento			7344615859	7344615858
@@ -607,7 +607,7 @@ sia-pa	indicador_encerramento	dominio-sia/encerram			7344615859	7344615859
 sia-pa	indicador_permanencia	dominio-sia/permanen			7344615859	7344615859
 sia-pa	indicador_alta	dominio-sia/alta			7344615859	7344615859
 sia-pa	indicador_transferencia	dominio-sia/transfer			7344615859	7344615859
-sia-pa	cid_causas_associadas	dominio-sia/s_cid			7191564431	7191560954
+sia-pa	cid_causas_associadas	dominio-sia/s_cid			7191564431	7191560938
 sia-pa	codigo_carater_atendimento	dominio-sia/carat_at			7344610258	7344610258
 sia-pa	idade_paciente_texto	dominio-sia/idade			7344615859	7344615859
 sia-pa	indicador_compatibilidade_idade	dominio-sia/fl_idade			7344615859	7344615859
@@ -641,7 +641,7 @@ sia-sad	sexo	dominio-sia/sexo			3519906	3519906
 sia-sad	codigo_raca_cor	dominio-sia/raca_cor			3519906	3519906
 sia-sad	codigo_motivo_saida	dominio-sia/motsaipe			3519906	3519906
 sia-sad	codigo_carater_atendimento	dominio-sia/carat_at			3519906	3519906
-sia-sad	cid_principal	dominio-sia/s_cid			3171385	3170775
+sia-sad	cid_principal	dominio-sia/s_cid			3171385	3170767
 sia-sad	cid_causas_associadas	dominio-sia/s_cid			1135410	1135410
 sia-sad	codigo_origem_paciente	dominio-sia/origem			3519906	3519906
 sia-sad	indicador_cobertura_esf	dominio-sia/cobertura			3519906	3519906
@@ -1196,7 +1196,6 @@ sinan-acgr	codigo_gestante	dominio-sinan/gestante			3805500	3805500
 sinan-acgr	codigo_raca_cor	dominio-sinan/raca			3739340	3739340
 sinan-acgr	codigo_escolaridade	dominio-sinan/escolarnet			3559493	3559493
 sinan-acgr	codigo_municipio_residencia	dominio-sinan/municbr			3805017	3805016
-sinan-acgr	codigo_pais_residencia	dominio-sinan/paisnet			3805555	3805555
 sinan-acgr	codigo_ocupacao	dominio-sinan/ocupanet			3778400	3772746
 sinan-acgr	nutempo	dominio-sinan/tempotrab			3770699	2618623
 sinan-acgr	tptempo	dominio-sinan/tptempotrab			2566412	2566412
@@ -1483,8 +1482,6 @@ sinan-chag	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	87636	87635
 sinan-chag	codigo_raca_cor	dominio-sinan/raca			78975	78975
 sinan-chag	sexo	dominio-sinan/sexo			87636	87636
 sinan-chag	codigo_municipio_residencia	dominio-sinan/municbr	1	6	87612	87612
-sinan-chag	codigo_pais_residencia	dominio-sinan/paisnet			87636	65292
-sinan-chag	presenca	dominio-sinan/sim_nao_ig_bra			76283	76283
 sinan-chag	historia	dominio-sinan/sim_nao			75815	75815
 sinan-chag	manipula	dominio-sinan/sim_naoap			71857	71857
 sinan-chag	assintoma	dominio-sinan/sim_nao			72209	72209
@@ -1693,7 +1690,6 @@ sinan-deng	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	27099926	27099
 sinan-deng	codigo_raca_cor	dominio-sinan/raca			24546890	24546890
 sinan-deng	sexo	dominio-sinan/sexo			27099383	27099383
 sinan-deng	codigo_municipio_residencia	dominio-sinan/municbr	1	6	27097343	27097310
-sinan-deng	codigo_pais_residencia	dominio-sinan/paisnet			27099704	24304178
 sinan-deng	febre	dominio-sinan/sim_nao			17947547	17947547
 sinan-deng	cefaleia	dominio-sinan/sim_nao			17943404	17943404
 sinan-deng	exantema	dominio-sinan/sim_nao			17860260	17860260
@@ -1988,7 +1984,6 @@ sinan-hans	codigo_gestante	dominio-sinan/gestante			1039314	1039314
 sinan-hans	codigo_raca_cor	dominio-sinan/raca			959891	959891
 sinan-hans	codigo_escolaridade	dominio-sinan/escolarnet			973194	973192
 sinan-hans	codigo_municipio_residencia	dominio-sinan/municbr			1039002	1038993
-sinan-hans	codigo_pais_residencia	dominio-sinan/paisnet			1039322	1039322
 sinan-hans	codigo_ocupacao	dominio-sinan/ocupanet			487361	465977
 sinan-hans	formaclini	dominio-sinan/formacl			996160	996160
 sinan-hans	avalia_n	dominio-sinan/avalian			1014150	1014150
@@ -2006,7 +2001,6 @@ sinan-hans	tpalta_n	dominio-sinan/saidahans			988802	988802
 sinan-hant	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	24996	24996
 sinan-hant	codigo_raca_cor	dominio-sinan/raca			24649	24649
 sinan-hant	sexo	dominio-sinan/sexo			24991	24991
-sinan-hant	codigo_pais_residencia	dominio-sinan/paisnet			24972	24195
 sinan-hant	cli_vomito	dominio-sinan/sim_nao			23609	23609
 sinan-hant	cli_renal	dominio-sinan/sim_nao			23453	23453
 sinan-hant	cli_dispne	dominio-sinan/sim_nao			23683	23683
@@ -2116,7 +2110,7 @@ sinan-hepa	tipo_sorohcv	dominio-sinan/hepreag			664181	664181
 sinan-hepa	gen_vhc	dominio-sinan/genotipo			533653	533653
 sinan-hepa	fonte	dominio-sinan/hepfontenet			664654	664654
 sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat			664155	664155
-sinan-hepa	forma	dominio-sinan/hepagcrnet	1	1	664654	664654
+sinan-hepa	forma	dominio-sinan/hepagcrnet	2	1	664654	664654
 sinan-hiva	codigo_agravo	dominio-sinan/listcompnet4			539517	539517
 sinan-hiva	codigo_municipio_notificacao	dominio-sinan/municbr			539517	539517
 sinan-hiva	codigo_idade	dominio-sinan/idadedetnet			535230	535230
@@ -2306,7 +2300,6 @@ sinan-leiv	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	214666	214666
 sinan-leiv	codigo_raca_cor	dominio-sinan/raca			200902	200902
 sinan-leiv	sexo	dominio-sinan/sexo			214666	214665
 sinan-leiv	codigo_municipio_residencia	dominio-sinan/municbr	1	6	214473	214473
-sinan-leiv	codigo_pais_residencia	dominio-sinan/paisnet			214662	176886
 sinan-leiv	codigo_agravo	dominio-sinan/listcompnet4			176876	176876
 sinan-leiv	codigo_idade	dominio-sinan/idadedetnet			176876	176774
 sinan-leiv	codigo_idade	dominio-sinan/fxripsa6net			176876	176775
@@ -2329,7 +2322,6 @@ sinan-lept	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	431596	431596
 sinan-lept	codigo_raca_cor	dominio-sinan/raca			394454	394454
 sinan-lept	sexo	dominio-sinan/sexo			431596	431596
 sinan-lept	codigo_municipio_residencia	dominio-sinan/municbr	1	6	431154	431153
-sinan-lept	codigo_pais_residencia	dominio-sinan/paisnet			431593	343825
 sinan-lept	ant_cb_cri	dominio-sinan/sim_nao			392509	392509
 sinan-lept	ant_cb_cor	dominio-sinan/sim_nao			392712	392712
 sinan-lept	ant_cb_lix	dominio-sinan/sim_nao			392509	392509
@@ -2410,7 +2402,6 @@ sinan-ltan	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	566667	566667
 sinan-ltan	codigo_raca_cor	dominio-sinan/raca			496287	496287
 sinan-ltan	sexo	dominio-sinan/sexo			566667	566667
 sinan-ltan	codigo_municipio_residencia	dominio-sinan/municbr	1	6	564448	564448
-sinan-ltan	codigo_pais_residencia	dominio-sinan/paisnet			566665	368606
 sinan-ltan	cli_cutane	dominio-sinan/sim_nao			562689	562689
 sinan-ltan	cli_mucosa	dominio-sinan/sim_nao			562599	562599
 sinan-ltan	cli_cicatr	dominio-sinan/sim_nao			30515	30515
@@ -2447,7 +2438,6 @@ sinan-mala	codigo_municipio_notificacao	dominio-sinan/municbr	1	6	71159	71159
 sinan-mala	codigo_raca_cor	dominio-sinan/raca			69093	69093
 sinan-mala	sexo	dominio-sinan/sexo			71159	71159
 sinan-mala	codigo_municipio_residencia	dominio-sinan/municbr	1	6	69286	69286
-sinan-mala	codigo_pais_residencia	dominio-sinan/paisnet			71159	59327
 sinan-mala	pcruz	dominio-sinan/cruzes			18999	18999
 sinan-mala	result	dominio-sinan/parasitmanet			67374	67374
 sinan-mala	codigo_agravo	dominio-sinan/listcompnet4			59133	59133
@@ -3004,7 +2994,6 @@ sinan-tube	codigo_escolaridade	dominio-sinan/escolarnet			2295643	2295643
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufccodig			2362011	2357296
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufcodigo			2362011	2357296
 sinan-tube	codigo_municipio_residencia	dominio-sinan/municbr			2362000	2357040
-sinan-tube	codigo_pais_residencia	dominio-sinan/paisnet			2165420	2062464
 sinan-tube	texto_tratamento	dominio-sinan/cuabtrfa2			2362011	2362011
 sinan-tube	institucio	dominio-sinan/institutb			1494523	1494523
 sinan-tube	raiox_tora	dominio-sinan/sunopanr			2345864	2345864

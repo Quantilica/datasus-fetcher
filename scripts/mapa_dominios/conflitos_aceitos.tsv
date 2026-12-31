@@ -194,7 +194,6 @@ sinan-hans	epis_racio	dominio-sinan/reacional	anos/cobertura	preenchimento: ness
 sinan-*	codigo_ocupacao	dominio-sinan/ocupanet	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
 sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	anos/cobertura	cobertura: 2007-2013 usa a classificação antiga (1 a 4, sem rótulo); 5 e 8 conferem
 sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	anos/codigos	evento: a classificação de dengue muda em 2014 (10, 11 e 12)
-sinan-*	codigo_pais_*	dominio-sinan/paisnet	anos/cobertura	não verificado: até 2006 o país vem na numeração do SINAN anterior (800 = Brasil, sem rótulo); raras linhas ganham rótulo de outra numeração
 sinasc-dn	codigo_grupo_robson	dominio-sinasc/robson	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinasc-dn	sexo	dominio-sinasc/sexo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
 sinasc-dn	codigo_cesarea_antes_trabalho_parto	dominio-sinasc/stparto	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
@@ -220,3 +219,7 @@ sinasc-dn	sexo	dominio-sinasc/sexo	*/sexo	grafia: M, F e I por extenso
 sinan-*	ant_*	dominio-sinan/cathiern	*/clascatn	granularidade: hierarquia e código principal do mesmo antecedente
 sinan-*	ant_*	dominio-sinan/clascatn	*/cathiern	granularidade: hierarquia e código principal do mesmo antecedente
 sinasc-dn*	codigo_estado_civil_mae	dominio-sinasc/estciv	*/sitconju	grafia: situação conjugal com outra redação (casada, viúva, união consensual)
+sinan-hepa	forma	dominio-sinan/hepagcrnet	tab_sinannet/hepagcrnet	o .def lê o primeiro caractere, que é sempre o zero à esquerda (o dado traz 01 a 04 e 99); o contrato lê o segundo
+sinan-hepa	forma	dominio-sinan/hepagcrnet	anos/codigos	preenchimento: em 2007 há mais formas agudas; os rótulos seguem coerentes
+sinan-*	codigo_pais_infeccao	dominio-sinan/paisnet	anos/cobertura	preenchimento: o 0 (país não informado) fica sem rótulo e pesa mais em parte dos anos; a coluna não tem dado anterior a 2007
+sia-pa	cid_*	dominio-sia/s_cid	anos/cobertura	preenchimento: o 0 que o SIA-PA grava onde não há CID fica sem rótulo

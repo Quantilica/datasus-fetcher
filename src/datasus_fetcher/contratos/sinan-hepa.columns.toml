@@ -559,9 +559,9 @@ nome = "forma"
 nome_na_fonte = ["FORMA"]
 tipo = "string"
 dominio = "dominio-sinan/hepagcrnet"
-dominio_posicao = 1
+dominio_posicao = 2
 dominio_tamanho = 1
-descricao = "Especificar forma clínica. Informar no quadrado do campo 43 os CÓDIGOS 1 se a classificação da forma anátomo-clínica for intestinal, 2 se a forma hepato intestinal, 3 se hepato esplênica, 4 se foram aguda 3 5 para outra forma."
+descricao = "Forma clínica da hepatite: 1 aguda, 2 crônica ou portador assintomático, 3 fulminante, 4 inconclusivo. O dado traz dois dígitos (01 a 04; 99 é ignorado)."
 
 [[coluna]]
 nome = "hav"
