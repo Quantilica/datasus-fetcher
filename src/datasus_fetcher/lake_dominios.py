@@ -27,6 +27,7 @@ import hashlib
 import re
 import tempfile
 import tomllib
+import unicodedata
 import zipfile
 from collections import Counter
 from collections.abc import Callable, Iterable
@@ -240,6 +241,17 @@ def _texto_def(raw: bytes) -> str:
         return raw.decode("cp1252", errors="replace")
 
 
+def nome_de_tabela(nome: str) -> str:
+    """Nome de tabela (ou de arquivo de tabela) em minúsculas, sem acento nem espaço.
+
+    O nome entra em ``dominio = "<dataset>/<tabela>"`` dos contratos, que só aceita
+    ASCII: ``Raça.cnv`` vira ``raca``.
+    """
+    sem_acento = unicodedata.normalize("NFKD", nome.strip().lower())
+    ascii_ = "".join(c for c in sem_acento if not unicodedata.combining(c))
+    return ascii_.replace(" ", "_")
+
+
 def ler_def(raw: bytes | str, nome: str = "") -> list[DefCampo]:
     """Os campos do ``.def`` que apontam para uma tabela (``.cnv`` ou ``.dbf``).
 
@@ -257,7 +269,7 @@ def ler_def(raw: bytes | str, nome: str = "") -> list[DefCampo]:
             continue
         terceiro = partes[2]
         posicao = int(terceiro) if terceiro.isdigit() else None
-        arquivo = re.split(r"[\\/]", partes[3])[-1].strip().lower()
+        arquivo = nome_de_tabela(re.split(r"[\\/]", partes[3])[-1])
         if not arquivo.endswith((".cnv", ".dbf")):
             continue
         saida.append(
@@ -459,13 +471,13 @@ def ler_pacote(path: Path) -> tuple[list[TabelaDominio], Counter[str]]:
                     if c.campo_descricao and c.arquivo.endswith(".dbf"):
                         campos.setdefault(c.arquivo, Counter())[c.campo_descricao] += 1
         dbfs = {
-            Path(i.filename).stem.lower()
+            nome_de_tabela(Path(i.filename).stem)
             for i in membros
             if _sufixo(i.filename) == ".dbf"
         }
         for info in membros:
             sufixo = _sufixo(info.filename)
-            stem = Path(info.filename).stem.lower()
+            stem = nome_de_tabela(Path(info.filename).stem)
             origem = f"{path.name}!{info.filename}"
             if sufixo == ".cnv":
                 try:
