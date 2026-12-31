@@ -1,0 +1,225 @@
+# Divergências que scripts/conferir_dominios.py aponta e que foram lidas e aceitas.
+# Colunas com curinga (fnmatch); vale a primeira linha que casar. O teste falha se
+# aparecer divergência sem linha aqui ou se uma linha deixar de casar.
+dataset	coluna	dominio	candidata	motivo
+sia-*	*cid*	dominio-sia/s_cid	tab_sia*/cid	resíduo: a tabela vigente rotula C610, C200, C560, N182 e afins como CID não identificado (4 milhões de 7,5 bilhões de linhas do SIA-PA); a tabela cid de 2007 e antes rotula a categoria
+sia-pa	codigo_especialidade	dominio-sia/ativprof	tab_sia_199407-199910/atvprf02	resíduo: 49, 56, 47 e 94 a 99 eram atividade indevida em 1994-1995 (37 mil de 600 milhões de linhas); os demais só mudam a redação
+*	*cid*	*/cid*	*/cid*	granularidade: outro nível da mesma CID (categoria, subcategoria, capítulo)
+*	*cid*	*/cid10*	*/c*	granularidade: outro nível da mesma CID (categoria, subcategoria, capítulo)
+*	*idade*	*/fx*	*/fx*	granularidade: faixas etárias diferentes do mesmo código de idade
+*	*idade*	*/fx*	*/idad*	granularidade: faixas etárias diferentes do mesmo código de idade
+*	*idade*	*/idad*	*/fx*	granularidade: faixas etárias diferentes do mesmo código de idade
+*	*idade*	*/idad*	*/idad*	granularidade: faixas etárias diferentes do mesmo código de idade
+*	codigo_natureza_juridica	*/esferajur*	*/natjur*	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+*	codigo_natureza_juridica	*/natjur*	*/esferajur*	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+*	codigo_natureza_juridica	*/esferajur*	*/esferajur*	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih*/regime	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih*/naturezc	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+sih-rd	codigo_natureza	dominio-sih/regime	tab_sih*/naturezc	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+cih-cr	codigo_natureza	dominio-cih/*	tab_cih/*	granularidade: esfera, natureza jurídica, regime e natureza são níveis do mesmo código
+sia-*	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia*/retenc*	granularidade: a candidata agrupa ou detalha o tipo de prestador (retenção, esfera), com o mesmo sentido
+sia-*	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera*	granularidade: a candidata agrupa ou detalha o tipo de prestador (retenção, esfera), com o mesmo sentido
+sia-*	codigo_tipo_prestador	dominio-sia/esfera*	tab_sia/tipopres	granularidade: a candidata agrupa ou detalha o tipo de prestador (retenção, esfera), com o mesmo sentido
+*	*municipio*	*/municbr	*/*	granularidade: recortes territoriais (região, micro, região de saúde) do mesmo município
+*	*	*/uf*cod*	*/uf*	grafia: nome e sigla da mesma UF
+*	*	*/ufsigla	*/ufcsigla	grafia: nome e sigla da mesma UF
+*	*cnes*	*/tcnes*	*/*	cadastro: o mesmo estabelecimento, com o nome de outra lista ou época
+*	*cnpj*	*/tchbr	*/*	cadastro: o mesmo estabelecimento, com o nome de outra lista ou época
+*	codigo_estabelecimento	*/cnes*	*/*	cadastro: o mesmo estabelecimento, com o nome de outra lista ou época
+*	codigo_estabelecimento	*/esfera*	*/cnes*	cadastro: o mesmo estabelecimento, com o nome de outra lista ou época
+*	codigo_procedimento*	dominio-comum/tb_sigtaw	*/*	grafia: nome do mesmo procedimento em outra versão da tabela
+*	codigo_ato_profissional	dominio-comum/tb_sigtaw	*/*	grafia: nome do mesmo procedimento em outra versão da tabela
+*	*cid*	*/cid*	*/*	granularidade: nível ou lista temática da CID (agravo, pacto, atenção básica), não outra leitura do código
+cih-cr	*cid*	dominio-cih/idb*	*/*	granularidade: nível ou lista temática da CID (agravo, pacto, atenção básica), não outra leitura do código
+*	*municipio*	*/*saudbr	*/*	granularidade: recorte territorial do mesmo município
+*	*municipio*	*/mesobr	*/*	granularidade: recorte territorial do mesmo município
+*	*municipio*	*/microbr	*/*	granularidade: recorte territorial do mesmo município
+*	*municipio*	*/munidb	*/*	granularidade: recorte territorial do mesmo município
+sinasc-dnex	codigo_estabelecimento	*/esfera*	*/*	granularidade: nível de gestão pública ou privada do mesmo estabelecimento
+cih-cr	codigo_cobranca	dominio-cih/saidaperm	tab_cih/saidapermc	grafia: redação abreviada na mesma versão da tabela
+cnes-lt	tipo_leito	dominio-cnes/tip1leit	tab_cnes/lt_h_com	granularidade: tipo de leito detalhado e agrupado
+cnes-ep	tipo_equipe	dominio-cnes/tipoeqpc	tab_cnes/equipe	grafia: sigla e nome por extenso da mesma equipe
+ciha	codigo_fonte_remuneracao	dominio-ciha/fonte	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-rc	codigo_atividade_ensino	dominio-cnes/ativ_ens	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-dc	codigo_fluxo_clientela	dominio-cnes/flux_cli	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-dc	codigo_pessoa_fisica_juridica	dominio-cnes/tp_pfpj	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-*	codigo_turno_atendimento	dominio-cnes/turnosat	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-*	tipo_gestao	dominio-cnes/tpgestao	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-gm	codigo_habilitacao	dominio-cnes/gestao	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-rc	codigo_habilitacao	dominio-cnes/regras	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-in	codigo_natureza_organizacao	dominio-cnes/natureza	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-in	codigo_grau_dependencia	dominio-cnes/niveldep	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+cnes-dc	codigo_esfera_administrativa	dominio-cnes/esferadm	anos/codigos	preenchimento: em 2025-2026 a coluna passa a usar letras, sem rótulo (não há rótulo trocado)
+cnes-dc	codigo_esfera_administrativa	dominio-cnes/esferadm	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+cnes-sr	codigo_servico_unico	dominio-cnes/srn_ord_a	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+cnes-sr	codigo_estabelecimento_terceiro	dominio-cnes/terceiro	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+cnes-sr	codigo_estabelecimento_terceiro	dominio-cnes/terceiro	anos/codigos	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sim-*	cid*	*/dpremat1	obitos_cid10_tab/*	granularidade: nível ou lista temática da CID, não outra leitura do código
+sim-*	codigo_ocupacao*	*/cbo2002	obitos_cid10_tab/grupo*	granularidade: grupo ou lista de ocupações do mesmo código
+sim-*	codigo_ocupacao*	*/cbo2002	obitos_cid10_tab/ocupign	granularidade: grupo ou lista de ocupações do mesmo código
+sim-*	codigo_ocupacao*	*/cbo2002	obitos_cid10_tab/ocupa	cadastro: nome da mesma ocupação em outra lista (CBO-2002)
+sim-*-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	grafia: ignorado escrito de dois modos
+sim-*-cid09	codigo_atestante	dominio-sim/atestant	obitos_cid9_tab/atestant	grafia: ignorado escrito de dois modos
+sia-*	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia*/esfera*	granularidade: esfera, retenção e natureza do mesmo tipo de prestador
+sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia*/publpriv	granularidade: esfera, retenção e natureza do mesmo tipo de prestador
+sia-an	codigo_tipo_prestador	dominio-sia/esfera*	tab_sia/esfera*	granularidade: esfera, retenção e natureza do mesmo tipo de prestador
+sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_199407-199910/tipoesp	resíduo: em 1994-1995, 208 linhas com tipo de prestador então indevido
+sia-*	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia*/tp*	granularidade: outra redação do mesmo tipo de gestão
+po	codigo_idade	dominio-po/faixa_etaria	painel_oncologia/idade	granularidade: faixa etária do painel e idade em anos
+sih-rd	codigo_ano_competencia	dominio-sih/anomes	tab_sih*/ano	grafia: a tabela ano só traz Ign/outros para o ano
+sih-rj	codigo_carater_internacao	dominio-sih/caratend	tab_sih/caratendc	grafia: descrição abreviada da mesma versão da tabela
+sih-rj	codigo_cobranca	*/saidaperm*	tab_sih/saidaperm*	grafia: descrição abreviada da mesma versão da tabela
+sih-rj	codigo_cnae	dominio-sih/cnaeg	tab_sih/cnae	granularidade: seção e divisão da CNAE
+sih-rj	codigo_natureza	dominio-sih/natureza	tab_sih/*	granularidade: regime e natureza são níveis do mesmo código
+sih-rj	codigo_natureza	dominio-sih/regime	tab_sih/naturezc	granularidade: regime e natureza são níveis do mesmo código
+sih-rd	codigo_natureza	dominio-sih/regime	tab_sih*/natureza	granularidade: regime e natureza são níveis do mesmo código
+sih-rd	codigo_gestor	dominio-sih/libgestor	tab_sih_200308-200712/autoriz	resíduo: a tabela autoriz usa o prefixo de 2 dígitos do código (artefato de largura)
+sinan-chik	codigo_evolucao	dominio-sinan/evodeng	tab_sinanonline/evodeng	grafia: nome da mesma causa em outra versão da tabela
+sinan-deng	codigo_evolucao	dominio-sinan/evodeng	tab_sinanonline/evodeng	grafia: nome da mesma causa em outra versão da tabela
+po	codigo_estadiamento	dominio-po/estadiamento	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+resp	codigo_classificacao_final	dominio-resp/classifin	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+resp	codigo_exantema_gestacao	dominio-resp/exant_ges	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	indicador_alta	dominio-sia/alta	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	indicador_permanencia	dominio-sia/permanen	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	tipo_apac	dominio-sia/tp_apac	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	codigo_motivo_saida	dominio-sia/motsaipe	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	codigo_mantida_individual	dominio-sia/mant_ind	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-pa	codigo_carater_atendimento	dominio-sia/carat_at	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-sad	indicador_cobertura_esf	dominio-sia/cobertura	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-sad	codigo_origem_paciente	dominio-sia/origem	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-ps	codigo_local_realizacao	dominio-sia/loc_realiz	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	codigo_raca_cor	dominio-sia/raca_cor	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-*	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sia-ps	codigo_origem_paciente	dominio-sia/orig_psi	anos/codigos	resíduo: 9 mil linhas de 2012, primeiro ano do SIA-PS, com outra distribuição de origem (0,005% das linhas)
+sia-am	tipo_atendimento	dominio-sia/tp_atend	anos/codigos	grafia: 01 e 06 têm o mesmo rótulo (medicamentos)
+sia-*	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sih-rd	codigo_ano_competencia	dominio-sih/anomes	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sih-rd	codigo_natureza_juridica	dominio-sih/natjur*	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sih-rd	codigo_nacionalidade	dominio-sih/nacion3d	anos/cobertura	preenchimento: 1998-2007 usa códigos de dois dígitos que a tabela não traz (sem rótulo, não há rótulo trocado)
+sih-rd	codigo_gestao	dominio-sih/gestao	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-*	codigo_assistencia_medica	dominio-sim/assmedic	anos/cobertura	preenchimento: zero sem rótulo em parte dos anos
+sim-dofet-cid10	codigo_exame	dominio-sim/exame	anos/cobertura	preenchimento: zero sem rótulo em parte dos anos
+sim-dofet-cid10	codigo_fonte_informacao_legado	dominio-sim/fontinfo	anos/cobertura	preenchimento: zero sem rótulo em parte dos anos
+sim-dofet-cid10	codigo_tipo_acidente_legado	dominio-sim/tipoacid	anos/cobertura	preenchimento: zero sem rótulo em parte dos anos
+sim-*	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	cobertura: até 2005 a ocupação é a CBO anterior, de 5 dígitos, sem rótulo
+sinan-ftif	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-hant	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-hive	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-rota	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-sifa	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-toxc	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-toxg	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-varc	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-zika	codigo_criterio_confirmacao	dominio-sinan/confdesca	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-sifa	codigo_evolucao	dominio-sinan/curaobit	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-toxc	codigo_evolucao	dominio-sinan/curaobit	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-toxg	codigo_evolucao	dominio-sinan/curaobit	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-varc	codigo_evolucao	dominio-sinan/curaobit	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-zika	codigo_evolucao	dominio-sinan/curaobit	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-acbi	codigo_evolucao	dominio-sinan/evoacbio	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-acgr	codigo_evolucao	dominio-sinan/evoacgra	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-iexo	codigo_evolucao	dominio-sinan/evointox	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	tab_sinan*/*	linha de outro agravo no mesmo .def; a ligação usa a do agravo (ou a de Outros Agravos)
+sinan-*	*	dominio-sinan/municbr	tab_sinan*/*	granularidade: nome do mesmo município em outra lista
+sinan-*	codigo_agravo	dominio-sinan/listcompnet4	tab_sinannet/*	grafia: nome do mesmo agravo em outra tabela do mesmo código
+sinan-acgr	codigo_agravo	dominio-sinan/dtrabalho	tab_sinannet/*	grafia: nome do mesmo agravo em outra tabela do mesmo código
+sinan-aida	ant_rel_ca	dominio-sinan/clascatn	tab_sinannet/cathiern	granularidade: hierarquia e código principal do mesmo antecedente
+sinan-aida	ant_rel_ca	dominio-sinan/cathiern	tab_sinannet/clascatn	granularidade: hierarquia e código principal do mesmo antecedente
+sinan-lerd	tipo_afast	dominio-sinan/horadiamesano	tab_sinannet/melhora	grafia: a tabela melhora é de outra linha do .def; horadiamesano dá a unidade de tempo
+sinan-deng	codigo_criterio_confirmacao	dominio-sinan/confdescdeng2011	tab_sinannet/confdesc	grafia: nome da mesma categoria em outra versão do critério
+sim-*	codigo_escolaridade*_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	granularidade: agrupamentos diferentes da mesma escolaridade
+sim-*	codigo_escolaridade*_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	granularidade: agrupamentos diferentes da mesma escolaridade
+sim-*	cid_causa_materna	dominio-sim/matext_sn	obitos_cid10_tab/causamat*	grafia: sim e não escrito de dois modos
+sim-*-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat*	tabela de outra época: nat1213 é a da CID-10; a de 1979-1995 é a natural
+sim-*-cid09	sexo	dominio-sim/sexoc	obitos_cid10_tab/sexo	grafia: M e F da CID-10 para os mesmos sexos
+sim-*-cid09	codigo_fonte_informacao_legado	dominio-sim/fontinfo	obitos_cid9_tab/fontinfo	grafia: Outra/Outro e Ign/Ignorado
+sim-*-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	grafia: Tripla e+ e Tríplice
+sim-doinf-cid10	codigo_estado_civil	dominio-sim/estciv	anos/codigos	preenchimento: nesses anos a coluna traz só zero, vazio ou ignorado
+sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	anos/codigos	preenchimento: nesses anos a coluna traz só zero, vazio ou ignorado
+sim-doinf-cid10	codigo_escolaridade	dominio-sim/instruc	anos/codigos	preenchimento: nesses anos a coluna traz só zero, vazio ou ignorado
+sim-doinf-cid10	codigo_escolaridade	dominio-sim/instruc	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sim-dofet-cid10	codigo_escolaridade*	dominio-sim/instruc	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sim-do-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-doext-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-*	indicador_do_nova	dominio-sim/donova	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-doext-cid09	codigo_exame	dominio-sim/exame	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-doinf-cid10	codigo_fonte_investigacao	dominio-sim/fonteinv	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/cobertura	preenchimento: 1996-1999 marca pouco o campo (zero e 8 sem rótulo); 1, 2, 3 e 9 seguem coerentes
+sim-*	codigo_semanas_gestacao_faixa	dominio-sim/semanas	anos/codigos	não verificado: 1996-1998 traz 7 e 8 (sem rótulo) no lugar de 3 e 4; 1, 2, 5, 6 e 9 têm distribuição coerente
+sim-*	codigo_semanas_gestacao_faixa	dominio-sim/semanas	anos/cobertura	não verificado: 1996-1998 traz 7 e 8 (sem rótulo) no lugar de 3 e 4; 1, 2, 5, 6 e 9 têm distribuição coerente
+sim-*	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	evento: cada versão do seletor de causa vale em uma época
+sinan-coqu	med_caso_s	dominio-sinan/012ign	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-ltan	tra_droga	dominio-sinan/antimo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-exan	codigo_autoctone	dominio-sinan/autoctone	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-hans	aval_atu_n	dominio-sinan/avalian	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-hepa	codigo_classificacao_final	dominio-sinan/classhepat	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-ltan	lab_histop	dominio-sinan/compalta	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-leiv	codigo_criterio_confirmacao	dominio-sinan/confdesc	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-meni	codigo_criterio_confirmacao	dominio-sinan/critmennet	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-coqu	codigo_vac_n	dominio-sinan/doses	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-viol	enc_saude	dominio-sinan/enc_saude	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-zika	codigo_criterio_confirmacao	dominio-sinan/confdesca	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos
+sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos
+sinan-chag	codigo_raca_cor	dominio-sinan/raca	anos/codigos	evento: surtos (zika 2015-2016, sarampo 2018-2020, Chagas 2005) mudam a proporção dos mesmos códigos
+sinan-chik	codigo_escolaridade	dominio-sinan/escolarnet	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-*	codigo_escolaridade	dominio-sinan/escolarnet	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-canc	codigo_evolucao	dominio-sinan/evocance	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-lerd	codigo_evolucao	dominio-sinan/evodrt	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-*	codigo_gestante	dominio-sinan/gestante	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-hepa	antihavigm	dominio-sinan/hepreag	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-antr	tip_soro	dominio-sinan/hetehomo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-trac	codigo_inqueri	dominio-sinan/inquerito	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	institucio	dominio-sinan/institutb	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	teste_tube	dominio-sinan/naoreato	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	*	dominio-sinan/posnege*	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-coqu	codigo_cultura	dominio-sinan/posnegnr	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	*	dominio-sinan/posnegn*	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-exan	id_s*	dominio-sinan/reagente	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-chik	res*	dominio-sinan/resultado	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-hans	tpalta_n	dominio-sinan/saidahans	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	test_sensi	dominio-sinan/sensibil	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-*	*	dominio-sinan/sim_nao	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-chag	manipula	dominio-sinan/sim_naoap	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-viol	cons_*	dominio-sinan/sim_nao_viol	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-tube	test_molec	dominio-sinan/tmr_tb	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinan-antr	tra_antigo	dominio-sinan/at90ap90	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-sdta	codigo_criterio_confirmacao	dominio-sinan/confdescsurto	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-tube	situa_9_m	dominio-sinan/cuabobt9net	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-zika	codigo_agravo	dominio-sinan/listcompnet4	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-tube	situa_12_m	dominio-sinan/sit12mes	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-tube	transf	dominio-sinan/tp_transf	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-*	*uf*	dominio-sinan/uf*	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-hans	epis_racio	dominio-sinan/reacional	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-*	codigo_ocupacao	dominio-sinan/ocupanet	anos/cobertura	preenchimento: nesses anos a coluna traz zero ou vazio, sem rótulo (não há rótulo trocado)
+sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	anos/cobertura	cobertura: 2007-2013 usa a classificação antiga (1 a 4, sem rótulo); 5 e 8 conferem
+sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	anos/codigos	evento: a classificação de dengue muda em 2014 (10, 11 e 12)
+sinan-*	codigo_pais_*	dominio-sinan/paisnet	anos/cobertura	não verificado: até 2006 o país vem na numeração do SINAN anterior (800 = Brasil, sem rótulo); raras linhas ganham rótulo de outra numeração
+sinasc-dn	codigo_grupo_robson	dominio-sinasc/robson	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinasc-dn	sexo	dominio-sinasc/sexo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinasc-dn	codigo_cesarea_antes_trabalho_parto	dominio-sinasc/stparto	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinasc-dn	tipo_metodo_estimativa_gestacao	dominio-sinasc/tpmetodo	anos/codigos	preenchimento: muda nesses anos quais registros trazem cada código; os rótulos seguem coerentes
+sinasc-dn	faixa_consultas_pre_natal	dominio-sinasc/consulta	anos/codigos	conferido: 8 = 1 a 6 consultas em 1996-1999, que a tabela consulta rotula
+sis*	codigo_regiao_*	dominio-sis*/regiao	anos/codigos	evento: a coleta por região do laboratório muda em 2015
+sih-rj	codigo_natureza	dominio-sih/regime	tab_sih/natureza	granularidade: regime e natureza são níveis do mesmo código
+sim-domat-cid10	codigo_estado_civil	dominio-sim/estciv	anos/*	preenchimento: nesses anos a coluna traz só zero, vazio ou ignorado
+sinan-*	ant_rel_ca	dominio-sinan/cathiern	*/clascatn	granularidade: hierarquia e código principal do mesmo antecedente
+sinan-*	ant_rel_ca	dominio-sinan/clascatn	*/cathiern	granularidade: hierarquia e código principal do mesmo antecedente
+sinan-chik	codigo_criterio_confirmacao	dominio-sinan/confdescdeng2011	tab_sinannet/confdesc	grafia: nome da mesma categoria em outra versão do critério
+sinan-*	codigo_agravo	dominio-sinan/dtrabalho	*/dtrabalhc	grafia: nome do mesmo agravo em outra tabela do mesmo código
+sinan-*	codigo_agravo	dominio-sinan/dtrabalho	*/listcompnet*	grafia: nome do mesmo agravo em outra tabela do mesmo código
+sinan-*	tipo_afast	dominio-sinan/horadiamesano	*/melhora	grafia: a tabela melhora é de outra linha do .def; horadiamesano dá a unidade de tempo
+sinan-cole	codigo_municipio_*	dominio-sinan/rmetridb2007	*/*	granularidade: recorte territorial do mesmo município
+sinan-cole	nome_munic_h	dominio-sinan/uf*	*/munic*	granularidade: recorte territorial do mesmo município
+sinasc-dnex	codigo_ocupacao_mae	dominio-sinasc/cbo2002	*/grupo*	granularidade: grupo ou lista de ocupações do mesmo código
+sinasc-dnex	codigo_ocupacao_mae	dominio-sinasc/cbo2002	*/ocupa	cadastro: nome da mesma ocupação em outra lista (CBO-2002)
+sinasc-dn	faixa_consultas_pre_natal	dominio-sinasc/consulta	*/consult	conferido: 8 = 1 a 6 consultas em 1996-1999, que a tabela consulta rotula
+sinasc-dn	codigo_estado_civil_mae	dominio-sinasc/estciv	*/sitconju	grafia: situação conjugal com outra redação (casada, viúva, união consensual)
+sinasc-dn	codigo_local_ocorrencia_legado	dominio-sinasc/lococor	*/lococor	grafia: nome do mesmo local por extenso
+sinasc-dn	sexo	dominio-sinasc/sexo	*/sexo	grafia: M, F e I por extenso
+sinan-*	ant_*	dominio-sinan/cathiern	*/clascatn	granularidade: hierarquia e código principal do mesmo antecedente
+sinan-*	ant_*	dominio-sinan/clascatn	*/cathiern	granularidade: hierarquia e código principal do mesmo antecedente
+sinasc-dn*	codigo_estado_civil_mae	dominio-sinasc/estciv	*/sitconju	grafia: situação conjugal com outra redação (casada, viúva, união consensual)

@@ -1,0 +1,580 @@
+"""Procura rótulo errado nas ligações coluna → domínio dos contratos.
+
+Cobertura de código não prova acerto: a mesma coluna pode ter outra tabela na época
+dos dados (``.def`` de pacote encerrado), outra tabela para o mesmo campo (linha do
+``.def`` qualificada pelo agravo) ou a mesma tabela com outro rótulo noutra vigência.
+Para cada ligação (``dominio`` e ``dominios_agrupamento``), este script monta todas as
+tabelas candidatas dos pacotes, aplica os rótulos aos valores que o dataset de fato tem
+e compara com o rótulo que o ``quantilica lake rotular`` dá por padrão. Os pacotes, o
+lake de domínios e as contagens só são lidos.
+
+Sem ``.def`` que documente a mudança, o sinal é o próprio dado, e por isso cada ligação
+também é vista ano a ano: a cobertura que despenca em parte dos anos (outra numeração)
+e, nas tabelas pequenas, o código comum que some ou o que passa a dominar (outra
+codificação). Esses sinais saem em ``conflitos.tsv`` com a candidata ``anos/cobertura``
+ou ``anos/codigos``.
+
+Uso (com o extra ``analysis``)::
+
+    python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*>
+        <contagens> [--saida tests/fixtures/dominios] [--detalhe conflitos.tsv]
+
+``<contagens>`` tem um ``<dataset>.parquet`` por dataset com ``coluna``, ``ano``,
+``valor`` e ``n``. Saem ``ligacoes_conferidas.tsv`` (cada ligação examinada) e
+``conflitos.tsv`` (uma linha por tabela candidata que daria outro rótulo a valores
+presentes); ``--detalhe`` grava os conflitos com exemplos, para quem for julgar. Os
+testes exigem que toda ligação dos contratos esteja entre as examinadas e que todo
+conflito dela tenha linha em ``scripts/mapa_dominios/conflitos_aceitos.tsv``, com o
+motivo. Ligação nova ou trocada pede rodar de novo.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import unicodedata
+import zipfile
+from collections import defaultdict
+from dataclasses import dataclass
+from difflib import SequenceMatcher
+from functools import cache
+from pathlib import Path
+from statistics import median
+
+import polars as pl
+
+from datasus_fetcher import lake_dominios as ld
+from datasus_fetcher.lake_contratos import contrato
+from datasus_fetcher.meta import datasets as META_DATASETS
+
+#: Palavras que invertem ou restringem o sentido: se só um dos rótulos as tem, difere.
+_MARCAS = frozenset(
+    ("nao", "sem", "com", "outro", "outra", "outros", "outras")
+    + ("ignorado", "inexistente", "invalido", "pos", "pre")
+)
+_SEMELHANCA_MINIMA = 0.85
+_VAZIAS = frozenset("de da do das dos e a o em na no".split())
+#: Candidata que junta ao menos dois códigos por rótulo, numa lista grande, é
+#: agrupamento (capítulo da CID, região, grupo de procedimentos), não outra leitura.
+_CODIGOS_DE_AGRUPAMENTO = 40
+_RAZAO_DE_AGRUPAMENTO = 0.5
+#: Sinais por ano: linhas mínimas num ano e, na cobertura, o melhor e o pior.
+_LINHAS_DA_COBERTURA = 100
+_COBERTURA_BOA, _COBERTURA_RUIM = 0.9, 0.7
+#: Distribuição: só tabelas pequenas, anos cheios e ao menos quatro deles.
+_CODIGOS_DA_DISTRIBUICAO = 25
+_LINHAS_DA_DISTRIBUICAO = 1000
+_ANOS_DA_DISTRIBUICAO = 4
+#: Rótulo que só diz que não se sabe: oscila com o preenchimento, não com o código.
+_RE_SEM_INFORMACAO = re.compile(
+    r"^(\d+ *- *)?(ign|em branco|branco|sem inf|n[aã]o (inf|preench|classif))", re.I
+)
+
+
+@dataclass(frozen=True)
+class Ligacao:
+    """Uma tabela que rotula uma coluna de um dataset."""
+
+    dataset: str
+    coluna: str
+    dominio: str
+    posicao: int | None
+    tamanho: int | None
+
+
+def ligacoes(dataset_id: str) -> list[tuple[Ligacao, tuple[str, ...]]]:
+    """``(ligação, campos da fonte)`` do contrato, principal e agrupamentos."""
+    try:
+        campos = contrato(dataset_id).fields
+    except FileNotFoundError:
+        return []
+    saida = []
+    for c in campos:
+        for dominio in (c.dominio, *(c.dominios_agrupamento or ())):
+            if dominio:
+                ligacao = Ligacao(
+                    dataset_id,
+                    c.name,
+                    dominio,
+                    c.dominio_posicao,
+                    c.dominio_tamanho,
+                )
+                fontes = tuple(str(f).upper() for f in c.nome_na_fonte or ())
+                saida.append((ligacao, fontes))
+    return saida
+
+
+def normalizar(rotulo: str, codigo: str) -> list[str]:
+    """Palavras do rótulo sem acento, caixa, pontuação nem o código repetido."""
+    texto = unicodedata.normalize("NFKD", rotulo.lower())
+    texto = "".join(c for c in texto if not unicodedata.combining(c))
+    palavras = re.findall(r"[a-z]+|\d+", texto)
+    proprio = re.findall(r"[a-z]+|\d+", codigo.lower())
+    if proprio and palavras[: len(proprio)] == proprio:
+        palavras = palavras[len(proprio) :]
+    return [p for p in palavras if p not in _VAZIAS]
+
+
+@cache
+def mesmo_rotulo(a: str, b: str, codigo: str) -> bool:
+    """Se os dois rótulos só mudam a grafia."""
+    pa, pb = normalizar(a, codigo), normalizar(b, codigo)
+    if pa == pb or "".join(pa) == "".join(pb):
+        return True
+    numeros = [sorted(int(p) for p in x if p.isdigit()) for x in (pa, pb)]
+    if numeros[0] != numeros[1]:
+        return False
+    if (set(pa) ^ set(pb)) & _MARCAS:
+        return False
+    return SequenceMatcher(None, "".join(pa), "".join(pb)).ratio() >= _SEMELHANCA_MINIMA
+
+
+@dataclass(frozen=True)
+class Tabela:
+    """Rótulos de uma tabela de um pacote."""
+
+    rotulos: dict[str, str]
+    largura: int
+
+
+def _largura(rotulos: dict[str, str]) -> int:
+    return max((len(c) for c in rotulos), default=0)
+
+
+def rotulos_de(t: ld.TabelaDominio) -> Tabela:
+    """Um rótulo por código: o do maior nível, na menor sequência (como ``rotular``)."""
+    melhor: dict[str, tuple[int, int, str]] = {}
+    for codigo, rotulo, sequencia, nivel, _ in t.linhas:
+        if codigo is None or not rotulo:
+            continue
+        chave = codigo.strip()
+        atual = melhor.get(chave)
+        if atual is None or (-nivel, sequencia) < (-atual[0], atual[1]):
+            melhor[chave] = (nivel, sequencia, rotulo)
+    rotulos = {c: r for c, (_, _, r) in melhor.items()}
+    return Tabela(rotulos, t.largura or _largura(rotulos))
+
+
+@dataclass(frozen=True)
+class Candidata:
+    """Uma tabela que outro ``.def``, época ou agravo dá ao mesmo campo."""
+
+    pacote: str
+    arquivo_def: str
+    tabela: str
+    posicao: int | None
+    linha: str
+    inicio: int
+    fim: int
+
+    @property
+    def chave(self) -> str:
+        return f"{self.pacote}/{self.tabela}" + (
+            f"@{self.posicao}" if self.posicao not in (None, 1) else ""
+        )
+
+
+class Pacotes:
+    """``.def`` e tabelas de todos os pacotes de um sistema."""
+
+    def __init__(self, raiz: Path, sistema: str) -> None:
+        self.tabelas: dict[tuple[str, str], Tabela] = {}
+        self.campos: dict[str, list[Candidata]] = defaultdict(list)
+        nomes: dict[str, set[str]] = defaultdict(set)
+        pasta = raiz / sistema
+        for z in sorted(pasta.glob("*.zip")):
+            pacote = ld.pacote_de(z)
+            if pacote is None:
+                continue
+            inicio = pacote.inicio.year if pacote.inicio and pacote.fim else 0
+            fim = pacote.fim.year if pacote.fim else 9999
+            for t in ld.ler_pacote(z)[0]:
+                self.tabelas[pacote.arquivo, t.tabela] = rotulos_de(t)
+                nomes[t.tabela].add(pacote.arquivo)
+            with zipfile.ZipFile(z) as zf:
+                for info in zf.infolist():
+                    if not info.filename.lower().endswith(".def"):
+                        continue
+                    nome = Path(info.filename).name
+                    for c in ld.ler_def(zf.read(info), nome):
+                        tabela = c.arquivo.rsplit(".", 1)[0]
+                        self.campos[c.campo].append(
+                            Candidata(
+                                pacote.arquivo,
+                                nome,
+                                tabela,
+                                c.posicao,
+                                c.rotulo,
+                                inicio,
+                                fim,
+                            )
+                        )
+        self.nomes = nomes
+        self.periodos = {
+            p.arquivo: (
+                p.inicio.year if p.inicio and p.fim else 0,
+                p.fim.year if p.fim else 9999,
+            )
+            for p in ld.pacotes().values()
+            if p.sistema == sistema
+        }
+
+    def _def_de_origem(self, dataset: str, campo: str) -> str:
+        """O ``.def`` de pacote vigente que decodifica o campo no dataset."""
+        lista = ld.defs_do_mapa().get(dataset, ())
+        por_chave = {
+            f"{c.pacote}/{c.arquivo_def}".lower()
+            for c in self.campos.get(campo, [])
+            if c.fim == 9999
+        }
+        for chave in lista:
+            if chave.lower() in por_chave:
+                return chave.lower()
+            if any(
+                f"{c.pacote}/{c.arquivo_def}".lower() == chave.lower()
+                for c in self.campos.get(campo, [])
+            ):
+                break  # o primeiro da lista com o campo é de pacote encerrado
+        return ""
+
+    def candidatas(
+        self, dataset: str, campos: tuple[str, ...], tabela: str, posicao: int | None
+    ) -> list[Candidata]:
+        """As tabelas dos ``.def`` para os campos e a própria tabela noutras épocas.
+
+        De pacote vigente só valem as linhas do mesmo ``.def`` que decodifica o campo
+        no dataset (os demais são de outro tipo de arquivo ou de outro agravo); de
+        pacote encerrado valem todas, porque descrevem os anos antigos do dado.
+        """
+        saida: dict[str, Candidata] = {}
+        for campo in campos:
+            origem = self._def_de_origem(dataset, campo)
+            for c in self.campos.get(campo, []):
+                if origem and c.fim == 9999:
+                    if f"{c.pacote}/{c.arquivo_def}".lower() != origem:
+                        continue
+                if (c.pacote, c.tabela) in self.tabelas:
+                    saida.setdefault(c.chave, c)
+        for pacote in sorted(self.nomes.get(tabela, ())):
+            inicio, fim = self.periodos[pacote]
+            c = Candidata(pacote, "", tabela, posicao, "", inicio, fim)
+            saida.setdefault(c.chave, c)
+        return [saida[k] for k in sorted(saida)]
+
+
+class Dominios:
+    """Rótulos que o ``rotular`` dá por padrão (vigência corrente do lake)."""
+
+    def __init__(self, lake: Path) -> None:
+        self._pasta = lake / "datasus"
+        self._datasets: dict[str, pl.DataFrame] = {}
+
+    def tabela(self, dominio: str) -> Tabela:
+        dataset, _, tabela = dominio.partition("/")
+        if dataset not in self._datasets:
+            arquivos = sorted((self._pasta / dataset).rglob("*.parquet"))
+            self._datasets[dataset] = pl.concat(pl.read_parquet(a) for a in arquivos)
+        linhas = self._datasets[dataset].filter(
+            (pl.col("tabela") == tabela) & pl.col("codigo").is_not_null()
+        )
+        todas = linhas.select(pl.col("codigo").str.strip_chars().str.len_chars())
+        fim = pl.col("data_fim_vigencia")
+        correntes = linhas.filter(fim.is_null())
+        if correntes.is_empty():
+            correntes = linhas.filter(fim == fim.max())
+        correntes = correntes.sort(
+            "nivel",
+            "data_inicio_vigencia",
+            "sequencia",
+            descending=[True, True, False],
+            nulls_last=True,
+        )
+        rotulos: dict[str, str] = {}
+        for codigo, rotulo in correntes.select("codigo", "rotulo").iter_rows():
+            if rotulo:
+                rotulos.setdefault(codigo.strip(), rotulo)
+        return Tabela(rotulos, int(todas.to_series().max() or 0))
+
+
+def recorte(valor: str, posicao: int | None, tamanho: int | None, largura: int) -> str:
+    """O código dentro do valor, como o ``rotular`` recorta."""
+    if posicao is None and tamanho is None:
+        return valor.strip()
+    inicio = (posicao or 1) - 1
+    return valor[inicio : inicio + (tamanho or largura)].strip()
+
+
+def recorte_da_candidata(
+    valor: str, ligacao: Ligacao, c: Candidata, outra: Tabela
+) -> str:
+    """O código que a candidata leria: o recorte do ``.def`` dela (``.dbf``: tudo).
+
+    A mesma tabela noutra época (sem ``.def``) usa o recorte da própria ligação.
+    """
+    if not c.arquivo_def:
+        return recorte(valor, ligacao.posicao, ligacao.tamanho, outra.largura)
+    return recorte(valor, c.posicao, outra.largura if c.posicao else None, 0)
+
+
+def contagens(arquivo: Path, coluna: str) -> list[tuple[str, int, int]]:
+    """``(valor, ano, n)`` de uma coluna; ano 0 quando o dataset não o tem."""
+    quadro = (
+        pl.scan_parquet(arquivo)
+        .filter((pl.col("coluna") == coluna) & pl.col("valor").is_not_null())
+        .group_by("valor", "ano")
+        .agg(pl.col("n").sum())
+        .collect(engine="streaming")
+    )
+    return [
+        (v, int(a) if a and a.isdigit() else 0, n)
+        for v, a, n in quadro.select("valor", "ano", "n").iter_rows()
+    ]
+
+
+def agrupar_por_valor(
+    valores: list[tuple[str, int, int]], inicio: int, fim: int
+) -> dict[str, tuple[int, int, int]]:
+    """``valor → (n, primeiro ano, último ano)`` nos anos da janela (0 = sem ano)."""
+    saida: dict[str, tuple[int, int, int]] = {}
+    for valor, ano, n in valores:
+        if ano and not inicio <= ano <= fim:
+            continue
+        atual = saida.get(valor)
+        if atual is None:
+            saida[valor] = (n, ano, ano)
+        else:
+            saida[valor] = (atual[0] + n, min(atual[1], ano), max(atual[2], ano))
+    return saida
+
+
+def conflitos_da_ligacao(
+    ligacao: Ligacao,
+    usada: Tabela,
+    candidatas: list[tuple[Candidata, Tabela]],
+    valores: list[tuple[str, int, int]],
+) -> list[dict[str, object]]:
+    """Uma linha por candidata que daria outro rótulo a valores presentes no dado."""
+    saida = []
+    janelas: dict[tuple[int, int], list[tuple[str, str, str, int, int, int]]] = {}
+    for c, outra in candidatas:
+        janela = (c.inicio, c.fim)
+        if janela not in janelas:
+            linhas = []
+            for valor, (n, a0, a1) in agrupar_por_valor(valores, *janela).items():
+                codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+                aqui = usada.rotulos.get(codigo)
+                if aqui is not None:
+                    linhas.append((valor, codigo, aqui, n, a0, a1))
+            janelas[janela] = linhas
+        divergentes: dict[tuple[str, str, str], int] = defaultdict(int)
+        anos: set[int] = set()
+        comparados = 0
+        nossos: dict[str, tuple[str, str]] = {}
+        for valor, codigo, aqui, n, a0, a1 in janelas[janela]:
+            la = outra.rotulos.get(recorte_da_candidata(valor, ligacao, c, outra))
+            if la is None:
+                continue
+            comparados += n
+            nossos[codigo] = (aqui, la)
+            if not mesmo_rotulo(aqui, la, codigo):
+                divergentes[codigo, aqui, la] += n
+                anos.update(a for a in (a0, a1) if a)
+        if not divergentes or (
+            c.tabela != ligacao.dominio.partition("/")[2].removeprefix("online_")
+            and len(nossos) >= _CODIGOS_DE_AGRUPAMENTO
+            and len({b for _, b in nossos.values()})
+            <= _RAZAO_DE_AGRUPAMENTO * len(nossos)
+        ):
+            continue
+        maiores = sorted(divergentes.items(), key=lambda x: (-x[1], x[0]))
+        saida.append(
+            {
+                "dataset": ligacao.dataset,
+                "coluna": ligacao.coluna,
+                "dominio": ligacao.dominio,
+                "candidata": c.chave,
+                "registros": sum(divergentes.values()),
+                "comparados": comparados,
+                "codigos": len(divergentes),
+                "codigos_comparados": len(nossos),
+                "anos": f"{min(anos)}-{max(anos)}" if anos else "",
+                "linha_def": f"{c.arquivo_def}: {c.linha}" if c.arquivo_def else "",
+                "exemplos": " ; ".join(
+                    f"{cod}={a} | {b} ({n})" for (cod, a, b), n in maiores[:8]
+                ),
+            }
+        )
+    return saida
+
+
+def _faixa(anos: list[int]) -> str:
+    return f"{anos[0]}-{anos[-1]}"
+
+
+def sinais_por_ano(
+    ligacao: Ligacao, usada: Tabela, valores: list[tuple[str, int, int]]
+) -> list[dict[str, object]]:
+    """Anos em que o dado não parece usar os códigos da tabela como nos demais."""
+    por_ano: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    for valor, ano, n in valores:
+        if ano and valor.strip():
+            codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+            por_ano[ano][codigo] += n
+    if not usada.rotulos or not por_ano:
+        return []
+    totais = {a: sum(d.values()) for a, d in por_ano.items()}
+
+    def linha(sinal: str, anos: list[int], codigos: int, detalhe: str) -> dict:
+        return {
+            "dataset": ligacao.dataset,
+            "coluna": ligacao.coluna,
+            "dominio": ligacao.dominio,
+            "candidata": f"anos/{sinal}",
+            "registros": sum(totais[a] for a in anos),
+            "comparados": sum(totais.values()),
+            "codigos": codigos,
+            "codigos_comparados": len(usada.rotulos),
+            "anos": _faixa(anos),
+            "linha_def": "",
+            "exemplos": detalhe,
+        }
+
+    saida = []
+    cobertura = {
+        a: sum(n for c, n in d.items() if c in usada.rotulos) / totais[a]
+        for a, d in por_ano.items()
+        if totais[a] >= _LINHAS_DA_COBERTURA
+    }
+    if cobertura and max(cobertura.values()) >= _COBERTURA_BOA:
+        ruins = sorted(a for a, x in cobertura.items() if x < _COBERTURA_RUIM)
+        if ruins:
+            pior = min(cobertura[a] for a in ruins)
+            saida.append(
+                linha("cobertura", ruins, 0, f"cobertura mínima {pior:.0%} por ano")
+            )
+
+    cheios = sorted(a for a in por_ano if totais[a] >= _LINHAS_DA_DISTRIBUICAO)
+    if (
+        len(usada.rotulos) > _CODIGOS_DA_DISTRIBUICAO
+        or len(cheios) < _ANOS_DA_DISTRIBUICAO
+    ):
+        return saida
+    fracao = {a: {c: n / totais[a] for c, n in por_ano[a].items()} for a in cheios}
+    codigos = {
+        c
+        for a in cheios
+        for c in fracao[a]
+        if c in usada.rotulos and not _RE_SEM_INFORMACAO.match(usada.rotulos[c])
+    }
+    mediana = {c: median(fracao[a].get(c, 0) for a in cheios) for c in codigos}
+    ruins, envolvidos = [], {}
+    for a in cheios:
+        mudou = [
+            c
+            for c in sorted(codigos)
+            if (mediana[c] >= 0.08 and fracao[a].get(c, 0) < 0.005)
+            or (
+                fracao[a].get(c, 0) >= 0.15
+                and fracao[a].get(c, 0) >= 2.2 * mediana[c] + 0.05
+            )
+        ]
+        if mudou:
+            ruins.append(a)
+            for c in mudou:
+                envolvidos.setdefault(c, a)
+    if ruins:
+        detalhe = " ; ".join(
+            f"{c}={usada.rotulos[c]} {fracao[a].get(c, 0):.0%} em {a}, "
+            f"mediana {mediana[c]:.0%}"
+            for c, a in sorted(envolvidos.items())[:8]
+        )
+        saida.append(linha("codigos", ruins, len(envolvidos), detalhe))
+    return saida
+
+
+def _sem_controle(valor: object) -> str:
+    return re.sub(r"[\t\r\n]+", " ", str(valor))
+
+
+def _tsv(caminho: Path, colunas: list[str], linhas: list[dict[str, object]]) -> None:
+    texto = ["\t".join(colunas)]
+    texto += ["\t".join(_sem_controle(x[c]) for c in colunas) for x in linhas]
+    caminho.write_text("\n".join(texto) + "\n", "utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("auxiliar", type=Path)
+    ap.add_argument("dominios", type=Path)
+    ap.add_argument("contagens", type=Path)
+    ap.add_argument("--saida", type=Path, default=Path("tests/fixtures/dominios"))
+    ap.add_argument("--detalhe", type=Path, help="conflitos com exemplos, para ler")
+    ap.add_argument("--dataset", action="append")
+    args = ap.parse_args(argv)
+
+    dominios = Dominios(args.dominios)
+    pacotes: dict[str, Pacotes] = {}
+    feitas: list[dict[str, object]] = []
+    achados: list[dict[str, object]] = []
+    for dataset_id in sorted(args.dataset or META_DATASETS):
+        do_dataset = ligacoes(dataset_id)
+        if not do_dataset:
+            continue
+        print(dataset_id, file=sys.stderr, flush=True)
+        sistema = dataset_id.split("-", 1)[0]
+        if sistema not in pacotes:
+            pacotes[sistema] = Pacotes(args.auxiliar, sistema)
+        arquivo = args.contagens / f"{dataset_id}.parquet"
+        lidas: dict[str, list[tuple[str, int, int]]] = {}
+        for ligacao, campos in do_dataset:
+            if ligacao.coluna not in lidas:
+                lidas[ligacao.coluna] = (
+                    contagens(arquivo, ligacao.coluna) if arquivo.is_file() else []
+                )
+            valores = lidas[ligacao.coluna]
+            usada = dominios.tabela(ligacao.dominio)
+            tabela = ligacao.dominio.partition("/")[2].removeprefix("online_")
+            candidatas = [
+                (c, pacotes[sistema].tabelas[c.pacote, c.tabela])
+                for c in pacotes[sistema].candidatas(
+                    dataset_id, campos, tabela, ligacao.posicao
+                )
+            ]
+            achados += conflitos_da_ligacao(ligacao, usada, candidatas, valores)
+            achados += sinais_por_ano(ligacao, usada, valores)
+            preenchidos = sum(n for v, _, n in valores if v.strip())
+            rotulados = sum(
+                n
+                for v, _, n in valores
+                if recorte(v, ligacao.posicao, ligacao.tamanho, usada.largura)
+                in usada.rotulos
+            )
+            feitas.append(
+                {
+                    "dataset": dataset_id,
+                    "coluna": ligacao.coluna,
+                    "dominio": ligacao.dominio,
+                    "posicao": ligacao.posicao or "",
+                    "tamanho": ligacao.tamanho or "",
+                    "preenchidos": preenchidos,
+                    "rotulados": rotulados,
+                }
+            )
+    args.saida.mkdir(parents=True, exist_ok=True)
+    _tsv(
+        args.saida / "ligacoes_conferidas.tsv",
+        "dataset coluna dominio posicao tamanho preenchidos rotulados".split(),
+        feitas,
+    )
+    colunas = "dataset coluna dominio candidata registros anos".split()
+    _tsv(args.saida / "conflitos.tsv", colunas, achados)
+    if args.detalhe:
+        mais = "comparados codigos codigos_comparados linha_def exemplos".split()
+        _tsv(args.detalhe, [*colunas, *mais], achados)
+    print(f"ligacoes={len(feitas)} conflitos={len(achados)}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

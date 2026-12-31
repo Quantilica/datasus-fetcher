@@ -716,6 +716,9 @@ quantilica lake rotular datasus sim-do-cid10 -p ano=2022 -c sexo,cid_causa_basic
 O mapa vive nos contratos, nas chaves `dominio`, `dominio_posicao`, `dominio_tamanho` e
 `dominios_agrupamento`, que não entram na assinatura do contrato. Uma ligação só é
 declarada quando o `.def` do conjunto aponta a tabela e os valores do lake a confirmam.
+Como o `rotular` usa por padrão a vigência corrente, a ligação também sai quando essa
+vigência daria rótulo errado a anos antigos do dado ou quando a tabela é de outro
+agravo: rótulo errado é pior que coluna sem rótulo.
 As demais colunas de texto estão em
 [`scripts/mapa_dominios/sem_dominio.tsv`](scripts/mapa_dominios/sem_dominio.tsv), cada
 uma com o motivo:
@@ -726,6 +729,9 @@ uma com o motivo:
 | `duvidosa_cobertura_baixa`, `duvidosa_cobertura_parcial` | o `.def` aponta uma tabela que deixa códigos demais sem rótulo |
 | `duvidosa_so_agrupa` | a tabela do `.def` só agrupa (muitos códigos por rótulo) |
 | `tabela_ausente` | o `.def` aponta tabela que os pacotes não trazem |
+| `codificacao_por_epoca` | o mesmo código muda de sentido entre épocas do dado; a `sugestao` diz o que falta para rotular |
+| `tabela_de_outro_agravo` | a linha do `.def` é de outro agravo do SINAN e não há linha própria |
+| `tabela_nao_confere` | a tabela apontada não descreve o que o dado traz |
 | `tabela_de_referencia` | o conjunto é ele mesmo uma tabela de referência (`base-territorial-*`) |
 | `outra_fonte` | o domínio está em outro conjunto (território, em `base-territorial-*`) |
 | `componente_de_codigo` | a tabela decodifica o código junto com a coluna vizinha |
@@ -747,7 +753,16 @@ python scripts/propor_mapa_dominios.py <pasta _auxiliar>
 python scripts/propor_mapa_dominios.py <pasta _auxiliar> --formato campos > tests/fixtures/dominios/def_campos.tsv
 # cobertura por coluna num lake
 python scripts/cobertura_dominios.py <lake>
+# rótulo errado: cada ligação contra as demais tabelas dos pacotes, sobre o dado
+python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*> <contagens>
 ```
+
+Cobertura de código não prova que o rótulo está certo. O último comando compara cada
+ligação com as tabelas que outra época, outro agravo ou outro `.def` dão ao mesmo campo
+e olha a distribuição dos códigos ano a ano. O que ele aponta e foi lido e aceito fica
+em [`conflitos_aceitos.tsv`](scripts/mapa_dominios/conflitos_aceitos.tsv), com o motivo;
+os testes falham para ligação ainda não conferida e para divergência sem aceite. Os
+aceites marcados como "resíduo" ou "não verificado" são o que sabidamente resta.
 
 ## Fontes de Dados
 
