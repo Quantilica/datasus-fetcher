@@ -191,7 +191,7 @@ def test_o_mapa_final_e_o_anterior_mais_os_sete_em_revisao_2():
     }
     assert sem_dominios == {**anterior, **dict.fromkeys(SETE_DA_REVISAO_2, 2)}
     # os de valor 2 são exatamente os sete; todos os outros valem 1
-    em_2 = {d for d, revisao in REVISAO_DO_CONVERSOR.items() if revisao == 2}
+    em_2 = {d for d, revisao in sem_dominios.items() if revisao == 2}
     assert em_2 == SETE_DA_REVISAO_2 == lake_module.DATASETS_REVISAO_2
     assert {r for d, r in sem_dominios.items() if d not in em_2} == {1}
     # os demais ``sinan-*`` seguem na 1, e ``resp`` e ``sih-rj`` também
