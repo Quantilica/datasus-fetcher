@@ -66,7 +66,7 @@ O `datasus-fetcher` expõe sete subcomandos:
 datasus-fetcher <subcommand> [options]
 
 Subcommands:
-  sync        Baixa arquivos de microdados (e opcionalmente converte com --convert)
+  sync        Baixa arquivos de microdados
   check       Verifica o estado local contra o FTP e gera plano JSON para o sync
   list        Inspeciona datasets disponíveis no FTP
   archive     Move versões antigas para um diretório de arquivo
@@ -97,8 +97,6 @@ datasus-fetcher sync [DATASETS...] [OPTIONS]
 | `--docs` | Também baixa a documentação oficial dos datasets. |
 | `--aux` | Também baixa as tabelas de referência auxiliares. |
 | `--dry-run` | Lista os arquivos que seriam baixados (com tamanhos e totais) sem baixar. |
-| `--convert` | Converte os arquivos baixados para Parquet tratado (requer o extra `analysis`). |
-| `--parquet-dir DIR` | *(Depreciada)* Diretório de destino para os arquivos Parquet com `--convert`; prefira `convert` ou `pipeline` para o Lake. |
 | `--verbose` | Ativa logs detalhados. |
 
 **Exemplos:**

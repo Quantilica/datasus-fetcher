@@ -17,7 +17,6 @@ from quantilica.cli.ui import get_console, setup_rich_logging
 from quantilica.core.ftp import FtpClient
 from quantilica.core.registry import FetcherInfo
 from quantilica.core.sync import FreshnessPolicy
-from rich.rule import Rule
 from rich.table import Table
 
 from datasus_fetcher import fetcher, logger, meta, snapshot
@@ -741,14 +740,6 @@ def cmd_sync(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Listar sem baixar")
     ] = False,
-    convert: Annotated[
-        bool,
-        typer.Option("--convert", help="Converter para Parquet após download"),
-    ] = False,
-    parquet_dir: Annotated[
-        Path | None,
-        typer.Option("--parquet-dir", help="Diretório para salvar arquivos Parquet"),
-    ] = None,
     verbose: Annotated[bool, typer.Option("--verbose", help="Logs detalhados")] = False,
 ) -> None:
     """Sincronizar dados brutos do DATASUS."""
@@ -893,42 +884,11 @@ def cmd_sync(
                 console.print(f"  {eid}: {emsg}")
         exit_code = sync_exit_code(downloaded, errors)
 
-        if convert:
-            try:
-                from datasus_fetcher import _HAS_ANALYTICS, convert_directory
-
-                if not _HAS_ANALYTICS:
-                    raise ImportError
-            except ImportError:
-                console.print(
-                    "[red]Erro:[/red] --convert requer extras de análise: "
-                    "quantilica install datasus --extra analysis"
-                )
-                raise typer.Exit(1) from None
-
-            if parquet_dir is not None:
-                console.print(
-                    "[yellow]Aviso:[/yellow] A flag '--parquet-dir' está depreciada. "
-                    "Use 'quantilica datasus convert' ou 'pipeline' para o Lake."
-                )
-            parquet_out = parquet_dir or output
-            console.print(Rule("[bold]Conversão para Parquet[/bold]"))
-            convert_directory(
-                output,
-                parquet_out,
-                target_format="parquet",
-                workers=threads,
-            )
-            console.print(
-                f"[green]✓[/green] Parquet salvo em [bold]{parquet_out}[/bold]"
-            )
-
     except KeyboardInterrupt:
         console.print("[yellow]Download cancelado pelo usuário.[/yellow]")
         raise typer.Exit(code=130) from None
 
-    # Erros de arquivo nunca saem como sucesso (a conversão acima já rodou com o
-    # que baixou).
+    # Erros de arquivo nunca saem como sucesso.
     if exit_code:
         raise typer.Exit(exit_code)
 

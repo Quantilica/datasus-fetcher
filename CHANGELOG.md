@@ -5,7 +5,11 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [0.27.0] - 2026-12-28
+
+### Removido
+
+- `sync`: as opções `--convert` e `--parquet-dir` (conversão para Parquet avulso logo após o download; `--parquet-dir` já estava depreciada). Para converter o que foi baixado, use `datasus-fetcher convert` (Lake Hive Parquet) ou `datasus-fetcher pipeline` (download e conversão em lote). A função `convert_directory` e o comando `decompress` de pasta não mudam.
 
 ### Adicionado
 
