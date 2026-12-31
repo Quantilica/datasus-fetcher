@@ -81,7 +81,7 @@ DATASETS_DE_PACOTE: tuple[str, ...] = tuple(d for d in DATASETS if d != COLUNAS)
 
 _PERIODO = re.compile(r"(\d{6})-(\d{6})")
 _CIR = re.compile(r"^cir")
-_CID = re.compile(r"[A-Z]\d{2}[0-9X]?")
+_CID_OU_ZEROS = re.compile(r"[A-Z]\d{2}[0-9X]?|0+")
 _STAMP = re.compile(r"@\d{8}(?:T\d{6})?")
 LIMITE_LINHAS_DBF = 1_000_000
 
@@ -316,10 +316,12 @@ def classificar_tipo(cnv: CnvLida) -> str:
 
 
 def _omitir(tabela: str, codigo: str, rotulo: str) -> bool:
-    """Se a linha sai da tabela: rótulo de buraco sobre um código com formato de CID."""
+    """Se a linha sai da tabela: rótulo de buraco sobre um código de CID ou só zeros."""
     padrao = excecoes().get("omitir_cid", {}).get(tabela)
     return bool(
-        padrao and re.fullmatch(padrao, rotulo) and _CID.fullmatch(codigo.upper())
+        padrao
+        and re.fullmatch(padrao, rotulo)
+        and _CID_OU_ZEROS.fullmatch(codigo.upper())
     )
 
 

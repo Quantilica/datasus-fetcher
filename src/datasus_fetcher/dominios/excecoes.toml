@@ -11,9 +11,10 @@
 
 [ignorado]
 
-# [omitir_cid]: "<tabela>" = regex do rotulo. A linha com esse rotulo e codigo em
-# formato de CID sai da tabela: o codigo existe na CID e o rotulo so diria que a
-# tabela do SIA nao o tem (C61, N18.5, ...). Sem a linha, o codigo fica sem rotulo.
+# [omitir_cid]: "<tabela>" = regex do rotulo. A linha com esse rotulo sai da tabela
+# quando o codigo tem formato de CID (o codigo existe na CID e o rotulo so diria que
+# a tabela do SIA nao o tem: C61, N18.5, ...) ou e so de zeros (o "0" que o SIA-PA
+# grava onde nao ha CID). Sem a linha, o codigo fica sem rotulo.
 [omitir_cid]
 s_cid = "CID N.O IDENTIFICADO"
 s_cidm = "CID N.O IDENTIFICADO"

@@ -108,7 +108,7 @@ SOURCE_ID = "datasus"
 #      mudam o leitor de ``.cnv`` ou as listas de ``dominios/``; suba-a junto
 #      (``tests/test_lake_dominios.py`` confere o hash das listas). 2: ``versao`` saiu
 #      do ``dominio-comum`` (SIM e SINASC têm tabelas diferentes). 3: saiu do
-#      ``s_cid`` do SIA o "CID NÇO IDENTIFICADO" dos códigos em formato de CID.
+#      ``s_cid`` do SIA o "CID NÇO IDENTIFICADO" dos códigos em formato de CID e do "0".
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(

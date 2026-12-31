@@ -990,7 +990,7 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (3, "1b74275b6308386b")
+LISTAS_DA_REVISAO = (3, "626e29d6b9c7d6fd")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:
@@ -1010,15 +1010,16 @@ def test_mudar_as_listas_pede_nova_revisao() -> None:
     ("tabela", "esperados"),
     [
         ("s_cid", ["0000", "00E1", "J11"]),
-        ("cid10", ["C610", "0000", "00E1", "J11"]),
+        ("cid10", ["C610", "0", "0000", "00E1", "J11"]),
     ],
 )
 def test_cid_do_sia_sem_nome_fica_sem_rotulo(
     tmp_path: Path, tabela: str, esperados: list[str]
 ) -> None:
-    """``S_CID.DBF`` dá "CID NÇO IDENTIFICADO" a C61, N18.5 e outros códigos reais."""
+    """``S_CID.DBF`` dá "CID NÇO IDENTIFICADO" a C61, N18.5, outros reais e ao "0"."""
     linhas = [
         (b"C610", b"CID N\xc7O IDENTIFICADO"),
+        (b"0", b"CID N\xc7O IDENTIFICADO"),
         (b"0000", b"CID NAO INFORMADO"),
         (b"00E1", b"CID N\xc7O IDENTIFICADO"),
         (b"J11", b"J11 Influenza"),
