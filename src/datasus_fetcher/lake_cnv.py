@@ -90,8 +90,13 @@ _HEADER = re.compile(
 )
 _MARCADOR = re.compile(r"^\d+[Xx]\d+$")
 _PSEUDO = re.compile(r"-+|[Xx]+")
-#: Linha com o código da categoria por cima da sequência (``0329S033544---.5 Trauma``).
-_SEQ_ESTRAGADA = re.compile(r"^(\d{4})[A-Z]\d{2}(\d{4})(?=\D)")
+#: Linha com o código da categoria por cima dos espaços em volta da sequência: em
+#: ``0329S033544---.5 Trauma`` a mãe é 0329, a sequência é 0335 e o código é ``S44``.
+_SEQ_ESTRAGADA = re.compile(r"^(\d{4})[A-Z](\d{4})\d{2}(?=\D)")
+#: O mesmo na linha da mãe: ``Q350,0239  Q35 Fenda palatina``.
+_MAE_ESTRAGADA = re.compile(r"^[A-Z]\d{3},(\d{4})(?=\s)")
+#: 0xA0 no fim da palavra: ``á`` em CP850, espaço no Windows; sozinho não decide.
+_A_OU_ESPACO = re.compile(rb"(?<=[A-Za-z])\xa0(?= |$)")
 #: Código decimal com vírgula (``14,38``), que não é uma lista de dois códigos.
 _DECIMAL = re.compile(r"\d+,\d+")
 _DIGITOS_SEQ = re.compile(r"\s*(\d+)")
@@ -199,11 +204,20 @@ def _win_e_dos(raw: bytes) -> tuple[str, str]:
     return raw.decode("cp1252", errors="replace"), raw.decode("cp850")
 
 
+def _saldo_dos(raw: bytes) -> int:
+    """Positivo se ``raw`` fica melhor em CP850; negativo, em Windows-1252."""
+    raw = _A_OU_ESPACO.sub(b"", raw)
+    if raw.isascii():
+        return 0
+    win, dos = _win_e_dos(raw)
+    return _estranhos(win) - _estranhos(dos)
+
+
 def _por_palavra(linha: bytes, linha_dos: bool) -> str:
     saida: list[str] = []
     for palavra in linha.split(b" "):
         win, dos = _win_e_dos(palavra)
-        saldo = 0 if palavra.isascii() else _estranhos(win) - _estranhos(dos)
+        saldo = _saldo_dos(palavra)
         saida.append(dos if saldo > 0 or (saldo == 0 and linha_dos) else win)
     return " ".join(saida)
 
@@ -216,15 +230,13 @@ def decodificar_linhas(linhas: list[bytes]) -> tuple[list[str], str]:
     (DOS), pela que deixa menos caracteres estranhos (:func:`_estranhos`); a palavra que
     não decide segue a linha, e a linha que não decide segue a maioria.
     """
-    pares = [_win_e_dos(b) for b in linhas]
-    saldos = [
-        0 if b.isascii() else _estranhos(win) - _estranhos(dos)
-        for b, (win, dos) in zip(linhas, pares, strict=True)
-    ]
+    saldos = [_saldo_dos(b) for b in linhas]
     maioria_dos = sum(s > 0 for s in saldos) > sum(s < 0 for s in saldos)
     saida = [
-        win if b.isascii() else _por_palavra(b, s > 0 or (s == 0 and maioria_dos))
-        for b, s, (win, _) in zip(linhas, saldos, pares, strict=True)
+        b.decode("ascii")
+        if b.isascii()
+        else _por_palavra(b, s > 0 or (s == 0 and maioria_dos))
+        for b, s in zip(linhas, saldos, strict=True)
     ]
     return saida, "cp850" if maioria_dos else "cp1252"
 
@@ -405,8 +417,10 @@ def _separar_sequencia(esquerda: str) -> tuple[int | None, int | None, str]:
     """Indicador, sequência (último número antes da coluna 9) e descrição."""
     if m := _SEQ_ESTRAGADA.match(esquerda):
         # a descrição, deslocada, termina colada num pedaço do campo dos códigos
-        texto = re.sub(r"\d,[A-Z0-9]*\s*$", "", esquerda[m.end() :])
+        texto = re.sub(r"\d,[A-Z0-9,]*\s*$", "", esquerda[m.end() :])
         return int(m.group(1)), int(m.group(2)), texto.strip()
+    if m := _MAE_ESTRAGADA.match(esquerda):
+        return None, int(m.group(1)), esquerda[m.end() :].strip()
     pos = 0
     numeros: list[int] = []
     while (m := _DIGITOS_SEQ.match(esquerda, pos)) and m.start(1) < LIMITE_SEQUENCIA:

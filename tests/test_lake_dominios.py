@@ -770,7 +770,30 @@ def test_sequencia_estragada_na_fonte() -> None:
         "2 4", "   0 0329  S44 Traumatismo de nervos".ljust(60) + "S440", quebrada
     )
     por = _por_codigo(cnv)
-    assert por["S445"][:3] == (3544, "---.5 Traumatismo do nervo do braço", 1)
+    assert por["S445"][:3] == (335, "---.5 Traumatismo do nervo do braço", 1)
+
+
+def test_linha_da_mae_estragada_na_fonte() -> None:
+    linhas = [
+        "     0238  Q34 Outras malformações",
+        "Q350,0239  Q35 Fenda palatina",
+        "0239 0242  ---.5 Fenda do palato duro",
+        "0239Q024335---.6 Fenda mediana do pálato6,Q358,",
+    ]
+    codigos = ["Q34 ,", "Q35 ,", "Q355,", "Q356,"]
+    por = _por_codigo(
+        _ler("4 4", *(a.ljust(60) + b for a, b in zip(linhas, codigos, strict=True)))
+    )
+    assert por["Q35"][:3] == (239, "Q35 Fenda palatina", 0)
+    assert por["Q355"][:3] == (242, "---.5 Fenda do palato duro", 1)
+    assert por["Q356"][:3] == (243, "---.6 Fenda mediana do pálato", 1)
+
+
+def test_a_com_acento_de_cp850_no_fim_da_palavra() -> None:
+    dos = "CENTRO DE SAúDE IBIRUBá".encode("cp850") + b"   000805"
+    assert decodificar_linhas([dos])[0] == ["CENTRO DE SAúDE IBIRUBá   000805"]
+    win = "Saúde da família".encode("cp1252") + b"\xa0 1"
+    assert decodificar_linhas([win])[0] == ["Saúde da família\xa0 1"]
 
 
 def test_codigo_decimal_e_um_codigo_so() -> None:
