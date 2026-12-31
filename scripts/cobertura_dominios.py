@@ -63,17 +63,20 @@ def contar(pasta: Path, colunas: list[str], memoria: str) -> pl.DataFrame:
     arquivos = sorted(str(p) for p in pasta.rglob("*.parquet"))
     con = duckdb.connect()
     con.execute("SET preserve_insertion_order=false")
-    con.execute("SELECT set_config('memory_limit', ?, false)", [memoria])
+    # ``SET`` não aceita parâmetro; o valor entra como literal com as aspas dobradas
+    literal = memoria.replace("'", "''")
+    con.execute(f"SET memory_limit='{literal}'")
     fonte = f"read_parquet({arquivos!r}, hive_partitioning=true, union_by_name=true)"
     existentes = {r[0] for r in con.execute(f"DESCRIBE FROM {fonte}").fetchall()}
     quadros = [pl.DataFrame(schema=ESQUEMA_CONTAGEM)]
     for coluna in colunas:
         if coluna not in existentes:
             continue
-        quadro = con.execute(
+        tabela = con.execute(
             f'SELECT CAST("{coluna}" AS VARCHAR) AS valor, count(*) AS n '
             f"FROM {fonte} GROUP BY ALL"
-        ).pl()
+        ).to_arrow_table()
+        quadro = pl.DataFrame(tabela)
         quadro = quadro.select(pl.lit(coluna).alias("coluna"), "valor", "n")
         quadros.append(quadro.cast(ESQUEMA_CONTAGEM))
     return pl.concat(quadros)
