@@ -19,6 +19,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
+- Páginas de `sinasc-dn`, `sim-do-cid10`, `sim-do-cid09`, `pce` e `resp`: aviso de contagem em dobro (arquivo nacional junto com os estaduais; em 2025, também preliminar e definitivo) e o filtro que a evita.
 - Leitor de `.cnv` (`dominio-*`): a sequência repetida com outra descrição é outra categoria (antes o código levava o rótulo da primeira, como escolaridade 3 em "Fundamental II"); a coluna dos códigos não se desloca com espaços na lista (`1 ,01, 1`), o que esvaziava `pais` e cortava `encerra` e `imgvp`; CP850 e Windows-1252 decididos linha a linha, também em maiúsculas e nos rótulos de `.dbf`; tabela com categorias e nenhuma linha vira aviso (`sem_linhas`); fim do custo quadrático em categorias de muitos códigos.
 - `dominio-comum`: o início de vigência é o menor entre os sistemas que trazem a tabela (`[inicio]` de `comum.toml`).
 - `dominio-*` declaram revisão do conversor (`REVISAO_DOS_DOMINIOS`): sem ela, mudar o leitor ou as listas não regravava nada.

@@ -264,6 +264,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Contagem em dobro:** a fonte publica um arquivo nacional e também os estaduais, e o lake guarda os dois. De 1996 a 2024 e em 2026 (este só com arquivos preliminares) as linhas `br` somam o mesmo que as das 27 UFs, então somar tudo dobra o total. Em 2025 ele quadruplica: além do par nacional e estaduais, há a versão preliminar e a definitiva de cada arquivo. Em 1994 e 1995 só há arquivos estaduais. Para contar cada registro uma vez em toda a série, use as UFs e deixe de fora os preliminares de 2025: `dados.filter((pl.col("sigla_uf_arquivo") != "br") & ~((pl.col("ano") == 2025) & pl.col("_origem").str.ends_with("_preliminar")))`. Filtrar só por UF não basta em 2025 (situação dos arquivos convertidos em 12/2026).
 - **Colunas que não existem em todo o período:** 85 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 
