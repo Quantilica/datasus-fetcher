@@ -90,6 +90,10 @@ _HEADER = re.compile(
 )
 _MARCADOR = re.compile(r"^\d+[Xx]\d+$")
 _PSEUDO = re.compile(r"-+|[Xx]+")
+#: Linha com o código da categoria por cima da sequência (``0329S033544---.5 Trauma``).
+_SEQ_ESTRAGADA = re.compile(r"^(\d{4})[A-Z]\d{2}(\d{4})(?=\D)")
+#: Código decimal com vírgula (``14,38``), que não é uma lista de dois códigos.
+_DECIMAL = re.compile(r"\d+,\d+")
 _DIGITOS_SEQ = re.compile(r"\s*(\d+)")
 #: Letras acentuadas do português (as que uma decodificação certa deixa no texto).
 _LETRAS_PT = frozenset("áàâãäéêëíïóôõöúüçñÁÀÂÃÉÊÍÓÔÕÚÜÇÑ")
@@ -195,12 +199,22 @@ def _win_e_dos(raw: bytes) -> tuple[str, str]:
     return raw.decode("cp1252", errors="replace"), raw.decode("cp850")
 
 
+def _por_palavra(linha: bytes, linha_dos: bool) -> str:
+    saida: list[str] = []
+    for palavra in linha.split(b" "):
+        win, dos = _win_e_dos(palavra)
+        saldo = 0 if palavra.isascii() else _estranhos(win) - _estranhos(dos)
+        saida.append(dos if saldo > 0 or (saldo == 0 and linha_dos) else win)
+    return " ".join(saida)
+
+
 def decodificar_linhas(linhas: list[bytes]) -> tuple[list[str], str]:
     """Texto de linhas que não são UTF-8 e a codificação da maioria.
 
-    Há arquivos com as duas páginas de código (``CBO2002.CNV``), então cada linha é
-    decidida sozinha entre Windows-1252 e CP850 (DOS), pela que deixa menos caracteres
-    estranhos (:func:`_estranhos`); a linha que não decide segue a maioria.
+    Há arquivos, e até linhas, com as duas páginas de código (``CBO2002.CNV``,
+    ``MUNGPBR.CNV``), então cada palavra é decidida sozinha entre Windows-1252 e CP850
+    (DOS), pela que deixa menos caracteres estranhos (:func:`_estranhos`); a palavra que
+    não decide segue a linha, e a linha que não decide segue a maioria.
     """
     pares = [_win_e_dos(b) for b in linhas]
     saldos = [
@@ -209,8 +223,8 @@ def decodificar_linhas(linhas: list[bytes]) -> tuple[list[str], str]:
     ]
     maioria_dos = sum(s > 0 for s in saldos) > sum(s < 0 for s in saldos)
     saida = [
-        dos if s > 0 or (s == 0 and maioria_dos) else win
-        for s, (win, dos) in zip(saldos, pares, strict=True)
+        win if b.isascii() else _por_palavra(b, s > 0 or (s == 0 and maioria_dos))
+        for b, s, (win, _) in zip(linhas, saldos, pares, strict=True)
     ]
     return saida, "cp850" if maioria_dos else "cp1252"
 
@@ -389,6 +403,10 @@ def _coluna_codigos(corpo: list[str], padrao: int, minimo: int, largura: int) ->
 
 def _separar_sequencia(esquerda: str) -> tuple[int | None, int | None, str]:
     """Indicador, sequência (último número antes da coluna 9) e descrição."""
+    if m := _SEQ_ESTRAGADA.match(esquerda):
+        # a descrição, deslocada, termina colada num pedaço do campo dos códigos
+        texto = re.sub(r"\d,[A-Z0-9]*\s*$", "", esquerda[m.end() :])
+        return int(m.group(1)), int(m.group(2)), texto.strip()
     pos = 0
     numeros: list[int] = []
     while (m := _DIGITOS_SEQ.match(esquerda, pos)) and m.start(1) < LIMITE_SEQUENCIA:
@@ -419,6 +437,17 @@ def _campo_codigos(
     return achado.group()
 
 
+def _limpar_descricao(descricao: str, campo: str) -> str:
+    """Tira da descrição o que é do campo dos códigos, nas linhas fora de coluna."""
+    descricao = re.sub(r"\s{2,},+$", "", descricao)
+    if "\t" in descricao:
+        *partes, fim = (p.strip() for p in descricao.split("\t"))
+        if fim and not campo.strip().startswith(fim):
+            partes.append(fim)
+        descricao = " ".join(p for p in partes if p)
+    return descricao
+
+
 def _corpo(
     linhas: list[str],
     indice: int,
@@ -447,6 +476,7 @@ def _corpo(
         if campo is None:
             avisos["linha_sem_codigo"] += 1
             continue
+        descricao = _limpar_descricao(descricao, campo)
         if sequencia is None:
             avisos["linha_sem_sequencia"] += 1
             sequencia = anterior
@@ -497,7 +527,11 @@ def _juntar(
     for indicador, sequencia, descricao, campo in entradas:
         nivel, texto = _nivel(descricao)
         chave = (sequencia, _normalizar(texto))
-        tokens = _tokens(campo, avisos, regional)
+        decimal = campo.strip().rstrip(",").strip()
+        if _DECIMAL.fullmatch(decimal) and decimal == texto:
+            tokens: list[str | None] = [decimal]
+        else:
+            tokens = _tokens(campo, avisos, regional)
         cat = corrente.get(sequencia)
         if cat is None:
             cat = categorias[sequencia] = CnvCategoria(sequencia, texto, nivel)

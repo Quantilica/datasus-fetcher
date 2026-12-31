@@ -18,6 +18,7 @@ pytest.importorskip("quantilica.analytics.lake")
 from quantilica.analytics.lake import scan_dataset  # noqa: E402
 
 from datasus_fetcher import lake as lake_module  # noqa: E402
+from datasus_fetcher import lake_cnv  # noqa: E402
 from datasus_fetcher import lake_dominios as ld  # noqa: E402
 from datasus_fetcher.lake import converter  # noqa: E402
 from datasus_fetcher.lake_cnv import (  # noqa: E402
@@ -756,6 +757,38 @@ def test_arquivo_com_as_duas_paginas_de_codigo() -> None:
     linhas = ["Médico".encode("cp1252")] * 3 + ["Maître é".encode("cp850"), b"ascii"]
     textos, maioria = decodificar_linhas(linhas)
     assert textos == ["Médico"] * 3 + ["Maître é", "ascii"] and maioria == "cp1252"
+
+
+def test_linha_com_as_duas_paginas_de_codigo() -> None:
+    linha = "Rondônia".encode("cp1252") + b" - " + "Gestão".encode("cp850")
+    assert decodificar_linhas([linha])[0] == ["Rondônia - Gestão"]
+
+
+def test_sequencia_estragada_na_fonte() -> None:
+    quebrada = f"{'0329S033544---.5 Traumatismo do nervo do braço6,':<60}S445,"
+    cnv = _ler(
+        "2 4", "   0 0329  S44 Traumatismo de nervos".ljust(60) + "S440", quebrada
+    )
+    por = _por_codigo(cnv)
+    assert por["S445"][:3] == (3544, "---.5 Traumatismo do nervo do braço", 1)
+
+
+def test_codigo_decimal_e_um_codigo_so() -> None:
+    cnv = _ler("2 5", _linha(1, "1,5", "1,5  ,"), _linha(2, "14,38", "14,38,"))
+    assert {c: v[1] for c, v in _por_codigo(cnv).items()} == {
+        "1,5": "1,5",
+        "14,38": "14,38",
+    }
+
+
+def test_descricao_sem_restos_do_campo_de_codigos() -> None:
+    assert lake_cnv._limpar_descricao("Em branco/IGN/Outros      ,", "0000") == (
+        "Em branco/IGN/Outros"
+    )
+    assert lake_cnv._limpar_descricao("010101\tEducação\t    01", "010101") == (
+        "010101 Educação"
+    )
+    assert lake_cnv._limpar_descricao("Alta\tcurado", "11") == "Alta curado"
 
 
 def test_rotulos_de_dbf_em_cp850_lidos_como_windows() -> None:
