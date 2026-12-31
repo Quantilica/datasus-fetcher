@@ -8,9 +8,9 @@ Uso (``uv run`` no worktree, com o extra ``analysis``)::
     python scripts/propor_mapa_dominios.py <pasta _auxiliar> [--dataset sia-pa ...]
         [--formato tsv|diff] [--divergencias] [--externos ARQ]
 
-``<pasta _auxiliar>`` tem a forma do bruto: ``<sistema>/<pacote>.zip`` (por exemplo,
-``/mnt/dados/quantilica-executor/aux-datasus`` com ``<sistema>/zips/*.zip``: passe a
-pasta que contém as pastas de sistema; ``zips/`` é descido sozinho). Só os pacotes
+``<pasta _auxiliar>`` tem a forma do bruto: ``<sistema>/<pacote>.zip``. Vale também
+``<sistema>/zips/*.zip``: passe a pasta que contém as pastas de sistema, e ``zips/`` é
+descido sozinho. Só os pacotes
 vigentes (fim nulo) de cada sistema entram. Os ``.def`` são lidos dos ZIPs, sem
 extrair nada para o disco.
 

@@ -30,7 +30,7 @@ Passos (``uv run python scripts/paridade_conversao.py <passo> ...``):
 - ``converter --lado antigo|novo --amostra amostra.json --saida DIR``;
 - ``comparar --amostra amostra.json --antigo DIR --novo DIR [--resultado ARQ]``;
 - ``gerar-lista``: regenera ``paridade_diferencas.json`` dos contratos;
-- ``tudo``: os passos acima, com 4 processos e ``nice``.
+- ``tudo --raiz RAW --saida DIR``: os passos acima, com 4 processos e ``nice``.
 
 ``paridade_diferencas.json`` é a lista versionada das diferenças de contrato
 (``comparar`` falha se ela estiver velha); ``paridade_resultado.json`` é o resumo da
@@ -877,7 +877,9 @@ def main() -> None:
         choices=["preparar", "amostrar", "converter", "converter-fatia", "comparar",
                  "gerar-lista", "tudo"],
     )  # fmt: skip
-    ap.add_argument("--raiz", type=Path, default=Path("/mnt/dados/raw/datasus"))
+    ap.add_argument(
+        "--raiz", type=Path, help="pasta datasus do bruto (em amostrar e tudo)"
+    )
     ap.add_argument("--saida", type=Path)
     ap.add_argument("--amostra", type=Path)
     ap.add_argument("--lado", choices=["antigo", "novo"])
@@ -888,6 +890,11 @@ def main() -> None:
     ap.add_argument("--resultado", type=Path)
     ap.add_argument("--erros", type=Path, help="grava a lista completa de diferenças")
     args = ap.parse_args()
+    if args.passo in ("amostrar", "tudo"):
+        if args.raiz is None:
+            ap.error(f"o passo {args.passo} exige --raiz (a pasta datasus do bruto)")
+        if not args.raiz.is_dir():
+            ap.error(f"--raiz não é uma pasta: {args.raiz}")
     if args.passo == "preparar":
         print(preparar(args.saida, args.base))
     elif args.passo == "amostrar":
