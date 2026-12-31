@@ -346,3 +346,41 @@ def test_check_json_para_sync_from_plan_ponta_a_ponta(
     baixadas, destino, _ = sem_download[0]
     assert destino == saida_sync
     assert [e["id"] for e in baixadas] == [ftp_falso[1].filename]
+
+
+# -- arquivos de apoio são publicados por sistema, não por dataset -------------
+
+
+def test_sync_aux_baixa_as_tabelas_do_sistema_uma_vez(
+    tmp_path, ftp_falso, sem_download, monkeypatch
+):
+    def _apoio(ftp, sistema):
+        return [
+            {
+                "filename": "TAB_SIH.zip",
+                "full_path": f"/x/{sistema}/TAB_SIH.zip",
+                "datetime": dt.datetime(2026, 12, 9),
+                "size": 10,
+                "extension": "zip",
+            }
+        ]
+
+    monkeypatch.setattr(fetcher_module, "list_auxiliary_tables_files", _apoio)
+    r = runner.invoke(
+        plugin.app, ["sync", "sih-rd", "sih-sp", "--aux", "-o", str(tmp_path)]
+    )
+    assert r.exit_code == 0, r.output
+    [(entradas, _, _)] = sem_download
+    apoio = [e for e in entradas if e["type"] == "aux"]
+    assert [e["dataset"] for e in apoio] == ["sih"]
+    caminho = plugin.datasus_path_builder(tmp_path, apoio[0], None)
+    assert caminho == tmp_path / "_auxiliar" / "sih" / "TAB_SIH@20261209.zip"
+
+
+def test_sistemas_de_apoio_so_com_o_que_foi_pedido():
+    alvos = ["sia-pa", "sia-am", "ciha", "sim-do-cid10"]
+    assert plugin._sistemas_de_apoio(alvos, docs=False, aux=False) == []
+    # ``ciha`` já vem na listagem do próprio dataset
+    assert plugin._sistemas_de_apoio(alvos, docs=False, aux=True) == ["sia", "sim"]
+    # ``siscolo`` não tem documentação publicada, só tabelas auxiliares
+    assert plugin._sistemas_de_apoio(["siscolo-cc"], docs=True, aux=False) == []

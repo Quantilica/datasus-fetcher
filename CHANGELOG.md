@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
+
 ## [0.27.0] - 2026-12-28
 
 ### Removido
