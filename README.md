@@ -617,6 +617,25 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
 - **SISPRENATAL** — Sistema de Monitoramento e Avaliação do Pré-Natal, Parto, Puerpério e Criança
   - [`sisprenatal-pn`](docs/datasets/sisprenatal-pn.md): Pré-Natal
 
+- **Domínios** — tabelas que dão o rótulo dos códigos (ver [Domínios](#domínios-rótulos-dos-códigos))
+  - [`dominio-cih`](docs/datasets/dominio-cih.md)
+  - [`dominio-ciha`](docs/datasets/dominio-ciha.md)
+  - [`dominio-cmd`](docs/datasets/dominio-cmd.md)
+  - [`dominio-cnes`](docs/datasets/dominio-cnes.md)
+  - [`dominio-colunas`](docs/datasets/dominio-colunas.md)
+  - [`dominio-comum`](docs/datasets/dominio-comum.md)
+  - [`dominio-pce`](docs/datasets/dominio-pce.md)
+  - [`dominio-po`](docs/datasets/dominio-po.md)
+  - [`dominio-resp`](docs/datasets/dominio-resp.md)
+  - [`dominio-sia`](docs/datasets/dominio-sia.md)
+  - [`dominio-sih`](docs/datasets/dominio-sih.md)
+  - [`dominio-sim`](docs/datasets/dominio-sim.md)
+  - [`dominio-sinan`](docs/datasets/dominio-sinan.md)
+  - [`dominio-sinasc`](docs/datasets/dominio-sinasc.md)
+  - [`dominio-siscolo`](docs/datasets/dominio-siscolo.md)
+  - [`dominio-sismama`](docs/datasets/dominio-sismama.md)
+  - [`dominio-sisprenatal`](docs/datasets/dominio-sisprenatal.md)
+
 ## Datas
 
 O leitor não converte datas: entrega o texto do DBF (ou o `Date` nativo, quando o DBF

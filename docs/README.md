@@ -1,6 +1,6 @@
 # DATASUS — microdados e tabelas de saúde (`datasus`)
 
-O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Ministério da Saúde) os arquivos dos sistemas de informação do SUS — internações, produção ambulatorial, cadastro de estabelecimentos, mortalidade, nascimentos, agravos de notificação e programas — mais as bases auxiliares de população e de território. O conversor declara **133 datasets**, de **16 sistemas** (a base territorial entra com as 22 tabelas do ZIP, não como um dataset só); este diretório tem uma página por dataset (`datasets/<id>.md`), com o esquema de referência do lake (`datasets/<id>.schema.json`), e a página de `base-territorial-mapas`, que só existe no bruto.
+O `datasus-fetcher` baixa do FTP público do DATASUS (`ftp.datasus.gov.br`, Ministério da Saúde) os arquivos dos sistemas de informação do SUS — internações, produção ambulatorial, cadastro de estabelecimentos, mortalidade, nascimentos, agravos de notificação e programas — mais as bases auxiliares de população e de território. O conversor declara **150 datasets**: 133 de dados, de **16 sistemas** (a base territorial entra com as 22 tabelas do ZIP, não como um dataset só), e 17 de domínios (`dominio-*`); este diretório tem uma página por dataset (`datasets/<id>.md`), com o esquema de referência do lake (`datasets/<id>.schema.json`), e a página de `base-territorial-mapas`, que só existe no bruto.
 
 ## Datasets por sistema
 
@@ -220,6 +220,30 @@ A coleção `base-territorial` (o ZIP mensal de tabelas territoriais) não é um
 |---|---|---|---|---|
 | `sisprenatal-pn` | Pré-Natal: um registro de acompanhamento de gestante | 2012-01 a 2014-12 | `convertido` | [sisprenatal-pn](datasets/sisprenatal-pn.md) |
 
+### Domínios (`dominio-*`)
+
+As tabelas do TabWin que dão o rótulo dos códigos, convertidas dos pacotes de tabelas auxiliares, e o vínculo de cada coluna codificada com a sua tabela (`dominio-colunas`). Para juntar os rótulos a um dataset: `quantilica lake rotular datasus <dataset>`.
+
+| Dataset | O que é | Origem no FTP | Estado no lake | Página |
+|---|---|---|---|---|
+| `dominio-cih` | Tabelas de domínio do CIH (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-cih](datasets/dominio-cih.md) |
+| `dominio-ciha` | Tabelas de domínio do CIHA (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-ciha](datasets/dominio-ciha.md) |
+| `dominio-cmd` | Tabelas de domínio do CMD (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-cmd](datasets/dominio-cmd.md) |
+| `dominio-cnes` | Tabelas de domínio do CNES (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-cnes](datasets/dominio-cnes.md) |
+| `dominio-colunas` | Para cada coluna codificada dos conjuntos do DATASUS, a tabela de domínio que dá o rótulo do código. | pacotes de tabelas | `convertido` | [dominio-colunas](datasets/dominio-colunas.md) |
+| `dominio-comum` | Tabelas de domínio do DATASUS com conteúdo igual em mais de um sistema (CID-10, SIGTAP, CBO e outras): código e rótulo. | pacotes de tabelas | `convertido` | [dominio-comum](datasets/dominio-comum.md) |
+| `dominio-pce` | Tabelas de domínio do PCE (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-pce](datasets/dominio-pce.md) |
+| `dominio-po` | Tabelas de domínio do Painel de Oncologia (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-po](datasets/dominio-po.md) |
+| `dominio-resp` | Tabelas de domínio do RESP (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-resp](datasets/dominio-resp.md) |
+| `dominio-sia` | Tabelas de domínio do SIA/SUS (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sia](datasets/dominio-sia.md) |
+| `dominio-sih` | Tabelas de domínio do SIH/SUS (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sih](datasets/dominio-sih.md) |
+| `dominio-sim` | Tabelas de domínio do SIM (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sim](datasets/dominio-sim.md) |
+| `dominio-sinan` | Tabelas de domínio do SINAN (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sinan](datasets/dominio-sinan.md) |
+| `dominio-sinasc` | Tabelas de domínio do SINASC (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sinasc](datasets/dominio-sinasc.md) |
+| `dominio-siscolo` | Tabelas de domínio do SISCOLO (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-siscolo](datasets/dominio-siscolo.md) |
+| `dominio-sismama` | Tabelas de domínio do SISMAMA (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sismama](datasets/dominio-sismama.md) |
+| `dominio-sisprenatal` | Tabelas de domínio do SISPRENATAL (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-sisprenatal](datasets/dominio-sisprenatal.md) |
+
 ## Base territorial
 
 A Base Territorial é o cadastro da divisão político-administrativa e sanitária do Brasil que o DATASUS mantém para padronizar os códigos de território dos sistemas de saúde: UFs, municípios, regiões, macrorregiões e microrregiões de saúde, regiões metropolitanas, divisões administrativas estaduais, Distritos Sanitários Especiais Indígenas, recortes da PNDR e territórios da cidadania, mais os vínculos entre município e cada recorte. O FTP a publica em `/territorio` em três partes, coletadas como datasets separados:
@@ -271,7 +295,7 @@ Os esquemas (`datasets/*.schema.json`) foram gerados em 2026-11-16 por conversã
 
 As descrições vêm, nesta ordem, do informe técnico ou dicionário do DATASUS (SIH, SIA, CNES, CIHA, SIM, SINAN, RESP, PCE e Painel de Oncologia), de texto escrito à mão quando o campo não consta do documento (marcado "inferido do nome do campo" quando não há definição oficial) e, no SINAN, de descrições do nível do grupo de campos (ex.: manifestações clínicas) quando o dicionário do agravo não define o campo isoladamente.
 
-Os 22 esquemas da base territorial vêm da conversão do ZIP inteiro de 2026-06 (não de amostras), e as colunas de cada página conferem com eles.
+Os 22 esquemas da base territorial vêm da conversão do ZIP inteiro de 2026-06 (não de amostras), e as colunas de cada página conferem com eles. Os 17 esquemas `dominio-*` vêm da conversão dos pacotes de tabelas inteiros (31/12/2026).
 
 ## Fora do lake
 
