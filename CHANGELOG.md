@@ -10,9 +10,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Adicionado
 
 - `dominios/defs.toml`: os `.def` do TabWin que valem para cada dataset, por prioridade. Antes a proposta do mapa usava o `.def` que mais campos cobria, o que dava tabelas de outro agravo ou de mortalidade materna.
-- Mapa coluna → domínio aplicado nos contratos: 2.952 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`, inclusive as que ficaram sem ligação porque o código muda de sentido entre épocas; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
+- Mapa coluna → domínio aplicado nos contratos: 2.898 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`, inclusive as que ficaram sem ligação porque o código muda de sentido entre épocas; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
 - `scripts/cobertura_dominios.py`: fração dos registros com rótulo, por coluna, num lake.
-- `scripts/conferir_dominios.py`: procura rótulo errado comparando cada ligação com as tabelas de outra época, de outro agravo ou de outro `.def` sobre os valores do dado, e ano a ano. O que foi aceito fica em `scripts/mapa_dominios/conflitos_aceitos.tsv`, e os testes falham para divergência sem aceite ou ligação não conferida.
+- `scripts/conferir_dominios.py`: procura rótulo errado comparando cada ligação com as tabelas de outra época, de outro agravo ou de outro `.def` sobre os valores do dado, e ano a ano. O que foi aceito fica em `scripts/mapa_dominios/conflitos_aceitos.tsv`, e os testes falham para divergência sem aceite ou ligação não conferida. O mesmo script lista o código frequente que sai com rótulo genérico ("Ign/Branco" e afins) sem o dicionário oficial o confirmar (`scripts/extrair_categorias_sinan.py` lê os do SINAN); o aceito fica em `genericos_aceitos.tsv`.
 
 ### Alterado
 
@@ -22,6 +22,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - Tabela de domínio com acento ou espaço no nome do arquivo ganha nome ASCII (`Raça.cnv` vira `raca`): o nome com acento não era aceito como `dominio` no contrato.
 - `dominio-comum` perde a tabela `versao`, que é diferente no SIM e no SINASC; cada um passa a tê-la no seu `dominio-<sistema>` (revisão 2 do conversor dos `dominio-*`).
+- No `s_cid` do SIA, o "CID NÇO IDENTIFICADO" sai dos códigos em formato de CID que a tabela não nomeia (C61, N18.5, C56 e outros), que ficam sem rótulo (revisão 3 do conversor dos `dominio-*`).
 - `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
 
 ## [0.27.0] - 2026-12-28

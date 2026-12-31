@@ -1,0 +1,67 @@
+# Códigos frequentes que o ``rotular`` mostra com rótulo genérico e que foram conferidos.
+# Saída examinada: tests/fixtures/dominios/rotulos_genericos.tsv (ver
+# scripts/conferir_dominios.py). Padrões no estilo do fnmatch.
+dataset	coluna	dominio	codigo	motivo
+*	*	dominio-sim/municbr	??0000	código de município ignorado dentro da UF, pela própria numeração do IBGE
+*	*	dominio-sinan/municbr	??0000	código de município ignorado dentro da UF, pela própria numeração do IBGE
+*	*	dominio-sinasc/municbr	??0000	código de município ignorado dentro da UF, pela própria numeração do IBGE
+*	*	dominio-sim/cbo2002	*	0 e 998999 são ocupação não informada ou ignorada na CBO do SIM
+*	*	dominio-sinan/ocupanet	*	998999 e XXX são ocupação ignorada ou não informada
+sim-*	codigo_idade	dominio-sim/idade	000	idade ignorada, pela codificação de idade do SIM
+sim-*	codigo_idade	dominio-sim/idade	[24]00	unidade informada sem a quantidade (horas ou anos), como o rótulo diz
+sim-*	codigo_idade	dominio-sim/fx*	000	idade ignorada
+sim-*	codigo_idade	dominio-sim/fxinfan?	400	menor de um ano sem quantidade, como o rótulo diz
+sim-*	codigo_escolaridade*	dominio-sim/escagr?	09	9 é ignorado na escolaridade agregada do SIM
+sinasc-dn*	codigo_escolaridade_mae_agregada*	dominio-sinasc/escagr1	09	9 é ignorado na escolaridade agregada
+sim-*	codigo_estado_civil*	dominio-sim/estciv	0	0 é não preenchido
+sim-*-cid09	sexo*	dominio-sim/sexoc	0	0 é sexo ignorado no leiaute da CID-9
+sim-*	codigo_naturalidade*	dominio-sim/nat*	*	000 e 800 são naturalidade ou UF ignorada
+sinasc-dn*	*	dominio-sinasc/stparto	3	3 é não se aplica na Estrutura do SINASC
+po	codigo_estadiamento	dominio-po/estadiamento	5	Dicionário do Painel Oncologia: 5 é não se aplica
+po	codigo_tratamento	dominio-po/tp_tratamento	5	Dicionário do Painel Oncologia: 5 é sem informação de tratamento
+resp	criterio_classificacao	dominio-resp/criterio	NNNNNNN	máscara sem nenhum critério marcado (dicionário do RESP)
+sia-atd	dialise_*	dominio-sia/atd_*	0	0 é não preenchido
+sia-atd	dialise_*	dominio-sia/atd_*	I	Informe Técnico do SIASUS 2019-07: I é ignorado
+sia-pa	codigo_carater_atendimento	dominio-sia/carat_at	00	00 é caráter não informado
+sia-pa	codigo_complexidade	dominio-sia/complex	0	0 é não se aplica, da tabela oficial
+sia-pa	indicador_compatibilidade_idade	dominio-sia/fl_idade	3	Informe Técnico do SIASUS 2019-07: 3 é idade inexistente
+sia-*	cid_*	dominio-sia/s_cid	0000	0000 é CID não informado
+sih-*	cid_*	dominio-sih/cid10_3d	0	0 é não preenchido
+sih-*	*	dominio-sih/cnaeg	000	campo não preenchido no SIH
+sih-*	*	dominio-sih/vincprev	0	campo não preenchido no SIH
+sih-*	*	dominio-sih/contrac	00	campo não preenchido no SIH
+sih-*	*	dominio-sih/instru	0	campo não preenchido no SIH
+sih-*	*	dominio-sih/natureza	00	campo não preenchido no SIH
+sih-*	*	dominio-sih/regime	00	campo não preenchido no SIH
+sih-rd	codigo_identificacao_aih	dominio-sih/ident	8	a tabela oficial agrupa em outras ou ignorado, e o rótulo diz isso
+sih-rd	sexo	dominio-sih/sexo	0	0 é sexo ignorado
+siscolo-*	*	dominio-siscolo/*	0	0 é campo não preenchido no laudo
+siscolo-hc	codigo_grau_diferenciacao	dominio-siscolo/difgrau	5	categoria da tabela oficial do SISCOLO; sem outra fonte que a contradiga
+siscolo-cc	codigo_anamnese_citologia_previa	dominio-siscolo/citoant	4	categoria da tabela oficial do SISCOLO; sem outra fonte que a contradiga
+sismama-*	*	dominio-sismama/*	0*	0 é campo não preenchido no laudo
+sisprenatal-pn	codigo_tipo_gravidez	dominio-sisprenatal/co_tpo_gra	4	categoria de gravidez ignorada da tabela oficial
+sinan-antr	*	dominio-sinan/sim_nao	3	o antirrábico de 2011-2019 usa 3 no lugar do 9: a distribuição por ano mostra um sumir quando o outro aparece
+sinan-antr	codigo_gestante	dominio-sinan/gestante	7	antirrábico: 7 no lugar do 9 em 2011-2019, pela distribuição por ano
+sinan-antr	codigo_raca_cor	dominio-sinan/raca	6	antirrábico: 6 no lugar do 9 em 2011-2019, pela distribuição por ano
+sinan-antr	ferimento	dominio-sinan/unicmultnet	4	antirrábico: 4 no lugar do 9 em 2011-2019, pela distribuição por ano
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4*	o rótulo inclui "Outros": agrupamento de idade infantil, o resto cai nele
+sinan-chag	presenca	dominio-sinan/sim_nao_ig_bra	3	dicionário de Chagas traz o 3 como negativa além do 2; a tabela diz não se aplica
+sinan-viol	*	dominio-sinan/sim_nao_viol	8	8 é não se aplica na ficha de violência
+sinan-viol	*	dominio-sinan/les_corp_viol	88	Dicionário de violência: 88 é não se aplica
+sinan-viol	*	dominio-sinan/nat_les_viol	88	Dicionário de violência: 88 é não se aplica
+sinan-chag	ma*	dominio-sinan/sim_naoap	3	3 é não se aplica no dicionário de Chagas
+sinan-iexo	cat	dominio-sinan/sim_naoap	3	dicionário de intoxicação exógena: 3 é não se aplica
+sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	4	Dicionário de tuberculose: 4 é não se aplica
+sinan-antr	observacao	dominio-sinan/sim_nao	0	zero não é categoria do campo: é não preenchido
+sinan-hans	baciloscop	dominio-sinan/posneg	0	zero não é categoria do campo: é não preenchido
+sinan-hepa	forma	dominio-sinan/hepagcrnet	0	zero não é categoria do campo: é não preenchido
+sinan-tube	institucio	dominio-sinan/institutb	0	zero não é categoria do campo: é não preenchido
+sinan-tube	teste_tube	dominio-sinan/naoreato	0	zero não é categoria do campo: é não preenchido
+sinan-tube	extrapu2_n	dominio-sinan/extrapulnet	0	zero não é categoria do campo: é não preenchido
+sinan-tube	bacilosc_o	dominio-sinan/posnegnr	0	zero não é categoria do campo: é não preenchido
+sinan-tube	cultura_ou	dominio-sinan/posnegem	0	zero não é categoria do campo: é não preenchido
+sinan-tube	*	dominio-sinan/sim_nao	0	zero não é categoria do campo: é não preenchido
+sinan-tube	test_molec	dominio-sinan/tmr_tb	0	zero não é categoria do campo: é não preenchido
+sinan-tube	test_sensi	dominio-sinan/sensibil	0	zero não é categoria do campo: é não preenchido
+sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	0	zero não é categoria do campo: é não preenchido
+sinan-zika	codigo_evolucao	dominio-sinan/curaobit	0	zero não é categoria do campo: é não preenchido

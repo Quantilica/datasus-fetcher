@@ -127,3 +127,106 @@ def test_sinal_de_codigo_que_passa_a_dominar_num_ano() -> None:
     valores[5] = ("2", 2000, 100)
     [achado] = conferir.sinais_por_ano(_ligacao(), usada, valores)
     assert (achado["candidata"], achado["anos"]) == ("anos/codigos", "2000-2000")
+
+
+_GENERICOS = _RAIZ / "scripts" / "mapa_dominios" / "genericos_aceitos.tsv"
+_CHAVE_GENERICA = ("dataset", "coluna", "dominio", "codigo")
+
+
+def test_rotulo_generico_frequente_tem_aceite_e_nenhum_aceite_sobra() -> None:
+    ligadas = {x[:3] for x in _ligacoes_dos_contratos()}
+    aceitos = _tsv(_GENERICOS)
+    assert all(a["motivo"] for a in aceitos)
+    usados: set[int] = set()
+    sem_aceite = []
+    for achado in _tsv(_FIX / "rotulos_genericos.tsv"):
+        if tuple(achado[c] for c in _CHAVE_GENERICA[:3]) not in ligadas:
+            continue
+        for i, aceito in enumerate(aceitos):
+            if all(fnmatchcase(achado[c], aceito[c]) for c in _CHAVE_GENERICA):
+                usados.add(i)
+                break
+        else:
+            sem_aceite.append(
+                (*(achado[c] for c in _CHAVE_GENERICA), achado["dicionario"])
+            )
+    assert not sem_aceite, (
+        f"{len(sem_aceite)} códigos frequentes com rótulo genérico: {sem_aceite}"
+    )
+    sobram = [
+        tuple(a[c] for c in _CHAVE_GENERICA)
+        for i, a in enumerate(aceitos)
+        if i not in usados
+    ]
+    assert not sobram, f"aceite que não casa com nada: {sobram}"
+
+
+@pytest.mark.parametrize(
+    ("valor", "rotulo", "posicao", "oficial", "acusado"),
+    [
+        # tabela que já nasce errada: 3 é outra coisa
+        ("3", "Ign/Branco", None, {"3": "Ex-fumante"}, True),
+        # o dicionário não traz o código
+        ("3", "Ign/Branco", None, {}, True),
+        # o dicionário confirma
+        ("3", "Ign/Branco", None, {"3": "Ignorado"}, False),
+        # genérico de outra natureza
+        ("8", "Ign/Branco", None, {"8": "Não se aplica"}, True),
+        # zero que é uma quantidade, e não falta de informação
+        ("00", "Ignorado", None, {}, True),
+        # o recorte come o código: 06 vira 0
+        ("06", "Ign/Branco", 1, {"6": "Não"}, True),
+        # noves são a convenção de ignorado
+        ("9", "Ign/Branco", None, {}, False),
+        ("3", "Sim", None, {}, False),
+    ],
+)
+def test_genericos_da_ligacao(
+    valor: str,
+    rotulo: str,
+    posicao: int | None,
+    oficial: dict[str, str],
+    acusado: bool,
+) -> None:
+    codigo = valor[:1] if posicao else valor
+    ligacao = conferir.Ligacao("d", "c", "dominio-x/t", posicao, posicao)
+    tabela = conferir.Tabela({codigo: rotulo, "1": "Sim"}, len(codigo))
+    achados = conferir.genericos_da_ligacao(
+        ligacao, tabela, [(valor, 2020, 10), ("1", 2020, 90)], oficial
+    )
+    assert bool(achados) is acusado
+
+
+def test_genericos_raros_nao_sao_acusados() -> None:
+    ligacao = conferir.Ligacao("d", "c", "dominio-x/t", None, None)
+    tabela = conferir.Tabela({"3": "Ign/Branco", "1": "Sim"}, 1)
+    valores = [("3", 2020, 4), ("1", 2020, 996)]
+    assert conferir.genericos_da_ligacao(ligacao, tabela, valores, {}) == []
+
+
+def test_genericos_somam_os_codigos_do_mesmo_rotulo() -> None:
+    """Faixa que só trata de menor de um ano dá "Ign" a cada idade adulta."""
+    ligacao = conferir.Ligacao("d", "c", "dominio-x/t", None, None)
+    idades = [str(400 + i) for i in range(1, 100)]
+    tabela = conferir.Tabela({**dict.fromkeys(idades, "Ign"), "100": "< 7d"}, 3)
+    valores = [(i, 2020, 2) for i in idades] + [("100", 2020, 99_000)]
+    assert [
+        (a["codigo"], a["registros"])
+        for a in conferir.genericos_da_ligacao(ligacao, tabela, valores, {})
+    ] == []
+    valores = [(i, 2020, 20) for i in idades] + [("100", 2020, 90_000)]
+    assert [
+        a["codigo"] for a in conferir.genericos_da_ligacao(ligacao, tabela, valores, {})
+    ] == ["varios"]
+
+
+def test_categorias_do_dicionario() -> None:
+    spec = importlib.util.spec_from_file_location(
+        "extrair_categorias_sinan", _RAIZ / "scripts" / "extrair_categorias_sinan.py"
+    )
+    assert spec and spec.loader
+    extrair = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extrair)
+    achadas: dict[str, str] = {}
+    extrair.categorias_de_texto("1 – Sim; 2-Não\n06. Ex-fumante\nhá um ano", achadas)
+    assert achadas == {"1": "Sim", "2": "Não", "6": "Ex-fumante há um ano"}

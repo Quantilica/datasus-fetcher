@@ -753,6 +753,8 @@ python scripts/propor_mapa_dominios.py <pasta _auxiliar>
 python scripts/propor_mapa_dominios.py <pasta _auxiliar> --formato campos > tests/fixtures/dominios/def_campos.tsv
 # cobertura por coluna num lake
 python scripts/cobertura_dominios.py <lake>
+# categorias dos dicionários do SINAN (só quando o dicionário mudar)
+uv run --with pdfplumber python scripts/extrair_categorias_sinan.py <Docs_TAB_SINAN.zip>
 # rótulo errado: cada ligação contra as demais tabelas dos pacotes, sobre o dado
 python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*> <contagens>
 ```
@@ -763,6 +765,14 @@ e olha a distribuição dos códigos ano a ano. O que ele aponta e foi lido e ac
 em [`conflitos_aceitos.tsv`](scripts/mapa_dominios/conflitos_aceitos.tsv), com o motivo;
 os testes falham para ligação ainda não conferida e para divergência sem aceite. Os
 aceites marcados como "resíduo" ou "não verificado" são o que sabidamente resta.
+
+Comparar tabelas não acusa a tabela que já nasce errada. Por isso o mesmo comando lista
+em `rotulos_genericos.tsv` o código frequente que sai como "Ign/Branco", "Ignorado" ou
+"não se aplica" sem que o dicionário oficial do SINAN o confirme, e os testes exigem o
+motivo de cada um em
+[`genericos_aceitos.tsv`](scripts/mapa_dominios/genericos_aceitos.tsv). Essa conferência
+tem limites: só o SINAN tem os dicionários lidos (e não para todos os campos), e rótulo
+errado que não é genérico (duas categorias trocadas, por exemplo) não aparece nela.
 
 ## Fontes de Dados
 

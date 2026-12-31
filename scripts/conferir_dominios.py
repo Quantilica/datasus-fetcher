@@ -14,18 +14,25 @@ e, nas tabelas pequenas, o código comum que some ou o que passa a dominar (outr
 codificação). Esses sinais saem em ``conflitos.tsv`` com a candidata ``anos/cobertura``
 ou ``anos/codigos``.
 
+Há ainda a tabela que já nasce errada, que nenhuma comparação entre tabelas acusa: o
+código frequente que ela rotula como "Ign/Branco", "Ignorado" ou "não se aplica" e que é
+outra coisa. Sai em ``rotulos_genericos.tsv`` todo código assim que pesa na coluna, a
+menos que o dicionário oficial (``categorias_sinan.tsv``, de
+``extrair_categorias_sinan.py``) lhe dê um rótulo da mesma natureza.
+
 Uso (com o extra ``analysis``)::
 
     python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*>
         <contagens> [--saida tests/fixtures/dominios] [--detalhe conflitos.tsv]
 
 ``<contagens>`` tem um ``<dataset>.parquet`` por dataset com ``coluna``, ``ano``,
-``valor`` e ``n``. Saem ``ligacoes_conferidas.tsv`` (cada ligação examinada) e
-``conflitos.tsv`` (uma linha por tabela candidata que daria outro rótulo a valores
-presentes); ``--detalhe`` grava os conflitos com exemplos, para quem for julgar. Os
-testes exigem que toda ligação dos contratos esteja entre as examinadas e que todo
-conflito dela tenha linha em ``scripts/mapa_dominios/conflitos_aceitos.tsv``, com o
-motivo. Ligação nova ou trocada pede rodar de novo.
+``valor`` e ``n``. Saem ``ligacoes_conferidas.tsv`` (cada ligação examinada),
+``rotulos_genericos.tsv`` e ``conflitos.tsv`` (uma linha por tabela candidata que daria
+outro rótulo a valores presentes); ``--detalhe`` grava os conflitos com exemplos, para
+quem for julgar. Os testes exigem que toda ligação dos contratos esteja entre as
+examinadas e que todo conflito dela tenha linha em
+``scripts/mapa_dominios/conflitos_aceitos.tsv``, e todo rótulo genérico frequente, em
+``genericos_aceitos.tsv``, com o motivo. Ligação nova ou trocada pede rodar de novo.
 """
 
 from __future__ import annotations
@@ -70,6 +77,20 @@ _ANOS_DA_DISTRIBUICAO = 4
 _RE_SEM_INFORMACAO = re.compile(
     r"^(\d+ *- *)?(ign|em branco|branco|sem inf|n[aã]o (inf|preench|classif))", re.I
 )
+#: Peso a partir do qual um código com rótulo genérico pede explicação.
+_FRACAO_DE_GENERICO, _LINHAS_DE_GENERICO = 0.005, 100_000
+#: O rótulo genérico começa por uma destas expressões (depois do próprio código) ou,
+#: curto, traz "ignorado" ou "/branco". Nome de doença, hospital ou município não é.
+_RE_GENERICO = re.compile(
+    r"^(\W*[0-9A-Z]{0,3}\d[\d.]*\s+)?(cid |idade |munic[ií]pio )?"
+    r"(ign|em branco|branco$|sem inf|inv[aá]l|indevid|inexist|desconhecid[oa]$"
+    r"|n[aã]o (se aplica|informad|preenchid|classificad))",
+    re.I,
+)
+_RE_GENERICO_CURTO = re.compile(
+    r"\bign(orad[oa]s?)?\b|/ ?branco\b|n[aã]o (inf|se aplica)", re.I
+)
+_PALAVRAS_DE_ROTULO_CURTO = 6
 
 
 @dataclass(frozen=True)
@@ -408,6 +429,89 @@ def conflitos_da_ligacao(
     return saida
 
 
+def classe_generica(rotulo: str) -> str:
+    """A natureza do rótulo que não diz o que o código é; vazia nos demais."""
+    curto = len(re.findall(r"\w+", rotulo)) <= _PALAVRAS_DE_ROTULO_CURTO
+    if not _RE_GENERICO.search(rotulo) and not (
+        curto and _RE_GENERICO_CURTO.search(rotulo)
+    ):
+        return ""
+    if re.search(r"n[aã]o se aplica", rotulo, re.I) and "ign" not in rotulo.lower():
+        return "nao_se_aplica"
+    if re.search(r"inv[aá]l|indevid|inexist", rotulo, re.I):
+        return "invalido"
+    return "ignorado"
+
+
+def categorias(arquivo: Path) -> dict[tuple[str, str], dict[str, str]]:
+    """``(dataset, coluna) → {código sem zeros à esquerda: categoria}``."""
+    saida: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
+    if arquivo.is_file():
+        for linha in arquivo.read_text("utf-8").split("\n")[1:]:
+            if linha:
+                dataset, coluna, codigo, rotulo = linha.split("\t")[:4]
+                saida[dataset, coluna][codigo] = rotulo
+    return saida
+
+
+def genericos_da_ligacao(
+    ligacao: Ligacao,
+    usada: Tabela,
+    valores: list[tuple[str, int, int]],
+    oficiais: dict[str, str],
+) -> list[dict[str, object]]:
+    """Códigos frequentes que saem com rótulo genérico sem o dicionário confirmar.
+
+    Ficam de fora o vazio, o valor só de noves (a convenção de ignorado) e o valor só
+    de zeros quando o dicionário da coluna tem categorias e o zero não é uma delas.
+    """
+    total = 0
+    por_codigo: dict[str, int] = defaultdict(int)
+    for valor, _, n in valores:
+        texto = valor.strip()
+        if not texto:
+            continue
+        total += n
+        zeros_sem_categoria = set(texto) == {"0"} and oficiais and "0" not in oficiais
+        if set(texto) != {"9"} and not zeros_sem_categoria:
+            codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+            por_codigo[codigo] += n
+
+    def pesa(n: int) -> bool:
+        return n / total >= _FRACAO_DE_GENERICO or n >= _LINHAS_DE_GENERICO
+
+    por_rotulo: dict[str, list[tuple[str, int, str]]] = defaultdict(list)
+    for codigo, n in sorted(por_codigo.items()):
+        rotulo = usada.rotulos.get(codigo, "")
+        classe = classe_generica(rotulo)
+        if not classe:
+            continue
+        chave = (codigo.lstrip("0") or "0") if codigo.isdigit() else codigo
+        oficial = oficiais.get(chave, "")
+        if classe_generica(oficial) != classe:
+            por_rotulo[rotulo].append((codigo, n, oficial))
+    saida = []
+    for rotulo, codigos in sorted(por_rotulo.items()):
+        achados = [x for x in codigos if pesa(x[1])]
+        # nenhum código pesa sozinho, mas o rótulo junta muitos (faixa de idade)
+        if not achados and pesa(soma := sum(n for _, n, _ in codigos)):
+            achados = [("varios", soma, "")]
+        saida += [
+            {
+                "dataset": ligacao.dataset,
+                "coluna": ligacao.coluna,
+                "dominio": ligacao.dominio,
+                "codigo": codigo,
+                "registros": n,
+                "fracao": f"{n / total:.4f}",
+                "rotulo": rotulo,
+                "dicionario": oficial,
+            }
+            for codigo, n, oficial in achados
+        ]
+    return saida
+
+
 def _faixa(anos: list[int]) -> str:
     return f"{anos[0]}-{anos[-1]}"
 
@@ -509,6 +613,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("dominios", type=Path)
     ap.add_argument("contagens", type=Path)
     ap.add_argument("--saida", type=Path, default=Path("tests/fixtures/dominios"))
+    ap.add_argument(
+        "--categorias",
+        type=Path,
+        default=Path("tests/fixtures/dominios/categorias_sinan.tsv"),
+        help="categorias dos dicionários oficiais do SINAN",
+    )
     ap.add_argument("--detalhe", type=Path, help="conflitos com exemplos, para ler")
     ap.add_argument("--dataset", action="append")
     args = ap.parse_args(argv)
@@ -517,6 +627,8 @@ def main(argv: list[str] | None = None) -> int:
     pacotes: dict[str, Pacotes] = {}
     feitas: list[dict[str, object]] = []
     achados: list[dict[str, object]] = []
+    genericos: list[dict[str, object]] = []
+    oficiais = categorias(args.categorias)
     for dataset_id in sorted(args.dataset or META_DATASETS):
         do_dataset = ligacoes(dataset_id)
         if not do_dataset:
@@ -543,6 +655,9 @@ def main(argv: list[str] | None = None) -> int:
             ]
             achados += conflitos_da_ligacao(ligacao, usada, candidatas, valores)
             achados += sinais_por_ano(ligacao, usada, valores)
+            genericos += genericos_da_ligacao(
+                ligacao, usada, valores, oficiais.get((dataset_id, ligacao.coluna), {})
+            )
             preenchidos = sum(n for v, _, n in valores if v.strip())
             rotulados = sum(
                 n
@@ -567,12 +682,20 @@ def main(argv: list[str] | None = None) -> int:
         "dataset coluna dominio posicao tamanho preenchidos rotulados".split(),
         feitas,
     )
+    _tsv(
+        args.saida / "rotulos_genericos.tsv",
+        "dataset coluna dominio codigo registros fracao rotulo dicionario".split(),
+        genericos,
+    )
     colunas = "dataset coluna dominio candidata registros anos".split()
     _tsv(args.saida / "conflitos.tsv", colunas, achados)
     if args.detalhe:
         mais = "comparados codigos codigos_comparados linha_def exemplos".split()
         _tsv(args.detalhe, [*colunas, *mais], achados)
-    print(f"ligacoes={len(feitas)} conflitos={len(achados)}", file=sys.stderr)
+    print(
+        f"ligacoes={len(feitas)} conflitos={len(achados)} genericos={len(genericos)}",
+        file=sys.stderr,
+    )
     return 0
 
 
