@@ -20,6 +20,11 @@ outra coisa. Sai em ``rotulos_genericos.tsv`` todo código assim que pesa na col
 menos que o dicionário oficial (``categorias_sinan.tsv``, de
 ``extrair_categorias_sinan.py``) lhe dê um rótulo da mesma natureza.
 
+E há o recorte (``dominio_posicao``/``dominio_tamanho``) que come parte do código: em
+``recortes.tsv`` sai toda ligação em que o recorte descarta conteúdo do valor bruto, ou
+é menor que o código da tabela, com os valores brutos ao lado do rótulo, e a fração das
+linhas em que um código diferente de zero vira zeros (``06`` lido como ``0``).
+
 Uso (com o extra ``analysis``)::
 
     python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*>
@@ -27,12 +32,14 @@ Uso (com o extra ``analysis``)::
 
 ``<contagens>`` tem um ``<dataset>.parquet`` por dataset com ``coluna``, ``ano``,
 ``valor`` e ``n``. Saem ``ligacoes_conferidas.tsv`` (cada ligação examinada),
-``rotulos_genericos.tsv`` e ``conflitos.tsv`` (uma linha por tabela candidata que daria
-outro rótulo a valores presentes); ``--detalhe`` grava os conflitos com exemplos, para
-quem for julgar. Os testes exigem que toda ligação dos contratos esteja entre as
-examinadas e que todo conflito dela tenha linha em
-``scripts/mapa_dominios/conflitos_aceitos.tsv``, e todo rótulo genérico frequente, em
-``genericos_aceitos.tsv``, com o motivo. Ligação nova ou trocada pede rodar de novo.
+``rotulos_genericos.tsv``, ``recortes.tsv`` e ``conflitos.tsv`` (uma linha por tabela
+candidata que daria outro rótulo a valores presentes); ``--detalhe`` grava os conflitos
+com exemplos, para quem for julgar. Os testes exigem que toda ligação dos contratos
+esteja entre as examinadas e que todo conflito dela tenha linha em
+``scripts/mapa_dominios/conflitos_aceitos.tsv``, todo rótulo genérico frequente, em
+``genericos_aceitos.tsv``, e todo recorte, em ``recortes_aceitos.tsv``, com o motivo.
+Ligação nova ou trocada pede rodar de novo. ``<pasta _auxiliar>`` precisa ter os pacotes
+de todos os sistemas: sem eles não há tabela candidata, e o script para.
 """
 
 from __future__ import annotations
@@ -392,6 +399,7 @@ def conflitos_da_ligacao(
         anos: set[int] = set()
         comparados = 0
         nossos: dict[str, tuple[str, str]] = {}
+        origem: dict[str, tuple[int, str]] = {}
         for valor, codigo, aqui, n, a0, a1 in janelas[janela]:
             la = outra.rotulos.get(recorte_da_candidata(valor, ligacao, c, outra))
             if la is None:
@@ -400,6 +408,8 @@ def conflitos_da_ligacao(
             nossos[codigo] = (aqui, la)
             if not mesmo_rotulo(aqui, la, codigo):
                 divergentes[codigo, aqui, la] += n
+                if valor.strip() != codigo:
+                    origem[codigo] = max(origem.get(codigo, (0, "")), (n, valor))
                 anos.update(a for a in (a0, a1) if a)
         if not divergentes or (
             c.tabela != ligacao.dominio.partition("/")[2].removeprefix("online_")
@@ -422,7 +432,9 @@ def conflitos_da_ligacao(
                 "anos": f"{min(anos)}-{max(anos)}" if anos else "",
                 "linha_def": f"{c.arquivo_def}: {c.linha}" if c.arquivo_def else "",
                 "exemplos": " ; ".join(
-                    f"{cod}={a} | {b} ({n})" for (cod, a, b), n in maiores[:8]
+                    (f"{origem[cod][1].strip()}>" if cod in origem else "")
+                    + f"{cod}={a} | {b} ({n})"
+                    for (cod, a, b), n in maiores[:8]
                 ),
             }
         )
@@ -467,6 +479,7 @@ def genericos_da_ligacao(
     """
     total = 0
     por_codigo: dict[str, int] = defaultdict(int)
+    brutos: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for valor, _, n in valores:
         texto = valor.strip()
         if not texto:
@@ -476,6 +489,14 @@ def genericos_da_ligacao(
         if set(texto) != {"9"} and not zeros_sem_categoria:
             codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
             por_codigo[codigo] += n
+            brutos[codigo][texto] += n
+
+    def bruto(codigo: str) -> str:
+        """Com recorte, o valor de onde o código mais saiu."""
+        if ligacao.posicao is None and ligacao.tamanho is None:
+            return ""
+        vistos = brutos.get(codigo)
+        return max(vistos, key=lambda v: (vistos[v], v)) if vistos else ""
 
     def pesa(n: int) -> bool:
         return n / total >= _FRACAO_DE_GENERICO or n >= _LINHAS_DE_GENERICO
@@ -502,6 +523,7 @@ def genericos_da_ligacao(
                 "coluna": ligacao.coluna,
                 "dominio": ligacao.dominio,
                 "codigo": codigo,
+                "bruto": bruto(codigo),
                 "registros": n,
                 "fracao": f"{n / total:.4f}",
                 "rotulo": rotulo,
@@ -510,6 +532,45 @@ def genericos_da_ligacao(
             for codigo, n, oficial in achados
         ]
     return saida
+
+
+def recorte_da_ligacao(
+    ligacao: Ligacao, usada: Tabela, valores: list[tuple[str, int, int]]
+) -> dict[str, object] | None:
+    """O que o recorte descarta; ``None`` sem recorte ou quando nada se perde."""
+    if ligacao.posicao is None and ligacao.tamanho is None:
+        return None
+    total = cortadas = zeradas = 0
+    brutos: dict[str, int] = defaultdict(int)
+    for valor, _, n in valores:
+        texto = valor.strip()
+        if not texto:
+            continue
+        total += n
+        codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+        brutos[texto] += n
+        if codigo != texto:
+            cortadas += n
+        if codigo and set(codigo) == {"0"} and set(texto) != {"0"}:
+            zeradas += n
+    estreito = (ligacao.tamanho or usada.largura) < usada.largura
+    if not cortadas and not estreito:
+        return None
+    exemplos = []
+    for bruto, n in sorted(brutos.items(), key=lambda x: (-x[1], x[0]))[:5]:
+        codigo = recorte(bruto, ligacao.posicao, ligacao.tamanho, usada.largura)
+        rotulo = usada.rotulos.get(codigo, "(sem rótulo)")
+        exemplos.append(f"{bruto}>{codigo}={rotulo[:40]} ({n / total:.0%})")
+    return {
+        "dataset": ligacao.dataset,
+        "coluna": ligacao.coluna,
+        "dominio": ligacao.dominio,
+        "recorte": f"{ligacao.posicao or 1}:{ligacao.tamanho or usada.largura}",
+        "largura": usada.largura,
+        "cortado": f"{cortadas / total:.4f}" if total else "0.0000",
+        "zerado": f"{zeradas / total:.4f}" if total else "0.0000",
+        "exemplos": " ; ".join(exemplos),
+    }
 
 
 def _faixa(anos: list[int]) -> str:
@@ -628,6 +689,7 @@ def main(argv: list[str] | None = None) -> int:
     feitas: list[dict[str, object]] = []
     achados: list[dict[str, object]] = []
     genericos: list[dict[str, object]] = []
+    recortes: list[dict[str, object]] = []
     oficiais = categorias(args.categorias)
     for dataset_id in sorted(args.dataset or META_DATASETS):
         do_dataset = ligacoes(dataset_id)
@@ -637,6 +699,8 @@ def main(argv: list[str] | None = None) -> int:
         sistema = dataset_id.split("-", 1)[0]
         if sistema not in pacotes:
             pacotes[sistema] = Pacotes(args.auxiliar, sistema)
+            if not pacotes[sistema].tabelas:
+                ap.error(f"sem pacotes de {sistema} em {args.auxiliar / sistema}")
         arquivo = args.contagens / f"{dataset_id}.parquet"
         lidas: dict[str, list[tuple[str, int, int]]] = {}
         for ligacao, campos in do_dataset:
@@ -658,6 +722,8 @@ def main(argv: list[str] | None = None) -> int:
             genericos += genericos_da_ligacao(
                 ligacao, usada, valores, oficiais.get((dataset_id, ligacao.coluna), {})
             )
+            if achado := recorte_da_ligacao(ligacao, usada, valores):
+                recortes.append(achado)
             preenchidos = sum(n for v, _, n in valores if v.strip())
             rotulados = sum(
                 n
@@ -684,8 +750,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     _tsv(
         args.saida / "rotulos_genericos.tsv",
-        "dataset coluna dominio codigo registros fracao rotulo dicionario".split(),
+        (
+            "dataset coluna dominio codigo bruto registros fracao rotulo dicionario"
+        ).split(),
         genericos,
+    )
+    _tsv(
+        args.saida / "recortes.tsv",
+        "dataset coluna dominio recorte largura cortado zerado exemplos".split(),
+        recortes,
     )
     colunas = "dataset coluna dominio candidata registros anos".split()
     _tsv(args.saida / "conflitos.tsv", colunas, achados)
@@ -693,7 +766,8 @@ def main(argv: list[str] | None = None) -> int:
         mais = "comparados codigos codigos_comparados linha_def exemplos".split()
         _tsv(args.detalhe, [*colunas, *mais], achados)
     print(
-        f"ligacoes={len(feitas)} conflitos={len(achados)} genericos={len(genericos)}",
+        f"ligacoes={len(feitas)} conflitos={len(achados)} genericos={len(genericos)} "
+        f"recortes={len(recortes)}",
         file=sys.stderr,
     )
     return 0

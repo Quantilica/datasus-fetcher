@@ -774,6 +774,15 @@ motivo de cada um em
 tem limites: só o SINAN tem os dicionários lidos (e não para todos os campos), e rótulo
 errado que não é genérico (duas categorias trocadas, por exemplo) não aparece nela.
 
+O recorte (`dominio_posicao`/`dominio_tamanho`) pode comer o código, como `06` lido como
+`0`. `recortes.tsv` traz toda ligação em que ele descarta parte do valor, com os valores
+brutos ao lado do rótulo; os testes exigem o motivo de cada uma em
+[`recortes_aceitos.tsv`](scripts/mapa_dominios/recortes_aceitos.tsv) e reprovam, sem
+aceite possível, a que transforma um código diferente de zero em zeros.
+
+A `<pasta _auxiliar>` precisa ter os pacotes de todos os sistemas: sem eles não há tabela
+candidata, e o script para.
+
 ## Fontes de Dados
 
 - Consultas online (TabNet): https://datasus.saude.gov.br/informacoes-de-saude-tabnet/

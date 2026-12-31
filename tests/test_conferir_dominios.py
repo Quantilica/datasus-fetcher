@@ -230,3 +230,84 @@ def test_categorias_do_dicionario() -> None:
     achadas: dict[str, str] = {}
     extrair.categorias_de_texto("1 – Sim; 2-Não\n06. Ex-fumante\nhá um ano", achadas)
     assert achadas == {"1": "Sim", "2": "Não", "6": "Ex-fumante há um ano"}
+
+
+_RECORTES = _RAIZ / "scripts" / "mapa_dominios" / "recortes_aceitos.tsv"
+_CHAVE_DO_RECORTE = ("dataset", "coluna", "dominio", "recorte")
+
+
+def _recortes_das_ligacoes() -> list[dict[str, str]]:
+    ligadas = {x[:3] for x in _ligacoes_dos_contratos()}
+    return [
+        x
+        for x in _tsv(_FIX / "recortes.tsv")
+        if tuple(x[c] for c in _CHAVE_DO_RECORTE[:3]) in ligadas
+    ]
+
+
+def test_recorte_tem_aceite_e_nenhum_aceite_sobra() -> None:
+    aceitos = _tsv(_RECORTES)
+    assert all(a["motivo"] for a in aceitos)
+    usados: set[int] = set()
+    sem_aceite = []
+    for achado in _recortes_das_ligacoes():
+        for i, aceito in enumerate(aceitos):
+            if all(fnmatchcase(achado[c], aceito[c]) for c in _CHAVE_DO_RECORTE):
+                usados.add(i)
+                break
+        else:
+            sem_aceite.append(tuple(achado[c] for c in _CHAVE_DO_RECORTE))
+    assert not sem_aceite, f"recorte não conferido: {sem_aceite[:10]}"
+    sobram = [
+        tuple(a[c] for c in _CHAVE_DO_RECORTE)
+        for i, a in enumerate(aceitos)
+        if i not in usados
+    ]
+    assert not sobram, f"aceite que não casa com nada: {sobram}"
+
+
+def test_recorte_nao_transforma_codigo_em_zero() -> None:
+    """``06`` lido como ``0``: nenhum aceite vale para isso."""
+    zerados = [
+        (x["dataset"], x["coluna"], x["zerado"], x["exemplos"])
+        for x in _recortes_das_ligacoes()
+        if float(x["zerado"]) >= 0.005
+    ]
+    assert not zerados, f"o recorte come o código: {zerados}"
+
+
+@pytest.mark.parametrize(
+    ("posicao", "tamanho", "valor", "esperado"),
+    [
+        (1, 1, "02", ("1.0000", "1.0000", "02>0=Ign/Branco (100%)")),
+        (2, 1, "02", ("1.0000", "0.0000", "02>2=Crônica (100%)")),
+        (1, 1, "2", None),
+        (None, None, "02", None),
+    ],
+)
+def test_recorte_da_ligacao(
+    posicao: int | None,
+    tamanho: int | None,
+    valor: str,
+    esperado: tuple[str, str, str] | None,
+) -> None:
+    ligacao = conferir.Ligacao("d", "c", "dominio-x/t", posicao, tamanho)
+    tabela = conferir.Tabela({"0": "Ign/Branco", "2": "Crônica"}, 1)
+    achado = conferir.recorte_da_ligacao(ligacao, tabela, [(valor, 2020, 10)])
+    if esperado is None:
+        assert achado is None
+    else:
+        assert achado is not None
+        assert (achado["cortado"], achado["zerado"], achado["exemplos"]) == esperado
+
+
+def test_recorte_menor_que_o_codigo_da_tabela_e_acusado() -> None:
+    ligacao = conferir.Ligacao("d", "c", "dominio-x/t", 1, 1)
+    tabela = conferir.Tabela({"10": "Dez"}, 2)
+    assert conferir.recorte_da_ligacao(ligacao, tabela, [("1", 2020, 10)]) is not None
+
+
+def test_sem_pacotes_o_exame_para(tmp_path: Path) -> None:
+    """Sem os pacotes de um sistema não há candidata, e o conflito sumia calado."""
+    with pytest.raises(SystemExit):
+        conferir.main([str(tmp_path)] * 3 + ["--saida", str(tmp_path / "saida")])
