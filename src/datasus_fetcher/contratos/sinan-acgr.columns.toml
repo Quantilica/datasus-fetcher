@@ -379,7 +379,7 @@ descricao = "Regime de Tratamento."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
-dominio = "dominio-sinan/evocance"
+dominio = "dominio-sinan/evoacgra"
 descricao = "Evolução do caso."
 
 [[coluna]]

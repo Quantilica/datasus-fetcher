@@ -98,7 +98,6 @@ descricao = "Peso ao nascer em gramas."
 nome = "codigo_raca_cor_legado"
 nome_na_fonte = ["RACCOR"]
 tipo = "string"
-dominio = "dominio-sinasc/racacor"
 descricao = "Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -123,28 +122,24 @@ descricao = "Índice de Apgar no 5º minuto."
 nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
-dominio = "dominio-sinasc/semanas"
 descricao = "Faixas de semanas de gestação."
 
 [[coluna]]
 nome = "codigo_tipo_gravidez_legado"
 nome_na_fonte = ["TIPO_GRAV"]
 tipo = "string"
-dominio = "dominio-sinasc/gravidez"
 descricao = "Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPO_PARTO"]
 tipo = "string"
-dominio = "dominio-sinasc/parto"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_pre_natal_legado"
 nome_na_fonte = ["PRE_NATAL"]
 tipo = "string"
-dominio = "dominio-sinasc/prenatal"
 descricao = "Número de consultas de pré-natal (leiaute antigo; equivale a `CONSULTAS`) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -157,7 +152,6 @@ descricao = "Idade da mãe em anos (leiaute antigo; equivale a `IDADEMAE`)."
 nome = "codigo_escolaridade_mae_legado"
 nome_na_fonte = ["INSTR_MAE"]
 tipo = "string"
-dominio = "dominio-sinasc/instruc"
 descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
 
 [[coluna]]
@@ -225,14 +219,12 @@ descricao = "UF que informou o registro (inferido do nome do campo; sem definiç
 nome = "codigo_local_nascimento"
 nome_na_fonte = ["LOCNASC"]
 tipo = "string"
-dominio = "dominio-sinasc/lococor"
 descricao = "Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado."
 
 [[coluna]]
 nome = "codigo_estabelecimento"
 nome_na_fonte = ["CODESTAB"]
 tipo = "string"
-dominio = "dominio-comum/cnes26"
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
 
@@ -271,7 +263,6 @@ descricao = "Situação conjugal da mãe."
 nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
-dominio = "dominio-sinasc/instruc"
 descricao = "Escolaridade da mãe em anos."
 
 [[coluna]]
@@ -326,7 +317,7 @@ descricao = "Tipo de parto."
 nome = "faixa_consultas_pre_natal"
 nome_na_fonte = ["CONSULTAS"]
 tipo = "string"
-dominio = "dominio-sinasc/consult"
+dominio = "dominio-sinasc/consulta"
 descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -583,7 +574,6 @@ descricao = "Grupo de Robson (classificação de partos por perfil obstétrico).
 nome = "indicador_dn_epidemiologica"
 nome_na_fonte = ["STDNEPIDEM"]
 tipo = "string"
-dominio = "dominio-sinasc/dnnova"
 descricao = "Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

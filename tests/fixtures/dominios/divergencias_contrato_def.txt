@@ -1,1 +1,5 @@
-# Divergências contrato x .def aceitas (uma por linha: dataset|coluna|motivo).\n# Coluna do .def sem `dominio` é justificada em scripts/mapa_dominios/sem_dominio.tsv.\n
+# Divergências contrato x .def aceitas (uma por linha: dataset|coluna|motivo).
+# Coluna do .def sem `dominio` é justificada em scripts/mapa_dominios/sem_dominio.tsv.
+# sinasc-dn: a tabela consulta traz o 8 = 1 a 6 consultas usado em 1996-1999, que a
+# consult do .def do SINASC rotula como ignorado.
+sinasc-dn|faixa_consultas_pre_natal|def_nao_aponta

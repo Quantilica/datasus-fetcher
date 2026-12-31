@@ -533,7 +533,6 @@ descricao = "Município Onde se Realiza o Tratamento. Nome do município onde se
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
-dominio = "dominio-sinan/evoacbio"
 descricao = "Evolução do caso."
 
 [[coluna]]

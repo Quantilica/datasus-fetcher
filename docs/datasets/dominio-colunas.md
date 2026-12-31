@@ -67,7 +67,7 @@ Este conjunto não vem do FTP: o conversor o gera a partir das chaves `dominio`,
 
 ## Conteúdo
 
-3607 vínculos: 3066 principais (um por coluna codificada, em 106 conjuntos) e 541 de agrupamento.
+3453 vínculos: 2952 principais (um por coluna codificada, em 106 conjuntos) e 501 de agrupamento.
 
 Uma ligação só é declarada quando o `.def` do TabWin do conjunto aponta a tabela e os valores do lake a confirmam. As colunas sem ligação têm o motivo na lista versionada `scripts/mapa_dominios/sem_dominio.tsv` do repositório, e as ligações com menos de 99% dos registros rotulados, em `ressalvas.tsv`.
 
@@ -93,7 +93,8 @@ Uma ligação só é declarada quando o `.def` do TabWin do conjunto aponta a ta
 
 ## Cuidados de uso
 
-- A ligação vale para o conjunto inteiro; quando a codificação mudou no tempo, os anos antigos ficam sem rótulo (ver `ressalvas.tsv`).
+- A ligação vale para o conjunto inteiro, e o `rotular` usa a vigência corrente. Coluna cujo código mudou de sentido entre épocas não tem ligação (motivo em `sem_dominio.tsv`).
+- Anos antigos com outra numeração podem ficar sem rótulo (ver `ressalvas.tsv`). O que se sabe que pode sair com rótulo impreciso, ou não foi verificado, está em `conflitos_aceitos.tsv`, nas linhas "resíduo" e "não verificado".
 - Coluna ausente daqui não significa que a coluna não seja codificada: veja o motivo em `sem_dominio.tsv`.
 - Regenerado a cada conversão que cria ou atualiza um `dominio-*`, com os contratos da versão instalada.
 

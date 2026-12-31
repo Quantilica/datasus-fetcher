@@ -629,15 +629,13 @@ descricao = "Em caso afirmativo, especifique intervalo de tempo."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classfa"
 descricao = "Classificação. Classificação final do."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
-dominio = "dominio-sinan/confdescdif"
-dominios_agrupamento = ["dominio-sinan/critmennet"]
+dominio = "dominio-sinan/critexannet"
 descricao = "Critério de confirmação / descarte. critério utilizado para confirmação ou descarte da suspeita de sarampo ou de rubéola."
 
 [[coluna]]

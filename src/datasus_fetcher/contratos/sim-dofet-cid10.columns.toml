@@ -158,8 +158,6 @@ descricao = "Área de residência do falecido (inferido do nome do campo; sem de
 nome = "codigo_ocupacao_legado"
 nome_na_fonte = ["OCUPACAO"]
 tipo = "string"
-dominio = "dominio-sim/ocupacao"
-dominios_agrupamento = ["dominio-sim/sgrpocup", "dominio-sim/grupocup"]
 descricao = "Ocupação do falecido (leiaute antigo; equivale a `OCUP`)."
 
 [[coluna]]
@@ -173,22 +171,18 @@ descricao = "Município e Unidade da Federação onde o falecido nasceu. Se estr
 nome = "codigo_escolaridade_legado"
 nome_na_fonte = ["INSTRUCAO"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade do falecido (leiaute antigo; equivale a `ESC`)."
 
 [[coluna]]
 nome = "codigo_ocupacao_pai_legado"
 nome_na_fonte = ["OCUPPAI"]
 tipo = "string"
-dominio = "dominio-sim/ocupacao"
-dominios_agrupamento = ["dominio-sim/sgrpocup", "dominio-sim/grupocup"]
 descricao = "Ocupação do pai (leiaute antigo)."
 
 [[coluna]]
 nome = "codigo_escolaridade_pai_legado"
 nome_na_fonte = ["INSTRPAI"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade do pai (leiaute antigo)."
 
 [[coluna]]
@@ -208,14 +202,12 @@ descricao = "Idade da mãe."
 nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade da mãe em anos."
 
 [[coluna]]
 nome = "codigo_escolaridade_mae_legado"
 nome_na_fonte = ["INSTRMAE"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
 
 [[coluna]]
@@ -368,7 +360,6 @@ descricao = "Causa básica da DO."
 nome = "codigo_tipo_violencia_legado"
 nome_na_fonte = ["TIPOVIOL"]
 tipo = "string"
-dominio = "dominio-sim/tipoviol"
 descricao = "Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -458,7 +449,6 @@ descricao = "Tipo de trabalho que o falecido desenvolveu na maior parte de sua v
 nome = "codigo_estabelecimento"
 nome_na_fonte = ["CODESTAB"]
 tipo = "string"
-dominio = "dominio-comum/cnes26"
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
 

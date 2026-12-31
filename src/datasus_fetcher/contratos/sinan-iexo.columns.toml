@@ -436,7 +436,7 @@ descricao = "Critério de confirmação."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
-dominio = "dominio-sinan/evoacbio"
+dominio = "dominio-sinan/evointox"
 descricao = "Evolução do caso. 1 Cura sem sequela 2 Cura com sequela 3 Óbito por intoxicação exógena 4 Óbito por outra causa 5 Perda do seguimento 9 Ignorada."
 
 [[coluna]]

@@ -34,7 +34,6 @@ descricao = "Código do município de ocorrência do nascimento (IBGE)."
 nome = "codigo_local_nascimento"
 nome_na_fonte = ["LOCNASC"]
 tipo = "string"
-dominio = "dominio-sinasc/lococor"
 descricao = "Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecimento de saúde; 3 domicílio; 4 outros; 9 ignorado."
 
 [[coluna]]
@@ -391,7 +390,6 @@ descricao = "Escolaridade da mãe agregada (ormulário a partir de 2010)."
 nome = "indicador_dn_epidemiologica"
 nome_na_fonte = ["STDNEPIDEM"]
 tipo = "string"
-dominio = "dominio-sinasc/dnnova"
 descricao = "Indicador de DN do circuito de vigilância epidemiológica (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

@@ -1003,7 +1003,6 @@ descricao = "Suporte Terapêutico Usou Antibióticos. _antibiotico."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classfa"
 descricao = "Classificação final. ao_final."
 
 [[coluna]]
@@ -1016,8 +1015,7 @@ descricao = "Forma clínica."
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
-dominio = "dominio-sinan/confdescdif"
-dominios_agrupamento = ["dominio-sinan/critmennet"]
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério Diagnóstico."
 
 [[coluna]]

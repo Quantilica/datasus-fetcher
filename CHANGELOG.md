@@ -10,8 +10,9 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Adicionado
 
 - `dominios/defs.toml`: os `.def` do TabWin que valem para cada dataset, por prioridade. Antes a proposta do mapa usava o `.def` que mais campos cobria, o que dava tabelas de outro agravo ou de mortalidade materna.
-- Mapa coluna → domínio aplicado nos contratos: 3.066 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
+- Mapa coluna → domínio aplicado nos contratos: 2.952 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`, inclusive as que ficaram sem ligação porque o código muda de sentido entre épocas; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
 - `scripts/cobertura_dominios.py`: fração dos registros com rótulo, por coluna, num lake.
+- `scripts/conferir_dominios.py`: procura rótulo errado comparando cada ligação com as tabelas de outra época, de outro agravo ou de outro `.def` sobre os valores do dado, e ano a ano. O que foi aceito fica em `scripts/mapa_dominios/conflitos_aceitos.tsv`, e os testes falham para divergência sem aceite ou ligação não conferida.
 
 ### Alterado
 

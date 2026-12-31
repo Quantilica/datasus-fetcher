@@ -477,7 +477,6 @@ descricao = "Registro de vacinação (`DT_VAC_5`)."
 nome = "fim_animal"
 nome_na_fonte = ["FIM_ANIMAL"]
 tipo = "string"
-dominio = "dominio-sinan/fim_animal"
 descricao = "Situação do animal ao fim da observação (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

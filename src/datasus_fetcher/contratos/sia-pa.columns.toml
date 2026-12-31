@@ -60,7 +60,6 @@ descricao = "Tipo de procedimento (inferido do nome do campo; sem definição na
 nome = "tipo_atendimento"
 nome_na_fonte = ["PA_TIPATE"]
 tipo = "string"
-dominio = "dominio-sia/grup1199"
 descricao = "Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -144,8 +143,6 @@ descricao = "Código de Ocorrência."
 nome = "codigo_instrumento_registro"
 nome_na_fonte = ["PA_DOCORIG"]
 tipo = "string"
-dominio = "dominio-sia/do_origc"
-dominios_agrupamento = ["dominio-sia/docorig"]
 descricao = "Instrumento de Registro (conforme explicado na página 2)."
 
 [[coluna]]

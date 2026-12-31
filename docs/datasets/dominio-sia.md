@@ -71,7 +71,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SIA/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 313 colunas de 12 conjuntos apontam para este.
+Reúne as tabelas próprias do SIA/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 311 colunas de 12 conjuntos apontam para este.
 
 432 tabelas (369 de rótulo e 63 de agrupamento) e 2402091 linhas, dos pacotes `TAB_SIA.zip`, `TAB_SIA_199407-199910.zip`, `TAB_SIA_199911-200307.zip`, `TAB_SIA_200308-200712.zip` (medido em 2026-12-31).
 

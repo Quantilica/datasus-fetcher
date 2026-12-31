@@ -71,7 +71,6 @@ descricao = "Data derivada de `texto_data_obito_legado`: nula quando o texto é 
 nome = "codigo_estado_civil_legado"
 nome_na_fonte = ["ESTCIVIL"]
 tipo = "string"
-dominio = "dominio-sim/estciv"
 descricao = "Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`)."
 
 [[coluna]]
@@ -137,7 +136,6 @@ descricao = "Anos completos, derivados de IDADE: a quantidade quando a unidade �
 nome = "codigo_local_ocorrencia"
 nome_na_fonte = ["LOCOCOR"]
 tipo = "string"
-dominio = "dominio-sim/lococor"
 descricao = "Local de ocorrência do óbito."
 
 [[coluna]]
@@ -176,8 +174,6 @@ descricao = "Área de residência do falecido (inferido do nome do campo; sem de
 nome = "codigo_ocupacao_legado"
 nome_na_fonte = ["OCUPACAO"]
 tipo = "string"
-dominio = "dominio-sim/ocupacao"
-dominios_agrupamento = ["dominio-sim/sgrpocup", "dominio-sim/grupocup"]
 descricao = "Ocupação do falecido (leiaute antigo; equivale a `OCUP`)."
 
 [[coluna]]
@@ -191,30 +187,24 @@ descricao = "Município e Unidade da Federação onde o falecido nasceu. Se estr
 nome = "codigo_escolaridade_legado"
 nome_na_fonte = ["INSTRUCAO"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade do falecido (leiaute antigo; equivale a `ESC`)."
 
 [[coluna]]
 nome = "codigo_ocupacao_pai_legado"
 nome_na_fonte = ["OCUPPAI"]
 tipo = "string"
-dominio = "dominio-sim/ocupacao"
-dominios_agrupamento = ["dominio-sim/sgrpocup", "dominio-sim/grupocup"]
 descricao = "Ocupação do pai (leiaute antigo)."
 
 [[coluna]]
 nome = "codigo_escolaridade_pai_legado"
 nome_na_fonte = ["INSTRPAI"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade do pai (leiaute antigo)."
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"
 nome_na_fonte = ["OCUPMAE"]
 tipo = "string"
-dominio = "dominio-sim/ocupacao"
-dominios_agrupamento = ["dominio-sim/sgrpocup", "dominio-sim/grupocup"]
 descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
 
 [[coluna]]
@@ -227,14 +217,12 @@ descricao = "Idade da mãe."
 nome = "codigo_escolaridade_mae_legado"
 nome_na_fonte = ["INSTRMAE"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
 
 [[coluna]]
 nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
-dominio = "dominio-sim/numfilh"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
 
 [[coluna]]
@@ -247,7 +235,6 @@ descricao = "Número de filhos tidos mortos pela mãe (leiaute antigo; equivale 
 nome = "semanas_gestacao_legado"
 nome_na_fonte = ["SEMANGEST"]
 tipo = "string"
-dominio = "dominio-sim/semanas"
 descricao = "Semanas de gestação (leiaute antigo; equivale a `GESTACAO`)."
 
 [[coluna]]
@@ -261,7 +248,6 @@ descricao = "Tipo de gravidez (leiaute antigo; equivale a `GRAVIDEZ`)."
 nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPOPARTO"]
 tipo = "string"
-dominio = "dominio-sim/parto"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`)."
 
 [[coluna]]
@@ -331,7 +317,6 @@ descricao = "Causa básica da DO."
 nome = "codigo_tipo_violencia_legado"
 nome_na_fonte = ["TIPOVIOL"]
 tipo = "string"
-dominio = "dominio-sim/tipoviol"
 descricao = "Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

@@ -262,7 +262,6 @@ descricao = "Recebida por fluxo de retorno (campo interno). Colocar a estrutura 
 nome = "migrado_w"
 nome_na_fonte = ["MIGRADO_W"]
 tipo = "string"
-dominio = "dominio-sinan/migrado"
 descricao = "Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows."
 
 [[coluna]]

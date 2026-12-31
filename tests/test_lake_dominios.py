@@ -570,6 +570,7 @@ def test_contrato_x_def_funcao_com_contrato_sintetico() -> None:
 
 LISTAS = Path(__file__).parent.parent / "scripts" / "mapa_dominios"
 MOTIVOS = {
+    "codificacao_por_epoca",
     "coluna_vazia",
     "componente_de_codigo",
     "data_em_texto",
@@ -583,7 +584,9 @@ MOTIVOS = {
     "quantidade",
     "sem_def",
     "tabela_ausente",
+    "tabela_de_outro_agravo",
     "tabela_de_referencia",
+    "tabela_nao_confere",
     "texto_livre",
 }
 

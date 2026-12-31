@@ -71,7 +71,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SIH/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 85 colunas de 4 conjuntos apontam para este.
+Reúne as tabelas próprias do SIH/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 79 colunas de 4 conjuntos apontam para este.
 
 234 tabelas (107 de rótulo e 127 de agrupamento) e 1594150 linhas, dos pacotes `TAB_SIH.zip`, `TAB_SIH_199201-199712.zip`, `TAB_SIH_199801-200307.zip`, `TAB_SIH_200308-200712.zip` (medido em 2026-12-31).
 

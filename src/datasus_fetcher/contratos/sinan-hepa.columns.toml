@@ -554,7 +554,7 @@ descricao = "Provavel Fonte / Mecanismo de Infecção - Outros. Varcahar(30)."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classfa"
+dominio = "dominio-sinan/classhepat"
 descricao = "Classificação final."
 
 [[coluna]]

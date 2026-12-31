@@ -487,7 +487,6 @@ descricao = "Segundo tipo de contraceptivo utilizado."
 nome = "indicador_gestacao_risco"
 nome_na_fonte = ["GESTRISCO"]
 tipo = "string"
-dominio = "dominio-sih/simnao"
 descricao = "Indicador se é gestante de risco."
 
 [[coluna]]

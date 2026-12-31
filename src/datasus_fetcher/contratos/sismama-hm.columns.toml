@@ -42,7 +42,6 @@ descricao = "Município da unidade de saúde solicitante (código IBGE) (inferid
 nome = "codigo_unidade_solicitante"
 nome_na_fonte = ["CO_US"]
 tipo = "string"
-dominio = "dominio-sismama/unisaude"
 descricao = "Código da unidade de saúde solicitante do exame (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

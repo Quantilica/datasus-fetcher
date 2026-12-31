@@ -71,7 +71,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SISMAMA. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 51 colunas de 2 conjuntos apontam para este.
+Reúne as tabelas próprias do SISMAMA. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 49 colunas de 2 conjuntos apontam para este.
 
 87 tabelas (87 de rótulo e 0 de agrupamento) e 228797 linhas, dos pacotes `TAB_SISMAMA.zip` (medido em 2026-12-31).
 

@@ -106,7 +106,6 @@ descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais com
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACACOR"]
 tipo = "string"
-dominio = "dominio-sim/racacor"
 descricao = "Cor informada pelo responsável pelas informações do falecido."
 
 [[coluna]]
@@ -173,7 +172,6 @@ descricao = "Idade da mãe."
 nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
 descricao = "Escolaridade da mãe em anos."
 
 [[coluna]]
@@ -343,7 +341,6 @@ descricao = "fonte de informação utilizada para o preenchimento dos campos 48 
 nome = "codigo_estabelecimento"
 nome_na_fonte = ["CODESTAB"]
 tipo = "string"
-dominio = "dominio-comum/cnes26"
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
 

@@ -72,7 +72,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SINASC. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 68 colunas de 2 conjuntos apontam para este.
+Reúne as tabelas próprias do SINASC. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 57 colunas de 2 conjuntos apontam para este.
 
 317 tabelas (149 de rótulo e 168 de agrupamento) e 760617 linhas, dos pacotes `Arq_Para_Tabulacao_A_Partir_1996.zip`, `Arq_Para_Tabulacao_Ate_1995.zip` (medido em 2026-12-31).
 

@@ -690,15 +690,13 @@ descricao = "Tempo de uso (dias). Tempo de uso do antibiótico (em dias)."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classfa"
 descricao = "Classificação final."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
-dominio = "dominio-sinan/confdescdif"
-dominios_agrupamento = ["dominio-sinan/critmennet"]
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério de confirmação/Descarte."
 
 [[coluna]]

@@ -29,7 +29,6 @@ descricao = "Mês de competência de processamento (1 a 12); coincide com a part
 nome = "especialidade"
 nome_na_fonte = ["ESPEC"]
 tipo = "string"
-dominio = "dominio-sih/leitos"
 descricao = "Especialidade do Leito."
 
 [[coluna]]
@@ -202,8 +201,6 @@ descricao = "Código do diagnóstico principal (CID10)."
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
-dominio = "dominio-comum/saidaperm"
-dominios_agrupamento = ["dominio-sih/saidapermc"]
 descricao = "Motivo de Saída/Permanência."
 
 [[coluna]]
@@ -330,7 +327,6 @@ descricao = "Quantidade de dias de UTI no mês."
 nome = "codigo_marca_uti"
 nome_na_fonte = ["MARCA_UTI"]
 tipo = "string"
-dominio = "dominio-sih/marcauti"
 descricao = "Indica qual o tipo de UTI utilizada pelo paciente."
 
 [[coluna]]
@@ -437,7 +433,6 @@ descricao = "Zerado."
 nome = "codigo_carater_internacao"
 nome_na_fonte = ["CAR_INT"]
 tipo = "string"
-dominio = "dominio-sih/caratend"
 descricao = "Caráter da internação."
 
 [[coluna]]
@@ -499,7 +494,6 @@ descricao = "Segundo tipo de contraceptivo utilizado."
 nome = "indicador_gestacao_risco"
 nome_na_fonte = ["GESTRISCO"]
 tipo = "string"
-dominio = "dominio-sih/simnao"
 descricao = "Indicador se é gestante de risco."
 
 [[coluna]]

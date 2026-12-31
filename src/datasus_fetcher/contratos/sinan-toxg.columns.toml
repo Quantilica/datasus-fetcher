@@ -212,15 +212,13 @@ descricao = "Ocupação. Ocupação do indivíduo que sofreu o agravo."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
-dominio = "dominio-sinan/classfa"
 descricao = "Classificação final."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
-dominio = "dominio-sinan/confdescdif"
-dominios_agrupamento = ["dominio-sinan/critmennet"]
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério confirmação."
 
 [[coluna]]
@@ -264,7 +262,7 @@ descricao = "Doença relacionada ao trabalho."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
-dominio = "dominio-sinan/evoacbio"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução do caso. o."
 
 [[coluna]]
