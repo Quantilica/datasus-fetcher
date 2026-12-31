@@ -72,7 +72,7 @@ def contar(pasta: Path, colunas: list[str], memoria: str) -> pl.DataFrame:
     for coluna in colunas:
         if coluna not in existentes:
             continue
-        tabela = con.execute(
+        tabela = con.sql(
             f'SELECT CAST("{coluna}" AS VARCHAR) AS valor, count(*) AS n '
             f"FROM {fonte} GROUP BY ALL"
         ).to_arrow_table()
