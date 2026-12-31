@@ -164,7 +164,7 @@ def _sinan() -> set[str]:
 
 
 def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
-    afetados = set(REVISAO_DO_CONVERSOR)
+    afetados = {d for d in REVISAO_DO_CONVERSOR if not d.startswith("dominio-")}
     assert afetados == DATASETS_REVISAO_1 | lake_module.DATASETS_REVISAO_2
     assert set(REVISAO_DO_CONVERSOR.values()) == {1, 2}
     # todo id do mapa existe, e o mapa traz todos os ``sinan-*``
@@ -179,11 +179,14 @@ def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
 
 def test_o_mapa_final_e_o_anterior_mais_os_sete_em_revisao_2():
     anterior = dict.fromkeys(REVISAO_1_FIXOS | _sinan(), 1)
-    assert REVISAO_DO_CONVERSOR == {**anterior, **dict.fromkeys(SETE_DA_REVISAO_2, 2)}
+    sem_dominios = {
+        d: r for d, r in REVISAO_DO_CONVERSOR.items() if not d.startswith("dominio-")
+    }
+    assert sem_dominios == {**anterior, **dict.fromkeys(SETE_DA_REVISAO_2, 2)}
     # os de valor 2 são exatamente os sete; todos os outros valem 1
     em_2 = {d for d, revisao in REVISAO_DO_CONVERSOR.items() if revisao == 2}
     assert em_2 == SETE_DA_REVISAO_2 == lake_module.DATASETS_REVISAO_2
-    assert {r for d, r in REVISAO_DO_CONVERSOR.items() if d not in em_2} == {1}
+    assert {r for d, r in sem_dominios.items() if d not in em_2} == {1}
     # os demais ``sinan-*`` seguem na 1, e ``resp`` e ``sih-rj`` também
     demais_sinan = _sinan() - SETE_DA_REVISAO_2
     assert demais_sinan

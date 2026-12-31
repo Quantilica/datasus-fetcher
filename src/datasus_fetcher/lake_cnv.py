@@ -33,6 +33,9 @@ Regras de resolução (medidas na Fase 0):
 - A linha "pega-tudo" (``0-9``, ``00-99``, ``000-999``) cede a todas as outras. Acima de
   três dígitos ela não é expandida (um milhão de linhas por tabela não tem uso) e fica
   contada em ``pega_tudo_omitido``.
+- A sequência que se repete com outra descrição é outra categoria (a fonte errou o
+  número): o código fica com a descrição da linha dele. Sem descrição, ou com a mesma,
+  é continuação.
 - Os códigos são sempre texto. A faixa só é expandida entre extremos de mesmo tamanho
   cujas posições são todas dígito-dígito ou letra-letra (``A00-B99`` vira ``A00``,
   ``A01``..., ``B99``). Extremos de tamanhos diferentes (``A00 -A009``: o código curto
@@ -53,6 +56,7 @@ __all__ = [
     "CnvCategoria",
     "CnvLida",
     "decodificar",
+    "decodificar_linhas",
     "expandir_faixa",
     "ler_cnv",
     "marca_ignorado",
@@ -76,6 +80,7 @@ AVISOS_INFORMATIVOS = frozenset(
         "codigo_repetido",
         "codigo_de_grupo_repetido",
         "marcador_de_grupo",
+        "sequencia_repetida",
     }
 )
 
@@ -86,7 +91,12 @@ _HEADER = re.compile(
 _MARCADOR = re.compile(r"^\d+[Xx]\d+$")
 _PSEUDO = re.compile(r"-+|[Xx]+")
 _DIGITOS_SEQ = re.compile(r"\s*(\d+)")
-_ACENTUADA = re.compile(r"(?<=[A-Za-z])[áàâãéêíóôõúüç](?=[A-Za-z])")
+#: Letras acentuadas do português (as que uma decodificação certa deixa no texto).
+_LETRAS_PT = frozenset("áàâãäéêëíïóôõöúüçñÁÀÂÃÉÊÍÓÔÕÚÜÇÑ")
+#: Pontuação do Windows-1252 que aparece em rótulo; os travessões valem em toda parte,
+#: o resto só quando não está entre duas letras.
+_TRACOS = frozenset("–—")
+_SIMBOLOS = frozenset("ºª°‘’“”•´·²³§®½¼«»\xa0")
 _ALFA_MIN = "abcdefghijklmnopqrstuvwxyz"
 _ALFA_MAI = _ALFA_MIN.upper()
 
@@ -157,12 +167,59 @@ def _normalizar(texto: str) -> str:
     return re.sub(r"\s+", " ", sem_acento).strip().casefold()
 
 
+def _estranhos(texto: str) -> int:
+    """Quanto os caracteres não ASCII de ``texto`` destoam de um rótulo em português.
+
+    É o sinal da página de código errada: ``LI€OS``, ``M‚dico``, ``DIREÇ├O``. Letra
+    acentuada também conta quando a caixa destoa das vizinhas (``SAéDE``, ``mÚdico``).
+    """
+    total = 0
+    for i, c in enumerate(texto):
+        if c.isascii() or c in _TRACOS:
+            continue
+        antes = texto[i - 1] if i else " "
+        depois = texto[i + 1] if i + 1 < len(texto) else " "
+        if c in _LETRAS_PT:
+            if c.isupper():  # ``mÚdico``, ``MÚdico``
+                destoa = antes.isalpha() and (antes.islower() or depois.islower())
+            else:  # ``SAéDE``, ``CAFé``
+                duas = antes.isupper() and i > 1 and texto[i - 2].isupper()
+                destoa = antes.isupper() and depois.isupper() or duas
+            total += destoa
+        elif c not in _SIMBOLOS or (antes.isalpha() and depois.isalpha()):
+            total += 2  # pesa mais que a caixa: ``VIGILâNCIA`` existe na fonte
+    return total
+
+
+def _win_e_dos(raw: bytes) -> tuple[str, str]:
+    return raw.decode("cp1252", errors="replace"), raw.decode("cp850")
+
+
+def decodificar_linhas(linhas: list[bytes]) -> tuple[list[str], str]:
+    """Texto de linhas que não são UTF-8 e a codificação da maioria.
+
+    Há arquivos com as duas páginas de código (``CBO2002.CNV``), então cada linha é
+    decidida sozinha entre Windows-1252 e CP850 (DOS), pela que deixa menos caracteres
+    estranhos (:func:`_estranhos`); a linha que não decide segue a maioria.
+    """
+    pares = [_win_e_dos(b) for b in linhas]
+    saldos = [
+        0 if b.isascii() else _estranhos(win) - _estranhos(dos)
+        for b, (win, dos) in zip(linhas, pares, strict=True)
+    ]
+    maioria_dos = sum(s > 0 for s in saldos) > sum(s < 0 for s in saldos)
+    saida = [
+        dos if s > 0 or (s == 0 and maioria_dos) else win
+        for s, (win, dos) in zip(saldos, pares, strict=True)
+    ]
+    return saida, "cp850" if maioria_dos else "cp1252"
+
+
 def decodificar(raw: bytes) -> tuple[str, str]:
     """Texto de um ``.cnv`` e o nome da codificação reconhecida.
 
     ASCII e UTF-8 válido primeiro; o resto é Windows-1252 ou CP850 (DOS, nos pacotes
-    antigos), escolhido por qual decodificação deixa mais letras acentuadas entre
-    letras.
+    antigos), decidido linha a linha (:func:`decodificar_linhas`).
 
     Raises:
         CnvBinario: Há bytes nulos ou controle demais: não é texto.
@@ -177,14 +234,8 @@ def decodificar(raw: bytes) -> tuple[str, str]:
         pass
     else:
         return texto, "ascii" if raw.isascii() else "utf-8"
-    try:
-        win = raw.decode("cp1252")
-    except UnicodeDecodeError:
-        win = raw.decode("latin-1")
-    dos = raw.decode("cp850", errors="replace")
-    if len(_ACENTUADA.findall(dos)) > len(_ACENTUADA.findall(win)):
-        return dos, "cp850"
-    return win, "cp1252"
+    linhas, codificacao = decodificar_linhas(raw.split(b"\n"))
+    return "\n".join(linhas), codificacao
 
 
 def _alfabeto(a: str, b: str) -> str | None:
@@ -296,8 +347,32 @@ def _cabecalho(linhas: list[str]) -> tuple[int, re.Match[str]] | None:
     return None
 
 
-def _coluna_codigos(corpo: list[str], padrao: int, minimo: int) -> int:
-    """Coluna dos códigos: a do layout, salvo se o arquivo usa outra de forma clara."""
+def _codigo_na_coluna(linha: str, coluna: int, largura: int) -> bool:
+    """Se há um código (ou faixa) logo na coluna, separado da descrição."""
+    if linha[coluna - 1 : coluna].strip():
+        return False
+    primeiro = next((t.strip() for t in linha[coluna:].split(",") if t.strip()), "")
+    return 0 < len(primeiro) <= largura or (
+        "-" in primeiro and len(primeiro) <= 2 * largura + 3
+    )
+
+
+def _coluna_codigos(corpo: list[str], padrao: int, minimo: int, largura: int) -> int:
+    """Coluna dos códigos: a do layout, salvo se o arquivo usa outra de forma clara.
+
+    A do layout vale sempre que as linhas têm um código nela: o começo do último pedaço
+    da linha engana quando há espaço dentro da lista (``1 ,01, 1`` ou ``1       ,``).
+    """
+    com_texto = [
+        ln
+        for ln in corpo
+        if len(ln) > minimo
+        and ln.lstrip()[:1] != ";"
+        and ln[padrao - 1 :].strip(" ,\t")  # o código em branco não diz a coluna
+    ]
+    na_coluna = sum(_codigo_na_coluna(ln, padrao, largura) for ln in com_texto)
+    if com_texto and na_coluna / len(com_texto) >= 0.8:
+        return padrao
     inicios = Counter(
         m.start()
         for linha in corpo
@@ -375,6 +450,8 @@ def _corpo(
         if sequencia is None:
             avisos["linha_sem_sequencia"] += 1
             sequencia = anterior
+            if saida:
+                descricao = ""  # linha quebrada: continua a categoria de cima
         anterior = sequencia
         saida.append((indicador, sequencia, descricao, campo))
     if campo_cabecalho.strip() and saida:
@@ -409,17 +486,37 @@ def _juntar(
     regional: bool,
     avisos: Counter[str],
 ) -> dict[int, CnvCategoria]:
-    """Categorias por sequência, com os tokens classificados e as faixas expandidas."""
+    """Categorias, com os tokens classificados e as faixas expandidas.
+
+    A chave é a sequência; a categoria que repete a sequência de outra com descrição
+    diferente ganha uma chave negativa (as mães são procuradas pela sequência).
+    """
     categorias: dict[int, CnvCategoria] = {}
+    corrente: dict[int, CnvCategoria] = {}
+    por_descricao: dict[tuple[int, str], CnvCategoria] = {}
     for indicador, sequencia, descricao, campo in entradas:
-        cat = categorias.get(sequencia)
+        nivel, texto = _nivel(descricao)
+        chave = (sequencia, _normalizar(texto))
+        tokens = _tokens(campo, avisos, regional)
+        cat = corrente.get(sequencia)
         if cat is None:
-            nivel, texto = _nivel(descricao)
             cat = categorias[sequencia] = CnvCategoria(sequencia, texto, nivel)
             cat.pai = indicador
-        elif descricao and not cat.descricao:
-            cat.nivel, cat.descricao = _nivel(descricao)
-        for token in _tokens(campo, avisos, regional):
+        elif texto and not cat.descricao:
+            cat.nivel, cat.descricao = nivel, texto
+        elif texto and (igual := por_descricao.get(chave)) is not None:
+            cat = igual
+        elif texto and tokens and cat.tokens:
+            # (a linha só com o marcador regional, ``12X001``, não separa categorias)
+            avisos["sequencia_repetida"] += 1
+            cat = categorias[-len(categorias) - 1] = CnvCategoria(
+                sequencia, texto, nivel
+            )
+            cat.pai = indicador
+        corrente[sequencia] = cat
+        if texto:
+            por_descricao[chave] = cat
+        for token in tokens:
             _acrescentar(cat, token, avisos)
     for cat in categorias.values():
         if cat.pai in categorias and cat.pai != cat.sequencia:
@@ -515,6 +612,7 @@ def _resolver(
         # só o token menor que contém o código conta; sem rastrear por token, usa o
         # tamanho do menor token da categoria como especificidade conservadora
         vistos: set[str] = set()
+        tamanho = cat.tamanho  # soma dos tokens: uma vez por categoria
         for codigo, tam in cat.pares:
             if cat.pai_de_alguem and _PSEUDO.fullmatch(codigo):
                 avisos["marcador_de_grupo"] += 1
@@ -523,7 +621,7 @@ def _resolver(
                 avisos["codigo_repetido"] += 1
                 continue
             vistos.add(codigo)
-            chave = (int(cat.pai_de_alguem), tam, cat.tamanho, ordem)
+            chave = (int(cat.pai_de_alguem), tam, tamanho, ordem)
             atual = melhor.get(codigo)
             if atual is None:
                 melhor[codigo] = (chave, cat)
@@ -554,9 +652,10 @@ def _preencher_pega_tudo(
         avisos["pega_tudo_omitido"] += 1
         return
     largura = cat.pega_tudo_digitos
+    tamanho = cat.tamanho
     for n in range(10**largura):
         codigo = str(n).zfill(largura)
-        chave = (int(cat.pai_de_alguem), 10**largura, cat.tamanho, ordem)
+        chave = (int(cat.pai_de_alguem), 10**largura, tamanho, ordem)
         if codigo not in melhor or chave < melhor[codigo][0]:
             melhor[codigo] = (chave, cat)
 
@@ -587,8 +686,8 @@ def _modelo_de_linhas(
     resolvidos: list[tuple[str, CnvCategoria]],
     largura: int | None,
 ) -> list[tuple[str | None, int, str, int, bool]]:
-    ordem = {seq: i for i, seq in enumerate(categorias)}
-    itens = sorted(resolvidos, key=lambda cc: (ordem[cc[1].sequencia], cc[0]))
+    ordem = {id(cat): i for i, cat in enumerate(categorias.values())}
+    itens = sorted(resolvidos, key=lambda cc: (ordem[id(cc[1])], cc[0]))
     return [
         (codigo or None, cat.sequencia, cat.descricao, cat.nivel, cat.ignorado)
         for codigo, cat in itens
@@ -631,7 +730,7 @@ def ler_cnv(raw: bytes | str, tabela: str) -> CnvLida:
     largo = (m.group("pre") or "").strip().upper() == "N"
     padrao = COLUNA_N if largo else COLUNA_PADRAO
     corpo = [ln.rstrip("\x1a\r") for ln in linhas[indice + 1 :]]
-    coluna = _coluna_codigos(corpo, padrao, padrao - 10)
+    coluna = _coluna_codigos(corpo, padrao, padrao - 10, int(m.group("w")))
     cabecalho = linhas[indice].split(";", 1)[0]
     regional = any(
         _MARCADOR.match(t.strip()) for t in cabecalho[coluna:].split(",") if t.strip()
@@ -646,7 +745,9 @@ def ler_cnv(raw: bytes | str, tabela: str) -> CnvLida:
     )
     largura = int(m.group("w"))
     declaradas = int(m.group("n"))
-    if declaradas != len(categorias):
+    if categorias and not resolvidos:
+        avisos["sem_linhas"] += 1
+    if declaradas != len({c.sequencia for c in categorias.values()}):
         avisos["categorias_diferentes_do_cabecalho"] += 1
     for cat in categorias.values():
         cat.ignorado = marca_ignorado(cat.descricao)

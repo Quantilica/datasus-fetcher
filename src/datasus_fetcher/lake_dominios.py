@@ -42,6 +42,7 @@ import polars as pl
 from datasus_fetcher.lake_cnv import (
     CnvBinario,
     CnvLida,
+    decodificar_linhas,
     ler_cnv,
 )
 
@@ -168,6 +169,17 @@ def territoriais() -> frozenset[str]:
 def comuns() -> dict[str, str]:
     """Tabelas de ``dominio-comum`` e o sistema cujo pacote vigente é a fonte delas."""
     return dict(tomllib.loads(_recurso("comum.toml")).get("comum", {}))
+
+
+@cache
+def inicio_dos_comuns() -> dict[str, date | None]:
+    """Início de vigência das tabelas comuns que valem antes do pacote de origem.
+
+    A tabela comum serve a todos os sistemas que a têm igual: vale o menor início entre
+    os pacotes vigentes deles, e nulo quando um deles não tem início.
+    """
+    dados = tomllib.loads(_recurso("comum.toml")).get("inicio", {})
+    return {tabela: _data(texto) for tabela, texto in dados.items()}
 
 
 def pacote_de(path: Path) -> Pacote | None:
@@ -341,6 +353,26 @@ def tabela_de_cnv(raw: bytes, tabela: str, origem: str) -> TabelaDominio:
     )
 
 
+def _rotulos_de_dbf(valores: list[Any]) -> list[str]:
+    """Descrições de um ``.dbf``, com o CP850 lido como Windows-1252 refeito.
+
+    O cabeçalho do ``.dbf`` nem sempre diz a página de código certa (``C¢lera`` no
+    ``CID10.DBF`` do CMD).
+    """
+    textos = ["" if v is None else str(v).strip() for v in valores]
+    brutos: list[bytes] = []
+    for texto in textos:
+        for pagina in ("cp1252", "latin-1"):
+            try:
+                brutos.append(texto.encode(pagina))
+                break
+            except UnicodeEncodeError:
+                continue
+        else:
+            return textos  # já traz caractere de fora do Windows-1252: nada a refazer
+    return decodificar_linhas(brutos)[0]
+
+
 def tabela_de_dbf(
     caminho: Path,
     tabela: str,
@@ -363,11 +395,12 @@ def tabela_de_dbf(
         return None
     codigo = colunas[campo_codigo.upper()] if campo_codigo else quadro.columns[0]
     descricao = colunas[campo_descricao.upper()]
+    rotulos = _rotulos_de_dbf(quadro[descricao].to_list())
     avisos: Counter[str] = Counter()
     linhas: list[tuple[str | None, str, int, int, bool]] = []
     vistos: set[str] = set()
-    for i, (cod, desc) in enumerate(
-        zip(quadro[codigo].to_list(), quadro[descricao].to_list(), strict=True), 1
+    for i, (cod, rotulo) in enumerate(
+        zip(quadro[codigo].to_list(), rotulos, strict=True), 1
     ):
         cod_txt = None if cod is None else str(cod).strip()
         if not cod_txt:
@@ -377,7 +410,6 @@ def tabela_de_dbf(
             avisos["codigo_repetido"] += 1
             continue
         vistos.add(cod_txt)
-        rotulo = "" if desc is None else str(desc).strip()
         linhas.append((cod_txt, rotulo, i, 0, _ignorado(tabela, cod_txt, False)))
     return TabelaDominio(
         tabela,
@@ -520,10 +552,17 @@ def escolher_destino(pacote: Pacote, tabelas: list[TabelaDominio]) -> Destino:
     return destino
 
 
-def frame_dominio(tabelas: Iterable[TabelaDominio], pacote: Pacote) -> pl.DataFrame:
-    """Linhas do esquema do ADR para as tabelas de um pacote."""
+def frame_dominio(
+    tabelas: Iterable[TabelaDominio], pacote: Pacote, *, comum: bool = False
+) -> pl.DataFrame:
+    """Linhas do esquema do ADR para as tabelas de um pacote.
+
+    Com ``comum`` (``dominio-comum``) o início é o de :func:`inicio_dos_comuns`.
+    """
+    inicios = inicio_dos_comuns() if comum else {}
     colunas: dict[str, list[Any]] = {nome: [] for nome in SCHEMA}
     for t in tabelas:
+        inicio = inicios.get(t.tabela, pacote.inicio)
         for codigo, rotulo, sequencia, nivel, ignorado in t.linhas:
             colunas["tabela"].append(t.tabela)
             colunas["tipo_tabela"].append(t.tipo_tabela)
@@ -532,7 +571,7 @@ def frame_dominio(tabelas: Iterable[TabelaDominio], pacote: Pacote) -> pl.DataFr
             colunas["sequencia"].append(sequencia)
             colunas["nivel"].append(nivel)
             colunas["ignorado"].append(ignorado)
-            colunas["data_inicio_vigencia"].append(pacote.inicio)
+            colunas["data_inicio_vigencia"].append(inicio)
             colunas["data_fim_vigencia"].append(pacote.fim)
             colunas["arquivo_origem"].append(t.origem)
     return pl.DataFrame(colunas, schema=SCHEMA)
@@ -637,7 +676,7 @@ def _gravar(  # noqa: PLR0913
     converter: str,
     result: Any,
 ) -> None:
-    quadro = frame_dominio(tabelas, pacote)
+    quadro = frame_dominio(tabelas, pacote, comum=dataset_id == COMUM)
     escrito = writer_for(dataset_id, []).write_polars(
         quadro,
         path,

@@ -4,6 +4,7 @@ Os arquivos de ``tests/fixtures/dominios`` são cópias reais dos pacotes ``TAB_
 DATASUS (um por caso da Fase 0); nada é gerado à mão, exceto os casos de precedência.
 """
 
+import hashlib
 import tomllib
 import zipfile
 from datetime import date
@@ -16,11 +17,13 @@ pytest.importorskip("quantilica.analytics.lake")
 
 from quantilica.analytics.lake import scan_dataset  # noqa: E402
 
+from datasus_fetcher import lake as lake_module  # noqa: E402
 from datasus_fetcher import lake_dominios as ld  # noqa: E402
 from datasus_fetcher.lake import converter  # noqa: E402
 from datasus_fetcher.lake_cnv import (  # noqa: E402
     CnvBinario,
     decodificar,
+    decodificar_linhas,
     expandir_faixa,
     ler_cnv,
     marca_ignorado,
@@ -678,3 +681,114 @@ def test_invalido_so_como_palavra_inteira() -> None:
     assert marca_ignorado("Inválida") and marca_ignorado("Invalidos")
     assert not marca_ignorado("Invalidez permanente")
     assert not marca_ignorado("Invalidez")
+
+
+# -- correções da revisão de dezembro de 2026 ---------------------------------------
+
+
+def _linha(seq: int, descricao: str, codigos: str) -> str:
+    return f"{seq:>7}  {descricao:<51}{codigos}"
+
+
+def _ler(cabecalho: str, *linhas: str):
+    return ler_cnv("\r\n".join([cabecalho, *linhas]), "t")
+
+
+def test_sequencia_repetida_com_outra_descricao_e_outra_categoria() -> None:
+    cnv = _ler(
+        "5 1",
+        _linha(1, "Sem escolaridade", "0"),
+        _linha(4, "Fundamental II", "2,"),
+        _linha(4, "Médio", "3"),
+        _linha(4, "", "7"),  # continuação da última
+        _linha(4, "FUNDAMENTAL II", "8"),  # a mesma descrição: a mesma categoria
+    )
+    assert {c: v[1] for c, v in _por_codigo(cnv).items()} == {
+        "0": "Sem escolaridade",
+        "2": "Fundamental II",
+        "3": "Médio",
+        "7": "Médio",
+        "8": "Fundamental II",
+    }
+    assert cnv.avisos["sequencia_repetida"] == 1
+
+
+def test_lista_de_codigos_com_espacos_nao_desloca_a_coluna() -> None:
+    cnv = _ler("2 1", _linha(1, "BRASIL", "1       ,"), _linha(2, "CHILE", "2       ,"))
+    assert {c: v[1] for c, v in _por_codigo(cnv).items()} == {
+        "1": "BRASIL",
+        "2": "CHILE",
+    }
+    cnv = _ler(
+        "2 2",
+        _linha(1, "Ign/Branco", "  ,00, 0"),
+        _linha(2, "Cura", "1 ,01, 1"),
+        _linha(3, "Abandono", "2 ,02, 2"),
+    )
+    por = _por_codigo(cnv)
+    assert por["01"][1] == por["1"][1] == "Cura" and por["02"][1] == "Abandono"
+
+
+def test_categorias_sem_nenhuma_linha_viram_aviso() -> None:
+    cnv = _ler("1 7", _linha(1, "Tudo", "0000000-9999999"))
+    assert not cnv.linhas and cnv.avisos_relevantes["sem_linhas"] == 1
+
+
+@pytest.mark.parametrize(
+    ("texto", "pagina"),
+    [
+        ("COLOCADOR DE LIÇOS", "cp850"),
+        ("DIREÇÃO E AÇÃO", "cp850"),
+        ("SAÚDE BÉLICA", "cp850"),
+        ("Cólera, médico, não", "cp850"),
+        ("DIREÇÃO E AÇÃO", "cp1252"),
+        ("SAÚDE BÉLICA", "cp1252"),
+        ("Cólera, médico, não", "cp1252"),
+        ("FUSVAG–FSaúde", "cp1252"),
+        ("“Aspas” 1ª e 2º", "cp1252"),
+    ],
+)
+def test_pagina_de_codigo_por_linha(texto: str, pagina: str) -> None:
+    assert decodificar_linhas([texto.encode(pagina)])[0] == [texto]
+
+
+def test_arquivo_com_as_duas_paginas_de_codigo() -> None:
+    linhas = ["Médico".encode("cp1252")] * 3 + ["Maître é".encode("cp850"), b"ascii"]
+    textos, maioria = decodificar_linhas(linhas)
+    assert textos == ["Médico"] * 3 + ["Maître é", "ascii"] and maioria == "cp1252"
+
+
+def test_rotulos_de_dbf_em_cp850_lidos_como_windows() -> None:
+    errado = "Cólera".encode("cp850").decode("cp1252")
+    assert ld._rotulos_de_dbf([errado, None, " Febre "]) == ["Cólera", "", "Febre"]
+    assert ld._rotulos_de_dbf(["Cólera"]) == ["Cólera"]
+
+
+def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
+    inicios = ld.inicio_dos_comuns()
+    assert set(inicios) <= set(ld.comuns())
+    tabela = next(t for t, d in inicios.items() if d is not None)
+    sia = ld.pacotes()[("sia", "tab_sia")]
+    comum = ld.frame_dominio([_tabela(tabela)], sia, comum=True)
+    assert comum["data_inicio_vigencia"].to_list() == [inicios[tabela]]
+    assert inicios[tabela] < sia.inicio
+    proprio = ld.frame_dominio([_tabela(tabela)], sia)
+    assert proprio["data_inicio_vigencia"].to_list() == [sia.inicio]
+
+
+#: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
+#: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
+LISTAS_DA_REVISAO = (1, "d434d2e643fae413")
+
+
+def test_mudar_as_listas_pede_nova_revisao() -> None:
+    raiz = Path(ld.__file__).parent / "dominios"
+    resumo = hashlib.sha256()
+    for nome in ("comum.toml", "excecoes.toml", "pacotes.toml", "territorial.txt"):
+        resumo.update((raiz / nome).read_bytes().replace(b"\r\n", b"\n"))
+    atual = (lake_module.REVISAO_DOS_DOMINIOS, resumo.hexdigest()[:16])
+    assert atual == LISTAS_DA_REVISAO
+    assert all(
+        lake_module.REVISAO_DO_CONVERSOR[d] == lake_module.REVISAO_DOS_DOMINIOS
+        for d in ld.DATASETS_DE_PACOTE
+    )

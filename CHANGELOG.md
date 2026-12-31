@@ -17,6 +17,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `scripts/coerencia_idade.py`: confere a idade de um lake convertido contra nascimento e evento, e a fração de idade zero por mês do `sia-pa`; a paridade repete a regra do leitor e não via esses erros.
 - `dominio-colunas` declara no rodapé que foi gerado dos contratos (`quantilica.generated_from`), o que a auditoria do lake exige de um Parquet sem arquivo bruto.
 
+### Corrigido
+
+- Leitor de `.cnv` (`dominio-*`): a sequência repetida com outra descrição é outra categoria (antes o código levava o rótulo da primeira, como escolaridade 3 em "Fundamental II"); a coluna dos códigos não se desloca com espaços na lista (`1 ,01, 1`), o que esvaziava `pais` e cortava `encerra` e `imgvp`; CP850 e Windows-1252 decididos linha a linha, também em maiúsculas e nos rótulos de `.dbf`; tabela com categorias e nenhuma linha vira aviso (`sem_linhas`); fim do custo quadrático em categorias de muitos códigos.
+- `dominio-comum`: o início de vigência é o menor entre os sistemas que trazem a tabela (`[inicio]` de `comum.toml`).
+- `dominio-*` declaram revisão do conversor (`REVISAO_DOS_DOMINIOS`): sem ela, mudar o leitor ou as listas não regravava nada.
+
 ### Alterado
 
 - Camada única de conversão: `wrangle_datasus` deixa de converter datas, decimais e inteiros (`DATE_COLUMNS`, `FLOAT_COLUMNS`, `INTEGER_COLUMNS`) e de anular a lista global `SENTINEL_NULLS`; quem converte é o contrato.

@@ -99,6 +99,10 @@ SOURCE_ID = "datasus"
 #      propósito (reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos
 #      períodos): os períodos deles com o defeito estão em ``REVISAO_POR_PERIODO``.
 #
+#   1 dos ``dominio-*`` (``REVISAO_DOS_DOMINIOS``): o ZIP e o contrato não mudam quando
+#      mudam o leitor de ``.cnv`` ou as listas de ``dominios/``; suba-a junto
+#      (``tests/test_lake_dominios.py`` confere o hash das listas).
+#
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
     {
@@ -130,7 +134,9 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
         "sismama-hm",
     }
 )
+REVISAO_DOS_DOMINIOS = 1
 REVISAO_DO_CONVERSOR: dict[str, int] = {
+    **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
     # depois da 1: o dataset que está nas duas fica com a 2
     **{dataset: 2 for dataset in sorted(DATASETS_REVISAO_2)},
