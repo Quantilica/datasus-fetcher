@@ -7,8 +7,13 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Adicionado
+
+- `dominios/defs.toml`: os `.def` do TabWin que valem para cada dataset, por prioridade. Antes a proposta do mapa usava o `.def` que mais campos cobria, o que dava tabelas de outro agravo ou de mortalidade materna.
+
 ### Corrigido
 
+- `dominio-comum` perde a tabela `versao`, que é diferente no SIM e no SINASC; cada um passa a tê-la no seu `dominio-<sistema>` (revisão 2 do conversor dos `dominio-*`).
 - `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
 
 ## [0.27.0] - 2026-12-28

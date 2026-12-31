@@ -615,6 +615,71 @@ def test_proposta_territorio_fica_fora_do_dominio_e_tamanho_vem_do_cnv() -> None
     assert (proc.posicao, proc.tamanho) == (3, 1)  # W do .cnv, o .def só dá a posição
 
 
+def _contrato_de_campos(*pares: tuple[str, str]):
+    class _Campo:
+        def __init__(self, nome: str, fonte: str) -> None:
+            self.name, self.nome_na_fonte = nome, (fonte,)
+
+    class _Contrato:
+        fields = tuple(_Campo(n, f) for n, f in pares)
+
+    return _Contrato()
+
+
+def test_defs_toml_so_cita_datasets_e_pacotes_conhecidos() -> None:
+    arquivos = {arquivo for _, arquivo in ld.pacotes()}
+    assert ld.defs_do_mapa()
+    for dataset_id, chaves in ld.defs_do_mapa().items():
+        contrato(dataset_id)  # o dataset existe
+        assert chaves and len(set(chaves)) == len(chaves), dataset_id
+        for chave in chaves:
+            pacote, _, arquivo = chave.partition("/")
+            assert pacote in arquivos, chave
+            assert arquivo.lower().endswith(".def"), chave
+
+
+def test_cada_campo_vale_pelo_primeiro_def_da_lista_que_o_traz() -> None:
+    principal, reserva = ld.defs_do_mapa()["sia-am"]
+    campos = [
+        *ld.ler_def("SSexo, AP_SEXO, 1, CNV/SEXO.CNV\r\n", principal),
+        *ld.ler_def(
+            "SSexo, AP_SEXO, 1, CNV/OUTRA.CNV\r\nSRaca, AP_RACA, 1, CNV/RACA.CNV\r\n",
+            reserva,
+        ),
+        *ld.ler_def("SX, AP_SEXO, 1, CNV/TERCEIRA.CNV\r\n", "tab_sia/outro.def"),
+    ]
+    ct = _contrato_de_campos(("sexo", "AP_SEXO"), ("raca", "AP_RACA"))
+    sexo, raca = ld.propor_mapa("sia-am", ct, campos, "sia", {})
+    assert (sexo.dominio, raca.dominio) == ("dominio-sia/sexo", "dominio-sia/raca")
+
+
+def test_tabela_de_pacote_encerrado_nao_vai_para_o_comum() -> None:
+    campos = ld.ler_def(
+        "SFin, X, 1, CNV/FINANC.CNV\r\n", "tab_sih_200308-200712/RD.DEF"
+    )
+    (proposta,) = ld.propor_mapa(
+        "sih-x", _contrato_de_campos(("fin", "X")), campos, "sih", {}
+    )
+    assert proposta.dominio == "dominio-sih/financ"
+    vigente = ld.ler_def("SFin, X, 1, CNV/FINANC.CNV\r\n", "tab_sih/RD2008.DEF")
+    (atual,) = ld.propor_mapa(
+        "sih-x", _contrato_de_campos(("fin", "X")), vigente, "sih", {}
+    )
+    assert atual.dominio == "dominio-comum/financ"
+
+
+def test_agrupamento_escolhido_como_principal_nao_se_repete() -> None:
+    campos = ld.ler_def(
+        "SSexo, S, 1, CNV/SEXO.CNV\r\nSFaixa, S, 1, CNV/FAIXA.CNV\r\n", "x.def"
+    )
+    tipos = {"sexo": "agrupamento", "faixa": "agrupamento"}
+    (p,) = ld.propor_mapa(
+        "sia-x", _contrato_de_campos(("sexo", "S")), campos, "sia", tipos
+    )
+    assert p.dominio == "dominio-sia/sexo"
+    assert p.agrupamentos == ("dominio-sia/faixa",) and p.outras == 0
+
+
 def test_comum_toml_e_pacotes_toml_validos() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     for nome in ("comum.toml", "excecoes.toml", "pacotes.toml"):
@@ -834,7 +899,7 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (1, "d434d2e643fae413")
+LISTAS_DA_REVISAO = (2, "b6d84933dae9f5dd")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:

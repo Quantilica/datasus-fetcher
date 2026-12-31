@@ -182,6 +182,13 @@ def inicio_dos_comuns() -> dict[str, date | None]:
     return {tabela: _data(texto) for tabela, texto in dados.items()}
 
 
+@cache
+def defs_do_mapa() -> dict[str, tuple[str, ...]]:
+    """Os ``.def`` de cada dataset, por prioridade (``dominios/defs.toml``)."""
+    dados = tomllib.loads(_recurso("defs.toml"))["datasets"]
+    return {dataset: tuple(chaves) for dataset, chaves in dados.items()}
+
+
 def pacote_de(path: Path) -> Pacote | None:
     """O pacote de um ZIP do bruto (``_auxiliar/<sistema>/<arquivo>@<carimbo>.zip``)."""
     if path.suffix.lower() != ".zip" or path.parent.parent.name != "_auxiliar":
@@ -867,8 +874,12 @@ class Proposta:
     """Alvos fora do esquema de domínio (``<dataset>/<tabela>``), só para revisão."""
 
 
-def dataset_do_dominio(tabela: str, sistema: str) -> str:
-    """Dataset onde a tabela está (ou deveria estar): comum, do sistema ou outro."""
+def dataset_do_dominio(tabela: str, sistema: str, *, vigente: bool = True) -> str:
+    """Dataset onde a tabela está (ou deveria estar): comum, do sistema ou outro.
+
+    ``dominio-comum`` só tem tabela de pacote vigente; a de pacote encerrado
+    (``vigente=False``) fica no domínio do sistema.
+    """
     externo = excecoes().get("alvo_externo", {}).get(tabela)
     if externo:
         return str(externo)
@@ -876,9 +887,16 @@ def dataset_do_dominio(tabela: str, sistema: str) -> str:
         return "base-territorial-conversao"
     if _CIR.match(tabela):
         return "cir-pendente"
-    if comuns().get(tabela) is not None:
+    if vigente and comuns().get(tabela) is not None:
         return COMUM
     return f"{PREFIXO}{sistema}"
+
+
+def _def_de_pacote_vigente(arquivo_def: str, sistema: str) -> bool:
+    """Se o ``.def`` (``<pacote>/<arquivo>``) é de um pacote vigente do sistema."""
+    pacote, barra, _ = arquivo_def.partition("/")
+    achado = pacotes().get((sistema, pacote)) if barra else None
+    return achado is None or achado.vigente
 
 
 def campos_por_def(campos: Iterable[DefCampo]) -> dict[str, dict[str, list[DefCampo]]]:
@@ -903,6 +921,28 @@ def escolher_def(
     return melhor
 
 
+def campos_do_dataset(
+    dataset_id: str, contrato: Any, campos: Iterable[DefCampo]
+) -> dict[str, list[DefCampo]]:
+    """``{campo da fonte: linhas do .def que vale para ele}`` num dataset.
+
+    Com o dataset em ``defs.toml`` (e ``arquivo_def`` no formato
+    ``<pacote>/<arquivo>``), cada campo vale pelo primeiro ``.def`` da lista que o traz.
+    Fora dele, vale o ``.def`` que mais campos do contrato cobre.
+    """
+    por_def = campos_por_def(campos)
+    chaves = [c for c in defs_do_mapa().get(dataset_id, ()) if c in por_def]
+    if not chaves:
+        fontes = {f for c in contrato.fields for f in _fontes_da_coluna(c)}
+        escolhido = escolher_def(fontes, por_def)
+        chaves = [escolhido] if escolhido else []
+    saida: dict[str, list[DefCampo]] = {}
+    for chave in chaves:
+        for campo, linhas in por_def[chave].items():
+            saida.setdefault(campo, linhas)
+    return saida
+
+
 def _fontes_da_coluna(campo: Any) -> list[str]:
     fontes = getattr(campo, "nome_na_fonte", None) or ()
     return [str(f).upper() for f in fontes]
@@ -918,9 +958,10 @@ def propor_mapa(
 ) -> list[Proposta]:
     """Sugere ``dominio`` e ``dominios_agrupamento`` por coluna, pelo ``.def``.
 
-    Cruza o ``nome_na_fonte`` de cada coluna com os campos do ``.def`` que mais cobre
-    o contrato. Entre as tabelas do campo vale a primeira de tipo ``rotulo`` (linha
-    ``S`` antes de ``L``), e as de ``agrupamento`` viram ``dominios_agrupamento``.
+    Cruza o ``nome_na_fonte`` de cada coluna com os campos dos ``.def`` do dataset
+    (:func:`campos_do_dataset`). Entre as tabelas do campo vale a primeira de tipo
+    ``rotulo`` (linha ``S`` antes de ``L``), e as de ``agrupamento`` viram
+    ``dominios_agrupamento``.
 
     Args:
         dataset_id: Dataset do contrato.
@@ -932,15 +973,11 @@ def propor_mapa(
     Returns:
         Uma proposta por coluna que o ``.def`` decodifica, na ordem do contrato.
     """
-    por_def = campos_por_def(campos)
-    fontes = {f for c in contrato.fields for f in _fontes_da_coluna(c)}
-    escolhido = escolher_def(fontes, por_def)
-    if escolhido is None:
-        return []
+    do_dataset = campos_do_dataset(dataset_id, contrato, campos)
     saida: list[Proposta] = []
     for coluna in contrato.fields:
         for fonte in _fontes_da_coluna(coluna):
-            linhas = por_def[escolhido].get(fonte)
+            linhas = do_dataset.get(fonte)
             if not linhas:
                 continue
             saida.append(
@@ -976,7 +1013,9 @@ def _proposta(
         return c.arquivo.rsplit(".", 1)[0]
 
     def alvo(c: DefCampo) -> str:
-        return f"{dataset_do_dominio(tabela(c), sistema)}/{tabela(c)}"
+        vigente = _def_de_pacote_vigente(c.arquivo_def, sistema)
+        dataset = dataset_do_dominio(tabela(c), sistema, vigente=vigente)
+        return f"{dataset}/{tabela(c)}"
 
     def rotulo_do(c: DefCampo) -> bool:
         return tipos.get(tabela(c), "rotulo") == "rotulo"
@@ -991,7 +1030,9 @@ def _proposta(
         )  # fmt: skip
     principais = [c for c in internos if rotulo_do(c)] or internos
     principal = principais[0]
-    agrupamentos = tuple(alvo(c) for c in internos if not rotulo_do(c))
+    agrupamentos = tuple(
+        alvo(c) for c in internos if not rotulo_do(c) and c is not principal
+    )
     nome = tabela(principal)
     tamanho = larguras.get(nome) if principal.posicao is not None else None
     return Proposta(
@@ -1024,10 +1065,7 @@ def divergencias_def(
     Uma coluna do ``.def`` com tabela e sem ``dominio`` no contrato só é listada
     (``sem_dominio``) em dataset que já tem ao menos uma coluna mapeada.
     """
-    por_def = campos_por_def(campos)
-    fontes = {f for c in contrato.fields for f in _fontes_da_coluna(c)}
-    escolhido = escolher_def(fontes, por_def)
-    campos_def = por_def.get(escolhido or "", {})
+    campos_def = campos_do_dataset(dataset_id, contrato, campos)
     mapeadas = [c for c in contrato.fields if getattr(c, "dominio", None)]
     saida: list[str] = []
     for coluna in contrato.fields:

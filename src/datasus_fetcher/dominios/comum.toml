@@ -184,7 +184,6 @@ to_micibgemun = "sia"
 to_regsaudmun = "sia"
 tp_finan = "sia"
 ufalfa = "sih"
-versao = "sim"
 
 # Início de vigência das tabelas acima que valem antes do pacote de origem: o menor
 # entre os pacotes vigentes (`pacotes.toml`) que trazem a tabela; vazio quando um deles

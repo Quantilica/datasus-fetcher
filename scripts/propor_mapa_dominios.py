@@ -10,9 +10,8 @@ Uso (``uv run`` no worktree, com o extra ``analysis``)::
 
 ``<pasta _auxiliar>`` tem a forma do bruto: ``<sistema>/<pacote>.zip``. Vale também
 ``<sistema>/zips/*.zip``: passe a pasta que contém as pastas de sistema, e ``zips/`` é
-descido sozinho. Só os pacotes
-vigentes (fim nulo) de cada sistema entram. Os ``.def`` são lidos dos ZIPs, sem
-extrair nada para o disco.
+descido sozinho. Os ``.def`` são lidos dos ZIPs, sem extrair nada para o disco; os
+de cada dataset, por prioridade, estão em ``dominios/defs.toml``.
 
 O prefixo do dataset diz o sistema (``sia-pa`` → ``sia``). Sem ``.def`` que cubra o
 contrato, o dataset sai com zero colunas.
@@ -54,27 +53,34 @@ def sistema_do_dataset(dataset_id: str) -> str | None:
     return PREFIXO_SISTEMA.get(dataset_id.split("-", 1)[0])
 
 
-def zips_vigentes(raiz: Path, sistema: str) -> list[Path]:
-    """ZIPs dos pacotes vigentes do sistema (sem carimbo repetido)."""
+def zips_dos_pacotes(raiz: Path, sistema: str) -> list[Path]:
+    """ZIPs dos pacotes conhecidos do sistema, o mais novo de cada um.
+
+    Os encerrados vêm primeiro: no mesmo nome de tabela vale a do pacote vigente.
+    """
     pasta = raiz / sistema
     pasta = pasta / "zips" if (pasta / "zips").is_dir() else pasta
-    achados = []
-    for z in sorted(pasta.glob("*.zip")):
-        nome = ld._STAMP.sub("", z.stem).lower()
-        pacote = ld.pacotes().get((sistema, nome))
-        if pacote is not None and pacote.vigente:
-            achados.append(z)
-    return achados
+    achados: dict[str, tuple[bool, Path]] = {}
+    for z in sorted(pasta.glob("*.zip")):  # o carimbo mais novo vem por último
+        pacote = ld.pacotes().get((sistema, ld._STAMP.sub("", z.stem).lower()))
+        if pacote is not None:
+            achados[pacote.arquivo] = (pacote.vigente, z)
+    return [z for _, z in sorted(achados.values())]
 
 
 def ler_campos(zips: list[Path]) -> list[ld.DefCampo]:
-    """Linhas dos ``.def`` de cada ZIP (lidos em memória)."""
+    """Linhas dos ``.def`` de cada ZIP (lidos em memória).
+
+    ``arquivo_def`` sai como ``<pacote>/<arquivo>``, a chave de ``defs.toml``.
+    """
     campos: list[ld.DefCampo] = []
     for z in zips:
+        pacote = ld._STAMP.sub("", z.stem).lower()
         with zipfile.ZipFile(z) as zf:
             for info in zf.infolist():
                 if info.filename.lower().endswith(".def"):
-                    campos.extend(ld.ler_def(zf.read(info), Path(info.filename).name))
+                    nome = f"{pacote}/{Path(info.filename).name}"
+                    campos.extend(ld.ler_def(zf.read(info), nome))
     return campos
 
 
@@ -140,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         total[dataset_id] = len(ct.fields)
         if sistema not in cache:
-            zips = zips_vigentes(args.auxiliar, sistema)
+            zips = zips_dos_pacotes(args.auxiliar, sistema)
             tipos_e_larguras = ({}, {}) if args.divergencias else tipos_do_pacote(zips)
             cache[sistema] = (ler_campos(zips), *tipos_e_larguras)
         campos, tipos, larguras = cache[sistema]

@@ -104,9 +104,10 @@ SOURCE_ID = "datasus"
 #      (``idade._IDADE_TRUNCADA``). A assinatura do contrato não mudou, e sem a revisão
 #      o build dava os dois por em dia, com a idade errada.
 #
-#   1 dos ``dominio-*`` (``REVISAO_DOS_DOMINIOS``): o ZIP e o contrato não mudam quando
+#   ``REVISAO_DOS_DOMINIOS``, dos ``dominio-*``: o ZIP e o contrato não mudam quando
 #      mudam o leitor de ``.cnv`` ou as listas de ``dominios/``; suba-a junto
-#      (``tests/test_lake_dominios.py`` confere o hash das listas).
+#      (``tests/test_lake_dominios.py`` confere o hash das listas). 2: ``versao`` saiu
+#      do ``dominio-comum`` (SIM e SINASC têm tabelas diferentes).
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
@@ -140,7 +141,7 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
     }
 )
 DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
-REVISAO_DOS_DOMINIOS = 1
+REVISAO_DOS_DOMINIOS = 2
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
