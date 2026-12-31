@@ -58,12 +58,25 @@ REPO = AQUI.parent
 LISTA = AQUI / "paridade_diferencas.json"
 TETOS = AQUI / "paridade_tetos.json"
 RESULTADO = AQUI / "paridade_resultado.json"
-ANALYTICS_SRC = Path(
-    os.environ.get(
-        "ANALYTICS_SRC",
-        "/home/dk/Projetos/Quantilica/quantilica-analytics/.worktrees/datasus-dominios/src",
-    )
-)
+
+
+def _analytics_src() -> Path:
+    """``ANALYTICS_SRC``, ou o ``quantilica-analytics`` ao lado deste repositório.
+
+    O worktree ``datasus-dominios`` vem antes da cópia principal, que pode não ter ainda
+    o que estes contratos usam.
+    """
+    if definido := os.environ.get("ANALYTICS_SRC"):
+        return Path(definido)
+    for pasta in REPO.parents:
+        irmao = pasta / "quantilica-analytics"
+        for src in (irmao / ".worktrees" / "datasus-dominios" / "src", irmao / "src"):
+            if src.is_dir():
+                return src
+    return REPO.parent / "quantilica-analytics" / "src"
+
+
+ANALYTICS_SRC = _analytics_src()
 
 #: Os 16 conjuntos com arquivos recusados no ensaio de 24 e 25/12/2026.
 RECUSADOS = (
