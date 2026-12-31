@@ -6,12 +6,17 @@ TabWin e imprime a sugestão em TSV, para revisão humana. NÃO altera nenhum co
 Uso (``uv run`` no worktree, com o extra ``analysis``)::
 
     python scripts/propor_mapa_dominios.py <pasta _auxiliar> [--dataset sia-pa ...]
-        [--formato tsv|diff] [--divergencias] [--externos ARQ]
+        [--formato tsv|diff|campos] [--divergencias] [--externos ARQ]
 
 ``<pasta _auxiliar>`` tem a forma do bruto: ``<sistema>/<pacote>.zip``. Vale também
 ``<sistema>/zips/*.zip``: passe a pasta que contém as pastas de sistema, e ``zips/`` é
 descido sozinho. Os ``.def`` são lidos dos ZIPs, sem extrair nada para o disco; os
 de cada dataset, por prioridade, estão em ``dominios/defs.toml``.
+
+``--formato campos`` imprime o recorte dos ``.def`` que os contratos usam, uma linha por
+(dataset, campo, ``.def``) com as tabelas. É o retrato versionado em
+``tests/fixtures/dominios/def_campos.tsv``, contra o qual o teste confere as chaves
+``dominio`` sem precisar dos pacotes.
 
 O prefixo do dataset diz o sistema (``sia-pa`` → ``sia``). Sem ``.def`` que cubra o
 contrato, o dataset sai com zero colunas.
@@ -95,6 +100,36 @@ def tipos_do_pacote(zips: list[Path]) -> tuple[dict[str, str], dict[str, int]]:
     return tipos, larguras
 
 
+def linhas_de_campos(
+    dataset_id: str, contrato_: object, campos: list[ld.DefCampo], sistema: str
+) -> list[str]:
+    """``dataset\tcampo\tdef\ttabela,tabela`` dos campos que o contrato tem.
+
+    Tabela de outra fonte ou esquema (município, território) só entra quando o campo
+    não tem nenhuma do sistema, e uma só: basta para o teste saber que o campo existe.
+    """
+    do_dataset = ld.campos_do_dataset(dataset_id, contrato_, campos)
+    fontes = {f.upper() for c in contrato_.fields for f in c.nome_na_fonte or ()}
+    saida: list[str] = []
+    for campo in sorted(fontes & set(do_dataset)):
+        tabelas = {}
+        for linha in do_dataset[campo]:
+            tabelas.setdefault(linha.arquivo.rsplit(".", 1)[0], linha.arquivo_def)
+        internas = {
+            t: d
+            for t, d in tabelas.items()
+            if ld.eh_dominio(ld.dataset_do_dominio(t, sistema))
+        }
+        usadas = internas or dict(sorted(tabelas.items())[:1])
+        por_def: dict[str, list[str]] = {}
+        for tabela, arquivo_def in sorted(usadas.items()):
+            por_def.setdefault(arquivo_def, []).append(tabela)
+        saida += [
+            f"{dataset_id}\t{campo}\t{d}\t{','.join(ts)}" for d, ts in por_def.items()
+        ]
+    return saida
+
+
 def imprimir(p: ld.Proposta, formato: str) -> None:
     """Uma proposta, em TSV ou como diff de contrato."""
     if formato == "tsv":
@@ -119,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("auxiliar", type=Path)
     ap.add_argument("--dataset", action="append", help="só estes datasets")
-    ap.add_argument("--formato", choices=["tsv", "diff"], default="tsv")
+    ap.add_argument("--formato", choices=["tsv", "diff", "campos"], default="tsv")
     ap.add_argument("--divergencias", action="store_true", help="lista contrato × .def")
     ap.add_argument(
         "--externos",
@@ -147,11 +182,16 @@ def main(argv: list[str] | None = None) -> int:
         total[dataset_id] = len(ct.fields)
         if sistema not in cache:
             zips = zips_dos_pacotes(args.auxiliar, sistema)
-            tipos_e_larguras = ({}, {}) if args.divergencias else tipos_do_pacote(zips)
+            sem_tipos = args.divergencias or args.formato == "campos"
+            tipos_e_larguras = ({}, {}) if sem_tipos else tipos_do_pacote(zips)
             cache[sistema] = (ler_campos(zips), *tipos_e_larguras)
         campos, tipos, larguras = cache[sistema]
         if args.divergencias:
             for linha in ld.divergencias_def(dataset_id, ct, campos):
+                print(linha)
+            continue
+        if args.formato == "campos":
+            for linha in linhas_de_campos(dataset_id, ct, campos, sistema):
                 print(linha)
             continue
         for p in ld.propor_mapa(dataset_id, ct, campos, sistema, tipos, larguras):
@@ -166,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.externos and not args.divergencias:
         cabecalho = "dataset\tcoluna\tnome_na_fonte\talvo_sugerido"
         args.externos.write_text("\n".join([cabecalho, *externos, ""]), "utf-8")
-    if not args.divergencias:
+    if not args.divergencias and args.formato != "campos":
         print(
             f"# colunas com dominio em outra fonte/esquema: {len(externos)}",
             file=sys.stderr,

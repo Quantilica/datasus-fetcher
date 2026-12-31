@@ -51,6 +51,7 @@ descricao = "Data de nascimento do paciente."
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-ciha/sexo"
 descricao = "Sexo do paciente (código da fonte)."
 
 [[coluna]]
@@ -110,6 +111,10 @@ descricao = "Diagnóstico principal segundo a CID-10."
 nome = "cid_diagnostico_secundario"
 nome_na_fonte = ["DIAG_SECUN"]
 tipo = "string"
+dominio = "dominio-ciha/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-ciha/cid10cap", "dominio-comum/cid10grupos", "dominio-comum/cid10grupo", "dominio-ciha/cid10cac", "dominio-comum/cid10grupoc"]
 chave_cruzamento = true
 descricao = "Diagnóstico secundário segundo a CID-10."
 
@@ -117,6 +122,7 @@ descricao = "Diagnóstico secundário segundo a CID-10."
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
+dominio = "dominio-comum/saidaperm"
 descricao = "Código do motivo de cobrança ou saída."
 
 [[coluna]]
@@ -219,6 +225,7 @@ descricao = "Código CNES do estabelecimento de saúde (7 dígitos)."
 nome = "codigo_fonte_remuneracao"
 nome_na_fonte = ["FONTE"]
 tipo = "string"
+dominio = "dominio-ciha/fonte"
 descricao = "Código da fonte de remuneração do atendimento."
 
 [[coluna]]
@@ -231,6 +238,7 @@ descricao = "CNPJ ou código do consórcio intermunicipal de saúde, quando apli
 nome = "codigo_modalidade"
 nome_na_fonte = ["MODALIDADE"]
 tipo = "string"
+dominio = "dominio-ciha/modalidade"
 descricao = "Código da modalidade do atendimento."
 
 [[coluna]]

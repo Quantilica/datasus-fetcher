@@ -10,6 +10,9 @@ max_invalid_frac = 1.0
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -33,6 +36,7 @@ descricao = "Data da Notificação. Data de preenchimento da ficha de notificaç
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
@@ -98,12 +102,16 @@ descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do c
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -118,6 +126,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -151,12 +160,14 @@ descricao = "Código (tipo, identificação ou classificação) registrado na fi
 nome = "cli_cutane"
 nome_na_fonte = ["CLI_CUTANE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Presença de lesão Cutânea. Informar o tipo de lesão que o paciente apresenta."
 
 [[coluna]]
 nome = "cli_mucosa"
 nome_na_fonte = ["CLI_MUCOSA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Presença de lesão mucosa. Informar o tipo de lesão que o paciente apresenta."
 
 [[coluna]]
@@ -169,24 +180,28 @@ descricao = "Manifestação clínica registrada na ficha de Leishmaniose Tegumen
 nome = "cli_cicatr"
 nome_na_fonte = ["CLI_CICATR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Em caso de presença de lesão Mucosa, há presença de cicatrizes cutâneas. Informar se há presença de cicatriz cutânea em casos de presença de lesão mucosa."
 
 [[coluna]]
 nome = "lab_parasi"
 nome_na_fonte = ["LAB_PARASI"]
 tipo = "string"
+dominio = "dominio-sinan/posnegnr"
 descricao = "Parasitológico Direto. Informar o resultado do exame do parasitológico direto."
 
 [[coluna]]
 nome = "lab_irm"
 nome_na_fonte = ["LAB_IRM"]
 tipo = "string"
+dominio = "dominio-sinan/posnegnr"
 descricao = "IRM. Informar o resultado do IRM (Intradermoreação de Montenegro)."
 
 [[coluna]]
 nome = "lab_histop"
 nome_na_fonte = ["LAB_HISTOP"]
 tipo = "string"
+dominio = "dominio-sinan/compalta"
 descricao = "Histopatologia. Informar o resultado do exame histopatológico."
 
 [[coluna]]
@@ -199,6 +214,7 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "clas_forma"
 nome_na_fonte = ["CLAS_FORMA"]
 tipo = "string"
+dominio = "dominio-sinan/cutamuco"
 descricao = "Forma Clínica. Informar a forma clínica."
 
 [[coluna]]
@@ -214,6 +230,7 @@ descricao = "Data do Início do Tratamento. Informar a data do início do tratam
 nome = "tra_droga"
 nome_na_fonte = ["TRA_DROGA_"]
 tipo = "string"
+dominio = "dominio-sinan/antimo"
 descricao = "Droga Inicial Administrada. Informar o medicamento prescrito para o tratamento inicial."
 
 [[coluna]]
@@ -226,6 +243,7 @@ descricao = "Peso. Informar o peso do paciente em Kg."
 nome = "tra_dose"
 nome_na_fonte = ["TRA_DOSE"]
 tipo = "string"
+dominio = "dominio-sinan/fxdose"
 descricao = "Dose Prescrita em mg/kg/dia Sb+5. Informar a dose prescrita para o tratamento do paciente."
 
 [[coluna]]
@@ -438,6 +456,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -451,6 +470,8 @@ descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (camp
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxidad2net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net", "dominio-sinan/fxltanet"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -482,12 +503,14 @@ descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arqui
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -621,6 +644,7 @@ descricao = "Ocupação. Nomes e códigos das ocupações e ramos de atividades 
 nome = "cli_co_hiv"
 nome_na_fonte = ["CLI_CO_HIV"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Co-infecção HIV. Informar se o paciente apresenta co-infecção LTA/HIV."
 
 [[coluna]]
@@ -633,30 +657,36 @@ descricao = "Tipo de Entrada. Informar o tipo de entrada do caso."
 nome = "tra_outr_n"
 nome_na_fonte = ["TRA_OUTR_N"]
 tipo = "string"
+dominio = "dominio-sinan/antimo1"
 descricao = "Outra Droga Utilizada, na Falência do Tratamento Inicial. Informar qual droga foi utilizada na falência do tratamento inicial."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdescb"
 descricao = "Critério de confirmação. Informar o critério de confirmação."
 
 [[coluna]]
 nome = "con_class"
 nome_na_fonte = ["CON_CLASS_"]
 tipo = "string"
+dominio = "dominio-sinan/classltanet"
 descricao = "Classificação epidemiológica."
 
 [[coluna]]
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
+dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência."
 
 [[coluna]]
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 chave_cruzamento = true
 descricao = "UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelment e infectado."
 
@@ -664,12 +694,14 @@ descricao = "UF (provável da fonte de infecção). Sigla da unidade federada on
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios."
 
@@ -677,12 +709,14 @@ descricao = "Município (provável da fonte de infecção). Código do municípi
 nome = "codigo_doenca_trabalho"
 nome_na_fonte = ["DOENCA_TRA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doença relacionada ao Trabalho. Informar se a doença está relacionada ao ambiente de trabalho do paciente."
 
 [[coluna]]
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evoltanet"
 descricao = "Evolução do caso. Informar a evolução do caso."
 
 [[coluna]]
@@ -740,12 +774,14 @@ descricao = "Informações complementares e observações Data de deslocamento 3
 nome = "codigo_uf_des1"
 nome_na_fonte = ["CO_UF_DES1"]
 tipo = "string"
+dominio = "dominio-sinan/ufcodigo"
 descricao = "Informações complementares e observações UF deslocamento 1. 1."
 
 [[coluna]]
 nome = "codigo_uf_des2"
 nome_na_fonte = ["CO_UF_DES2"]
 tipo = "string"
+dominio = "dominio-sinan/ufcodigo"
 descricao = "Informações complementares e observações UF deslocamento 2. 2."
 
 [[coluna]]
@@ -758,12 +794,14 @@ descricao = "Informações complementares e. 3."
 nome = "mun_des1"
 nome_na_fonte = ["MUN_DES1"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Informações complementares e observações Município deslocamento 1. mento_1."
 
 [[coluna]]
 nome = "mun_des2"
 nome_na_fonte = ["MUN_DES2"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Informações complementares e observações Município deslocamento 2. mento_2."
 
 [[coluna]]

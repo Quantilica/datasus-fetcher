@@ -22,6 +22,9 @@ descricao = "UF da unidade de saúde solicitante (inferido do nome do campo; sem
 nome = "codigo_municipio_unidade_solicitante"
 nome_na_fonte = ["CO_US_IBGE"]
 tipo = "string"
+dominio = "dominio-siscolo/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município da unidade de saúde solicitante (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
@@ -29,12 +32,16 @@ descricao = "Município da unidade de saúde solicitante (código IBGE) (inferid
 nome = "codigo_regiao_unidade_solicitante"
 nome_na_fonte = ["REGUS"]
 tipo = "string"
+dominio = "dominio-siscolo/regiao"
 descricao = "Região de saúde da unidade solicitante (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_municipio_residencia_paciente"
 nome_na_fonte = ["CO_PAC_IBG"]
 tipo = "string"
+dominio = "dominio-siscolo/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de residência da paciente (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
@@ -48,6 +55,7 @@ descricao = "UF de residência da paciente (inferido do nome do campo; sem defin
 nome = "codigo_escolaridade_paciente"
 nome_na_fonte = ["CO_PAC_ESC"]
 tipo = "string"
+dominio = "dominio-siscolo/escolaridade"
 descricao = "Escolaridade da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -69,12 +77,14 @@ descricao = "Idade da paciente (inferido do nome do campo; sem definição na do
 nome = "codigo_regiao_residencia"
 nome_na_fonte = ["REGRESID"]
 tipo = "string"
+dominio = "dominio-siscolo/regiao"
 descricao = "Região de saúde de residência da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_cnes"
 nome_na_fonte = ["CO_CNES"]
 tipo = "string"
+dominio = "dominio-siscolo/tb_lab"
 chave_cruzamento = true
 descricao = "Código CNES do estabelecimento responsável pelo laudo (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
@@ -82,6 +92,9 @@ descricao = "Código CNES do estabelecimento responsável pelo laudo (inferido d
 nome = "codigo_municipio_laboratorio"
 nome_na_fonte = ["CLABIBGE"]
 tipo = "string"
+dominio = "dominio-siscolo/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município do laboratório (código IBGE) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
@@ -101,6 +114,7 @@ descricao = "Campo do laudo do SISCOLO (`CLABCID`); sem dicionário oficial no F
 nome = "codigo_regiao_laboratorio"
 nome_na_fonte = ["REGLAB"]
 tipo = "string"
+dominio = "dominio-siscolo/regiao"
 descricao = "Região de saúde do laboratório (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -122,42 +136,49 @@ descricao = "Ano de competência; coincide com a partição ano e não é gravad
 nome = "codigo_faixa_etaria"
 nome_na_fonte = ["CO_FX_ETAR"]
 tipo = "string"
+dominio = "dominio-siscolo/fetaria"
 descricao = "Faixa etária da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_citologia_escamosa"
 nome_na_fonte = ["CO_CIT_ESC"]
 tipo = "string"
+dominio = "dominio-siscolo/atipindesc"
 descricao = "Campo do laudo do SISCOLO (`CO_CIT_ESC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
 nome = "codigo_citologia_glandular"
 nome_na_fonte = ["CO_CIT_GLA"]
 tipo = "string"
+dominio = "dominio-siscolo/atipindgla"
 descricao = "Campo do laudo do SISCOLO (`CO_CIT_GLA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
 nome = "codigo_citologia_indeterminada"
 nome_na_fonte = ["CO_CIT_IND"]
 tipo = "string"
+dominio = "dominio-siscolo/atipindind"
 descricao = "Campo do laudo do SISCOLO (`CO_CIT_IND`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
 nome = "codigo_citologia_escamosa_outros"
 nome_na_fonte = ["O_CIT_ESCA"]
 tipo = "string"
+dominio = "dominio-siscolo/aticelesc"
 descricao = "Campo do laudo do SISCOLO (`O_CIT_ESCA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
 nome = "codigo_citologia_glandular_outros"
 nome_na_fonte = ["O_CIT_GLAN"]
 tipo = "string"
+dominio = "dominio-siscolo/aticelglan"
 descricao = "Campo do laudo do SISCOLO (`O_CIT_GLAN`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
 nome = "codigo_colposcopia"
 nome_na_fonte = ["CO_COLP"]
 tipo = "string"
+dominio = "dominio-siscolo/colposco"
 descricao = "Campo do laudo do SISCOLO (`CO_COLP`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
@@ -170,6 +191,7 @@ descricao = "Campo do laudo do SISCOLO (`CO_RES_TIP`) sobre achados do exame (at
 nome = "codigo_resultado_localizacao"
 nome_na_fonte = ["CO_RES_LOC"]
 tipo = "string"
+dominio = "dominio-siscolo/localizacao"
 descricao = "Campo do laudo do SISCOLO (`CO_RES_LOC`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
@@ -200,6 +222,7 @@ descricao = "Campo do laudo do SISCOLO (`CO_NEO_ADE`) sobre achados do exame (at
 nome = "codigo_grau_diferenciacao"
 nome_na_fonte = ["CO_DIF_GRA"]
 tipo = "string"
+dominio = "dominio-siscolo/difgrau"
 descricao = "Campo do laudo do SISCOLO (`CO_DIF_GRA`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
@@ -242,6 +265,7 @@ descricao = "Campo do laudo do SISCOLO (`O_EXTEN_VA`) sobre achados do exame (at
 nome = "codigo_margem_cirurgica"
 nome_na_fonte = ["CO_MARG"]
 tipo = "string"
+dominio = "dominio-siscolo/margem"
 descricao = "Campo do laudo do SISCOLO (`CO_MARG`) sobre achados do exame (atipias, células, neoplasias, extensão, margens ou resultados); sem dicionário oficial no FTP."
 
 [[coluna]]
@@ -692,12 +716,14 @@ descricao = "Campo do laudo do SISCOLO (`CMARIMPAVA`) sobre achados do exame (at
 nome = "codigo_intervalo_coleta_resultado"
 nome_na_fonte = ["DINTCOLETA"]
 tipo = "string"
+dominio = "dominio-comum/intcoleta"
 descricao = "Dias entre a coleta e o recebimento da amostra (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_intervalo_resultado_entrega"
 nome_na_fonte = ["DINTRESULT"]
 tipo = "string"
+dominio = "dominio-comum/intresultado"
 descricao = "Dias entre o recebimento e o resultado (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -710,6 +736,7 @@ descricao = "Dias entre a coleta e o resultado (inferido do nome do campo; sem d
 nome = "codigo_raca_cor_paciente"
 nome_na_fonte = ["CO_PAC_RAC"]
 tipo = "string"
+dominio = "dominio-siscolo/racacor"
 descricao = "Raça/cor da paciente (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

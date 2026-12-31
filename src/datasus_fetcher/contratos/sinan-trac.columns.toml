@@ -45,6 +45,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -65,6 +66,7 @@ descricao = "Unidade de saúde ou outra fonte notificadora."
 nome = "codigo_inqueri"
 nome_na_fonte = ["CS_INQUERI"]
 tipo = "string"
+dominio = "dominio-sinan/inquerito"
 descricao = "Indica caso identificado em inquérito (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -84,18 +86,22 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "id_muni_re"
 nome_na_fonte = ["ID_MUNI_RE"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município. Código do."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -127,36 +133,42 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "forma_tf"
 nome_na_fonte = ["FORMA_TF"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TF`)."
 
 [[coluna]]
 nome = "forma_ti"
 nome_na_fonte = ["FORMA_TI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TI`)."
 
 [[coluna]]
 nome = "forma_ts"
 nome_na_fonte = ["FORMA_TS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TS`)."
 
 [[coluna]]
 nome = "forma_tt"
 nome_na_fonte = ["FORMA_TT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TT`)."
 
 [[coluna]]
 nome = "forma_co"
 nome_na_fonte = ["FORMA_CO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_CO`)."
 
 [[coluna]]
 nome = "encaminha"
 nome_na_fonte = ["ENCAMINHA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`ENCAMINHA`)."
 
 [[coluna]]

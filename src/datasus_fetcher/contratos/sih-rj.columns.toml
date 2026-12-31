@@ -28,12 +28,14 @@ descricao = "Mês de competência de processamento (1 a 12); coincide com a part
 nome = "especialidade"
 nome_na_fonte = ["ESPEC"]
 tipo = "string"
+dominio = "dominio-sih/leitos"
 descricao = "Especialidade do Leito."
 
 [[coluna]]
 nome = "cnpj_hospital"
 nome_na_fonte = ["CGC_HOSP"]
 tipo = "string"
+dominio = "dominio-sih/tchbr"
 chave_cruzamento = true
 descricao = "CNPJ do Estabelecimento."
 
@@ -48,6 +50,7 @@ descricao = "Número da AIH."
 nome = "codigo_identificacao_aih"
 nome_na_fonte = ["IDENT"]
 tipo = "string"
+dominio = "dominio-sih/ident"
 descricao = "Identificação do tipo da AIH."
 
 [[coluna]]
@@ -76,6 +79,7 @@ descricao = "Data de nascimento do paciente (aaaammdd)."
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-sih/sexo"
 descricao = "Sexo do paciente."
 
 [[coluna]]
@@ -110,6 +114,7 @@ descricao = "Quantidade de dias de UTI no mês."
 nome = "codigo_marca_uti"
 nome_na_fonte = ["MARCA_UTI"]
 tipo = "string"
+dominio = "dominio-sih/marcauti"
 descricao = "Indica qual o tipo de UTI utilizada pelo paciente."
 
 [[coluna]]
@@ -158,6 +163,7 @@ descricao = "Quantidade de diárias."
 nome = "codigo_procedimento_solicitado"
 nome_na_fonte = ["PROC_SOLIC"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Procedimento solicitado."
 
@@ -165,6 +171,7 @@ descricao = "Procedimento solicitado."
 nome = "codigo_procedimento_realizado"
 nome_na_fonte = ["PROC_REA"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Procedimento realizado."
 
@@ -289,6 +296,10 @@ descricao = "Data de saída, no formato aaaammdd."
 nome = "cid_diagnostico_principal"
 nome_na_fonte = ["DIAG_PRINC"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-sih/cid10cap", "dominio-comum/cid10grupos", "dominio-comum/cid10grupo", "dominio-sih/cid10cac", "dominio-comum/cid10grupoc"]
 chave_cruzamento = true
 descricao = "Código do diagnóstico principal (CID10)."
 
@@ -296,6 +307,9 @@ descricao = "Código do diagnóstico principal (CID10)."
 nome = "cid_diagnostico_secundario"
 nome_na_fonte = ["DIAG_SECUN"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
 chave_cruzamento = true
 descricao = "Código do diagnostico secundário (CID10). Preenchido com zeros a partir de 201501."
 
@@ -303,18 +317,23 @@ descricao = "Código do diagnostico secundário (CID10). Preenchido com zeros a 
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
+dominio = "dominio-comum/saidaperm"
+dominios_agrupamento = ["dominio-sih/saidapermc"]
 descricao = "Motivo de Saída/Permanência."
 
 [[coluna]]
 nome = "codigo_natureza"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-sih/natureza"
+dominios_agrupamento = ["dominio-sih/regime"]
 descricao = "Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza."
 
 [[coluna]]
 nome = "codigo_gestao"
 nome_na_fonte = ["GESTAO"]
 tipo = "string"
+dominio = "dominio-sih/gestao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
@@ -327,6 +346,7 @@ descricao = "Zerado."
 nome = "indicador_vdrl"
 nome_na_fonte = ["IND_VDRL"]
 tipo = "string"
+dominio = "dominio-sih/simnao"
 descricao = "Indica exame VDRL."
 
 [[coluna]]
@@ -392,6 +412,7 @@ descricao = "Indica Óbito."
 nome = "codigo_nacionalidade"
 nome_na_fonte = ["NACIONAL"]
 tipo = "string"
+dominio = "dominio-sih/nacion3d"
 descricao = "Código da nacionalidade do paciente."
 
 [[coluna]]
@@ -404,6 +425,7 @@ descricao = "Zerado."
 nome = "codigo_carater_internacao"
 nome_na_fonte = ["CAR_INT"]
 tipo = "string"
+dominio = "dominio-sih/caratend"
 descricao = "Caráter da internação."
 
 [[coluna]]
@@ -434,12 +456,16 @@ descricao = "Número de filhos do paciente."
 nome = "codigo_instrucao"
 nome_na_fonte = ["INSTRU"]
 tipo = "string"
+dominio = "dominio-sih/instru"
 descricao = "Grau de instrução do paciente."
 
 [[coluna]]
 nome = "cid_notificacao"
 nome_na_fonte = ["CID_NOTIF"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
 chave_cruzamento = true
 descricao = "CID de Notificação."
 
@@ -447,18 +473,21 @@ descricao = "CID de Notificação."
 nome = "codigo_contraceptivo_1"
 nome_na_fonte = ["CONTRACEP1"]
 tipo = "string"
+dominio = "dominio-sih/contrac"
 descricao = "Tipo de contraceptivo utilizado."
 
 [[coluna]]
 nome = "codigo_contraceptivo_2"
 nome_na_fonte = ["CONTRACEP2"]
 tipo = "string"
+dominio = "dominio-sih/contrac"
 descricao = "Segundo tipo de contraceptivo utilizado."
 
 [[coluna]]
 nome = "indicador_gestacao_risco"
 nome_na_fonte = ["GESTRISCO"]
 tipo = "string"
+dominio = "dominio-sih/simnao"
 descricao = "Indicador se é gestante de risco."
 
 [[coluna]]
@@ -477,18 +506,21 @@ descricao = "Sequencial de longa permanência (AIH tipo 5)."
 nome = "codigo_cbo"
 nome_na_fonte = ["CBOR"]
 tipo = "string"
+dominio = "dominio-comum/cbo"
 descricao = "Ocupação do paciente, segundo a Classificação Brasileira de Ocupações – CBO."
 
 [[coluna]]
 nome = "codigo_cnae"
 nome_na_fonte = ["CNAER"]
 tipo = "string"
+dominio = "dominio-sih/cnaeg"
 descricao = "Código de acidente de trabalho."
 
 [[coluna]]
 nome = "codigo_vinculo_previdenciario"
 nome_na_fonte = ["VINCPREV"]
 tipo = "string"
+dominio = "dominio-sih/vincprev"
 descricao = "Vínculo com a Previdência."
 
 [[coluna]]
@@ -522,6 +554,7 @@ descricao = "Data da autorização dada pelo Gestor (AAAAMMDD; em parte dos arqu
 nome = "codigo_cnes"
 nome_na_fonte = ["CNES"]
 tipo = "string"
+dominio = "dominio-sih/tcnesbr"
 chave_cruzamento = true
 descricao = "Código CNES do hospital."
 
@@ -529,6 +562,7 @@ descricao = "Código CNES do hospital."
 nome = "cnpj_mantenedora"
 nome_na_fonte = ["CNPJ_MANT"]
 tipo = "string"
+dominio = "dominio-sih/tmantbr"
 chave_cruzamento = true
 descricao = "CNPJ da mantenedora."
 
@@ -542,6 +576,9 @@ descricao = "Status de infecção hospitalar."
 nome = "cid_associado"
 nome_na_fonte = ["CID_ASSO"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
 chave_cruzamento = true
 descricao = "CID causa."
 
@@ -549,6 +586,9 @@ descricao = "CID causa."
 nome = "cid_obito"
 nome_na_fonte = ["CID_MORTE"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
 chave_cruzamento = true
 descricao = "CID da morte."
 
@@ -556,30 +596,35 @@ descricao = "CID da morte."
 nome = "codigo_complexidade"
 nome_na_fonte = ["COMPLEX"]
 tipo = "string"
+dominio = "dominio-sih/complex2"
 descricao = "Complexidade."
 
 [[coluna]]
 nome = "codigo_financiamento"
 nome_na_fonte = ["FINANC"]
 tipo = "string"
+dominio = "dominio-comum/financ"
 descricao = "Tipo de financiamento."
 
 [[coluna]]
 nome = "codigo_tipo_faec"
 nome_na_fonte = ["FAEC_TP"]
 tipo = "string"
+dominio = "dominio-comum/tp_finan"
 descricao = "Subtipo de financiamento FAEC."
 
 [[coluna]]
 nome = "codigo_regra_contratual"
 nome_na_fonte = ["REGCT"]
 tipo = "string"
+dominio = "dominio-sih/regct"
 descricao = "Regra contratual."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACA_COR"]
 tipo = "string"
+dominio = "dominio-sih/racacor"
 descricao = "Raça/Cor do paciente."
 
 [[coluna]]
@@ -592,18 +637,21 @@ descricao = "Etnia do paciente, se raça cor for indígena."
 nome = "codigo_situacao_aih"
 nome_na_fonte = ["ST_SITUAC"]
 tipo = "string"
+dominio = "dominio-sih/sitrejeicao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
 nome = "codigo_bloqueio_aih"
 nome_na_fonte = ["ST_BLOQ"]
 tipo = "string"
+dominio = "dominio-sih/sitbloqueio"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
 nome = "codigo_motivo_bloqueio_aih"
 nome_na_fonte = ["ST_MOT_BLO"]
 tipo = "string"
+dominio = "dominio-sih/motbloqueio"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
@@ -622,6 +670,8 @@ descricao = "Número da remessa."
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-sih/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-sih/natjur", "dominio-comum/esferajur"]
 descricao = "Natureza jurídica do Estabelecimento, conforme a Comissão Nacional de Classificação - CONCLA."
 
 [[coluna]]

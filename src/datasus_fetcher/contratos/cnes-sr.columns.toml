@@ -36,6 +36,7 @@ descricao = "Código da classificação do serviço ou ‘999’, caso INEXISTEN
 nome = "codigo_servico_unico"
 nome_na_fonte = ["SRVUNICO"]
 tipo = "string"
+dominio = "dominio-cnes/srn_ord_a"
 descricao = "Código do serviço especializado ÚNICO (O PREENCHIMENTO deste campo acontece somente uma vez por chave única CNES + SERV_ESP)."
 
 [[coluna]]
@@ -66,12 +67,14 @@ descricao = "Código do distrito administrativo."
 nome = "tipo_gestao"
 nome_na_fonte = ["TPGESTAO"]
 tipo = "string"
+dominio = "dominio-cnes/tpgestao"
 descricao = "Gestão de saúde."
 
 [[coluna]]
 nome = "codigo_pessoa_fisica_juridica"
 nome_na_fonte = ["PF_PJ"]
 tipo = "string"
+dominio = "dominio-cnes/tp_pfpj"
 descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
 
 [[coluna]]
@@ -85,6 +88,7 @@ descricao = "CPF do Estabelecimento, caso pessoa física ou CNPJ, caso pessoa ju
 nome = "codigo_grau_dependencia"
 nome_na_fonte = ["NIV_DEP"]
 tipo = "string"
+dominio = "dominio-cnes/niveldep"
 descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
 
 [[coluna]]
@@ -97,48 +101,56 @@ descricao = "Código da esfera administrativa."
 nome = "codigo_atividade_ensino"
 nome_na_fonte = ["ATIVIDAD"]
 tipo = "string"
+dominio = "dominio-cnes/ativ_ens"
 descricao = "Código da atividade de ensino."
 
 [[coluna]]
 nome = "codigo_retencao_tributos"
 nome_na_fonte = ["RETENCAO"]
 tipo = "string"
+dominio = "dominio-cnes/retencao"
 descricao = "Código de retenção de tributos."
 
 [[coluna]]
 nome = "codigo_natureza_organizacao"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cnes/natureza"
 descricao = "Código da natureza da organização."
 
 [[coluna]]
 nome = "codigo_fluxo_clientela"
 nome_na_fonte = ["CLIENTEL"]
 tipo = "string"
+dominio = "dominio-cnes/flux_cli"
 descricao = "Código de fluxo da clientela."
 
 [[coluna]]
 nome = "tipo_unidade"
 nome_na_fonte = ["TP_UNID"]
 tipo = "string"
+dominio = "dominio-cnes/tp_estab"
 descricao = "Tipo de unidade (Estabelecimento)."
 
 [[coluna]]
 nome = "codigo_turno_atendimento"
 nome_na_fonte = ["TURNO_AT"]
 tipo = "string"
+dominio = "dominio-cnes/turnosat"
 descricao = "Código de turno de atendimento."
 
 [[coluna]]
 nome = "codigo_nivel_hierarquia"
 nome_na_fonte = ["NIV_HIER"]
 tipo = "string"
+dominio = "dominio-cnes/niv_hier"
 descricao = "Código do nível de hierarquia."
 
 [[coluna]]
 nome = "codigo_estabelecimento_terceiro"
 nome_na_fonte = ["TERCEIRO"]
 tipo = "string"
+dominio = "dominio-cnes/terceiro"
 descricao = "O estabelecimento é terceiro: 1-Sim 0-Não."
 
 [[coluna]]
@@ -152,6 +164,7 @@ descricao = "CNPJ da mantenedora do estabelecimento."
 nome = "codigo_caracterizacao_servico"
 nome_na_fonte = ["CARACTER"]
 tipo = "string"
+dominio = "dominio-cnes/srv_caract"
 descricao = "Caracterização do serviço."
 
 [[coluna]]
@@ -204,6 +217,8 @@ descricao = "Número nacional do estabelecimento de saúde TERCEIRO."
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-cnes/natjurc"
+dominios_agrupamento = ["dominio-cnes/natjur", "dominio-comum/esferajur", "dominio-comum/esferajurc"]
 descricao = "Natureza Jurídica de Equipes - Nomenclatura (EP*.dbf)."
 
 [[coluna]]

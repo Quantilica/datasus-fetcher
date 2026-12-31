@@ -683,6 +683,53 @@ os dados e os `.cnv` oficiais. As colunas originais continuam. Saem três coluna
 - Código inválido (`000`, `999`, valor fora da faixa, total acima de 130 anos)
   dá nulo; nunca se corrige.
 
+## Domínios (rótulos dos códigos)
+
+As colunas de código ficam como a fonte as publica. Os rótulos são dado do lake: os
+conjuntos `dominio-comum` e `dominio-<sistema>`, convertidos das tabelas do TabWin
+(`.cnv` e `.dbf` dos pacotes que `sync --aux` baixa), e `dominio-colunas`, que diz qual
+tabela vale para cada coluna de cada conjunto. Para juntar os rótulos:
+
+```bash
+quantilica lake rotular datasus sim-do-cid10 -p ano=2022 -c sexo,cid_causa_basica -o do.csv
+```
+
+O mapa vive nos contratos, nas chaves `dominio`, `dominio_posicao`, `dominio_tamanho` e
+`dominios_agrupamento`, que não entram na assinatura do contrato. Uma ligação só é
+declarada quando o `.def` do conjunto aponta a tabela e os valores do lake a confirmam.
+As demais colunas de texto estão em
+[`scripts/mapa_dominios/sem_dominio.tsv`](scripts/mapa_dominios/sem_dominio.tsv), cada
+uma com o motivo:
+
+| Motivo | Quer dizer |
+|---|---|
+| `sem_def` | nenhum `.def` do conjunto traz o campo (a coluna `sugestao` aponta o candidato, quando há) |
+| `duvidosa_cobertura_baixa`, `duvidosa_cobertura_parcial` | o `.def` aponta uma tabela que deixa códigos demais sem rótulo |
+| `duvidosa_so_agrupa` | a tabela do `.def` só agrupa (muitos códigos por rótulo) |
+| `tabela_ausente` | o `.def` aponta tabela que os pacotes não trazem |
+| `tabela_de_referencia` | o conjunto é ele mesmo uma tabela de referência (`base-territorial-*`) |
+| `outra_fonte` | o domínio está em outro conjunto (território, em `base-territorial-*`) |
+| `componente_de_codigo` | a tabela decodifica o código junto com a coluna vizinha |
+| `multivalor` | a coluna traz uma lista de códigos |
+| `identificador`, `texto_livre`, `quantidade`, `data_em_texto`, `do_nome_do_arquivo` | não é código |
+| `coluna_vazia` | a coluna está vazia em todo o lake |
+
+As ligações declaradas em que menos de 99% dos registros preenchidos têm rótulo (valor
+zerado sem rótulo, codificação diferente nos anos antigos, códigos que a tabela não
+traz) estão em [`ressalvas.tsv`](scripts/mapa_dominios/ressalvas.tsv), com a fração
+medida e os valores sem rótulo mais frequentes.
+
+Ao atualizar os pacotes ou os contratos:
+
+```bash
+# proposta do mapa a partir dos .def (não altera contrato)
+python scripts/propor_mapa_dominios.py <pasta _auxiliar>
+# retrato dos .def que o teste usa para conferir os contratos
+python scripts/propor_mapa_dominios.py <pasta _auxiliar> --formato campos > tests/fixtures/dominios/def_campos.tsv
+# cobertura por coluna num lake
+python scripts/cobertura_dominios.py <lake>
+```
+
 ## Fontes de Dados
 
 - Consultas online (TabNet): https://datasus.saude.gov.br/informacoes-de-saude-tabnet/

@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -51,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -93,6 +95,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -124,24 +128,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -155,6 +163,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -168,6 +177,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -294,6 +304,7 @@ descricao = "Data da Investigação. Informe a data do início da investigação
 nome = "ant_vacina"
 nome_na_fonte = ["ANT_VACINA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tomou Vacina Contra Poliomielite. Informar se tomou ou não vacina contra Pólio."
 
 [[coluna]]
@@ -312,6 +323,7 @@ descricao = "Data da Última Dose da Vacina. Informar a data da última dose de 
 nome = "ant_30_dia"
 nome_na_fonte = ["ANT_30_DIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Viajou ou recebeu visitas provenientes de áreas endêmicas de poliomielite nos 30 dias Anteriores ao início da Deficiência motora?. Informar se viajou nos 30 dias anteriores a deficiência motora."
 
 [[coluna]]
@@ -324,48 +336,56 @@ descricao = "Se sim, País origem. Informar o país para onde viajou."
 nome = "cli_febre"
 nome_na_fonte = ["CLI_FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Febre. Se o paciente apresentou febre."
 
 [[coluna]]
 nome = "cli_diarre"
 nome_na_fonte = ["CLI_DIARRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Diarréia. Se o paciente apresentou diarréia."
 
 [[coluna]]
 nome = "cli_dores"
 nome_na_fonte = ["CLI_DORES"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Dores Musculares. Se o paciente apresentou dores musculares."
 
 [[coluna]]
 nome = "cli_sintom"
 nome_na_fonte = ["CLI_SINTOM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Sint. Respiratórios. Se o paciente apresentou sintomas respiratórios."
 
 [[coluna]]
 nome = "cli_vomito"
 nome_na_fonte = ["CLI_VOMITO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Vômito. Se o paciente apresentou vômitos."
 
 [[coluna]]
 nome = "cli_obstip"
 nome_na_fonte = ["CLI_OBSTIP"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Obstipação. Se o paciente apresentou obstipação."
 
 [[coluna]]
 nome = "cli_cefale"
 nome_na_fonte = ["CLI_CEFALE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Cefaléia. Se o paciente apresentou cefaléia."
 
 [[coluna]]
 nome = "cli_outros"
 nome_na_fonte = ["CLI_OUTROS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Se outros especificar. Se o paciente apresentou outros sintomas."
 
 [[coluna]]
@@ -384,102 +404,119 @@ descricao = "Data de início da Def. Motora. Informar a data de inicio da defici
 nome = "cli_aguda"
 nome_na_fonte = ["CLI_AGUDA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Aguda. Informar se o paciente apresentou deficiência motora aguda."
 
 [[coluna]]
 nome = "cli_flacid"
 nome_na_fonte = ["CLI_FLACID"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Flácida. Informar se o paciente apresentou deficiência motora flácida."
 
 [[coluna]]
 nome = "cli_assime"
 nome_na_fonte = ["CLI_ASSIME"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Assimétrica."
 
 [[coluna]]
 nome = "cli_progre"
 nome_na_fonte = ["CLI_PROGRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Progressão após 3 Dias."
 
 [[coluna]]
 nome = "cli_ascend"
 nome_na_fonte = ["CLI_ASCEND"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Ascendente."
 
 [[coluna]]
 nome = "cli_descen"
 nome_na_fonte = ["CLI_DESCEN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Deficiência motora Descendente."
 
 [[coluna]]
 nome = "cli_f_mie"
 nome_na_fonte = ["CLI_F_MIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MIE. e."
 
 [[coluna]]
 nome = "cli_f_mse"
 nome_na_fonte = ["CLI_F_MSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSE. e."
 
 [[coluna]]
 nome = "cli_f_mid"
 nome_na_fonte = ["CLI_F_MID"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSD. d."
 
 [[coluna]]
 nome = "cli_f_msd"
 nome_na_fonte = ["CLI_F_MSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Manifestação clínica registrada na ficha de Paralisia Flácida Aguda (`CLI_F_MSD`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "loca_mie_n"
 nome_na_fonte = ["LOCA_MIE_N"]
 tipo = "string"
+dominio = "dominio-sinan/distprox"
 descricao = "Localização MIE. Informar a localização da deficiência no membro inferior esquerdo."
 
 [[coluna]]
 nome = "loca_mse_n"
 nome_na_fonte = ["LOCA_MSE_N"]
 tipo = "string"
+dominio = "dominio-sinan/distprox"
 descricao = "Localização MSE. Informar a localização da deficiência no membro superior esquerdo."
 
 [[coluna]]
 nome = "loca_mid_n"
 nome_na_fonte = ["LOCA_MID_N"]
 tipo = "string"
+dominio = "dominio-sinan/distprox"
 descricao = "Localização MID. Informar a localização da deficiência no membro inferior direito."
 
 [[coluna]]
 nome = "loca_msd_n"
 nome_na_fonte = ["LOCA_MSD_N"]
 tipo = "string"
+dominio = "dominio-sinan/distprox"
 descricao = "Localização MSD. Informar a localização da deficiência no membro superior direito."
 
 [[coluna]]
 nome = "cli_respir"
 nome_na_fonte = ["CLI_RESPIR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Comprometimen to de Musculatura Respiratória."
 
 [[coluna]]
 nome = "cli_cervic"
 nome_na_fonte = ["CLI_CERVIC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Comprometimen to de Musculatura Cervical."
 
 [[coluna]]
 nome = "cli_face"
 nome_na_fonte = ["CLI_FACE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Comprometimento de Face."
 
 [[coluna]]
@@ -492,186 +529,217 @@ descricao = "Data do exame. Informar data de realização do exame na fase aguda
 nome = "cli_a_fmie"
 nome_na_fonte = ["CLI_A_FMIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MIE. ular_mie."
 
 [[coluna]]
 nome = "cli_a_fmse"
 nome_na_fonte = ["CLI_A_FMSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSE. ular_mse."
 
 [[coluna]]
 nome = "cli_a_fmid"
 nome_na_fonte = ["CLI_A_FMID"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MID. ular_mid."
 
 [[coluna]]
 nome = "cli_a_fmsd"
 nome_na_fonte = ["CLI_A_FMSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSD. ular_msd."
 
 [[coluna]]
 nome = "cli_a_tmie"
 nome_na_fonte = ["CLI_A_TMIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MIE. Informar situação doTônus muscular no MIE."
 
 [[coluna]]
 nome = "cli_a_tmse"
 nome_na_fonte = ["CLI_A_TMSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MSE. Informar a situação do Tônus muscular No MSE."
 
 [[coluna]]
 nome = "cli_a_tmid"
 nome_na_fonte = ["CLI_A_TMID"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MID. Informar a situação do Tônus muscular No MID."
 
 [[coluna]]
 nome = "cli_a_tmsd"
 nome_na_fonte = ["CLI_A_TMSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MSD. Informar a situação do Tônus muscular no MSD."
 
 [[coluna]]
 nome = "cli_a_t_ce"
 nome_na_fonte = ["CLI_A_T_CE"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular Musculatura Cervical. Informar a situação do Tônus muscular Na Musculatura cervical."
 
 [[coluna]]
 nome = "cli_a_t_fa"
 nome_na_fonte = ["CLI_A_T_FA"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular Face. Informar a situação doTônus muscular Na Face."
 
 [[coluna]]
 nome = "cli_a_smie"
 nome_na_fonte = ["CLI_A_SMIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MIE. Informar a situação da Sensibilidade no MIE."
 
 [[coluna]]
 nome = "cli_a_smse"
 nome_na_fonte = ["CLI_A_SMSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MSE. Informar a situação da Sensibilidade no MSE."
 
 [[coluna]]
 nome = "cli_a_smid"
 nome_na_fonte = ["CLI_A_SMID"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MID. Informar a situação da Sensibilidade no MID."
 
 [[coluna]]
 nome = "cli_a_smsd"
 nome_na_fonte = ["CLI_A_SMSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MSD. Informar a situação do da Sensibilidade MSD."
 
 [[coluna]]
 nome = "cli_a_s_fa"
 nome_na_fonte = ["CLI_A_S_FA"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade Face. varcha2r(1)."
 
 [[coluna]]
 nome = "cli_aq_e_n"
 nome_na_fonte = ["CLI_AQ_E_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Aquileu E. Informar a situação do Reflexo Aquileu Esquerdo."
 
 [[coluna]]
 nome = "cli_aq_d_n"
 nome_na_fonte = ["CLI_AQ_D_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Aquileu D. Informar a situação do Reflexo Aquileu Direito."
 
 [[coluna]]
 nome = "cli_pate_n"
 nome_na_fonte = ["CLI_PATE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Patelar E. Informar a situação do Reflexo Patelar Esquerdo."
 
 [[coluna]]
 nome = "cli_patd_n"
 nome_na_fonte = ["CLI_PATD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Patelar D. Informar a situação do Reflexo Patelar Direito."
 
 [[coluna]]
 nome = "cli_bice_n"
 nome_na_fonte = ["CLI_BICE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Bicipital E. Informar a situação do Reflexo Bicipital Esquerdo."
 
 [[coluna]]
 nome = "cli_bicd_n"
 nome_na_fonte = ["CLI_BICD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Bicipital D. Informar a situação do Reflexo Bicipital Direito."
 
 [[coluna]]
 nome = "cli_trie_n"
 nome_na_fonte = ["CLI_TRIE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Tricipital E. Informar a situação do Reflexo Tricipital Esquerdo."
 
 [[coluna]]
 nome = "cli_trid_n"
 nome_na_fonte = ["CLI_TRID_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Reflexos Tricipital D. Informar a situação do Reflexo Tricipital Direito."
 
 [[coluna]]
 nome = "cli_fle_e"
 nome_na_fonte = ["CLI_FLE_E"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Flexão E. Reflexo Cutâneo Plantar Flexão Esquerdo."
 
 [[coluna]]
 nome = "cli_fle_d"
 nome_na_fonte = ["CLI_FLE_D"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestação clínica registrada na ficha de Paralisia Flácida Aguda (`CLI_FLE_D`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "cli_ext_e"
 nome_na_fonte = ["CLI_EXT_E"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestação clínica registrada na ficha de Paralisia Flácida Aguda (`CLI_EXT_E`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "cli_ext_d"
 nome_na_fonte = ["CLI_EXT_D"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Extensão D. Reflexo Cutâneo Plantar Extensão Direito."
 
 [[coluna]]
 nome = "cli_kernig"
 nome_na_fonte = ["CLI_KERNIG"]
 tipo = "string"
+dominio = "dominio-sinan/ausepres"
 descricao = "Sinais de irritação meníngea Kernig."
 
 [[coluna]]
 nome = "cli_nuca"
 nome_na_fonte = ["CLI_NUCA"]
 tipo = "string"
+dominio = "dominio-sinan/ausepres"
 descricao = "Sinais de irritação meníngea Rigidez de nuca."
 
 [[coluna]]
 nome = "cli_brudz"
 nome_na_fonte = ["CLI_BRUDZ"]
 tipo = "string"
+dominio = "dominio-sinan/ausepres"
 descricao = "Sinais de irritação meníngea Brudzinski."
 
 [[coluna]]
 nome = "cli_contat"
 nome_na_fonte = ["CLI_CONTAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Contato ou Ingestão de Substâncias Tóxicas (Agrotóxicos, Chumbo, Mercúrio, Medicamentos). Contato ou ingestão de substâncias tóxicas."
 
 [[coluna]]
@@ -684,6 +752,7 @@ descricao = "Caso afirmativo, especifique. Informar o nome da substância que te
 nome = "cli_injeca"
 nome_na_fonte = ["CLI_INJECA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "História de Injeção Intramuscular."
 
 [[coluna]]
@@ -702,6 +771,7 @@ descricao = "Hipótese diagnóstica (vide tabela anexa)."
 nome = "ate_hosp"
 nome_na_fonte = ["ATE_HOSP"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu hospitalização."
 
 [[coluna]]
@@ -714,12 +784,14 @@ descricao = "Data de internação. Data de internação, caso tenha ocorrido."
 nome = "ate_uf"
 nome_na_fonte = ["ATE_UF"]
 tipo = "string"
+dominio = "dominio-sinan/ufsigla"
 descricao = "UF. Sigla da UF onde o paciente foi internado."
 
 [[coluna]]
 nome = "ate_munici"
 nome_na_fonte = ["ATE_MUNICI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do Hospital. Nome completo do município onde o paciente foi internado."
 
 [[coluna]]
@@ -750,12 +822,14 @@ descricao = "Data do recebimento no LRR. Data do recebimento da amostra de fezes
 nome = "lab_q_f"
 nome_na_fonte = ["LAB_Q_F"]
 tipo = "string"
+dominio = "dominio-sinan/sufinsuf"
 descricao = "Quantidade. Informar se quantidade amostra de frezes coletada foi suficiente ou insuficiente."
 
 [[coluna]]
 nome = "lab_con_f"
 nome_na_fonte = ["LAB_CON_F"]
 tipo = "string"
+dominio = "dominio-sinan/tempadeq"
 descricao = "Condições. Informar se as condições da temperatura da amostra."
 
 [[coluna]]
@@ -768,18 +842,27 @@ descricao = "Data do resultado. Data do resultado da amostra."
 nome = "lab_res_f1"
 nome_na_fonte = ["LAB_RES_F1"]
 tipo = "string"
+dominio = "dominio-sinan/p1p2p3ne"
+dominio_posicao = 1
+dominio_tamanho = 1
 descricao = "Resultado. Informar o resultado liberado pelo LRR."
 
 [[coluna]]
 nome = "lab_res_f2"
 nome_na_fonte = ["LAB_RES_F2"]
 tipo = "string"
+dominio = "dominio-sinan/p1p2p3ne"
+dominio_posicao = 1
+dominio_tamanho = 1
 descricao = "Dado de exame laboratorial registrado na ficha de Paralisia Flácida Aguda (`LAB_RES_F2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "lab_res_f3"
 nome_na_fonte = ["LAB_RES_F3"]
 tipo = "string"
+dominio = "dominio-sinan/p1p2p3ne"
+dominio_posicao = 1
+dominio_tamanho = 1
 descricao = "Dado de exame laboratorial registrado na ficha de Paralisia Flácida Aguda (`LAB_RES_F3`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -870,24 +953,30 @@ descricao = "Diagnóstico Sugestivo de (tabela anexa). Ver tabela anexa."
 nome = "lab_celebr"
 nome_na_fonte = ["LAB_CELEBR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado de exame laboratorial registrado na ficha de Paralisia Flácida Aguda (`LAB_CELEBR`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "lab_medula"
 nome_na_fonte = ["LAB_MEDULA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Coletado material Anatomopatológi- co ? Médula. Informar se foi coletado material para exame Anatomopatológico da Médula."
 
 [[coluna]]
 nome = "lab_intest"
 nome_na_fonte = ["LAB_INTEST"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Coletado material Anatomopatológi- co ? Intestino. Informar se foi coletado material para exame Anatomopatológico do Intestino."
 
 [[coluna]]
 nome = "lab_dt_c1"
 nome_na_fonte = ["LAB_DT_C1"]
 tipo = "string"
+dominio = "dominio-sinan/anos"
+dominio_posicao = 1
+dominio_tamanho = 4
 descricao = "Data da Coleta. Informar da data de coleta de material Anatomopatológico."
 
 [[coluna]]
@@ -906,48 +995,56 @@ descricao = "Data da Revisita. Informar a data que foi realizada a revisita."
 nome = "evor_f_mie"
 nome_na_fonte = ["EVOR_F_MIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MIE. c_mie."
 
 [[coluna]]
 nome = "evor_f_mse"
 nome_na_fonte = ["EVOR_F_MSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSE. c_mse."
 
 [[coluna]]
 nome = "evor_f_mid"
 nome_na_fonte = ["EVOR_F_MID"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MID. c_mid."
 
 [[coluna]]
 nome = "evor_f_msd"
 nome_na_fonte = ["EVOR_F_MSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimiause"
 descricao = "Força Muscular MSD. c_msd."
 
 [[coluna]]
 nome = "tonr_mie_n"
 nome_na_fonte = ["TONR_MIE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MIE. Informar situação do Tônus muscular MIE."
 
 [[coluna]]
 nome = "tonr_mse_n"
 nome_na_fonte = ["TONR_MSE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MSE. Informar situação doTônus muscular MSE."
 
 [[coluna]]
 nome = "tonr_mid_n"
 nome_na_fonte = ["TONR_MID_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MID. Informar situação doTônus muscular MID."
 
 [[coluna]]
 nome = "tonr_msd_n"
 nome_na_fonte = ["TONR_MSD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular MSD. Informar situação do Tônus muscular MSD."
 
 [[coluna]]
@@ -960,132 +1057,154 @@ descricao = "Tônus Muscular Musculatura Cervical. Tônus muscular da Musculatur
 nome = "tonr_fac_n"
 nome_na_fonte = ["TONR_FAC_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimausaun"
 descricao = "Tônus Muscular Face. Informar situação doTônus muscular Face."
 
 [[coluna]]
 nome = "refr_aqe_n"
 nome_na_fonte = ["REFR_AQE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Aquileu E. Informar situação do Reflexo Aquileu E."
 
 [[coluna]]
 nome = "refr_aqd_n"
 nome_na_fonte = ["REFR_AQD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Aquileu D. Informar situação do Reflexo Aquileu D."
 
 [[coluna]]
 nome = "refr_pae_n"
 nome_na_fonte = ["REFR_PAE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Patelar E. Informar situação do Reflexo Patelar E."
 
 [[coluna]]
 nome = "refr_pad_n"
 nome_na_fonte = ["REFR_PAD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Patelar D. Informar situação do Reflexo Patelar D."
 
 [[coluna]]
 nome = "refr_bie_n"
 nome_na_fonte = ["REFR_BIE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Bicipital E. Informar situação do Reflexo Bicipital E."
 
 [[coluna]]
 nome = "refr_bid_n"
 nome_na_fonte = ["REFR_BID_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Bicipital D. Informar situação do Reflexo Bicipital D."
 
 [[coluna]]
 nome = "refr_tre_n"
 nome_na_fonte = ["REFR_TRE_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Tricipital E. Informar situação do Reflexo Tricipital E."
 
 [[coluna]]
 nome = "refr_trd_n"
 nome_na_fonte = ["REFR_TRD_N"]
 tipo = "string"
+dominio = "dominio-sinan/dimaboaun"
 descricao = "Reflexos Tricipital D. Informar situação do ReflexoTricipital D."
 
 [[coluna]]
 nome = "evor_rc_fe"
 nome_na_fonte = ["EVOR_RC_FE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Flexão E. Informar situação do Reflexo Cutâneo Plantar Flexão E."
 
 [[coluna]]
 nome = "evor_rc_fd"
 nome_na_fonte = ["EVOR_RC_FD"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Flexão D. Informar situação do Reflexo Cutâneo Plantar Flexão D."
 
 [[coluna]]
 nome = "evor_rc_ee"
 nome_na_fonte = ["EVOR_RC_EE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Extensão E. e."
 
 [[coluna]]
 nome = "evor_rc_ed"
 nome_na_fonte = ["EVOR_RC_ED"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Reflexo Cutâneo Plantar Extensão D. d."
 
 [[coluna]]
 nome = "evor_a_mie"
 nome_na_fonte = ["EVOR_A_MIE"]
 tipo = "string"
+dominio = "dominio-sinan/presause"
 descricao = "Atrofia MIE. Informar a presença ou ausência Atrofia MIE."
 
 [[coluna]]
 nome = "evor_a_mse"
 nome_na_fonte = ["EVOR_A_MSE"]
 tipo = "string"
+dominio = "dominio-sinan/presause"
 descricao = "Atrofia MSE. e."
 
 [[coluna]]
 nome = "evor_a_mid"
 nome_na_fonte = ["EVOR_A_MID"]
 tipo = "string"
+dominio = "dominio-sinan/presause"
 descricao = "Atrofia MID. Informar a presença ou ausência Atrofia MID."
 
 [[coluna]]
 nome = "evor_a_msd"
 nome_na_fonte = ["EVOR_A_MSD"]
 tipo = "string"
+dominio = "dominio-sinan/presause"
 descricao = "Atrofia MSD. d."
 
 [[coluna]]
 nome = "evor_s_mie"
 nome_na_fonte = ["EVOR_S_MIE"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MIE. de_mie."
 
 [[coluna]]
 nome = "evor_s_mse"
 nome_na_fonte = ["EVOR_S_MSE"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MSE. de_mse."
 
 [[coluna]]
 nome = "evor_s_mid"
 nome_na_fonte = ["EVOR_S_MID"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MID. de_mid."
 
 [[coluna]]
 nome = "evor_s_msd"
 nome_na_fonte = ["EVOR_S_MSD"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade MSD. de_msd."
 
 [[coluna]]
 nome = "evor_s_fac"
 nome_na_fonte = ["EVOR_S_FAC"]
 tipo = "string"
+dominio = "dominio-sinan/dimauspa"
 descricao = "Sensibilidade Face. de_face."
 
 [[coluna]]
@@ -1098,12 +1217,14 @@ descricao = "Data da Revisão. Informar a data de realização da revisão."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classpfa"
 descricao = "Classificação final. Informar a conclusão da investigação."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/critpfa"
 descricao = "Critério de Classificação. Informa o critério de classificação."
 
 [[coluna]]
@@ -1116,6 +1237,7 @@ descricao = "Diagnóstico do Caso Descartado (vide tabela em anexo)."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evopfa"
 descricao = "Evolução. Evolução do caso."
 
 [[coluna]]

@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -45,6 +46,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -73,6 +75,8 @@ descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (camp
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -104,24 +108,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -135,6 +143,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -148,12 +157,14 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Variável Essencial Tabela de ocupação padronizada do Sinan."
 
@@ -167,6 +178,7 @@ descricao = "UF. Sigla da Unidade federada do local da realização do pré -nat
 nome = "pre_munire"
 nome_na_fonte = ["PRE_MUNIRE"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município de realização do pré-natal. l."
 
 [[coluna]]
@@ -179,6 +191,7 @@ descricao = "Classificação Clinica. Classificação clínica da sífilis na ge
 nome = "tpteste1"
 nome_na_fonte = ["TPTESTE1"]
 tipo = "string"
+dominio = "dominio-sinan/reativo"
 descricao = "treponêmico no pré-natal. do teste não treponêmico preconizado para a primeira consulta de pré- natal. Entende-se como teste não treponêmicos o VDRL e o RPR;."
 
 [[coluna]]
@@ -197,6 +210,7 @@ descricao = "Data. Data da realização do teste não treponêmico no pré-natal
 nome = "tpconfirma"
 nome_na_fonte = ["TPCONFIRMA"]
 tipo = "string"
+dominio = "dominio-sinan/reativo"
 descricao = "Teste treponêmico no pré-natal."
 
 [[coluna]]

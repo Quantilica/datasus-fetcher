@@ -35,6 +35,8 @@ descricao = "CNPJ do estabelecimento de saúde."
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["MUNIC_RES"]
 tipo = "string"
+dominio = "dominio-cih/municbr"
+dominios_agrupamento = ["dominio-cih/munidb", "dominio-cih/mesobr", "dominio-cih/microbr", "dominio-cih/rsaudbr", "dominio-cih/msaudbr", "dominio-cih/csaudbr"]
 chave_cruzamento = true
 descricao = "Código IBGE do município de residência do paciente (6 dígitos)."
 
@@ -51,6 +53,7 @@ descricao = "Data de nascimento do paciente."
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-cih/sexo"
 descricao = "Sexo do paciente (código da fonte)."
 
 [[coluna]]
@@ -96,6 +99,10 @@ descricao = "Data de saída do paciente."
 nome = "cid_diagnostico_principal"
 nome_na_fonte = ["DIAG_PRINC"]
 tipo = "string"
+dominio = "dominio-cih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-cih/cid10cap", "dominio-cih/cid10grupos", "dominio-cih/cid10grupo", "dominio-cih/cid10cac", "dominio-cih/cid10grupoc", "dominio-cih/idb_d14_cid10"]
 chave_cruzamento = true
 descricao = "Diagnóstico principal segundo a CID-10."
 
@@ -103,6 +110,10 @@ descricao = "Diagnóstico principal segundo a CID-10."
 nome = "cid_diagnostico_secundario"
 nome_na_fonte = ["DIAG_SECUN"]
 tipo = "string"
+dominio = "dominio-cih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-cih/cid10cap", "dominio-cih/cid10grupos", "dominio-cih/cid10grupo", "dominio-cih/cid10cac", "dominio-cih/cid10grupoc"]
 chave_cruzamento = true
 descricao = "Diagnóstico secundário segundo a CID-10."
 
@@ -110,24 +121,29 @@ descricao = "Diagnóstico secundário segundo a CID-10."
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
+dominio = "dominio-cih/saidaperm"
 descricao = "Código do motivo de cobrança ou saída."
 
 [[coluna]]
 nome = "codigo_natureza"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cih/natureza"
 descricao = "Natureza da relação do hospital com o SUS."
 
 [[coluna]]
 nome = "tipo_gestao"
 nome_na_fonte = ["GESTAO"]
 tipo = "string"
+dominio = "dominio-cih/gestao"
 descricao = "Tipo de gestão do hospital (D, E, M ou S)."
 
 [[coluna]]
 nome = "codigo_municipio_movimento"
 nome_na_fonte = ["MUNIC_MOV"]
 tipo = "string"
+dominio = "dominio-cih/municbr"
+dominios_agrupamento = ["dominio-cih/munidb", "dominio-cih/mesobr", "dominio-cih/microbr", "dominio-cih/rsaudbr", "dominio-cih/msaudbr", "dominio-cih/csaudbr"]
 chave_cruzamento = true
 descricao = "Código IBGE do município onde se localiza o hospital (6 dígitos)."
 

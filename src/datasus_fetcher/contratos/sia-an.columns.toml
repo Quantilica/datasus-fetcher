@@ -19,6 +19,7 @@ descricao = "Data de Processamento / Movimento (AAAAMM)."
 nome = "sigla_tipo_gestao"
 nome_na_fonte = ["AP_CONDIC"]
 tipo = "string"
+dominio = "dominio-sia/tp_gestao"
 descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
 
 [[coluna]]
@@ -54,6 +55,7 @@ descricao = "Data de Atendimento ao paciente / Competência (AAAAMM)."
 nome = "codigo_procedimento_principal"
 nome_na_fonte = ["AP_PRIPAL"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Procedimento Principal da APAC."
 
@@ -75,18 +77,22 @@ descricao = "Código da Unidade da Federação + Código do Município do Estabe
 nome = "codigo_tipo_estabelecimento"
 nome_na_fonte = ["AP_TPUPS"]
 tipo = "string"
+dominio = "dominio-sia/tp_estab"
 descricao = "Tipo de Estabelecimento."
 
 [[coluna]]
 nome = "codigo_tipo_prestador"
 nome_na_fonte = ["AP_TIPPRE"]
 tipo = "string"
+dominio = "dominio-sia/tipopres"
+dominios_agrupamento = ["dominio-sia/esfera", "dominio-sia/esfera_c"]
 descricao = "Tipo de Prestador."
 
 [[coluna]]
 nome = "codigo_mantida_individual"
 nome_na_fonte = ["AP_MN_IND"]
 tipo = "string"
+dominio = "dominio-sia/mant_ind"
 descricao = "Estabelecimento Mantido / Individual."
 
 [[coluna]]
@@ -150,12 +156,14 @@ descricao = "Anos completos, derivados de `AP_COIDADE` e `AP_NUIDADE`: a quantid
 nome = "sexo"
 nome_na_fonte = ["AP_SEXO"]
 tipo = "string"
+dominio = "dominio-sia/sexo"
 descricao = "Sexo do paciente."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["AP_RACACOR"]
 tipo = "string"
+dominio = "dominio-sia/raca_cor"
 descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
 
 [[coluna]]
@@ -169,6 +177,7 @@ descricao = "Código da Unidade de Federação + Código Município de Residênc
 nome = "codigo_nacionalidade"
 nome_na_fonte = ["AP_UFNACIO"]
 tipo = "string"
+dominio = "dominio-sia/ufnacio"
 descricao = "Código da Nacionalidade do paciente."
 
 [[coluna]]
@@ -181,6 +190,7 @@ descricao = "CEP do endereço do paciente."
 nome = "indicador_uf_diferente"
 nome_na_fonte = ["AP_UFDIF"]
 tipo = "string"
+dominio = "dominio-sia/invasao"
 descricao = "Indica se a UF de residência do paciente é diferente da UF de localização do estabelecimento: 0 = mesma UF; 1 = UF diferente."
 
 [[coluna]]
@@ -209,48 +219,56 @@ descricao = "Data de FIM validade (AAAAMMDD)."
 nome = "tipo_atendimento"
 nome_na_fonte = ["AP_TPATEN"]
 tipo = "string"
+dominio = "dominio-sia/tp_atend"
 descricao = "Tipo de Atendimento de APAC."
 
 [[coluna]]
 nome = "tipo_apac"
 nome_na_fonte = ["AP_TPAPAC"]
 tipo = "string"
+dominio = "dominio-sia/tp_apac"
 descricao = "Indica se a APAC é 1 - inicial, 2 - continuidade, 3 - única."
 
 [[coluna]]
 nome = "codigo_motivo_saida"
 nome_na_fonte = ["AP_MOTSAI"]
 tipo = "string"
+dominio = "dominio-sia/motsaipe"
 descricao = "Motivo de Saída e Permanência."
 
 [[coluna]]
 nome = "indicador_obito"
 nome_na_fonte = ["AP_OBITO"]
 tipo = "string"
+dominio = "dominio-sia/obito"
 descricao = "Indicador de Óbito."
 
 [[coluna]]
 nome = "indicador_encerramento"
 nome_na_fonte = ["AP_ENCERR"]
 tipo = "string"
+dominio = "dominio-sia/encerram"
 descricao = "Indicador de Encerramento."
 
 [[coluna]]
 nome = "indicador_permanencia"
 nome_na_fonte = ["AP_PERMAN"]
 tipo = "string"
+dominio = "dominio-sia/permanen"
 descricao = "Indicador de Permanência."
 
 [[coluna]]
 nome = "indicador_alta"
 nome_na_fonte = ["AP_ALTA"]
 tipo = "string"
+dominio = "dominio-sia/alta"
 descricao = "Indicador de Alta."
 
 [[coluna]]
 nome = "indicador_transferencia"
 nome_na_fonte = ["AP_TRANSF"]
 tipo = "string"
+dominio = "dominio-sia/transfer"
 descricao = "Indicador de Transferência."
 
 [[coluna]]
@@ -272,6 +290,7 @@ descricao = "Código do Órgão emissor."
 nome = "codigo_carater_atendimento"
 nome_na_fonte = ["AP_CATEND"]
 tipo = "string"
+dominio = "dominio-sia/carat_at"
 descricao = "Caráter do Atendimento."
 
 [[coluna]]
@@ -312,6 +331,7 @@ descricao = "Data da Autorização (AAAAMMDD)."
 nome = "cid_causas_associadas"
 nome_na_fonte = ["AP_CIDCAS"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Causas Associadas."
 
@@ -319,6 +339,7 @@ descricao = "CID Causas Associadas."
 nome = "cid_principal"
 nome_na_fonte = ["AP_CIDPRI"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Principal."
 
@@ -326,6 +347,7 @@ descricao = "CID Principal."
 nome = "cid_secundario"
 nome_na_fonte = ["AP_CIDSEC"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Secundário."
 
@@ -348,6 +370,7 @@ descricao = "Data (AAAAMMDD) da PRIMEIRA diálise realizada."
 nome = "nefrologia_altura_cm_texto"
 nome_na_fonte = ["AN_ALTURA"]
 tipo = "string"
+dominio = "dominio-sia/altura"
 descricao = "Altura do paciente em cm."
 
 [[coluna]]
@@ -408,18 +431,21 @@ descricao = "Albumina em g%."
 nome = "nefrologia_indicador_hcv"
 nome_na_fonte = ["AN_HCV"]
 tipo = "string"
+dominio = "dominio-sia/hcv"
 descricao = "Indicativo de presença de Anticorpos de HCV (P = Positivo; N = Negativo)."
 
 [[coluna]]
 nome = "nefrologia_indicador_hbsag"
 nome_na_fonte = ["AN_HBSAG"]
 tipo = "string"
+dominio = "dominio-sia/hbsag"
 descricao = "Indicativo de HBsAg (P = Positivo; N = Negativo)."
 
 [[coluna]]
 nome = "nefrologia_indicador_hiv"
 nome_na_fonte = ["AN_HIV"]
 tipo = "string"
+dominio = "dominio-sia/hiv"
 descricao = "Indicativo de presença de anticorpos de HIV (P = Positivo; N = Negativo)."
 
 [[coluna]]
@@ -432,6 +458,8 @@ descricao = "Hemoglobina (HB) em g%."
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["AP_NATJUR"]
 tipo = "string"
+dominio = "dominio-sia/natjurc"
+dominios_agrupamento = ["dominio-sia/natjur"]
 descricao = "Código da natureza jurídica do estabelecimento executante."
 
 [[coluna]]

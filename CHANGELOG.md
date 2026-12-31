@@ -10,9 +10,12 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Adicionado
 
 - `dominios/defs.toml`: os `.def` do TabWin que valem para cada dataset, por prioridade. Antes a proposta do mapa usava o `.def` que mais campos cobria, o que dava tabelas de outro agravo ou de mortalidade materna.
+- Mapa coluna → domínio aplicado nos contratos: 3.066 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
+- `scripts/cobertura_dominios.py`: fração dos registros com rótulo, por coluna, num lake.
 
 ### Corrigido
 
+- Tabela de domínio com acento ou espaço no nome do arquivo ganha nome ASCII (`Raça.cnv` vira `raca`): o nome com acento não era aceito como `dominio` no contrato.
 - `dominio-comum` perde a tabela `versao`, que é diferente no SIM e no SINASC; cada um passa a tê-la no seu `dominio-<sistema>` (revisão 2 do conversor dos `dominio-*`).
 - `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
 

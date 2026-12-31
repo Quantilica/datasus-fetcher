@@ -10,6 +10,7 @@ max_invalid_frac = 1.0
 nome = "sigla_tipo_gestao"
 nome_na_fonte = ["PA_CONDIC"]
 tipo = "string"
+dominio = "dominio-sia/tp_gestao"
 descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
 
 [[coluna]]
@@ -46,6 +47,7 @@ descricao = "Código do procedimento (tabela de procedimentos do leiaute antigo,
 nome = "codigo_especialidade"
 nome_na_fonte = ["PA_CODESP"]
 tipo = "string"
+dominio = "dominio-sia/ativprof"
 descricao = "Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -58,6 +60,7 @@ descricao = "Tipo de procedimento (inferido do nome do campo; sem definição na
 nome = "tipo_atendimento"
 nome_na_fonte = ["PA_TIPATE"]
 tipo = "string"
+dominio = "dominio-sia/grup1199"
 descricao = "Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -76,12 +79,14 @@ descricao = "Quantidade Aprovada do procedimento."
 nome = "codigo_situacao_producao"
 nome_na_fonte = ["PA_INDICA"]
 tipo = "string"
+dominio = "dominio-sia/indica"
 descricao = "Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial."
 
 [[coluna]]
 nome = "codigo_tipo_prestador"
 nome_na_fonte = ["PA_TIPPRE"]
 tipo = "string"
+dominio = "dominio-sia/tipopres"
 descricao = "Tipo de Prestador."
 
 [[coluna]]
@@ -139,18 +144,22 @@ descricao = "Código de Ocorrência."
 nome = "codigo_instrumento_registro"
 nome_na_fonte = ["PA_DOCORIG"]
 tipo = "string"
+dominio = "dominio-sia/do_origc"
+dominios_agrupamento = ["dominio-sia/docorig"]
 descricao = "Instrumento de Registro (conforme explicado na página 2)."
 
 [[coluna]]
 nome = "codigo_faixa_etaria"
 nome_na_fonte = ["PA_FXETAR"]
 tipo = "string"
+dominio = "dominio-sia/fxetaria"
 descricao = "Faixa etária (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "cid_principal"
 nome_na_fonte = ["PA_CIDPRI"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID9 Principal (APAC ou BPA-I)."
 
@@ -158,6 +167,7 @@ descricao = "CID9 Principal (APAC ou BPA-I)."
 nome = "cid_secundario"
 nome_na_fonte = ["PA_CIDSEC"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Secundário (APAC)."
 
@@ -190,12 +200,14 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "codigo_nh"
 nome_na_fonte = ["PA_NH"]
 tipo = "string"
+dominio = "dominio-sia/niv_hier"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
 nome = "codigo_regra_contratual"
 nome_na_fonte = ["PA_REGCT"]
 tipo = "string"
+dominio = "dominio-sia/regra_c"
 descricao = "Código da Regra Contratual."
 
 [[coluna]]
@@ -208,18 +220,21 @@ descricao = "Incremento Outros."
 nome = "indicador_incremento_urgencia"
 nome_na_fonte = ["PA_INCURG"]
 tipo = "string"
+dominio = "dominio-sia/incremento"
 descricao = "Incremento Urgência."
 
 [[coluna]]
 nome = "codigo_tipo_estabelecimento"
 nome_na_fonte = ["PA_TPUPS"]
 tipo = "string"
+dominio = "dominio-sia/tp_estab"
 descricao = "Tipo de Estabelecimento."
 
 [[coluna]]
 nome = "codigo_mantida_individual"
 nome_na_fonte = ["PA_MN_IND"]
 tipo = "string"
+dominio = "dominio-sia/mant_ind"
 descricao = "Estabelecimento Mantido / Individual."
 
 [[coluna]]
@@ -258,6 +273,7 @@ descricao = "Data da Realização do Procedimento / Competência (AAAAMM)."
 nome = "codigo_procedimento"
 nome_na_fonte = ["PA_PROC_ID"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Código do Procedimento Ambulatorial."
 
@@ -265,6 +281,7 @@ descricao = "Código do Procedimento Ambulatorial."
 nome = "codigo_tipo_financiamento"
 nome_na_fonte = ["PA_TPFIN"]
 tipo = "string"
+dominio = "dominio-comum/financ"
 descricao = "Tipo de Financiamento da produção."
 
 [[coluna]]
@@ -277,6 +294,7 @@ descricao = "Subtipo de Financiamento da produção."
 nome = "codigo_complexidade"
 nome_na_fonte = ["PA_NIVCPL"]
 tipo = "string"
+dominio = "dominio-sia/complex"
 descricao = "Complexidade do Procedimento."
 
 [[coluna]]
@@ -296,48 +314,56 @@ descricao = "Número do CNS (Cartão Nacional de Saúde) do profissional de saú
 nome = "codigo_cbo_profissional"
 nome_na_fonte = ["PA_CBOCOD"]
 tipo = "string"
+dominio = "dominio-comum/cbo"
 descricao = "Código da Ocupação do profissional na Classificação Brasileira de Ocupações8 (Ministério do Trabalho)."
 
 [[coluna]]
 nome = "codigo_motivo_saida"
 nome_na_fonte = ["PA_MOTSAI"]
 tipo = "string"
+dominio = "dominio-sia/motsaipe"
 descricao = "Motivo de saída ou zeros, caso não tenha."
 
 [[coluna]]
 nome = "indicador_obito"
 nome_na_fonte = ["PA_OBITO"]
 tipo = "string"
+dominio = "dominio-sia/obito"
 descricao = "Indicador de Óbito (APAC)."
 
 [[coluna]]
 nome = "indicador_encerramento"
 nome_na_fonte = ["PA_ENCERR"]
 tipo = "string"
+dominio = "dominio-sia/encerram"
 descricao = "Indicador de Encerramento (APAC)."
 
 [[coluna]]
 nome = "indicador_permanencia"
 nome_na_fonte = ["PA_PERMAN"]
 tipo = "string"
+dominio = "dominio-sia/permanen"
 descricao = "Indicador de Permanência (APAC)."
 
 [[coluna]]
 nome = "indicador_alta"
 nome_na_fonte = ["PA_ALTA"]
 tipo = "string"
+dominio = "dominio-sia/alta"
 descricao = "Indicador de Alta (APAC)."
 
 [[coluna]]
 nome = "indicador_transferencia"
 nome_na_fonte = ["PA_TRANSF"]
 tipo = "string"
+dominio = "dominio-sia/transfer"
 descricao = "Indicador de Transferência (APAC)."
 
 [[coluna]]
 nome = "cid_causas_associadas"
 nome_na_fonte = ["PA_CIDCAS"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Causas Associadas (APAC)."
 
@@ -345,12 +371,14 @@ descricao = "CID Causas Associadas (APAC)."
 nome = "codigo_carater_atendimento"
 nome_na_fonte = ["PA_CATEND"]
 tipo = "string"
+dominio = "dominio-sia/carat_at"
 descricao = "Caráter de Atendimento (APAC ou BPA-I)."
 
 [[coluna]]
 nome = "idade_paciente_texto"
 nome_na_fonte = ["PA_IDADE"]
 tipo = "string"
+dominio = "dominio-sia/idade"
 descricao = "Idade do paciente em anos."
 
 [[coluna]]
@@ -378,18 +406,21 @@ descricao = "Idade máxima do paciente para realização do procedimento."
 nome = "indicador_compatibilidade_idade"
 nome_na_fonte = ["PA_FLIDADE"]
 tipo = "string"
+dominio = "dominio-sia/fl_idade"
 descricao = "Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["PA_SEXO"]
 tipo = "string"
+dominio = "dominio-sia/sexo"
 descricao = "Sexo do paciente."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["PA_RACACOR"]
 tipo = "string"
+dominio = "dominio-sia/raca_cor"
 descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
 
 [[coluna]]
@@ -487,6 +518,8 @@ descricao = "Código de Identificação Nacional de Equipes10, para registrar a 
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["PA_NAT_JUR"]
 tipo = "string"
+dominio = "dominio-sia/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-sia/natjur", "dominio-comum/esferajur"]
 descricao = "Código da Natureza Juridica11."
 
 [[coluna]]

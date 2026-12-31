@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -51,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -93,6 +95,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -124,24 +128,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -155,6 +163,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -168,6 +177,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -288,6 +298,7 @@ descricao = "Data da Investigação. Data em que ocorreu a investigação – in
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação/ Ramo de Atividade Econômica. Atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O."
 
@@ -295,6 +306,7 @@ descricao = "Ocupação/ Ramo de Atividade Econômica. Atividade exercida pelo p
 nome = "ant_tipoco"
 nome_na_fonte = ["ANT_TIPOCO"]
 tipo = "string"
+dominio = "dominio-sinan/localconcnet"
 descricao = "Contato Com Caso Suspeito ou Confirmado de Difteria (Até 14 Dias Antes do Início dos Sinais E Sintomas). Local em que o paciente teve contato com caso semelhante nas últimas 2 semanas, anterior ao início dos sinais e sintomas."
 
 [[coluna]]
@@ -307,6 +319,7 @@ descricao = "Se Outro contato (Especificar). Identificação de outro local em q
 nome = "ant_dos_n"
 nome_na_fonte = ["ANT_DOS_N"]
 tipo = "string"
+dominio = "dominio-sinan/doses"
 descricao = "N.º de Doses da Vacina Tríplice (DTP) ou Tetravalente (DTP+Hib). Número de doses da vacina tríplice (DPT) ou tetravalente."
 
 [[coluna]]
@@ -319,36 +332,42 @@ descricao = "Data da última dose. Informe a Data da última dose da vacina trí
 nome = "cli_edemag"
 nome_na_fonte = ["CLI_EDEMAG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Edema Ganglionar)."
 
 [[coluna]]
 nome = "cli_pescoc"
 nome_na_fonte = ["CLI_PESCOC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Edema de Pescoço). o."
 
 [[coluna]]
 nome = "cli_febre"
 nome_na_fonte = ["CLI_FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Febre). 1 Sim 2 Não 9. Ignorado."
 
 [[coluna]]
 nome = "cli_prostr"
 nome_na_fonte = ["CLI_PROSTR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Prostração). Informa se o paciente apresentou prostração."
 
 [[coluna]]
 nome = "cli_pseudo"
 nome_na_fonte = ["CLI_PSEUDO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Pseudomembrana)."
 
 [[coluna]]
 nome = "cli_palide"
 nome_na_fonte = ["CLI_PALIDE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Palidez). Informa se o paciente apresentou palidez."
 
 [[coluna]]
@@ -361,108 +380,126 @@ descricao = "Temperatura Corporal. Informa a temperatura corporal apresentada pe
 nome = "cli_cavida"
 nome_na_fonte = ["CLI_CAVIDA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Cavidade Nasal)."
 
 [[coluna]]
 nome = "cli_amigda"
 nome_na_fonte = ["CLI_AMIGDA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Amígdalas)."
 
 [[coluna]]
 nome = "cli_cordao"
 nome_na_fonte = ["CLI_CORDAO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) Cordão Umbilical)."
 
 [[coluna]]
 nome = "cli_faring"
 nome_na_fonte = ["CLI_FARING"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Faringe)."
 
 [[coluna]]
 nome = "cli_laring"
 nome_na_fonte = ["CLI_LARING"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Laringe)."
 
 [[coluna]]
 nome = "cli_orgaos"
 nome_na_fonte = ["CLI_ORGAOS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Órgãos Genitais)."
 
 [[coluna]]
 nome = "cli_palato"
 nome_na_fonte = ["CLI_PALATO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da. Informa se a."
 
 [[coluna]]
 nome = "cli_condut"
 nome_na_fonte = ["CLI_CONDUT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Conduto Auditivo)."
 
 [[coluna]]
 nome = "cli_traque"
 nome_na_fonte = ["CLI_TRAQUE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Traquéia)."
 
 [[coluna]]
 nome = "cli_pele"
 nome_na_fonte = ["CLI_PELE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Pele). e."
 
 [[coluna]]
 nome = "cli_conjun"
 nome_na_fonte = ["CLI_CONJUN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Localização da Pseudomembrana (Placas) (Conjuntiva)."
 
 [[coluna]]
 nome = "cli_miocar"
 nome_na_fonte = ["CLI_MIOCAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Miocardite). e."
 
 [[coluna]]
 nome = "cli_nefrit"
 nome_na_fonte = ["CLI_NEFRIT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Nefrite). Informa se a complicação foi nefrite."
 
 [[coluna]]
 nome = "cli_paralb"
 nome_na_fonte = ["CLI_PARALB"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Paralisia Bilateral e Simetrica das Extremidades). )."
 
 [[coluna]]
 nome = "cli_paralp"
 nome_na_fonte = ["CLI_PARALP"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram Paralisia do Palato. Informa se a complicação foi paralisia do palato."
 
 [[coluna]]
 nome = "cli_arritm"
 nome_na_fonte = ["CLI_ARRITM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Arritmias Cardíacas). Informa se a complicação foram arritmias cardíacas."
 
 [[coluna]]
 nome = "cli_paralm"
 nome_na_fonte = ["CLI_PARALM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Paralisia dos Músculos Intercostais e Diafragma). Informa se a complicação foi paralisia dos músculos intercostais e diafragma."
 
 [[coluna]]
 nome = "cli_outras"
 nome_na_fonte = ["CLI_OUTRAS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Existiram (Outras). Informa se a complicação foram outras que não as especificadas acima."
 
 [[coluna]]
@@ -475,6 +512,7 @@ descricao = "Outras Complicações Especificar. Especifica outro tipo de complic
 nome = "ate_hospit"
 nome_na_fonte = ["ATE_HOSPIT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu Hospitalização. Informa se o paciente foi internado devido ao agravo que está sendo notificado."
 
 [[coluna]]
@@ -493,12 +531,14 @@ descricao = "UF. Sigla da UF onde o paciente foi internado."
 nome = "ate_munici"
 nome_na_fonte = ["ATE_MUNICI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do Hospital. Código e nome completo do município onde o paciente foi internado."
 
 [[coluna]]
 nome = "lab_mate_n"
 nome_na_fonte = ["LAB_MATE_N"]
 tipo = "string"
+dominio = "dominio-sinan/mat_cole"
 descricao = "Material Coletado. Informa se foi realizada coleta de material da orofaringe, nasofaringe e/ ou lesão de pele ou mucosa."
 
 [[coluna]]
@@ -511,12 +551,14 @@ descricao = "Data da Coleta. Data em que foi colhido o material."
 nome = "lab_cultur"
 nome_na_fonte = ["LAB_CULTUR"]
 tipo = "string"
+dominio = "dominio-sinan/posnegdi"
 descricao = "Cultura para Difteria. Resultado da cultura para C. diphteriae."
 
 [[coluna]]
 nome = "lab_provas"
 nome_na_fonte = ["LAB_PROVAS"]
 tipo = "string"
+dominio = "dominio-sinan/posnegnr"
 descricao = "Provas de Toxigenicidade. resultado das provas de toxigenicidade."
 
 [[coluna]]
@@ -529,6 +571,7 @@ descricao = "Data da Aplicação do Soro. data de aplicação do soro."
 nome = "tra_antibi"
 nome_na_fonte = ["TRA_ANTIBI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Antibiótico. Informa se o paciente foi tratado com antibiótico."
 
 [[coluna]]
@@ -541,6 +584,7 @@ descricao = "Data da Adm. do Antibiótico. Data de início da administração do
 nome = "med_iden_c"
 nome_na_fonte = ["MED_IDEN_C"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Realizada Identificação dos Comunicantes Íntimos. Informa se foi realizada identificação dos comunicantes íntimos(os comunicantes podem ser identificados na residência, creche, escola, orfanatos, quartéis e outros locais que possibilitam o contato íntimo com o caso)."
 
 [[coluna]]
@@ -553,6 +597,7 @@ descricao = "Se Sim, Quantos?. número de comunicantes íntimos identificados."
 nome = "med_caso_s"
 nome_na_fonte = ["MED_CASO_S"]
 tipo = "string"
+dominio = "dominio-sinan/012ign"
 descricao = "Quantos casos secundários foram confirmados entre os comunicantes."
 
 [[coluna]]
@@ -583,12 +628,14 @@ descricao = "Medidas de Prevenção/ Controle. Informa o tipo de bloqueio realiz
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classifi"
 descricao = "Classificação Final. Classificação final da notificação."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdescdif"
 descricao = "Critério de Confirmação/Descarte. Critérios de confirmação do caso."
 
 [[coluna]]
@@ -601,6 +648,7 @@ descricao = "Doença Relacionada ao Trabalho. Informa se o paciente adquiriu a d
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evodif"
 descricao = "Evolução. Evolução do paciente."
 
 [[coluna]]

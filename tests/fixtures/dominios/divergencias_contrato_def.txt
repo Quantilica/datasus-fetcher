@@ -1,2 +1,1 @@
-# Divergencias contrato x .def aceitas (uma por linha: dataset|coluna|motivo).
-# Vazia por enquanto: nenhum contrato tem `dominio` (o mapa e curado a mao na etapa 2.3).
+# Divergências contrato x .def aceitas (uma por linha: dataset|coluna|motivo).\n# Coluna do .def sem `dominio` é justificada em scripts/mapa_dominios/sem_dominio.tsv.\n

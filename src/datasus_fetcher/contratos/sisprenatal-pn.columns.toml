@@ -25,6 +25,7 @@ descricao = "Data ou competência do atendimento de pré-natal."
 nome = "codigo_uf"
 nome_na_fonte = ["CO_UF_IBGE"]
 tipo = "string"
+dominio = "dominio-sisprenatal/uf"
 chave_cruzamento = true
 descricao = "Código IBGE da unidade da federação do atendimento."
 
@@ -184,6 +185,7 @@ descricao = "Data provável do parto."
 nome = "codigo_tipo_gravidez"
 nome_na_fonte = ["CO_TPO_GRA"]
 tipo = "string"
+dominio = "dominio-sisprenatal/co_tpo_gra"
 descricao = "Código do tipo de gravidez."
 
 [[coluna]]
@@ -214,6 +216,7 @@ descricao = "Código de situação familiar da gestante."
 nome = "codigo_municipio_ubs"
 nome_na_fonte = ["CO_MUN_UBS"]
 tipo = "string"
+dominio = "dominio-sisprenatal/municbr"
 chave_cruzamento = true
 descricao = "Código IBGE do município da unidade básica de saúde (6 dígitos)."
 

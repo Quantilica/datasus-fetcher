@@ -10,6 +10,9 @@ max_invalid_frac = 1.0
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -33,6 +36,7 @@ descricao = "Data da Notificação. Data de preenchimento da ficha de notificaç
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
@@ -91,12 +95,16 @@ descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do c
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -111,6 +119,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -144,6 +153,7 @@ descricao = "Ocupação do paciente (inferido do nome do campo; sem definição 
 nome = "presenca"
 nome_na_fonte = ["PRESENCA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao_ig_bra"
 descricao = "Presença de vestígios de triatomídeos Intra- Domicílio."
 
 [[coluna]]
@@ -174,18 +184,21 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "historia"
 nome_na_fonte = ["HISTORIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "História de uso de sangue ou hemoderivados nos últimos 120 dias."
 
 [[coluna]]
 nome = "controle"
 nome_na_fonte = ["CONTROLE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Existência de controle sorológico na Unidade de Hemoterapia. varchar (1)."
 
 [[coluna]]
 nome = "manipula"
 nome_na_fonte = ["MANIPULA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naoap"
 descricao = "Manipulação de Material com T. Cruzi. varchar (1)."
 
 [[coluna]]
@@ -198,12 +211,14 @@ descricao = "Indica se o paciente é recém-nascido (inferido do nome do campo; 
 nome = "assintoma"
 nome_na_fonte = ["ASSINTOMA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas ASSINTOMÁTICO. varchar (1)."
 
 [[coluna]]
 nome = "febre"
 nome_na_fonte = ["FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas FEBRE PERSISTENTE."
 
 [[coluna]]
@@ -216,12 +231,14 @@ descricao = "Sinais clínicos (Cefaleia). Informar qual sinal clínico ou achado
 nome = "arritmias"
 nome_na_fonte = ["ARRITMIAS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas TAQUICARDIA PERSISTENTE. varchar (1)."
 
 [[coluna]]
 nome = "astenia"
 nome_na_fonte = ["ASTENIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas ASTENIA. varchar (1)."
 
 [[coluna]]
@@ -246,24 +263,28 @@ descricao = "Sinais e Sintomas. Informar se apresentou ou não sinais e sintomas
 nome = "edema"
 nome_na_fonte = ["EDEMA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas EDEMA. varchar (1)."
 
 [[coluna]]
 nome = "hepatome"
 nome_na_fonte = ["HEPATOME"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas HEPATOMEGALIA. a."
 
 [[coluna]]
 nome = "esplenom"
 nome_na_fonte = ["ESPLENOM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas ESPLENOMEGALIA."
 
 [[coluna]]
 nome = "meningoe"
 nome_na_fonte = ["MENINGOE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas SINAIS DE MENINGOENCEFALITE."
 
 [[coluna]]
@@ -276,6 +297,7 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "chagoma"
 nome_na_fonte = ["CHAGOMA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas CHAGOMA DE INOCULAÇÂO (sinal de Romana ou outro). varchar (1)."
 
 [[coluna]]
@@ -348,6 +370,7 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "especifico"
 nome_na_fonte = ["ESPECIFICO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tipo de Tratamento Específico. o."
 
 [[coluna]]
@@ -500,6 +523,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -514,6 +538,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -545,12 +571,14 @@ descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arqui
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -578,6 +606,7 @@ descricao = "Data da investigação. Data em que ocorreu a investigação – in
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
 
@@ -585,36 +614,45 @@ descricao = "Ocupação. Informar a atividade exercida pelo paciente no setor fo
 nome = "ant_uf_1"
 nome_na_fonte = ["ANT_UF_1"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Deslocamento UF 1. varchar (2)."
 
 [[coluna]]
 nome = "mun_1"
 nome_na_fonte = ["MUN_1"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Deslocamento Município 1. 1."
 
 [[coluna]]
 nome = "ant_uf_2"
 nome_na_fonte = ["ANT_UF_2"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Deslocamento UF 2. varchar (2)."
 
 [[coluna]]
 nome = "mun_2"
 nome_na_fonte = ["MUN_2"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Deslocamento Município 2. 2."
 
 [[coluna]]
 nome = "ant_uf_3"
 nome_na_fonte = ["ANT_UF_3"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Deslocamento UF 3. varchar (2)."
 
 [[coluna]]
 nome = "mun_3"
 nome_na_fonte = ["MUN_3"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Deslocamento Município 3. 3."
 
 [[coluna]]
@@ -627,12 +665,14 @@ descricao = "Data do encontro dos vestígios. Data do encontro do parasito."
 nome = "maechaga"
 nome_na_fonte = ["MAECHAGA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naoap"
 descricao = "Menor ou igual a 9 meses de idade: Mãe com infecção chagásica. varchar (1)."
 
 [[coluna]]
 nome = "oral"
 nome_na_fonte = ["ORAL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Possibilidade de transmissão por via oral. varchar (1)."
 
 [[coluna]]
@@ -645,6 +685,7 @@ descricao = "Sinais e sintomas POLIADENOPATIA. a."
 nome = "sinais_icc"
 nome_na_fonte = ["SINAIS_ICC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas SINAIS DE ICC. varchar (1)."
 
 [[coluna]]
@@ -825,6 +866,7 @@ descricao = "EXAMES REALIZADOS Resultado do Histopatológico. varchar (1)."
 nome = "sintomatic"
 nome_na_fonte = ["SINTOMATIC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tipo de Tratamento Sintomático."
 
 [[coluna]]
@@ -855,18 +897,21 @@ descricao = "Ocorreu ou Medidas Tomadas Outros, especifique. varchar (30)."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classifi"
 descricao = "Classificação Final. varchar (1)."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério de Confirmação/Descart e. varchar (1)."
 
 [[coluna]]
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/vivoobit"
 descricao = "Evolução do caso. varchar (1)."
 
 [[coluna]]
@@ -894,6 +939,7 @@ descricao = "Local Provável de Infecção (no período de 90 dias). varchar (1)
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
+dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?. a."
 
 [[coluna]]
@@ -907,12 +953,14 @@ descricao = "UF (provável da fonte de infecção). Sigla da unidade federada on
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da. País onde o paciente foi."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios."
 

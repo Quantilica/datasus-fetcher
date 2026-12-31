@@ -41,6 +41,7 @@ descricao = "Número da AIH."
 nome = "codigo_procedimento_realizado"
 nome_na_fonte = ["SP_PROCREA"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Procedimento principal realizado na AIH."
 
@@ -84,6 +85,7 @@ descricao = "CNES, CPF ou CNPJ do prestador do serviço do ato profissional."
 nome = "codigo_ato_profissional"
 nome_na_fonte = ["SP_ATOPROF"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Procedimento referente ao ato profissional."
 
@@ -122,6 +124,7 @@ descricao = "Unidade de Federação + Código Município de Gestão ou UF0000 se
 nome = "codigo_cnes"
 nome_na_fonte = ["SP_CNES"]
 tipo = "string"
+dominio = "dominio-sih/tcnesbr"
 chave_cruzamento = true
 descricao = "Código do CNES do Estabelecimento de Saúde executante da AIH."
 
@@ -185,6 +188,7 @@ descricao = "Tipo de financiamento (04-FAEC) + Subtipo de financiamento relacion
 nome = "codigo_cbo_profissional"
 nome_na_fonte = ["SP_PF_CBO"]
 tipo = "string"
+dominio = "dominio-comum/cbo"
 descricao = "Código de Ocupação Brasileira do Profissional que realizou o ato ou “00000” caso não tenha sido."
 
 [[coluna]]
@@ -204,6 +208,7 @@ descricao = "Documento de pessoa física."
 nome = "codigo_tipo_valor"
 nome_na_fonte = ["IN_TP_VAL"]
 tipo = "string"
+dominio = "dominio-sih/tp_val"
 descricao = "Tipo de valor: 1 - SP /2 –SH."
 
 [[coluna]]
@@ -222,12 +227,17 @@ descricao = "Nome da remessa."
 nome = "codigo_servico_classificacao"
 nome_na_fonte = ["SERV_CLA"]
 tipo = "string"
+dominio = "dominio-comum/s_classen"
 descricao = "Serviço/Classificação."
 
 [[coluna]]
 nome = "cid_diagnostico_principal"
 nome_na_fonte = ["SP_CIDPRI"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-sih/cid10cap", "dominio-comum/cid10grupos", "dominio-comum/cid10grupo", "dominio-sih/cid10cac", "dominio-comum/cid10grupoc"]
 chave_cruzamento = true
 descricao = "CID Principal."
 
@@ -235,6 +245,9 @@ descricao = "CID Principal."
 nome = "cid_diagnostico_secundario"
 nome_na_fonte = ["SP_CIDSEC"]
 tipo = "string"
+dominio = "dominio-sih/cid10_3d"
+dominio_posicao = 1
+dominio_tamanho = 3
 chave_cruzamento = true
 descricao = "CID Secundário."
 

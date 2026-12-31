@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/dtrabalho"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -51,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -93,6 +95,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -124,24 +128,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -155,6 +163,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -168,12 +177,14 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Ocupação do indivíduo que sofreu o agravo."
 
@@ -187,12 +198,14 @@ descricao = "Situação no mercado de trabalho. Situação de trabalho do indiv�
 nome = "nutempo"
 nome_na_fonte = ["NUTEMPO"]
 tipo = "string"
+dominio = "dominio-sinan/tempotrab"
 descricao = "Número que compõe o tempo (de exposição ou de ocorrência); a unidade está em `tptempo` (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "tptempo"
 nome_na_fonte = ["TPTEMPO"]
 tipo = "string"
+dominio = "dominio-sinan/tptempotrab"
 descricao = "Unidade do tempo informado em `nutempo` (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -259,12 +272,15 @@ descricao = "Minutos após início da jornada. M (Minutos)."
 nome = "uf_acid"
 nome_na_fonte = ["UF_ACID"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "UF. Unidade Federativa do local do acidente."
 
 [[coluna]]
 nome = "mun_acid"
 nome_na_fonte = ["MUN_ACID"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município de ocorrência do acidente. Município onde ocorreu o acidente."
 
 [[coluna]]
@@ -277,6 +293,7 @@ descricao = "Código da Causa do Acidente CID 10 (de V01 a Y98) CID 10."
 nome = "tipo_acid"
 nome_na_fonte = ["TIPO_ACID"]
 tipo = "string"
+dominio = "dominio-sinan/tipoacid"
 descricao = "Tipo de Acidente."
 
 [[coluna]]
@@ -295,6 +312,7 @@ descricao = "Se Sim, Quantos."
 nome = "atende_med"
 nome_na_fonte = ["ATENDE_MED"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu Atendimento Médico ?."
 
 [[coluna]]
@@ -310,12 +328,15 @@ descricao = "Data do Atendimento."
 nome = "uf_atende"
 nome_na_fonte = ["UF_ATENDE"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "UF. Unidade Federativa do local do atendimento."
 
 [[coluna]]
 nome = "mun_atende"
 nome_na_fonte = ["MUN_ATENDE"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do Atendimento."
 
 [[coluna]]
@@ -358,6 +379,7 @@ descricao = "Regime de Tratamento."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evocance"
 descricao = "Evolução do caso."
 
 [[coluna]]
@@ -373,6 +395,7 @@ descricao = "Se Óbito, Data do Óbito."
 nome = "cat"
 nome_na_fonte = ["CAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naoap"
 descricao = "Foi emitida a Comunicação de Acidente no Trabalho - CAT."
 
 [[coluna]]

@@ -10,6 +10,9 @@ max_invalid_frac = 1.0
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -33,6 +36,7 @@ descricao = "Data da Notificação. Data de preenchimento da ficha de notificaç
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
@@ -98,6 +102,7 @@ descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do c
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
@@ -111,6 +116,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -237,36 +243,42 @@ descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_RI
 nome = "cli_vomito"
 nome_na_fonte = ["CLI_VOMITO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Náusea/vômito. ao_nausea."
 
 [[coluna]]
 nome = "cli_renal"
 nome_na_fonte = ["CLI_RENAL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência renal. ao_insuf_rena l."
 
 [[coluna]]
 nome = "cli_dispne"
 nome_na_fonte = ["CLI_DISPNE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Dispnéia ( alteração na respiração, dificuldade para respirar). ao_dispneia."
 
 [[coluna]]
 nome = "cli_abdomi"
 nome_na_fonte = ["CLI_ABDOMI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Dor Abdominal. St_ manifestacao _dor_abdomin a."
 
 [[coluna]]
 nome = "cli_cefale"
 nome_na_fonte = ["CLI_CEFALE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas). ao_cefaleia."
 
 [[coluna]]
 nome = "cli_tontur"
 nome_na_fonte = ["CLI_TONTUR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Tontura/Vertigem. ao_tontura."
 
 [[coluna]]
@@ -285,12 +297,14 @@ descricao = "Manifestações clínicas (sinais e sintomas), Outras manifestaçõ
 nome = "cli_febre"
 nome_na_fonte = ["CLI_FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Febre. ao_febre."
 
 [[coluna]]
 nome = "cli_neurol"
 nome_na_fonte = ["CLI_NEUROL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Sintomas Neurológicos. ao_sintoma_n euro."
 
 [[coluna]]
@@ -315,6 +329,7 @@ descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_MI
 nome = "cli_tosse"
 nome_na_fonte = ["CLI_TOSSE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Tosse Seca. ao_tosse_sec a."
 
 [[coluna]]
@@ -327,12 +342,14 @@ descricao = "Manifestação clínica registrada na ficha de Hantavirose (`CLI_AN
 nome = "cli_toraci"
 nome_na_fonte = ["CLI_TORACI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Dor Torácica. ao_dor_toraci ca."
 
 [[coluna]]
 nome = "cli_outros"
 nome_na_fonte = ["CLI_OUTROS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) /Outros. ao_outro."
 
 [[coluna]]
@@ -459,6 +476,7 @@ descricao = "Resultado A Linfócitos Atípicos. a_linfocito."
 nome = "tra_hosp"
 nome_na_fonte = ["TRA_HOSP"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu Hospitalização."
 
 [[coluna]]
@@ -580,6 +598,7 @@ descricao = "Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_OBI`): 
 nome = "con_autops"
 nome_na_fonte = ["CON_AUTOPS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Se óbito, realizou autopsia."
 
 [[coluna]]
@@ -608,6 +627,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -639,6 +659,8 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -670,18 +692,21 @@ descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arqui
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -711,54 +736,63 @@ descricao = "Ocupação/Ramo de atividade econômica."
 nome = "treina_mil"
 nome_na_fonte = ["TREINA_MIL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Treinamento militar em parques, área rural ou silvestre."
 
 [[coluna]]
 nome = "desmata_n"
 nome_na_fonte = ["DESMATA_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Desmatamento, aragem de terra, plantio agrícola, e outros semelhantes.. o."
 
 [[coluna]]
 nome = "expo_n"
 nome_na_fonte = ["EXPO_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Exposição e/ou Limpeza de casa abandonada, despensa, galpão, depósitos, sótão, porão, e outros semelhantes."
 
 [[coluna]]
 nome = "moagem_n"
 nome_na_fonte = ["MOAGEM_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Moagem e/ou Armazenamento de grãos, arrumou ou moveu fardos de lenha, capim, ou outros semelhantes."
 
 [[coluna]]
 nome = "dormiu_n"
 nome_na_fonte = ["DORMIU_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Dormiu em barraca, galpão, paiol, e outros locais semelhantes."
 
 [[coluna]]
 nome = "transpo_n"
 nome_na_fonte = ["TRANSPO_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Transporte e/ou carregamento (em veículos motorizados) de cargas em geral."
 
 [[coluna]]
 nome = "pescou_n"
 nome_na_fonte = ["PESCOU_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Pescou, caçou ou participou de atividades de eco turismo ou similares."
 
 [[coluna]]
 nome = "roedor_n"
 nome_na_fonte = ["ROEDOR_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a: Teve contato direto e/ou viu rato vivo ou morto ou suas excretas/vestígios (fezes, urina e/ou cheiro de urina, sangue, saliva, roeduras,pegadas,trilhas, manchas e outros sinais de rato). ontato_rato."
 
 [[coluna]]
 nome = "outra_ativ"
 nome_na_fonte = ["OUTRA_ATIV"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nas últimas 8 semanas ( 60 dias antes do inicio dos sintomas) desenvolveu e/ ou expôs-se atividades ligada a : Outras atividades/ exposições."
 
 [[coluna]]
@@ -771,60 +805,70 @@ descricao = "Nas últimas 8 semanas (60 dias antes do inicio dos sintomas) desen
 nome = "cli_respi"
 nome_na_fonte = ["CLI_RESPI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência Respiratória Aguda. ao_insuf_resp ira."
 
 [[coluna]]
 nome = "cli_mial_g"
 nome_na_fonte = ["CLI_MIAL_G"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Mialgia generalizada (dor em todo o corpo). ao_mialgia."
 
 [[coluna]]
 nome = "cli_lombar"
 nome_na_fonte = ["CLI_LOMBAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Dor Lombar ( dor na região dos rins). ao_dor_lomba r."
 
 [[coluna]]
 nome = "cli_hipote"
 nome_na_fonte = ["CLI_HIPOTE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Hipotensão. ao_hipotensa o."
 
 [[coluna]]
 nome = "cli_choque"
 nome_na_fonte = ["CLI_CHOQUE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Choque. ao_choque."
 
 [[coluna]]
 nome = "cli_diarre"
 nome_na_fonte = ["CLI_DIARRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Diarréia. ao_diarreia."
 
 [[coluna]]
 nome = "cli_cardia"
 nome_na_fonte = ["CLI_CARDIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Insuficiência Cardíaca. ao_insuf_card iaca."
 
 [[coluna]]
 nome = "cli_asteni"
 nome_na_fonte = ["CLI_ASTENI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Astenia. ao_astenia."
 
 [[coluna]]
 nome = "cli_petequ"
 nome_na_fonte = ["CLI_PETEQU"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas) Petéquias (manchas de sangue sob a pele). ao_petequias."
 
 [[coluna]]
 nome = "cli_hemo"
 nome_na_fonte = ["CLI_HEMO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Manifestações clínicas (sinais e sintomas), Outras manifestações Hemorrágicas. st_ manifestacao _hemor_outro."
 
 [[coluna]]
@@ -867,12 +911,14 @@ descricao = "Especifique TGP. a_tgp."
 nome = "lab_res_b"
 nome_na_fonte = ["LAB_RES_B"]
 tipo = "string"
+dominio = "dominio-sinan/resultadob"
 descricao = "Resultado B Leucócitos. b."
 
 [[coluna]]
 nome = "lab_radiol"
 nome_na_fonte = ["LAB_RADIOL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Realizou radiografia do Tórax. _torax."
 
 [[coluna]]
@@ -957,6 +1003,7 @@ descricao = "Suporte Terapêutico Usou Antibióticos. _antibiotico."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classfa"
 descricao = "Classificação final. ao_final."
 
 [[coluna]]
@@ -969,18 +1016,22 @@ descricao = "Forma clínica."
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdescdif"
+dominios_agrupamento = ["dominio-sinan/critmennet"]
 descricao = "Critério Diagnóstico."
 
 [[coluna]]
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
+dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?."
 
 [[coluna]]
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufcodigo"
 chave_cruzamento = true
 descricao = "UF (provável da fonte de infecção). o."
 
@@ -988,12 +1039,14 @@ descricao = "UF (provável da fonte de infecção). o."
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção)."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção)."
 
@@ -1019,6 +1072,7 @@ descricao = "Localização do LPI em relação à Sede do Município - Direção
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução do caso."
 
 [[coluna]]

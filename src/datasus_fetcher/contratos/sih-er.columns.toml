@@ -22,6 +22,7 @@ descricao = "Número da remessa."
 nome = "codigo_cnes"
 nome_na_fonte = ["CNES"]
 tipo = "string"
+dominio = "dominio-sih/tcnesbr"
 chave_cruzamento = true
 descricao = "Código CNES do hospital."
 
@@ -82,6 +83,7 @@ descricao = "UF de residência do paciente."
 nome = "codigo_erro"
 nome_na_fonte = ["CO_ERRO"]
 tipo = "string"
+dominio = "dominio-sih/moterro"
 descricao = "Código do erro de processamento que motivou a rejeição da AIH."
 
 [[coluna]]

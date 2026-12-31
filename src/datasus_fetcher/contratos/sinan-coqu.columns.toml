@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -51,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -93,6 +95,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadecoqnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -124,24 +128,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -155,6 +163,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -168,6 +177,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -288,6 +298,7 @@ descricao = "Data da investigação. Data completa do inicio da investigação i
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Exportar o código da CBO e não o código sequencial."
 
@@ -295,12 +306,14 @@ descricao = "Ocupação. Exportar o código da CBO e não o código sequencial."
 nome = "ant_sentin"
 nome_na_fonte = ["ANT_SENTIN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "A Unidade Notificante É Sentinela?. Informa se a unidade de saúde que notificou o caso é considerada sentinela."
 
 [[coluna]]
 nome = "fc_contato"
 nome_na_fonte = ["FC_CONTATO"]
 tipo = "string"
+dominio = "dominio-sinan/localconcnet"
 descricao = "Contato Com Caso Suspeito Ou Confirmado De Coqueluche (Até 14 Dias Antes Do Início Dos Sinais E Sintomas). Local em que o paciente teve contato com caso semelhante nos últimos 14 dias, anterior ao início dos Sintomas."
 
 [[coluna]]
@@ -313,6 +326,7 @@ descricao = "Se Outro Contato, Especificar. Outro local de contato além dos ref
 nome = "codigo_vac_n"
 nome_na_fonte = ["CS_VAC_N"]
 tipo = "string"
+dominio = "dominio-sinan/doses"
 descricao = "N º de doses de vacina tríplice (dpt) ou tetravalente (dtp + hib). Número de doses da vacina que o paciente recebeu. (informação em cartão de vacina)."
 
 [[coluna]]
@@ -337,54 +351,63 @@ descricao = "Data do Inicio da Tosse. Data do início da tosse. Essa data dever�
 nome = "codigo_tosse_e"
 nome_na_fonte = ["CS_TOSSE_E"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Tosse). Informa se o paciente apresentou tosse."
 
 [[coluna]]
 nome = "codigo_tosse_p"
 nome_na_fonte = ["CS_TOSSE_P"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Tosse Paroxística). Informa se o paciente apresentou tosse paroxísitica(tosse súbita incontrolável com tossidas rápidas e curtas(5 a 10) em uma única expiração."
 
 [[coluna]]
 nome = "codigo_crise"
 nome_na_fonte = ["CS_CRISE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas Respiração Ruidosa Ao Final Da Crise De Tosse (Guincho). Informa se o paciente apresentou respiração ruidosa ao final da crise de tosse (guincho)."
 
 [[coluna]]
 nome = "codigo_cianose"
 nome_na_fonte = ["CS_CIANOSE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Cianose). Informa se o paciente apresentou Cianose."
 
 [[coluna]]
 nome = "codigo_vomitos"
 nome_na_fonte = ["CS_VOMITOS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "SinaiseE Sintomas (Vômitos). Informa se o paciente apresentou vômitos pós- tosse."
 
 [[coluna]]
 nome = "codigo_apneia"
 nome_na_fonte = ["CS_APNEIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Apnéia). Informa se o paciente apresentou Apnéia."
 
 [[coluna]]
 nome = "codigo_temp37"
 nome_na_fonte = ["CS_TEMP37"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Temperatura < 38ºc). _38."
 
 [[coluna]]
 nome = "codigo_temp_38"
 nome_na_fonte = ["CS_TEMP_38"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Temperatura > Ou = 38ºc). 38."
 
 [[coluna]]
 nome = "codigo_out_sin"
 nome_na_fonte = ["CS_OUT_SIN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e Sintomas (Outros). Informa se o paciente apresentou outros sintomas que não os descritos anteriormente."
 
 [[coluna]]
@@ -397,36 +420,42 @@ descricao = "Outros Sinais e Sintomas (Especificar). descreve outro sinal ou sin
 nome = "codigo_pneumon"
 nome_na_fonte = ["CS_PNEUMON"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (penumonia ou broncopneumonia). Informa se o paciente apresentou Pneumonia ou Broncopneumonia."
 
 [[coluna]]
 nome = "codigo_encefal"
 nome_na_fonte = ["CS_ENCEFAL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (Encefalopatia (Convulsões)). Informa se o paciente apresentou Encefalopatia (convulsões)."
 
 [[coluna]]
 nome = "codigo_desitra"
 nome_na_fonte = ["CS_DESITRA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (Desidratação). Informa se o paciente apresentou Desidratação."
 
 [[coluna]]
 nome = "codigo_otite"
 nome_na_fonte = ["CS_OTITE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (Otite). Informa se o paciente apresentou Otite."
 
 [[coluna]]
 nome = "codigo_desnutr"
 nome_na_fonte = ["CS_DESNUTR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (Desnutrição). Informa se o paciente apresentou Desnutrição."
 
 [[coluna]]
 nome = "codigo_out_com"
 nome_na_fonte = ["CS_OUT_COM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações (Outras). Informa se o paciente apresentou outras complicações que não as listadas anteriormente."
 
 [[coluna]]
@@ -439,6 +468,7 @@ descricao = "Outras Complicações (Especificar). Especifica outras complicaçõ
 nome = "codigo_hospita"
 nome_na_fonte = ["CS_HOSPITA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu Hospitalização. Informa se o paciente foi hospitalizado."
 
 [[coluna]]
@@ -454,18 +484,22 @@ descricao = "Data Da Internação. data de internação, caso tenha ocorrido."
 nome = "cod_uf_hos"
 nome_na_fonte = ["COD_UF_HOS"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Uf. sigla da UF onde o paciente foi internado."
 
 [[coluna]]
 nome = "cod_mun_ho"
 nome_na_fonte = ["COD_MUN_HO"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município Do Hospital. Códigos dos municípios do IBGE."
 
 [[coluna]]
 nome = "codigo_antibio"
 nome_na_fonte = ["CS_ANTIBIO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Utilizou Antibiótico. Informa se o paciente fez uso de Antibióticos/antimicrobian os no tratamento."
 
 [[coluna]]
@@ -481,6 +515,7 @@ descricao = "Data De Adm. Do Antibiótico. Data da administração do antibióti
 nome = "codigo_coleta"
 nome_na_fonte = ["CS_COLETA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Coleta De Material Da Nasofaringe. Informa se foi realizada a coleta de material da nasofaringe."
 
 [[coluna]]
@@ -496,12 +531,14 @@ descricao = "Data Da Coleta Do Material. Data da coleta do material da nasofarin
 nome = "codigo_cultura"
 nome_na_fonte = ["CS_CULTURA"]
 tipo = "string"
+dominio = "dominio-sinan/posnegnr"
 descricao = "Resultado Da Cultura. resultado da cultura do material da nasofaringe(Bordetella pertussis)."
 
 [[coluna]]
 nome = "med_iden_c"
 nome_na_fonte = ["MED_IDEN_C"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Realizada Identificação Dos Comunicantes Íntimos. Informar se foram identificados comunicantes íntimos (os comunicantes podem ser identificados na residência, creche, escola, orfanatos, quartéis e outros locais que possibilitam o contato íntimo com o caso)."
 
 [[coluna]]
@@ -514,12 +551,14 @@ descricao = "Se Sim, Quantos?. Número de comunicantes íntimos."
 nome = "med_caso_s"
 nome_na_fonte = ["MED_CASO_S"]
 tipo = "string"
+dominio = "dominio-sinan/012ign"
 descricao = "Quantos Casos Secundários Foram Confirmados Entre Os. Nº de casos secundários identificados entre os comunicantes."
 
 [[coluna]]
 nome = "colet_comu"
 nome_na_fonte = ["COLET_COMU"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Realizada Coleta de Material da Nasofaringe dos Comunicantes."
 
 [[coluna]]
@@ -538,18 +577,21 @@ descricao = "Em Quantos Comunicantes o Resultado da Cultura Foi Positivo?. núme
 nome = "med_bloque"
 nome_na_fonte = ["MED_BLOQUE"]
 tipo = "string"
+dominio = "dominio-sinan/medprev"
 descricao = "Medidas de Prevenção/ Controle. Informa se foi realizado bloqueio e qual tipo do bloqueio."
 
 [[coluna]]
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classifi"
 descricao = "Classificação Final. Classificação final do caso."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério de Confirmação/Descarte. critério utilizado para confirmação do caso ou descarte do suspeito."
 
 [[coluna]]
@@ -562,6 +604,7 @@ descricao = "Doença Relacionada ao Trabalho. varchar(1) TB_NOTIFIC ACAO."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução. Evolução do caso."
 
 [[coluna]]

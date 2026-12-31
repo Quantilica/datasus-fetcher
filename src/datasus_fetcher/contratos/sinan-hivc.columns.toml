@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças – CID 10) e nomes dos agravos classificados como notificação compulsória (nacional, estadual ou municipal) e as síndromes (febre hemorragia aguda; respiratória aguda; diarréia aguda; sanguinolenta; neurológica aguda; insuficiência renal aguda; outras síndromes."
 
@@ -45,6 +46,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação. Código do município onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. O nome está associado ao código na tabela de municípios."
 
@@ -73,6 +75,8 @@ descricao = "Semana epidemiológica dos primeiros sintomas/ diagnósticos. (camp
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece ao seguinte critério: 1o dígito: 1 – Hora 2 – Dia 3 – Mês 4 – Ano Ex: 3009 – nove meses, 4018 – dezoito anos."
 
 [[coluna]]
@@ -104,24 +108,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M – Masculino F – Feminino I – Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1 – 1º Trimestre 2 – 2º Trimestre 3 – 3º Trimestre 4 – Idade gestacional ignorada 5 – Não 6 – Não se aplica 9 – Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. Série e grau que a pessoa está frequentando ou frequentou considerando a última série concluída com aprovação ou grau de instrução do paciente por ocasião da notificação."
 
 [[coluna]]
@@ -135,6 +143,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência. Código do município de residência do caso notificado. O nome está associado ao código na tabela de municípios."
 
@@ -148,6 +157,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil). País onde residia o paciente por ocasião da notificação."
 
 [[coluna]]
@@ -160,18 +170,21 @@ descricao = "Idade da mãe. Idade da mãe no momento do diagnóstico."
 nome = "esc_mae_n"
 nome_na_fonte = ["ESC_MAE_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade da mãe. Escolaridade da mãe no momento da notificação do caso."
 
 [[coluna]]
 nome = "raca_mae"
 nome_na_fonte = ["RACA_MAE"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1 – Branca 2 – Preta 3 – Amarela (pessoa que se declarou de raça amarela) 4 – Parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5 – Indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "id_ocup_ma"
 nome_na_fonte = ["ID_OCUP_MA"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 descricao = "Ocupação da mãe. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
 
 [[coluna]]
@@ -184,18 +197,21 @@ descricao = "Tipo de investigação. Caso de aids em menores de 13 anos de idade
 nome = "ant_perina"
 nome_na_fonte = ["ANT_PERINA"]
 tipo = "string"
+dominio = "dominio-sinan/simnaoaids"
 descricao = "Transmissão vertical. Registra se o provável modo de transmissão foi por transmissão vertical."
 
 [[coluna]]
 nome = "ant_rel_n"
 nome_na_fonte = ["ANT_REL_N"]
 tipo = "string"
+dominio = "dominio-sinan/antreln"
 descricao = "Transmissão sexual. Registra se o provável modo de transmissão foi sexual."
 
 [[coluna]]
 nome = "ant_droga"
 nome_na_fonte = ["ANT_DROGA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Transmissão sanguínea Uso de drogas injetáveis. Registra se o provável modo de transmissão foi o uso de drogas injetáveis."
 
 [[coluna]]
@@ -220,24 +236,30 @@ descricao = "Transmissão sanguínea Acidente com material biológico com poster
 nome = "antdttrans"
 nome_na_fonte = ["ANTDTTRANS"]
 tipo = "string"
+dominio = "dominio-sinan/anos"
+dominio_posicao = 1
+dominio_tamanho = 4
 descricao = "Data da transfusão / acidente. Data em que ocorreu a transfusão sanguínea ou acidente com material biológico."
 
 [[coluna]]
 nome = "antuftrans"
 nome_na_fonte = ["ANTUFTRANS"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
 descricao = "UF. Unidade Federada em que ocorreu a transfusão sanguínea ou acidente com material biológico."
 
 [[coluna]]
 nome = "antmuntran"
 nome_na_fonte = ["ANTMUNTRAN"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município onde ocorreu transfusão / acidente. Município onde ocorreu a transfusão sanguínea ou acidente com material biológico."
 
 [[coluna]]
 nome = "ant_invest"
 nome_na_fonte = ["ANT_INVEST"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naoap"
 descricao = "Após investigação realizada conforme algoritmo do PN DST/AIDS, a transfusão/acidente com material biológico foi considerada causa da infecção pelo HIV?. Registrar, após investigação realizada conforme normas técnicas do Ministério da Saúde, se a transfusão ou acidente com material biológico foi a causa da infecção pelo HIV."
 
 [[coluna]]
@@ -340,276 +362,322 @@ descricao = "Data da coleta do 3° Teste de detecção de ácido nucléico. Info
 nome = "cli_paroti"
 nome_na_fonte = ["CLI_PAROTI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Aumento crônico de parótida."
 
 [[coluna]]
 nome = "cli_derma"
 nome_na_fonte = ["CLI_DERMA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dermatite persistente."
 
 [[coluna]]
 nome = "cli_esplen"
 nome_na_fonte = ["CLI_ESPLEN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Esplenomegalia."
 
 [[coluna]]
 nome = "cli_hepato"
 nome_na_fonte = ["CLI_HEPATO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Hepatomegalia."
 
 [[coluna]]
 nome = "cli_otite"
 nome_na_fonte = ["CLI_OTITE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Infecções persistentes ou recorrentes de VAS (Otite ou Sinusite)."
 
 [[coluna]]
 nome = "cli_linfa"
 nome_na_fonte = ["CLI_LINFA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Linfadenopatia >= 0.5 cm em mais de 2 sítios."
 
 [[coluna]]
 nome = "cli_anemia"
 nome_na_fonte = ["CLI_ANEMIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Anemia por mais de 30 dias."
 
 [[coluna]]
 nome = "clicdcca_n"
 nome_na_fonte = ["CLICDCCA_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Candidose de esôfago."
 
 [[coluna]]
 nome = "cli_pulmao"
 nome_na_fonte = ["CLI_PULMAO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Candidose de traquéia, brônquios ou pulmões."
 
 [[coluna]]
 nome = "cli_candia"
 nome_na_fonte = ["CLI_CANDIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Candidose oral resistente ao tratamento."
 
 [[coluna]]
 nome = "cli_cdc_ci"
 nome_na_fonte = ["CLI_CDC_CI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Citomegalovirose (qualquer outro local que não fígado, baço ou linfonodo > 1 mês de idade). Citomegalovirose."
 
 [[coluna]]
 nome = "cli_cdccre"
 nome_na_fonte = ["CLI_CDCCRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Criptococose (extra- pulmonar). Criptococose (extrapulmonar)."
 
 [[coluna]]
 nome = "cli_cdc_cr"
 nome_na_fonte = ["CLI_CDC_CR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Criptosporidiose com diarréia. Criptosporidíase."
 
 [[coluna]]
 nome = "cli_cronic"
 nome_na_fonte = ["CLI_CRONIC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Diarréia recorrente ou crônica."
 
 [[coluna]]
 nome = "cli_cdc_en"
 nome_na_fonte = ["CLI_CDC_EN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Encefalopatia pelo HIV."
 
 [[coluna]]
 nome = "cli_febre"
 nome_na_fonte = ["CLI_FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Febre persistente > 1 mes."
 
 [[coluna]]
 nome = "cli_cdc_ge"
 nome_na_fonte = ["CLI_CDC_GE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Gengivo-Estomatite Herpética Recorrente (mais de dois episódios em um ano)."
 
 [[coluna]]
 nome = "cli_hepati"
 nome_na_fonte = ["CLI_HEPATI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Hepatite por HIV."
 
 [[coluna]]
 nome = "cli_herpeg"
 nome_na_fonte = ["CLI_HERPEG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Herpes zoster (ao menos 2 episódios distintos ou em mais de um dermátomo)."
 
 [[coluna]]
 nome = "cli_cdc_he"
 nome_na_fonte = ["CLI_CDC_HE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Herpes Simples muco- cutâneo > 1 mês em crianças > 1 mês."
 
 [[coluna]]
 nome = "cli_herpes"
 nome_na_fonte = ["CLI_HERPES"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Herpes Simples em brônquios, pulmões ou trato gastrintestinal."
 
 [[coluna]]
 nome = "cli_cdc_hi"
 nome_na_fonte = ["CLI_CDC_HI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Histoplasmose Disseminada."
 
 [[coluna]]
 nome = "cli_cdc_in"
 nome_na_fonte = ["CLI_CDC_IN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Infecções Bacterianas de Repetição/Múltiplas (pneumonia, abcessos em órgãos internos, infecções osteoarticulares). Infecções bacterianas de repetição/múltiplas (pneumonia, abcessos em orgãos internos, infecções ósteo-articulares)."
 
 [[coluna]]
 nome = "cli_infcit"
 nome_na_fonte = ["CLI_INFCIT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Infecção por citomegalovírus < 1 mês de idade."
 
 [[coluna]]
 nome = "cli_cdc_is"
 nome_na_fonte = ["CLI_CDC_IS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Isosporidiose intestinal crônica, por um período superior a 1 mês. Isosporídiose intestinal crônica, por um período superior a 1 mês."
 
 [[coluna]]
 nome = "cli_leiomi"
 nome_na_fonte = ["CLI_LEIOMI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Leiomiossarcoma."
 
 [[coluna]]
 nome = "cli_cdc_le"
 nome_na_fonte = ["CLI_CDC_LE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Leucoencefalopatia Multifocal Progressiva."
 
 [[coluna]]
 nome = "cli_linfo"
 nome_na_fonte = ["CLI_LINFO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Linfopenia por mais de 30 dias."
 
 [[coluna]]
 nome = "cli_cdclih"
 nome_na_fonte = ["CLI_CDCLIH"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Linfoma não Hodgkin e."
 
 [[coluna]]
 nome = "cli_cdc_li"
 nome_na_fonte = ["CLI_CDC_LI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Linfoma Primário de Cérebro. Linfoma Primário de cerébro."
 
 [[coluna]]
 nome = "cli_miocar"
 nome_na_fonte = ["CLI_MIOCAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Miocardiopatia."
 
 [[coluna]]
 nome = "cli_cdc_mi"
 nome_na_fonte = ["CLI_CDC_MI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Micobacteriose Disseminada (exceto tuberculose e hanseníase)."
 
 [[coluna]]
 nome = "cli_cdc_me"
 nome_na_fonte = ["CLI_CDC_ME"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Meningite Bacteriana, pneumonia ou Sepse (único episódio). Meningite bacteriana ou sepse (único episódio)."
 
 [[coluna]]
 nome = "cli_nefro"
 nome_na_fonte = ["CLI_NEFRO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Nefropatia."
 
 [[coluna]]
 nome = "cli_nocar"
 nome_na_fonte = ["CLI_NOCAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Norcardiose. Norcadiose."
 
 [[coluna]]
 nome = "cli_cdc_pn"
 nome_na_fonte = ["CLI_CDC_PN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Pneumonia Linfóide Intersticial."
 
 [[coluna]]
 nome = "cli_cdc_pc"
 nome_na_fonte = ["CLI_CDC_PC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Pneumonia por P.carinii. Pneumonia por P. Carinii."
 
 [[coluna]]
 nome = "cli_cdc_sa"
 nome_na_fonte = ["CLI_CDC_SA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Salmonelose (sepse ou septicemia recorrente não-tifóide). Salmonelose (Sepse ou septicemia recorrente não- tifóide)."
 
 [[coluna]]
 nome = "cli_cdc_sk"
 nome_na_fonte = ["CLI_CDC_SK"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sarcoma de Kaposi."
 
 [[coluna]]
 nome = "cli_cdc_si"
 nome_na_fonte = ["CLI_CDC_SI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Síndrome da Emaciação (AIDS Wasting. Síndrome da Emaciação (Aids Wasting Syndrome)."
 
 [[coluna]]
 nome = "cli_cdc_to"
 nome_na_fonte = ["CLI_CDC_TO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Toxoplasmose Cerebral em crianças com mais de 1 mês de idade. Toxoplasmose Cerebral."
 
 [[coluna]]
 nome = "cli_tox1m"
 nome_na_fonte = ["CLI_TOX1M"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Toxoplasmose iniciada antes de 1 mês de idade."
 
 [[coluna]]
 nome = "cli_tupulm"
 nome_na_fonte = ["CLI_TUPULM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Trombocitopenia por mais de 30 dias."
 
 [[coluna]]
 nome = "cli_tuberc"
 nome_na_fonte = ["CLI_TUBERC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tuberculose pulmonar."
 
 [[coluna]]
 nome = "cli_dissem"
 nome_na_fonte = ["CLI_DISSEM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tuberculose Disseminada ou Extrapulmonar."
 
 [[coluna]]
 nome = "cli_varice"
 nome_na_fonte = ["CLI_VARICE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Varicela disseminada."
 
 [[coluna]]
@@ -646,30 +714,38 @@ descricao = "UF. Nome da unidade federada onde se realiza o tratamento."
 nome = "tra_munici"
 nome_na_fonte = ["TRA_MUNICI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município onde se Realiza o Tratamento. Nome do município onde se realiza o tratamento."
 
 [[coluna]]
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evoacbio"
 descricao = "Evolução do caso."
 
 [[coluna]]
 nome = "evo_dt_obi"
 nome_na_fonte = ["EVO_DT_OBI"]
 tipo = "string"
+dominio = "dominio-sinan/anos"
+dominio_posicao = 1
+dominio_tamanho = 4
 descricao = "Data do óbito. Data do óbito do paciente."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/critaidsc"
 descricao = "Critério de definição de caso."
 
 [[coluna]]
 nome = "ant_cat_ex"
 nome_na_fonte = ["ANT_CAT_EX"]
 tipo = "string"
+dominio = "dominio-sinan/clascatn"
+dominios_agrupamento = ["dominio-sinan/cathiern"]
 descricao = "Categoria de exposição."
 
 [[coluna]]

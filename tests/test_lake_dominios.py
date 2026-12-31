@@ -46,6 +46,13 @@ def _por_codigo(cnv) -> dict[str | None, tuple[int, str, int, bool]]:
 # -- leitor de .cnv ---------------------------------------------------------------
 
 
+def test_nome_de_tabela_sem_acento_nem_espaco() -> None:
+    assert ld.nome_de_tabela("Raça") == "raca"
+    assert ld.nome_de_tabela("Cópia de APGAR") == "copia_de_apgar"
+    (campo,) = ld.ler_def("SRaça , CS_RACA , 1 , CNV/Raça.cnv\r\n", "x.def")
+    assert campo.arquivo == "raca.cnv"
+
+
 def test_sexo_codigo_em_branco_e_literal() -> None:
     cnv = _cnv("SEXO.CNV")
     assert (cnv.variante, cnv.largura, cnv.categorias_declaradas) == ("L", 1, 3)
@@ -386,9 +393,14 @@ def test_convert_grava_dominios_com_vigencia(tmp_path: Path) -> None:
     assert vigente["data_inicio_vigencia"].unique().to_list() == [date(2008, 1, 1)]
     linha = quadro.filter((pl.col("tabela") == "sexo") & (pl.col("codigo") == "M"))
     assert linha["rotulo"][0] == "Masculino" and linha["tipo_tabela"][0] == "rotulo"
-    # o dominio-colunas vem junto, vazio (nenhum contrato tem ``dominio`` ainda)
+    # o dominio-colunas vem junto, com uma linha por ligação declarada nos contratos
     colunas = scan_dataset(lake / "datasus" / "dominio-colunas").collect()
-    assert colunas.height == 0 and set(colunas.columns) >= set(ld.SCHEMA_COLUNAS)
+    ligacoes = sum(
+        bool(c.dominio) + len(c.dominios_agrupamento or ())
+        for _, ct in _contratos_de_origem()
+        for c in ct.fields
+    )
+    assert colunas.height == ligacoes and set(colunas.columns) >= set(ld.SCHEMA_COLUNAS)
 
 
 def test_convert_pula_o_que_esta_em_dia(tmp_path: Path) -> None:
@@ -480,7 +492,8 @@ def _contrato_sintetico():
 
 
 def test_dominio_colunas_zero_colunas_mapeadas() -> None:
-    quadro = ld.frame_colunas([("sia-pa", contrato("sia-pa"))])
+    nome = "base-territorial-tb-uf"  # tabela de referência: nenhuma coluna mapeada
+    quadro = ld.frame_colunas([(nome, contrato(nome))])
     assert quadro.height == 0 and dict(quadro.schema) == ld.SCHEMA_COLUNAS
 
 
@@ -555,25 +568,99 @@ def test_contrato_x_def_funcao_com_contrato_sintetico() -> None:
     )
 
 
-def test_contrato_x_def_lista_versionada_vazia_por_enquanto(tmp_path: Path) -> None:
+LISTAS = Path(__file__).parent.parent / "scripts" / "mapa_dominios"
+MOTIVOS = {
+    "coluna_vazia",
+    "componente_de_codigo",
+    "data_em_texto",
+    "do_nome_do_arquivo",
+    "duvidosa_cobertura_baixa",
+    "duvidosa_cobertura_parcial",
+    "duvidosa_so_agrupa",
+    "identificador",
+    "multivalor",
+    "outra_fonte",
+    "quantidade",
+    "sem_def",
+    "tabela_ausente",
+    "tabela_de_referencia",
+    "texto_livre",
+}
+
+
+def _contratos_de_origem():
+    for dataset_id in sorted(converter.datasets()):
+        if dataset_id.startswith(ld.PREFIXO):
+            continue
+        try:
+            yield dataset_id, contrato(dataset_id)
+        except FileNotFoundError:
+            continue
+
+
+def _tsv(nome: str) -> list[dict[str, str]]:
+    linhas = [
+        ln
+        for ln in (LISTAS / nome).read_text("utf-8").split("\n")
+        if ln and not ln.startswith("#")
+    ]
+    cabecalho = linhas[0].split("\t")
+    return [dict(zip(cabecalho, ln.split("\t"), strict=False)) for ln in linhas[1:]]
+
+
+def _campos_dos_contratos() -> dict[str, list[ld.DefCampo]]:
+    """Retrato dos ``.def`` (``propor_mapa_dominios.py --formato campos``)."""
+    saida: dict[str, list[ld.DefCampo]] = {}
+    for linha in (FIX / "def_campos.tsv").read_text("utf-8").splitlines():
+        dataset_id, campo, arquivo_def, tabelas = linha.split("\t")
+        saida.setdefault(dataset_id, []).extend(
+            ld.DefCampo("S", "", campo, 1, None, f"{t}.cnv", arquivo_def)
+            for t in tabelas.split(",")
+        )
+    return saida
+
+
+def test_contrato_x_def_sem_divergencia_nova() -> None:
     versionada = [
         ln
         for ln in DIVERGENCIAS_VERSIONADAS.read_text("utf-8").splitlines()
         if ln.strip() and not ln.startswith("#")
     ]
-    assert versionada == []
-    # nenhum contrato empacotado tem ``dominio`` ainda: nada a comparar, nada diverge
-    campos = ld.ler_def((FIX / "AIH_MA.DEF").read_bytes(), "AIH_MA.DEF")
+    campos = _campos_dos_contratos()
     achadas: list[str] = []
-    for dataset_id in converter.datasets():
-        if dataset_id.startswith(ld.PREFIXO):
-            continue
-        try:
-            ct = contrato(dataset_id)
-        except FileNotFoundError:
-            continue
-        achadas += ld.divergencias_def(dataset_id, ct, campos)
+    for dataset_id, ct in _contratos_de_origem():
+        for linha in ld.divergencias_def(dataset_id, ct, campos.get(dataset_id, [])):
+            # coluna do .def sem ``dominio``: é o teste de justificativa que cobra
+            if not linha.endswith("|sem_dominio"):
+                achadas.append(linha)
     assert sorted(achadas) == sorted(versionada)
+
+
+def test_toda_coluna_de_texto_tem_dominio_ou_justificativa() -> None:
+    linhas = _tsv("sem_dominio.tsv")
+    assert {x["motivo"] for x in linhas} <= MOTIVOS
+    justificadas = [(x["dataset"], x["coluna"]) for x in linhas]
+    assert len(justificadas) == len(set(justificadas))
+    sem_dominio = {
+        (dataset_id, c.name)
+        for dataset_id, ct in _contratos_de_origem()
+        for c in ct.fields
+        if c.dtype == pl.String and not c.derivada and not c.dominio
+    }
+    assert sorted(sem_dominio - set(justificadas)) == [], "coluna sem justificativa"
+    assert sorted(set(justificadas) - sem_dominio) == [], "justificativa que sobrou"
+
+
+def test_dominio_dos_contratos_aponta_para_tabela_que_a_coluna_pode_usar() -> None:
+    mapa = {
+        (dataset_id, c.name): c.dominio
+        for dataset_id, ct in _contratos_de_origem()
+        for c in ct.fields
+        if c.dominio
+    }
+    assert all(ld.eh_dominio(d.partition("/")[0]) for d in mapa.values())
+    for x in _tsv("ressalvas.tsv"):
+        assert mapa[(x["dataset"], x["coluna"])] == x["dominio"]
 
 
 def test_proposta_do_mapa_com_def_real() -> None:

@@ -82,18 +82,22 @@ descricao = "Código IBGE do município do estabelecimento do diagnóstico (6 d�
 nome = "codigo_tratamento"
 nome_na_fonte = ["TRATAMENTO"]
 tipo = "string"
+dominio = "dominio-po/tp_tratamento"
 descricao = "Código do primeiro tratamento registrado (1 cirurgia, 2 quimioterapia, 3 radioterapia, 4 quimio+radio, 5 sem informação)."
 
 [[coluna]]
 nome = "codigo_diagnostico"
 nome_na_fonte = ["DIAGNOSTIC"]
 tipo = "string"
+dominio = "dominio-po/diagnostico_agr"
 descricao = "Código de agrupamento diagnóstico (01 a 04; sem definição detalhada na documentação consultada)."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
+dominio = "dominio-po/idade"
+dominios_agrupamento = ["dominio-po/faixa_etaria"]
 descricao = "Idade do paciente no diagnóstico (000 a 999, onde 999 indica idade ignorada)."
 
 [[coluna]]
@@ -109,18 +113,21 @@ descricao = "Anos completos, derivados de `IDADE`: a quantidade quando a unidade
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-po/sexo"
 descricao = "Sexo do paciente (F feminino, M masculino)."
 
 [[coluna]]
 nome = "codigo_estadiamento"
 nome_na_fonte = ["ESTADIAM"]
 tipo = "string"
+dominio = "dominio-po/estadiamento"
 descricao = "Estadiamento da doença (0 a 4, 5 não se aplica, 9 ignorado)."
 
 [[coluna]]
 nome = "codigo_cnes_diagnostico"
 nome_na_fonte = ["CNES_DIAG"]
 tipo = "string"
+dominio = "dominio-po/cnes_diagnostico"
 chave_cruzamento = true
 descricao = "Código CNES do estabelecimento onde foi registrado o diagnóstico."
 
@@ -128,6 +135,7 @@ descricao = "Código CNES do estabelecimento onde foi registrado o diagnóstico.
 nome = "codigo_cnes_tratamento"
 nome_na_fonte = ["CNES_TRAT"]
 tipo = "string"
+dominio = "dominio-po/cnes_tratamento"
 chave_cruzamento = true
 descricao = "Código CNES do estabelecimento onde foi registrado o primeiro tratamento."
 
@@ -147,6 +155,7 @@ descricao = "Cartão Nacional de Saúde do paciente (vazio nas versões conferid
 nome = "cid_diagnostico_detalhado"
 nome_na_fonte = ["DIAG_DETH"]
 tipo = "string"
+dominio = "dominio-po/diagnostico"
 chave_cruzamento = true
 descricao = "Diagnóstico detalhado segundo a CID-10 (C00-C97, D00-D09, D37-D48)."
 

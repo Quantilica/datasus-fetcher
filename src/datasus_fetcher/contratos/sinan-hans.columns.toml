@@ -16,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -45,6 +46,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -87,6 +89,8 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxidad2net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
@@ -118,24 +122,28 @@ descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a un
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -149,6 +157,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -162,6 +171,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -267,12 +277,14 @@ descricao = "Recebida por fluxo de retorno (campo interno). Colocar a estrutura 
 nome = "migrado_w"
 nome_na_fonte = ["MIGRADO_W"]
 tipo = "string"
+dominio = "dominio-sinan/migrado"
 descricao = "Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Categorias da classificação brasileira de ocupações (CBO)."
 
@@ -286,36 +298,42 @@ descricao = "Nº de lesões cutâneas. Número de lesões dermatológicas aprese
 nome = "formaclini"
 nome_na_fonte = ["FORMACLINI"]
 tipo = "string"
+dominio = "dominio-sinan/formacl"
 descricao = "Forma Clínica. Forma clínica inicial por ocasião do diagnóstico, segundo classificação de Madrid."
 
 [[coluna]]
 nome = "avalia_n"
 nome_na_fonte = ["AVALIA_N"]
 tipo = "string"
+dominio = "dominio-sinan/avalian"
 descricao = "Avaliação do Grau de Incapacidade Física no Diagnóstico."
 
 [[coluna]]
 nome = "classopera"
 nome_na_fonte = ["CLASSOPERA"]
 tipo = "string"
+dominio = "dominio-sinan/classop"
 descricao = "Classificação Operacional."
 
 [[coluna]]
 nome = "modoentr"
 nome_na_fonte = ["MODOENTR"]
 tipo = "string"
+dominio = "dominio-sinan/modoentr"
 descricao = "Modo de entrada. Modo de entrada do paciente no sistema."
 
 [[coluna]]
 nome = "mododetect"
 nome_na_fonte = ["MODODETECT"]
 tipo = "string"
+dominio = "dominio-sinan/mododete"
 descricao = "Modo de detecção de caso novo. Modo de detecção do caso novo."
 
 [[coluna]]
 nome = "baciloscop"
 nome_na_fonte = ["BACILOSCOP"]
 tipo = "string"
+dominio = "dominio-sinan/posneg"
 descricao = "Resultado da baciloscopia (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -328,6 +346,7 @@ descricao = "Data do início do tratamento. Data do inicio do tratamento."
 nome = "esq_ini_n"
 nome_na_fonte = ["ESQ_INI_N"]
 tipo = "string"
+dominio = "dominio-sinan/esqueter"
 descricao = "Esquema terapêutico inicial."
 
 [[coluna]]
@@ -352,6 +371,7 @@ descricao = "UF de atendimento atual. Código da UF do cadastro do IBGE."
 nome = "id_muni_at"
 nome_na_fonte = ["ID_MUNI_AT"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município de atendimento atual. Código e nome dos municípios do cadastro do IBGE."
 
 [[coluna]]
@@ -367,6 +387,7 @@ descricao = "Data de notificação atual. Data de notificação do caso pela uni
 nome = "id_unid_at"
 nome_na_fonte = ["ID_UNID_AT"]
 tipo = "string"
+dominio = "dominio-sinan/unidinvest"
 descricao = "Unidade de atendimento atual. Códigos e nomes de estabelecimentos de saúde (CNES)."
 
 [[coluna]]
@@ -379,6 +400,7 @@ descricao = "UF de residência atual (*)."
 nome = "muniresat"
 nome_na_fonte = ["MUNIRESAT"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município de residência atual (*). encia_atual."
 
 [[coluna]]
@@ -391,18 +413,21 @@ descricao = "Data do último comparecimento."
 nome = "classatual"
 nome_na_fonte = ["CLASSATUAL"]
 tipo = "string"
+dominio = "dominio-sinan/classop"
 descricao = "Classificação operacional atual. ao_atual."
 
 [[coluna]]
 nome = "aval_atu_n"
 nome_na_fonte = ["AVAL_ATU_N"]
 tipo = "string"
+dominio = "dominio-sinan/avalian"
 descricao = "Avaliação de incapacidade física no momento da cura. ica_cura."
 
 [[coluna]]
 nome = "esq_atu_n"
 nome_na_fonte = ["ESQ_ATU_N"]
 tipo = "string"
+dominio = "dominio-sinan/esqueteratu"
 descricao = "Esquema terapêutico atual. utico_atual."
 
 [[coluna]]
@@ -415,6 +440,7 @@ descricao = "Número de doses supervisionadas. Número de doses supervisionadas 
 nome = "epis_racio"
 nome_na_fonte = ["EPIS_RACIO"]
 tipo = "string"
+dominio = "dominio-sinan/reacional"
 descricao = "Episódio Reacional Durante o Tratamento."
 
 [[coluna]]
@@ -439,6 +465,7 @@ descricao = "Data da alta."
 nome = "tpalta_n"
 nome_na_fonte = ["TPALTA_N"]
 tipo = "string"
+dominio = "dominio-sinan/saidahans"
 descricao = "Tipo de alta (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
