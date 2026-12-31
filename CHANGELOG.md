@@ -13,6 +13,10 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Mapa coluna → domínio aplicado nos contratos: 3.066 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
 - `scripts/cobertura_dominios.py`: fração dos registros com rótulo, por coluna, num lake.
 
+### Alterado
+
+- Piso `quantilica-analytics>=0.30.0` no extra `analysis`: os contratos usam as chaves de domínio, de coluna derivada e de faixa de data dessa versão.
+
 ### Corrigido
 
 - Tabela de domínio com acento ou espaço no nome do arquivo ganha nome ASCII (`Raça.cnv` vira `raca`): o nome com acento não era aceito como `dominio` no contrato.

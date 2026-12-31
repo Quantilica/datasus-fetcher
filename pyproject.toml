@@ -47,7 +47,7 @@ analysis = [
     "pyarrow>=22.0.0; python_version >= '3.14'",
     "fastdbf>=0.5.2",
     "dbfread>=2.0.7",
-    "quantilica-analytics>=0.24.0",
+    "quantilica-analytics>=0.30.0",
 ]
 
 [project.urls]
