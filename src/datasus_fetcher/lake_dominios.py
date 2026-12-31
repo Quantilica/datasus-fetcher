@@ -81,6 +81,7 @@ DATASETS_DE_PACOTE: tuple[str, ...] = tuple(d for d in DATASETS if d != COLUNAS)
 
 _PERIODO = re.compile(r"(\d{6})-(\d{6})")
 _CIR = re.compile(r"^cir")
+_CID = re.compile(r"[A-Z]\d{2}[0-9X]?")
 _STAMP = re.compile(r"@\d{8}(?:T\d{6})?")
 LIMITE_LINHAS_DBF = 1_000_000
 
@@ -314,6 +315,14 @@ def classificar_tipo(cnv: CnvLida) -> str:
     return "rotulo" if fracao >= 0.9 else "agrupamento"
 
 
+def _omitir(tabela: str, codigo: str, rotulo: str) -> bool:
+    """Se a linha sai da tabela: rótulo de buraco sobre um código com formato de CID."""
+    padrao = excecoes().get("omitir_cid", {}).get(tabela)
+    return bool(
+        padrao and re.fullmatch(padrao, rotulo) and _CID.fullmatch(codigo.upper())
+    )
+
+
 def _ignorado(tabela: str, codigo: str | None, base: bool) -> bool:
     regras = excecoes().get("ignorado", {})
     for chave in (f"{tabela}:{codigo or ''}", f"{tabela}:*"):
@@ -429,6 +438,9 @@ def tabela_de_dbf(
             avisos["codigo_repetido"] += 1
             continue
         vistos.add(cod_txt)
+        if _omitir(tabela, cod_txt, rotulo):
+            avisos["cid_sem_rotulo_omitido"] += 1
+            continue
         linhas.append((cod_txt, rotulo, i, 0, _ignorado(tabela, cod_txt, False)))
     return TabelaDominio(
         tabela,

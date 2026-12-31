@@ -173,7 +173,8 @@ def test_o_mapa_de_revisao_cobre_so_os_datasets_afetados():
         | lake_module.DATASETS_REVISAO_2
         | lake_module.DATASETS_REVISAO_IDADE
     )
-    assert set(REVISAO_DO_CONVERSOR.values()) == {1, 2}
+    # a revisão dos dominio-* é outra contagem (REVISAO_DOS_DOMINIOS)
+    assert {REVISAO_DO_CONVERSOR[d] for d in afetados} == {1, 2}
     # todo id do mapa existe, e o mapa traz todos os ``sinan-*``
     assert afetados <= set(lake_module.meta.datasets)
     assert _sinan() <= afetados

@@ -5,6 +5,7 @@ DATASUS (um por caso da Fase 0); nada é gerado à mão, exceto os casos de prec
 """
 
 import hashlib
+import struct
 import tomllib
 import zipfile
 from datetime import date
@@ -989,7 +990,7 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (2, "b6d84933dae9f5dd")
+LISTAS_DA_REVISAO = (3, "1b74275b6308386b")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:
@@ -1003,3 +1004,49 @@ def test_mudar_as_listas_pede_nova_revisao() -> None:
         lake_module.REVISAO_DO_CONVERSOR[d] == lake_module.REVISAO_DOS_DOMINIOS
         for d in ld.DATASETS_DE_PACOTE
     )
+
+
+@pytest.mark.parametrize(
+    ("tabela", "esperados"),
+    [
+        ("s_cid", ["0000", "00E1", "J11"]),
+        ("cid10", ["C610", "0000", "00E1", "J11"]),
+    ],
+)
+def test_cid_do_sia_sem_nome_fica_sem_rotulo(
+    tmp_path: Path, tabela: str, esperados: list[str]
+) -> None:
+    """``S_CID.DBF`` dá "CID NÇO IDENTIFICADO" a C61, N18.5 e outros códigos reais."""
+    linhas = [
+        (b"C610", b"CID N\xc7O IDENTIFICADO"),
+        (b"0000", b"CID NAO INFORMADO"),
+        (b"00E1", b"CID N\xc7O IDENTIFICADO"),
+        (b"J11", b"J11 Influenza"),
+    ]
+    campos = [(b"CD_COD", b"C", 4), (b"CD_DESCR", b"C", 30)]
+    caminho = _dbf(tmp_path / "s_cid.dbf", campos, linhas)
+    lida = ld.tabela_de_dbf(caminho, tabela, "TAB_SIA.zip!S_CID.DBF", "CD_DESCR")
+    assert lida is not None
+    assert [codigo for codigo, *_ in lida.linhas] == esperados
+
+
+def _dbf(
+    caminho: Path,
+    campos: list[tuple[bytes, bytes, int]],
+    linhas: list[tuple[bytes, ...]],
+) -> Path:
+    """``.dbf`` mínimo em Windows-1252, com os campos ``(nome, tipo, tamanho)``."""
+    descritores = b"".join(
+        nome.ljust(11, b"\0") + tipo + b"\0" * 4 + bytes([tamanho, 0]) + b"\0" * 14
+        for nome, tipo, tamanho in campos
+    )
+    cabecalho = 32 + len(descritores) + 1
+    registro = 1 + sum(tamanho for *_, tamanho in campos)
+    topo = struct.pack("<BBBBIHH", 3, 24, 1, 1, len(linhas), cabecalho, registro)
+    topo += b"\0" * 17 + b"\x03\0\0"
+    corpo = b"".join(
+        b" " + b"".join(v.ljust(c[2]) for v, c in zip(linha, campos, strict=True))
+        for linha in linhas
+    )
+    caminho.write_bytes(topo + descritores + b"\r" + corpo + b"\x1a")
+    return caminho
