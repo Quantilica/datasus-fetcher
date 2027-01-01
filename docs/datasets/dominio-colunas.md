@@ -67,7 +67,7 @@ Este conjunto não vem do FTP: o conversor o gera a partir das chaves `dominio`,
 
 ## Conteúdo
 
-3384 vínculos: 2891 principais (um por coluna codificada, em 106 conjuntos) e 493 de agrupamento. As colunas cujo código mudou de sentido com o tempo estão em [`dominio-epocas`](dominio-epocas.md), e não aqui.
+3371 vínculos: 2878 principais (um por coluna codificada, em 106 conjuntos) e 493 de agrupamento. As colunas cujo código mudou de sentido com o tempo estão em [`dominio-epocas`](dominio-epocas.md), e não aqui.
 
 Uma ligação só é declarada quando o `.def` do TabWin do conjunto aponta a tabela e os valores do lake a confirmam. As colunas sem ligação têm o motivo na lista versionada `scripts/mapa_dominios/sem_dominio.tsv` do repositório, e as ligações com menos de 99% dos registros rotulados, em `ressalvas.tsv`.
 

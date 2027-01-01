@@ -1,0 +1,45 @@
+# Saltos de participação que scripts/conferir_dominios.py acusa (tests/fixtures/dominios/
+# saltos.tsv) e que foram lidos e aceitos. Padrões do fnmatch; vale a primeira linha
+# que casar. O teste falha se aparecer salto sem linha aqui ou linha sem salto.
+# Salto sem explicação não entra aqui: a ligação (ou o código) sai.
+dataset	coluna	dominio	codigo	motivo
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	008	dona de casa recebe nas UFs o que antes saía como 540 (PE 1989, MT 1988); o 540 saiu da tabela e o 008 descreve mulher em todos os anos
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	612	a TABOCUP põe AGRICULTOR no 612 e LAVRADOR no 621: a UF troca a palavra que anota (PB 1985 e 1992, PE 1988-1995) e os dois seguem sendo agricultura
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	621	a TABOCUP põe AGRICULTOR no 612 e LAVRADOR no 621: a UF troca a palavra que anota (PB 1985 e 1992, PE 1988-1995) e os dois seguem sendo agricultura
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	002	BA 1993, ano em que o arquivo da UF tem metade dos preenchidos; o rótulo só diz que a ocupação não foi identificada
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	003	RN 1991-1992 e RJ 1985 mudam quanto usam o 'não declarada'; nenhum outro código cai na mesma proporção no RN
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	004	DF 1993 traz 742 falecidos com ocupação, contra 5 a 6 mil nos outros anos, quase todos com curso superior nos códigos altos: muda quem foi preenchido
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	310	DF 1993 traz 742 falecidos com ocupação, contra 5 a 6 mil nos outros anos, quase todos com curso superior nos códigos altos: muda quem foi preenchido
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	552	DF 1993 traz 742 falecidos com ocupação, contra 5 a 6 mil nos outros anos, quase todos com curso superior nos códigos altos: muda quem foi preenchido
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	951	DF 1993 traz 742 falecidos com ocupação, contra 5 a 6 mil nos outros anos, quase todos com curso superior nos códigos altos: muda quem foi preenchido
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	999	DF 1993 traz 742 falecidos com ocupação, contra 5 a 6 mil nos outros anos, quase todos com curso superior nos códigos altos: muda quem foi preenchido
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	005	PB 1986-1989: adultos jovens (idade mediana 28), compatível com desempregado
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	006	AM 1987: queda num ano só, sem outro código subindo no lugar
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	142	mães professoras em MG 1985-1990; a série sobe e desce devagar, sem código que a compense
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	583	pais em PE 1989, ano em que a UF muda o preenchimento da mãe e do pai
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	985	pais em PE 1989, ano em que a UF muda o preenchimento da mãe e do pai
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	652	seringueiros no AC: atividade regional, em queda contínua de 1985 a 1995
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	719	garimpeiros em RR (pico em 1989, 'corrida do ouro') e no PA: atividade regional
+sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	791	costureiras mães em SP 1985-1989, em queda contínua depois
+*	codigo_estabelecimento	dominio-comum/cnes26	*	identificador de cadastro: o estabelecimento abre, fecha ou passa a registrar; o código continua sendo dele
+sia-pa	codigo_municipio_gestao	dominio-sia/quantilica_gestao	*	a gestão passa entre município e estado; o código é o do gestor no IBGE e não muda de sentido
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	*	A e B conferidos mês a mês pelo número de APAC (cruzamentos.tsv)
+sia-pa	codigo_instrumento_registro	dominio-sia/do_origc	[PS]	conferidos mês a mês pelo número de autorização (cruzamentos.tsv)
+sia-pa	codigo_instrumento_registro	dominio-sia/do_origc	[ABCI]	o instrumento exigido muda por procedimento (BPA consolidado para individualizado: C e I se compensam); letras e tabela são as mesmas desde 2008
+sia-pa	tipo_atendimento	dominio-sia/grup1199	*	grupo de programa: a tabela do período vale de 1999-11 a 2007-12 e as mudanças são de adesão das UFs (2000, revisão das faixas); não há código que troque com outro
+sih-rd	codigo_carater_internacao	dominio-sih/car*	*	prática de emissão da AIH por UF; em RR 2007 os partos passam de 01 para 05 (urgência), com 64% de CID de gravidez e parto: o sentido é o mesmo
+sih-rd	codigo_cobranca	*	*	motivo de cobrança: uso por hospital e UF; a saída por óbito é conferida mês a mês com o campo de óbito (cruzamentos.tsv)
+sih-rd	codigo_marca_uti	dominio-sih/marcauti	*	habilitação de UTI por UF; o 51 é o leito de COVID-19, que surge em 2020 e some em 2023
+sih-rd	especialidade	*	*	habilitação de leitos por UF; em RR 1998 o código 2 (obstetrícia) tem 100% de mulheres e 100% de CID de gravidez e parto
+sim-*-cid09	codigo_escolaridade*	dominio-sim/instruc	[12]	RO 1981 (o 1 falta só naquele ano, o 2 fica igual em número) e PB 1993 (a parcela de 'nenhuma' sobe e se mantém até 1995)
+sim-*-cid09	codigo_local_ocorrencia	dominio-sim/lococor	*	AP, UF com poucos óbitos: um ano isolado
+sim-*-cid09	codigo_tipo_parto_legado	dominio-sim/parto	*	PB 1992 volta a preencher cesárea (20%, o esperado) depois de anos quase sem o código; no óbito fetal, o fórceps sobe em 1995, como nas UFs
+sim-*-cid09	filhos_vivos_legado	dominio-sim/numfilh	*	BA grava o número sem zero à esquerda (1 em vez de 01) em anos alternados; o código sem zero fica sem rótulo e o com zero mantém o sentido
+sim-*-cid09	semanas_gestacao_legado	dominio-sim/semanas	*	1995 estreia os códigos 4 a 8 do formulário novo, que a própria tabela traz ao lado dos antigos 1 a 3
+sim-*-cid10	codigo_escolaridade*	dominio-sim/instruc	*	um ano e uma UF (CE 2010, PB 2011: campo da mãe preenchido também em adultos; AL 2024); o código segue a mesma faixa de anos de estudo
+sim-*-cid10	filhos_*	dominio-sim/quantilica_numfilh	*	o número de filhos é o anotado: muda a convenção (até 2006, UFs contam o próprio falecido ou gravam 99 onde depois gravam 00) e não o que o código diz
+sim-*-cid10	codigo_obito_puerperio	dominio-sim/obitopue	2	PR 2007 e materno 2021 (pandemia): frequência, com o mesmo período do puerpério
+sim-*-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas	*	2011 estreia o formulário com semanas calculadas pela última menstruação
+sinan-hans	codigo_escolaridade	dominio-sinan/escolarnet	*	2021 passa a gravar sem zero à esquerda (01 vira 1), com o mesmo rótulo e a mesma participação
+sinasc-dn	codigo_escolaridade*	dominio-sinasc/instruc	*	um ano e uma UF (AC 2005, DF 2011, SE 1995), sem par que indique troca
+sinasc-dn	codigo_semanas_gestacao_faixa	dominio-sinasc/semanas	6	2011 estreia o formulário com semanas calculadas pela última menstruação: sobe o '42 e +'

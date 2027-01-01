@@ -175,7 +175,6 @@ codigo	rotulo	fonte
 520	Mordomo/governanta	OCUPACAO.CNV
 531	Cozinheiro	OCUPACAO.CNV
 532	Garcom	OCUPACAO.CNV
-540	Domestica/trab serv	OCUPACAO.CNV
 541	Comissario	OCUPACAO.CNV
 551	Trab adm edificio	OCUPACAO.CNV
 552	Serv edific/lograd	OCUPACAO.CNV
@@ -197,7 +196,6 @@ codigo	rotulo	fonte
 631	Trab cult gramineas	OCUPACAO.CNV
 632	Trab cult fibrosas	OCUPACAO.CNV
 633	Trab hortigranjeiro	OCUPACAO.CNV
-634	Trab floricultura	OCUPACAO.CNV
 635	Trab fruticultura	OCUPACAO.CNV
 636	Trab cult cafe/cacau	OCUPACAO.CNV
 637	Trab cult oleagin	OCUPACAO.CNV
@@ -225,7 +223,6 @@ codigo	rotulo	fonte
 673	Oper maq florestal	OCUPACAO.CNV
 701	Mestre manuf/c.civil	OCUPACAO.CNV
 702	Mestre empr mineral	OCUPACAO.CNV
-703	Mestre luz/agua/gas	OCUPACAO.CNV
 704	Contramestre textil	OCUPACAO.CNV
 711	Mineiro/canteiro	OCUPACAO.CNV
 712	Oper maq mineral	OCUPACAO.CNV
@@ -361,7 +358,6 @@ codigo	rotulo	fonte
 961	Oper energ eletrica	OCUPACAO.CNV
 962	Operador sem especificacao e afins	TABOCUP.DBF
 969	Oper maq fixas	OCUPACAO.CNV
-971	Estivador/carregador	OCUPACAO.CNV
 972	Aparelhador/emend	OCUPACAO.CNV
 973	Oper guindaste	OCUPACAO.CNV
 974	Oper maq const civil	OCUPACAO.CNV

@@ -232,6 +232,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** aqui são 84%. O `rotular` só liga a coluna onde, no máximo, 30% dos "Não" (código 2) com os dois municípios preenchidos têm a infecção no próprio município de residência, o que contradiz o "Não". Os códigos seguem no dado; compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - volume mínimo (20 consolidações `BR` anuais, ~163 kB) — cada caso humano é um evento raro e muito investigado; cada leitura anual recupera casos confirmados dispersos em poucas UFs; casos registrados em município de internação podem divergir do município de residência (exposição rural), e o arquivo do ano corrente em `PRELIM` é sujeito a revisão. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

@@ -208,6 +208,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** aqui são 89%. O `rotular` só liga a coluna onde, no máximo, 30% dos "Não" (código 2) com os dois municípios preenchidos têm a infecção no próprio município de residência, o que contradiz o "Não". Os códigos seguem no dado; compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - Série curta e dados do ano corrente (2026) preliminares. Cruzar com `sinan-toxg` por UF/ano, e não por identificador de pessoa, pois não há vinculação mãe-filho pública. Os arquivos `BR` reúnem todas as UFs; use `SG_UF_NOT` (UF de notificação) ou `SG_UF`/`ID_MN_RESI` (residência) conforme a pergunta, pois os dois podem diferir. Arquivos do diretório PRELIM são preliminares e substituídos pelos finais; prefira sempre os arquivos finais quando o mesmo ano existir nas duas fontes, evitando somar PRELIM e FINAIS. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

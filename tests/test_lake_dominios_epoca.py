@@ -50,14 +50,14 @@ def test_ocupacao_da_cid9_completa_o_cnv_com_a_tabocup() -> None:
     assert tabela.tabela == "quantilica_ocupacao"
     assert tabela.origem.startswith("tabela própria Quantilica: ")
     rotulos = _rotulos(tabela)
-    assert len(rotulos) == len(tabela.linhas) == 383
+    assert len(rotulos) == len(tabela.linhas) == 379
     assert all(len(codigo) == 3 for codigo in rotulos)
     assert rotulos["000"] == "Ignorado"
     assert [c for c, r in rotulos.items() if r == "Ignorado"] == ["000"]
     assert rotulos["008"] == "Dona-de-casa"
     assert rotulos["310"] == "Funcionario publico sem especificacao e afins"
     # desmentido pela idade dos falecidos: fica sem rótulo
-    assert "001" not in rotulos
+    assert not {"001", "540", "634", "703", "971"} & set(rotulos)
 
 
 def test_gestao_estadual_sobre_a_municbr_do_sia() -> None:

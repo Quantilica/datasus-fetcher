@@ -266,6 +266,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** aqui são 40%. O `rotular` só liga a coluna onde, no máximo, 30% dos "Não" (código 2) com os dois municípios preenchidos têm a infecção no próprio município de residência, o que contradiz o "Não". Os códigos seguem no dado; compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - há transição de leiaute de ficha — entre 2014 e 2015 a notificação usa a ficha específica de chikungunya e, a partir de 2016, a ficha unificada Dengue/Chikungunya (casos notificados pelo instrumento antigo têm os campos novos de investigação preenchidos com categorias padrão, como 2 - Não); o volume é alto e concentrado em 13 consolidações `BR` anuais, com o arquivo do ano corrente em `PRELIM` ainda sujeito a revisão; a filtragem por `ID_AGRAVO`/`CLASSI_FIN` é obrigatória para separar chikungunya de dengue no mesmo leiaute. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

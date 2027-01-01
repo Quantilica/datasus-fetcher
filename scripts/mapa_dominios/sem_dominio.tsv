@@ -1655,6 +1655,7 @@ sinan-chag	anorexia	ANOREXIA	sem_def
 sinan-chag	aumento	AUMENTO	sem_def
 sinan-chag	biosseg	BIOSSEG	sem_def
 sinan-chag	cefaleia	CEFALEIA	sem_def		dominio-sinan/sim_nao
+sinan-chag	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 47% dos registros com os dois municípios (limite: 30%)	-
 sinan-chag	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-chag	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-chag	codigo_escolar	CS_ESCOLAR	sem_def
@@ -1744,6 +1745,7 @@ sinan-chag	tit_igm_s2	TIT_IGM_S2	sem_def
 sinan-chag	xenodiag	XENODIAG	sem_def
 sinan-chik	clinc_chik	CLINC_CHIK	tabela_ausente	dominio-sinan/clinic_chi
 sinan-chik	codigo_agravo	ID_AGRAVO	duvidosa_cobertura_baixa	dominio-sinan/listcompnet4 cobertura 0.031; sem rótulo A92.0:2455649	dominio-sinan/listcompnet4
+sinan-chik	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 40% dos registros com os dois municípios (limite: 30%)	-
 sinan-chik	codigo_classificacao_final	CLASSI_FIN	tabela_ausente	dominio-sinan/classchik
 sinan-chik	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-chik	codigo_duplicidade	NDUPLIC_N	sem_def
@@ -1784,6 +1786,7 @@ sinan-chik	sorotipo	SOROTIPO	sem_def
 sinan-chik	tipo_notificacao	TP_NOT	sem_def
 sinan-chik	tipo_sistema	TP_SISTEMA	sem_def
 sinan-cole	antib_des	ANTIB_DES	sem_def
+sinan-cole	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: só há 3 registros "Não", sem município para conferir	-
 sinan-cole	codigo_desit	CS_DESIT	sem_def
 sinan-cole	codigo_distrito_infeccao	CODISINF	coluna_vazia
 sinan-cole	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
@@ -1841,6 +1844,7 @@ sinan-deng	amos_pcr	AMOS_PCR	sem_def
 sinan-deng	ascite	ASCITE	sem_def
 sinan-deng	choque	CHOQUE	sem_def
 sinan-deng	clinc_chik	CLINC_CHIK	sem_def	o campo só está no .def de outro conjunto (ChikNON.def)	clinic_chi
+sinan-deng	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 33% dos registros com os dois municípios (limite: 30%)	-
 sinan-deng	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-deng	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-deng	codigo_escolar	CS_ESCOLAR	sem_def
@@ -2132,6 +2136,7 @@ sinan-ftif	assintomat	ASSINTOMAT	sem_def
 sinan-ftif	astenia	ASTENIA	sem_def		dominio-sinan/sim_nao
 sinan-ftif	cefaleia	CEFALEIA	sem_def		dominio-sinan/sim_nao
 sinan-ftif	clorafen	CLORAFEN	sem_def
+sinan-ftif	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 37% dos registros com os dois municípios (limite: 30%)	-
 sinan-ftif	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-ftif	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-ftif	codigo_municipio_infeccao	COMUNINF	duvidosa_cobertura_parcial	dominio-sinan/municbr cobertura 0.926; sem rótulo 1:139 3:14 2:6	dominio-sinan/municbr
@@ -2225,6 +2230,7 @@ sinan-hant	cli_mial_d	CLI_MIAL_D	sem_def
 sinan-hant	cli_mialgi	CLI_MIALGI	sem_def		dominio-sinan/sim_nao
 sinan-hant	cli_munici	CLI_MUNICI	sem_def
 sinan-hant	cli_out_d	CLI_OUT_D	sem_def
+sinan-hant	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 31% dos registros com os dois municípios (limite: 30%)	-
 sinan-hant	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-hant	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-hant	codigo_escolar	CS_ESCOLAR	sem_def
@@ -2439,6 +2445,7 @@ sinan-iexo	via_2	VIA_2	sem_def
 sinan-iexo	via_3	VIA_3	sem_def
 sinan-leiv	baco	BACO	sem_def
 sinan-leiv	caso	CASO	sem_def
+sinan-leiv	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 44% dos registros com os dois municípios (limite: 30%)	-
 sinan-leiv	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-leiv	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-leiv	codigo_escolar	CS_ESCOLAR	sem_def
@@ -3097,6 +3104,7 @@ sinan-raiv	agressivi	AGRESSIVI	sem_def
 sinan-raiv	antec_pos	ANTEC_POS	sem_def
 sinan-raiv	antec_pre	ANTEC_PRE	sem_def
 sinan-raiv	campo_municipio	MUNICIPIO	sem_def		dominio-sinan/municbr
+sinan-raiv	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 84% dos registros com os dois municípios (limite: 30%)	-
 sinan-raiv	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-raiv	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-raiv	codigo_flxret	CS_FLXRET	coluna_vazia
@@ -3283,6 +3291,7 @@ sinan-src	tipo_notificacao	TP_NOT	sem_def
 sinan-src	vacinacao	VACINACAO	sem_def
 sinan-src	vacinadupl	VACINADUPL	sem_def
 sinan-src	vacinarube	VACINARUBE	sem_def
+sinan-teta	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 65% dos registros com os dois municípios (limite: 30%)	-
 sinan-teta	codigo_local	CS_LOCAL	sem_def		dominio-sinan/ocorrencia
 sinan-teta	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1579:880 1584:470 1519:323	dominio-sinan/regionet
 sinan-teta	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1579:820 1584:457 1581:209	dominio-sinan/regionet
@@ -3336,6 +3345,7 @@ sinan-tetn	numero_lote_vertical	NU_LOTE_V	identificador
 sinan-tetn	numero_notificacao	NU_NOTIFIC	identificador
 sinan-tetn	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sinan-tetn	tipo_notificacao	TP_NOT	sem_def
+sinan-toxc	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 89% dos registros com os dois municípios (limite: 30%)	-
 sinan-toxc	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-toxc	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-toxc	codigo_duplicidade	NDUPLIC_N	coluna_vazia
@@ -3353,6 +3363,7 @@ sinan-toxc	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sinan-toxc	tipo_notificacao	TP_NOT	sem_def
 sinan-toxc	tipo_sistema	TP_SISTEMA	sem_def
 sinan-toxc	tpuninot	TPUNINOT	coluna_vazia
+sinan-toxg	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 87% dos registros com os dois municípios (limite: 30%)	-
 sinan-toxg	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-toxg	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-toxg	codigo_duplicidade	NDUPLIC_N	coluna_vazia
@@ -3406,6 +3417,7 @@ sinan-tube	sigla_uf_2	SG_UF_2	sem_def
 sinan-tube	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sinan-tube	tipo_notificacao	TP_NOT	sem_def
 sinan-tube	tpuninot	TPUNINOT	sem_def	o campo só está no .def de outro conjunto (DengueNET.def)	tipounidade
+sinan-varc	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 94% dos registros com os dois municípios (limite: 30%)	-
 sinan-varc	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-varc	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-varc	codigo_duplicidade	NDUPLIC_N	sem_def
@@ -3449,6 +3461,7 @@ sinan-viol	tipo_notificacao	TP_NOT	sem_def
 sinan-viol	tpuninot	TPUNINOT	coluna_vazia
 sinan-viol	viol_espec	VIOL_ESPEC	sem_def
 sinan-viol	viol_infan	VIOL_INFAN	sem_def
+sinan-zika	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: o "Não" tem infecção no próprio município de residência em 78% dos registros com os dois municípios (limite: 30%)	-
 sinan-zika	codigo_classificacao_final	CLASSI_FIN	tabela_de_outro_agravo	dominio-sinan/classfa: classfa é a linha de febre amarela do NotIndiviNet.def; o agravo não tem linha própria	dicionário de dados do agravo
 sinan-zika	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-zika	codigo_duplicidade	NDUPLIC_N	sem_def

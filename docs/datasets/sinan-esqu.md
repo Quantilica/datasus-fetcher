@@ -198,6 +198,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`):** em 14% dos "Não" com os dois municípios preenchidos, a infecção é no próprio município de residência, o que contradiz o rótulo. Para decidir autoctonia, compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - a verificação de cura usa a codificação "0/1" (número de ovos) e não "positivo/negativo" — diferente de `AN_QUALI`/`OUTROS` (1 - Positivo/2 - Negativo/3 - Não realizado), o que exige mapeamentos distintos; `AN_QUANT` = 0 pode significar "negativo" ou resultado de cura, e o campo só distingue presença/ausência de ovos (não a carga exata); os campos de fonte de infecção são preenchidos automaticamente quando `TPAUTOCTO` = 1 (durante análises, filtrar casos autóctones separa transmissão local de importação); `NOPROPIN` e `NOCOLINF` são texto livre (nome de propriedade e coleção hídrica) e exigem normalização para estudos de focos. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

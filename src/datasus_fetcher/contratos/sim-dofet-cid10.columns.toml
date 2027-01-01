@@ -216,28 +216,28 @@ nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997"}]
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
 descricao = "Número de filhos vivos."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997"}]
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997"}]
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "filhos_mortos_legado"
 nome_na_fonte = ["FILHMORT"]
 tipo = "string"
 descricao = "Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`)."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997"}]
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "semanas_gestacao_legado"

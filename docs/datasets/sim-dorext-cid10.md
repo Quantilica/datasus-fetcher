@@ -255,10 +255,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 <!-- gerado:epocas -->
 - **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
-  - `filhos_vivos_codigo`: de 1997 em diante (`dominio-sim/quantilica_numfilh`).
-  - `filhos_mortos_codigo`: de 1997 em diante (`dominio-sim/quantilica_numfilh`).
+  - `filhos_vivos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`).
+  - `filhos_mortos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`).
   - `codigo_semanas_gestacao_faixa`: de 2000 em diante (`dominio-sim/semanas`).
 <!-- /gerado:epocas -->
+- **Número de filhos:** 1998 fica sem rótulo (em MG o `00`, "Nenhum filho", absorve os ignorados: dobra de um ano para o outro enquanto o `99` some). Nos demais anos o preenchimento varia por UF: há anos em que quase tudo vem `99` (SP 1997-1998 e 2002-2005; RJ, MG e RS em 2002) e, até 2006, UFs que contam o próprio falecido entre os filhos mortos.
 - **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

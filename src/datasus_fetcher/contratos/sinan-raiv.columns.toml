@@ -588,7 +588,6 @@ descricao = "Critério de confirmação/ descarte. Especifica o tipo de diagnós
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
-dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?. Indica se o caso é autóctone do município de residência."
 
 [[coluna]]

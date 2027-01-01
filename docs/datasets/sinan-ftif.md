@@ -275,6 +275,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** aqui são 37%. O `rotular` só liga a coluna onde, no máximo, 30% dos "Não" (código 2) com os dois municípios preenchidos têm a infecção no próprio município de residência, o que contradiz o "Não". Os códigos seguem no dado; compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - o bloco laboratorial é organizado em 3 exames por material (hemocultura, urocultura, coprocultura e outros), que devem ser processados mediante "explodir" colunas por coluna de resultado; a validação do dicionário impede descartar casos com qualquer resultado *S. typhi* positivo — essa consistência deve ser preservada em pipelines; o histórico de contatos e portadores (`COPRO_R*`) é peça-chave para estudos de portador crônico; e o campo `ASSINTOMAT` marca portadores assintomáticos, que não devem ser contabilizados como casos de doença. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

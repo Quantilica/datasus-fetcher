@@ -439,3 +439,86 @@ def test_aceite_de_sinal_por_ano_traz_numeros() -> None:
         )
     ]
     assert not vagos, f"aceite sem evidência: {vagos[:10]}"
+
+
+_SALTOS = _RAIZ / "scripts" / "mapa_dominios" / "saltos_aceitos.tsv"
+_CHAVE_DO_SALTO = ("dataset", "coluna", "dominio", "codigo")
+
+
+def test_todo_salto_tem_aceite_e_nenhum_aceite_sobra() -> None:
+    ligadas = {x[:3] for x in _ligacoes_dos_contratos()}
+    aceitos = _tsv(_SALTOS)
+    assert all(a["motivo"] for a in aceitos)
+    usados: set[int] = set()
+    sem_aceite = []
+    for salto in _tsv(_FIX / "saltos.tsv"):
+        if tuple(salto[c] for c in _CHAVE_DO_SALTO[:3]) not in ligadas:
+            continue
+        for i, aceito in enumerate(aceitos):
+            if all(fnmatchcase(salto[c], aceito[c]) for c in _CHAVE_DO_SALTO):
+                usados.add(i)
+                break
+        else:
+            sem_aceite.append(tuple(salto[c] for c in _CHAVE_DO_SALTO))
+    assert not sem_aceite, f"código que pode ter mudado de sentido: {sem_aceite}"
+    sobram = [
+        tuple(a[c] for c in _CHAVE_DO_SALTO)
+        for i, a in enumerate(aceitos)
+        if i not in usados
+    ]
+    assert not sobram, f"aceite que não casa com nada: {sobram}"
+
+
+def _anos(linhas: list[tuple[str, int, str, int]]) -> pl.DataFrame:
+    return pl.DataFrame(linhas, schema=["uf", "ano", "valor", "n"], orient="row")
+
+
+_OCUPACOES = conferir.Tabela(
+    {"621": "Lavrador", "664": "Aquicultura", "634": "Floricultura", "000": "Ignorado"},
+    3,
+)
+
+
+def test_salto_acusa_o_par_que_se_compensa() -> None:
+    linhas = _anos(
+        [("al", 1980, "621", 700), ("al", 1980, "664", 300), ("al", 1981, "621", 1000)]
+    )
+    achados = conferir.saltos(_ligacao(), _OCUPACOES, linhas)
+    pares = {(x["uf"], x["codigo"], x["par"]) for x in achados}
+    assert ("al", "664", "621") in pares
+    assert ("*", "664", "621") in pares
+
+
+def test_salto_ignora_preenchimento_e_ano_fora_do_periodo() -> None:
+    linhas = _anos(
+        [
+            ("al", 1980, "621", 700),
+            ("al", 1980, "664", 300),
+            ("al", 1981, "621", 700),
+            ("al", 1981, "664", 300),
+            ("al", 1981, "000", 9000),
+        ]
+    )
+    assert not conferir.saltos(_ligacao(), _OCUPACOES, linhas)
+    antes = _anos([("al", 1983, "664", 900), ("al", 1984, "621", 900)])
+    desde = conferir.Ligacao("d", "c", "dominio-x/t", None, None, "1984")
+    assert not conferir.saltos(desde, _OCUPACOES, antes)
+
+
+def test_salto_acusa_uso_local_em_poucos_anos() -> None:
+    linhas = _anos(
+        [("rs", a, "621", 9900) for a in (1984, 1985, 1986)]
+        + [("sp", a, "621", 9900) for a in (1984, 1985, 1986)]
+        + [("rs", 1985, "634", 130), ("rs", 1986, "634", 130)]
+    )
+    achados = conferir.saltos(_ligacao(), _OCUPACOES, linhas)
+    achados_em = {(x["uf"], x["codigo"]) for x in achados}
+    assert ("rs", "634") in achados_em
+    assert {codigo for _, codigo in achados_em} == {"634"}
+
+
+def test_ano_cortado_pelo_mes_fica_fora_do_salto() -> None:
+    ligacao = conferir.Ligacao(
+        "d", "c", "dominio-x/t", None, None, "1999-11", "2007-03"
+    )
+    assert conferir.anos_inteiros(ligacao) == (2000, 2006)

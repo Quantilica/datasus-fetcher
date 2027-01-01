@@ -30,7 +30,7 @@ sia-atd	dialise_codigo_situacao_inicial	dominio-sia/atd_sitini	I		2631476	0.3846
 sia-atd	dialise_codigo_situacao_inicial	dominio-sia/atd_sitini	0		45929	0.0067	Não preenchido	
 sia-atd	dialise_codigo_apto_transplante	dominio-sia/atd_seapto	0		380496	0.0559	Não preenchido	
 sia-atd	dialise_indicador_intercorrencia	dominio-sia/atd_interc	I		4209280	0.2479	Ignorado	
-sia-pa	tipo_atendimento	dominio-sia/grupo_at	00		50300113	0.6493	Nao informado	
+sia-pa	tipo_atendimento	dominio-sia/grupo_at	00		26658182	0.6386	Nao informado	
 sia-pa	cid_principal	dominio-sia/s_cid	0000		5232202815	0.6814	CID NAO INFORMADO	
 sia-pa	cid_secundario	dominio-sia/s_cid	0000		7263890297	0.9514	CID NAO INFORMADO	
 sia-pa	codigo_complexidade	dominio-sia/complex	0		156441377	0.0213	0-Não se Aplica	
@@ -62,16 +62,21 @@ sim-do-cid09	codigo_idade	dominio-sim/fxidad9	000		253656	0.0093	Ign
 sim-do-cid09	codigo_idade	dominio-sim/fxidadp	000		253656	0.0093	Ign	
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho	000		253656	0.0093	Ign	
 sim-do-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		526512	0.0193	Ignorado	
-sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		6697672	0.2479	Ignorado	
+sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		3884956	0.1986	Ignorado	
 sim-do-cid09	codigo_naturalidade	dominio-sim/natural	000		627778	0.0230	Ignorado	
-sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		8184250	0.3042	Ignorado	
-sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		4267610	0.6056	Ignorado	
-sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		4955612	0.7151	Ignorado	
-sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		3736584	0.5284	Ignorado	
+sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		7036462	0.2974	Ignorado	
+sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		583240	0.3670	Ignorado	
+sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		3710788	0.6947	Ignorado	
+sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		4779658	0.7218	Ignorado	
+sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		69540	0.5241	Ignorado	
+sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		3397014	0.6330	Ignorado	
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		4645412	0.6690	Ignorado	
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		4669796	0.6429	Ignorado	
+sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		1370160	0.4231	Ignorado	
+sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		1786920	0.7863	Ignorado	
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		5537916	0.8010	Ignorado	
-sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		5363514	0.7749	Ignorado	
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		1497132	0.6576	Ignorado	
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		155262	0.6295	Ignorado	
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		3391786	0.8711	Ignorado	
 sim-do-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		21978800	0.8960	Ignorado	
 sim-do-cid10	codigo_naturalidade	dominio-sim/nat1213	800		1328920	0.0217	BRASIL - UF IGN	
 sim-do-cid10	codigo_naturalidade	dominio-sim/nat1213	varios		108608	0.0018	IGNORADO	
@@ -90,16 +95,21 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidad9	000		35643	0.0231	Ign
 sim-doext-cid09	codigo_idade	dominio-sim/fxidadp	000		35643	0.0231	Ign	
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	000		35643	0.0231	Ign	
 sim-doext-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		39259	0.0255	Ignorado	
-sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		253478	0.1662	Ignorado	
+sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		172181	0.1476	Ignorado	
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural	000		71673	0.0466	Ignorado	
-sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		570269	0.3756	Ignorado	
-sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		196731	0.9534	Ignorado	
-sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		194528	0.9659	Ignorado	
-sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		194719	0.9435	Ignorado	
+sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		490719	0.3730	Ignorado	
+sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		40476	0.3972	Ignorado	
+sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		194574	0.9657	Ignorado	
+sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		190966	0.9695	Ignorado	
+sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		829	0.6533	Ignorado	
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		193086	0.9580	Ignorado	
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		193402	0.9603	Ignorado	
-sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		212459	0.9316	Ignorado	
+sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		5024	0.4496	Ignorado	
+sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		110256	0.9323	Ignorado	
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		196832	0.9782	Ignorado	
-sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		196400	0.9760	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		4990	0.7389	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		810	0.7418	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		188938	0.9884	Ignorado	
 sim-doext-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		265283	0.1721	Ignorado	
 sim-doext-cid10	codigo_naturalidade	dominio-sim/nat1213	800		68463	0.0198	BRASIL - UF IGN	
 sim-doext-cid10	codigo_municipio_residencia	dominio-sim/municbr	330000	3300000	24638	0.0059	330000 Município ignorado - RJ	
@@ -119,13 +129,17 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidadp	000		145476	0.7841	Ign
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	000		145476	0.7841	Ign	
 sim-dofet-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		24037	0.0288	Ignorado	
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural	000		88926	0.5170	Ignorado	
-sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		91557	0.9996	Ignorado	
-sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		301184	0.3681	Ignorado	
-sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		417095	0.5117	Ignorado	
-sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		142535	0.1723	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		82619	0.9996	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		3179	1.0000	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		187334	0.3689	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		384348	0.5128	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		17238	0.5011	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		88292	0.1708	Ignorado	
 sim-dofet-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		313376	0.3816	Ignorado	
 sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		170126	0.2062	Ignorado	
-sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		215597	0.2611	Ignorado	
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		111182	0.2747	Ignorado	
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		13349	0.2702	Ignorado	
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		65030	0.2367	Ignorado	
 sim-dofet-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		104975	0.9998	Ignorado	
 sim-dofet-cid10	codigo_estado_civil	dominio-sim/estciv	0		9435	0.1876	Ignorado	
 sim-dofet-cid10	codigo_idade	dominio-sim/idade	000		92396	0.9997	Ignorado	
@@ -150,14 +164,19 @@ sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan1	400		13813	0.0064	Ign <1
 sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	400		13813	0.0064	Ign <1	
 sim-doinf-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		49661	0.0232	Ignorado	
 sim-doinf-cid09	codigo_naturalidade	dominio-sim/natural	000		63183	0.0295	Ignorado	
-sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		272856	0.1294	Ignorado	
-sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		713966	0.3396	Ignorado	
-sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		1101671	0.5276	Ignorado	
-sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		448638	0.2122	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		247041	0.1256	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		12290	0.1843	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		435555	0.3485	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		1030104	0.5280	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		33627	0.5173	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		278853	0.2210	Ignorado	
 sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		946738	0.4519	Ignorado	
-sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		816003	0.3966	Ignorado	
+sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		685080	0.4231	Ignorado	
+sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		62982	0.2445	Ignorado	
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		1392790	0.6695	Ignorado	
-sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		1305617	0.6264	Ignorado	
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		748566	0.6576	Ignorado	
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		77631	0.6295	Ignorado	
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		319753	0.5607	Ignorado	
 sim-doinf-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		1965241	0.9931	Ignorado	
 sim-doinf-cid10	codigo_naturalidade	dominio-sim/nat1213	800		27337	0.0252	BRASIL - UF IGN	
 sim-doinf-cid10	codigo_idade	dominio-sim/idade	200		15441	0.0111	< 1 dia, horas ign	

@@ -176,6 +176,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** aqui são 78%. O `rotular` só liga a coluna onde, no máximo, 30% dos "Não" (código 2) com os dois municípios preenchidos têm a infecção no próprio município de residência, o que contradiz o "Não". Os códigos seguem no dado; compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - volume pequeno (12 consolidações `BR` anuais, ~14 MB) — a notificação de zika decai após a epidemia de 2015-2016, mas casos suspeitos continuam sendo registrados; parte dos casos pode estar embutida na ficha unificada de dengue/chikungunya, exigindo filtro por `ID_AGRAVO` para recompor a base; grande proporção de confirmação clínico-epidemiológica exige cautela com `CLASSI_FIN`; gestantes merecem atenção especial via `CS_GESTANTE` e o arquivo do ano corrente em `PRELIM` é sujeito a revisão. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

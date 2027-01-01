@@ -61,9 +61,15 @@ NOMES = {
     "998": "FORNEIRO SEM ESPECIFICACAO",
 }
 
-#: Código que o dado desmente: "procura primeiro emprego" em falecidos com idade
-#: mediana de 67 a 76 anos. Fica sem rótulo.
-FORA = {"001"}
+#: Códigos que o dado desmente; ficam sem rótulo.
+#: 001, "procura primeiro emprego": falecidos com idade mediana de 55 a 76 anos.
+#: 540, "empregada doméstica": recebe dona de casa (36,9% dos falecidos em 1979,
+#: cerca de 2% depois, com o 008 no caminho inverso) e continua misturado em UFs
+#: depois de 1984 (MS, MT, PI, BA e, em 1991-1995, PB).
+#: 634, "trabalhador de floricultura": 1,3% dos homens no RS em 1985-1989, zero antes
+#: e depois. 703, "mestre de luz, água e gás": 112 idosos na BA só em 1993.
+#: 971, "estivador/carregador": no PA até 1986 recebe o braçal (999) do interior.
+FORA = {"001", "540", "634", "703", "971"}
 
 
 def _sha(caminho: Path) -> str:

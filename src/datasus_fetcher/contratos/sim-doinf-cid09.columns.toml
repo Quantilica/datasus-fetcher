@@ -190,28 +190,28 @@ nome = "codigo_escolaridade_legado"
 nome_na_fonte = ["INSTRUCAO"]
 tipo = "string"
 descricao = "Escolaridade do falecido (leiaute antigo; equivale a `ESC`)."
-dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1993"}, {dominio = "dominio-sim/instruc", desde = "1995", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_pai_legado"
 nome_na_fonte = ["OCUPPAI"]
 tipo = "string"
 descricao = "Ocupação do pai (leiaute antigo)."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1979", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1984", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_escolaridade_pai_legado"
 nome_na_fonte = ["INSTRPAI"]
 tipo = "string"
 descricao = "Escolaridade do pai (leiaute antigo)."
-dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1993"}, {dominio = "dominio-sim/instruc", desde = "1995", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"
 nome_na_fonte = ["OCUPMAE"]
 tipo = "string"
-descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
-dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1979", ate = "1995"}]
+descricao = "Ocupação da mãe (leiaute antigo, códigos de 3 dígitos da CID-9)."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1984", ate = "1995"}]
 
 [[coluna]]
 nome = "idade_mae_anos"
@@ -231,7 +231,7 @@ nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
-dominios_por_epoca = [{dominio = "dominio-sim/numfilh", desde = "1979", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/numfilh", desde = "1979", ate = "1989"}, {dominio = "dominio-sim/numfilh", desde = "1992", ate = "1995"}]
 
 [[coluna]]
 nome = "filhos_mortos_legado"
@@ -258,7 +258,7 @@ nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPOPARTO"]
 tipo = "string"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`)."
-dominios_por_epoca = [{dominio = "dominio-sim/parto", desde = "1979", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/parto", desde = "1979", ate = "1985"}, {dominio = "dominio-sim/parto", desde = "1987", ate = "1987"}, {dominio = "dominio-sim/parto", desde = "1989", ate = "1995"}]
 
 [[coluna]]
 nome = "peso_nascer_codigo_legado"

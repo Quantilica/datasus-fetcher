@@ -62,7 +62,7 @@ nome = "tipo_atendimento"
 nome_na_fonte = ["PA_TIPATE"]
 tipo = "string"
 descricao = "Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
-dominios_por_epoca = [{dominio = "dominio-sia/grupo_at", desde = "1994-07", ate = "1999-10"}, {dominio = "dominio-sia/grup1199", desde = "1999-11", ate = "2007-12"}]
+dominios_por_epoca = [{dominio = "dominio-sia/grupo_at", desde = "1998-01", ate = "1999-10"}, {dominio = "dominio-sia/grup1199", desde = "1999-11", ate = "2007-12"}]
 
 [[coluna]]
 nome = "quantidade_produzida"

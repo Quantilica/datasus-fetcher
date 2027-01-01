@@ -372,7 +372,6 @@ descricao = "Local provável da fonte de infecção. Local onde provavelmente oc
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
-dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?."
 
 [[coluna]]

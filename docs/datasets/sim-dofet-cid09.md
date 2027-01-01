@@ -163,7 +163,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_escolaridade_legado` | `INSTRUCAO` | texto | Escolaridade do falecido (leiaute antigo; equivale a `ESC`). | — | — |
 | `codigo_ocupacao_pai_legado` | `OCUPPAI` | texto | Ocupação do pai (leiaute antigo). | — | — |
 | `codigo_escolaridade_pai_legado` | `INSTRPAI` | texto | Escolaridade do pai (leiaute antigo). | — | — |
-| `codigo_ocupacao_mae` | `OCUPMAE` | texto | Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior. | — | — |
+| `codigo_ocupacao_mae` | `OCUPMAE` | texto | Ocupação da mãe (leiaute antigo, códigos de 3 dígitos da CID-9). | — | — |
 | `idade_mae_anos` | `IDADEMAE` | texto | Idade da mãe. | — | — |
 | `codigo_escolaridade_mae_legado` | `INSTRMAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`). | — | — |
 | `filhos_vivos_legado` | `FILHVIVOS` | texto | Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`). | — | — |
@@ -208,16 +208,21 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 - **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
   - `codigo_estado_civil_legado`: 1979 a 1995 (`dominio-sim/estciv`).
   - `codigo_local_ocorrencia`: 1979 a 1995 (`dominio-sim/lococor`).
-  - `codigo_escolaridade_legado`: 1979 a 1995 (`dominio-sim/instruc`).
-  - `codigo_ocupacao_pai_legado`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
-  - `codigo_escolaridade_pai_legado`: 1979 a 1995 (`dominio-sim/instruc`).
-  - `codigo_ocupacao_mae`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
+  - `codigo_escolaridade_legado`: 1979 a 1993 (`dominio-sim/instruc`); 1995 (`dominio-sim/instruc`). Sem rótulo no dado em 1994.
+  - `codigo_ocupacao_pai_legado`: 1984 a 1995 (`dominio-sim/quantilica_ocupacao`). Sem rótulo no dado em 1979 a 1983.
+  - `codigo_escolaridade_pai_legado`: 1979 a 1993 (`dominio-sim/instruc`); 1995 (`dominio-sim/instruc`). Sem rótulo no dado em 1994.
+  - `codigo_ocupacao_mae`: 1984 a 1995 (`dominio-sim/quantilica_ocupacao`). Sem rótulo no dado em 1979 a 1983.
   - `codigo_escolaridade_mae_legado`: 1979 a 1995 (`dominio-sim/instruc`).
   - `semanas_gestacao_legado`: 1979 a 1995 (`dominio-sim/semanas`).
-  - `codigo_tipo_parto_legado`: 1979 a 1995 (`dominio-sim/parto`).
+  - `codigo_tipo_parto_legado`: 1979 a 1985 (`dominio-sim/parto`); 1987 (`dominio-sim/parto`); 1989 a 1995 (`dominio-sim/parto`). Sem rótulo no dado em 1986, 1988.
   - `codigo_tipo_violencia_legado`: 1979 a 1995 (`dominio-sim/tipoviol`).
 <!-- /gerado:epocas -->
-- **Ocupação (`codigo_ocupacao_pai_legado`, `codigo_ocupacao_mae`): a tabela de rótulo é nossa, não é oficial.** `dominio-sim/quantilica_ocupacao` é montada pela Quantilica só com nomes que o DATASUS publica: os do `OCUPACAO.CNV` (pacote `OBITOS_CID9_TAB.zip`) e, em 33 códigos que esse arquivo junta em "Ignorado", um nome da `TABOCUP.DBF` (`Docs-Tabs-CID9.zip`), com " e afins" quando a TABOCUP dá mais de um nome ao código. `000` é "Ignorado". O código `001` ("procura primeiro emprego") fica sem rótulo: a idade mediana dos falecidos com ele fica entre 55 e 76 anos. Em 1980 há uso de `005` (desempregado) em crianças (2.041 das 2.473 linhas daquele ano, nos arquivos das UFs do `do`, são de menores de 10 anos); é preenchimento da fonte. Códigos fora da TABOCUP (607, 401, 216, 705 e outros, menos de 0,2% dos preenchidos no total) ficam sem rótulo. A ocupação do próprio falecido (`codigo_ocupacao_legado`) não é ligada aqui: óbito fetal não tem ocupação do falecido, e 99,98% dos valores são `000`. A lista dos 33 códigos em que ela diverge da oficial, com o volume de linhas, está em [`sim-do-cid09`](sim-do-cid09.md).
+- **Ocupação (`codigo_ocupacao_pai_legado`, `codigo_ocupacao_mae`): a tabela de rótulo é nossa, não é oficial, e só vale de 1984 a 1995.** `dominio-sim/quantilica_ocupacao` é montada pela Quantilica só com nomes que o DATASUS publica: os do `OCUPACAO.CNV` (pacote `OBITOS_CID9_TAB.zip`) e, nos códigos que esse arquivo junta em "Ignorado", um nome da `TABOCUP.DBF` (`Docs-Tabs-CID9.zip`), com " e afins" quando a TABOCUP dá mais de um nome ao código. `000` é "Ignorado".
+  - **1979 a 1983 ficam sem rótulo:** os códigos agropecuários mudaram de sentido (o `664`, "aquicultura", é lavrador: 7% das ocupações do país em 1979 e perto de zero em 1984; `600`, `631`, `639`, `649` e `659` igual), o `540` recebia dona de casa, o `003` no RS de 1979-1980 parece ser aposentado e o `005` no RJ de 1980 são crianças.
+  - **Códigos sem rótulo:** `001` ("procura primeiro emprego" em falecidos com idade mediana de 55 a 76 anos); `540` (empregada doméstica, ainda misturado com dona de casa depois de 1984: MS, MT, PI, BA e PB, onde chega a 59% das mães); `634` (floricultura: só no RS, 1985-1989, até 1,3% dos falecidos); `703` (mestre de luz, água e gás: 112 idosos na BA só em 1993); `971` (estivador/carregador: no PA até 1986 recebe o braçal, `999`, que sobe quando ele cai).
+  - **Leia com cuidado:** o `313` sai "Agente policia" (nome do `OCUPACAO.CNV`), mas a TABOCUP põe nele delegado, inspetor de polícia e perito criminal. O `612` ("Prod agropec espec") é onde a TABOCUP põe agricultor e criador; o lavrador é o `621`. Cada UF prefere uma das palavras (PE, CE, RN e AL usam mais o `612`; SP, MG e BA, o `621`), então para medir agricultura some os dois.
+  - Códigos fora da TABOCUP ficam sem rótulo. A ocupação do próprio falecido (`codigo_ocupacao_legado`) não é ligada aqui: óbito fetal não tem ocupação do falecido, e 99,98% dos valores são `000`. A lista dos 33 códigos em que ela diverge da oficial, com o volume de linhas, está em [`sim-do-cid09`](sim-do-cid09.md).
+- **Outros períodos sem rótulo:** escolaridade do falecido e do pai em 1994 (na BA o `4`, "Superior", aparece no lugar de "Nenhuma": 33% dos pais); tipo de parto em 1986 e 1988 (fórceps em 6,6% no RJ e 14% na SC, contra menos de 2% nos outros anos).
 - **Semanas de gestação (`semanas_gestacao_legado`):** o código 4 sai "Menos 22" e se sobrepõe ao 1 ("Menos 20"); o limite exato da faixa (menos de 21 ou de 22 semanas) não está confirmado.
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

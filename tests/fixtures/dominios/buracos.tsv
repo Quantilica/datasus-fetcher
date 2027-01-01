@@ -1,51 +1,77 @@
 dataset	coluna	anos	registros
 sia-pa	codigo_municipio_gestao	1994-2007	596416686
+sia-pa	tipo_atendimento	1994-1997	35715863
 sih-rd	codigo_cobranca	2008-2010	34348088
+sim-do-cid09	codigo_ocupacao_legado	1979-1983	7451124
+sim-do-cid09	codigo_escolaridade_legado	1994	1647970
+sim-do-cid09	codigo_ocupacao_pai_legado	1979-1983	1705034
+sim-do-cid09	codigo_escolaridade_pai_legado	1994	175678
+sim-do-cid09	codigo_ocupacao_mae	1979-1983	1705034
+sim-do-cid09	filhos_vivos_legado	1990-1991	1752358
+sim-do-cid09	codigo_tipo_parto_legado	1986, 1988	504938
 sim-do-cid10	codigo_raca_cor	1996-2000	5006866
 sim-do-cid10	codigo_escolaridade	1996-2001	6425338
 sim-do-cid10	codigo_escolaridade_mae	1996-2001	372022
-sim-do-cid10	filhos_vivos_codigo	1996-1996	101228
-sim-do-cid10	filhos_mortos_codigo	1996-1996	66060
+sim-do-cid10	filhos_vivos_codigo	1996, 1998	197476
+sim-do-cid10	filhos_mortos_codigo	1996, 1998	138386
 sim-do-cid10	codigo_semanas_gestacao_faixa	1996-1999	357326
 sim-do-cid10	codigo_obito_puerperio	1996-1999	209502
 sim-do-cid10	codigo_estabelecimento	2001-2005	6006782
+sim-doext-cid09	codigo_ocupacao_legado	1979-1983	358766
+sim-doext-cid09	codigo_escolaridade_legado	1994	101009
+sim-doext-cid09	codigo_ocupacao_pai_legado	1979-1983	4842
+sim-doext-cid09	codigo_escolaridade_pai_legado	1994	3144
+sim-doext-cid09	codigo_ocupacao_mae	1979-1983	4842
+sim-doext-cid09	filhos_vivos_legado	1990-1991	98631
+sim-doext-cid09	codigo_tipo_parto_legado	1986, 1988	2218
 sim-doext-cid10	codigo_raca_cor	1996-2000	342896
 sim-doext-cid10	codigo_escolaridade	1996-2001	380495
 sim-doext-cid10	codigo_escolaridade_mae	1996-2001	3274
-sim-doext-cid10	filhos_vivos_codigo	1996-1996	994
-sim-doext-cid10	filhos_mortos_codigo	1996-1996	646
+sim-doext-cid10	filhos_vivos_codigo	1996, 1998	1843
+sim-doext-cid10	filhos_mortos_codigo	1996, 1998	1330
 sim-doext-cid10	codigo_semanas_gestacao_faixa	1996-1999	3794
 sim-doext-cid10	codigo_obito_puerperio	1996-1999	15934
 sim-doext-cid10	codigo_estabelecimento	2001-2005	223595
-sim-dofet-cid10	codigo_escolaridade	1996-2001	40486
+sim-dofet-cid09	codigo_escolaridade_legado	1994	5759
+sim-dofet-cid09	codigo_ocupacao_pai_legado	1979-1983	310494
+sim-dofet-cid09	codigo_escolaridade_pai_legado	1994	31086
+sim-dofet-cid09	codigo_ocupacao_mae	1979-1983	310494
+sim-dofet-cid09	codigo_tipo_parto_legado	1986, 1988	96989
+sim-dofet-cid10	codigo_escolaridade	1996-1997, 1999-2001	40486
 sim-dofet-cid10	codigo_escolaridade_mae	1996-2001	171838
-sim-dofet-cid10	filhos_vivos_legado	1996-1996	26619
-sim-dofet-cid10	filhos_vivos_codigo	1996-1996	26619
-sim-dofet-cid10	filhos_mortos_codigo	1996-1996	29493
-sim-dofet-cid10	filhos_mortos_legado	1996-1996	29493
+sim-dofet-cid10	filhos_vivos_legado	1996, 1998	55197
+sim-dofet-cid10	filhos_vivos_codigo	1996, 1998	55197
+sim-dofet-cid10	filhos_mortos_codigo	1996, 1998	59062
+sim-dofet-cid10	filhos_mortos_legado	1996, 1998	59062
 sim-dofet-cid10	codigo_semanas_gestacao_faixa	1996-1999	143984
 sim-dofet-cid10	codigo_obito_puerperio	1998-1999	82
 sim-dofet-cid10	codigo_estabelecimento	1999-2005	205377
+sim-doinf-cid09	codigo_escolaridade_legado	1994	74681
+sim-doinf-cid09	codigo_ocupacao_pai_legado	1979-1983	852517
+sim-doinf-cid09	codigo_escolaridade_pai_legado	1994	72373
+sim-doinf-cid09	codigo_ocupacao_mae	1979-1983	852517
+sim-doinf-cid09	filhos_vivos_legado	1990-1991	180767
+sim-doinf-cid09	codigo_tipo_parto_legado	1986, 1988	252469
 sim-doinf-cid10	codigo_raca_cor	1996-2000	152834
 sim-doinf-cid10	codigo_escolaridade	1996-2001	244976
 sim-doinf-cid10	codigo_escolaridade_mae	1996-2001	184215
-sim-doinf-cid10	filhos_vivos_codigo	1996-1996	50419
-sim-doinf-cid10	filhos_mortos_codigo	1996-1996	32889
+sim-doinf-cid10	filhos_vivos_codigo	1996, 1998	98397
+sim-doinf-cid10	filhos_mortos_codigo	1996, 1998	68940
 sim-doinf-cid10	codigo_semanas_gestacao_faixa	1996-1999	163346
 sim-doinf-cid10	codigo_obito_puerperio	1997-1999	202
 sim-doinf-cid10	codigo_estabelecimento	2001-2005	226400
 sim-domat-cid10	codigo_raca_cor	1996-2000	4989
 sim-domat-cid10	codigo_escolaridade	1996-2001	5561
-sim-domat-cid10	codigo_escolaridade_mae	1996-1999	3
-sim-domat-cid10	filhos_vivos_codigo	1996-1996	2
-sim-domat-cid10	filhos_mortos_codigo	1996-1996	1
-sim-domat-cid10	codigo_semanas_gestacao_faixa	1996-1999	16
+sim-domat-cid10	codigo_escolaridade_mae	1996, 1999	3
+sim-domat-cid10	filhos_vivos_codigo	1996	2
+sim-domat-cid10	filhos_mortos_codigo	1996	1
+sim-domat-cid10	codigo_semanas_gestacao_faixa	1996, 1999	16
 sim-domat-cid10	codigo_obito_puerperio	1996-1999	3570
 sim-domat-cid10	codigo_estabelecimento	2001-2005	6992
-sinan-acgr	codigo_pais_residencia	2006-2006	1535
+sinan-acgr	codigo_pais_residencia	2006	1535
 sinan-chag	codigo_pais_residencia	2000-2006	22345
 sinan-deng	codigo_pais_residencia	2000-2006	2784469
-sinan-exan	codigo_autoctone	2018-2018	9359
+sinan-exan	codigo_autoctone	2007-2018	22812
 sinan-hans	codigo_escolaridade	2001-2006	311979
 sinan-hans	codigo_pais_residencia	2001-2006	331213
 sinan-hans	esq_ini_n	2001-2006	330427

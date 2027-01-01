@@ -236,6 +236,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** a coluna só tem 3 registros preenchidos, todos "Não", sem município para conferir.
 - o volume anual de casos é mínimo (série com pouquíssimos registros); a **lacuna do ano 2023 no FTP** exige cuidado na consolidação da série anual em agregações; e os campos coleta/cultura (`CS_MATERIA`, `CS_VOMITO`, `CS_POSITIV`) devem ser lidos conforme a ficha revisada de fevereiro/2012 (definição de caso e amostragem obrigatória). (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 - **Arquivos DBC vazios (corrigido):** até a 0.25.1, o conversor gravava o arquivo DBC sem nenhuma linha com os nomes originais das colunas em maiúsculas, mais `_deleted`, no Parquet daquele período (nas amostras, 4 arquivos estavam assim). A 0.25.2 corrigiu o leitor, que passou a limpar o arquivo sem linhas como os demais, e a revisão 2 do conversor reconverte o dataset na conversão seguinte e regrava esses períodos. Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0 (o defeito); CHANGELOG do `datasus-fetcher` (a correção do leitor na 0.25.2 e a revisão 2 do conversor).

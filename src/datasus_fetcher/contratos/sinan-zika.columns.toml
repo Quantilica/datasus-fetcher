@@ -225,7 +225,6 @@ descricao = "Critério De Confirmação/Descarte. o."
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
-dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?."
 
 [[coluna]]

@@ -63,7 +63,7 @@ import sys
 import unicodedata
 import zipfile
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from difflib import SequenceMatcher
@@ -662,7 +662,7 @@ def buraco(
     return {
         "dataset": periodos[0].dataset,
         "coluna": periodos[0].coluna,
-        "anos": _faixa(sorted(fora)),
+        "anos": _trechos(sorted(fora)),
         "registros": sum(fora.values()),
     }
 
@@ -674,6 +674,17 @@ def _sobrepoe(ligacao: Ligacao, sistema: str, pacote: str) -> bool:
     return (p.inicio.year if p.inicio else 0) <= fim and (
         p.fim.year if p.fim else 9999
     ) >= inicio
+
+
+def _trechos(anos: list[int]) -> str:
+    """Anos em ordem como trechos contínuos: ``1994, 1996-1998``."""
+    trechos: list[list[int]] = []
+    for ano in anos:
+        if trechos and ano == trechos[-1][1] + 1:
+            trechos[-1][1] = ano
+        else:
+            trechos.append([ano, ano])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in trechos)
 
 
 def _faixa(anos: list[int]) -> str:
@@ -759,6 +770,189 @@ def sinais_por_ano(
         )
         saida.append(linha("codigos", ruins, len(envolvidos), detalhe))
     return saida
+
+
+#: Salto: a participação do código entre os valores informativos muda ao menos
+#: ``_SALTO_PONTOS`` e ``_SALTO_RAZAO`` vezes de um ano para o seguinte, ou o código
+#: praticamente some ou surge (de ``_SALTO_SUMICO`` para um décimo disso).
+_SALTO_PONTOS, _SALTO_RAZAO, _SALTO_SUMICO = 0.02, 3.0, 0.005
+#: Mudança deste tamanho salta qualquer que seja a razão.
+_SALTO_GRANDE = 0.2
+#: Surto: numa UF e num ano o código passa de ``_SALTO_SUMICO`` e vale ao menos
+#: ``_SURTO_RAZAO`` vezes o que vale no resto do país no mesmo ano e no ano em que a
+#: própria UF menos o usa. Pega o uso local que não chega a ``_SALTO_PONTOS``.
+_SURTO_RAZAO = 5.0
+#: Linhas informativas do ano, no país e na UF, para a participação valer; e linhas
+#: do código no lado maior.
+_LINHAS_DO_ANO, _LINHAS_DO_ANO_NA_UF, _LINHAS_DO_SALTO = 1_000, 500, 100
+
+
+def anos_inteiros(ligacao: Ligacao) -> tuple[int, int]:
+    """Anos que o período cobre de janeiro a dezembro: o ano cortado mistura duas
+    tabelas e pareceria salto."""
+    inicio, fim = ligacao.anos
+    if ligacao.desde and ligacao.desde[5:] not in ("", "01"):
+        inicio += 1
+    if ligacao.ate and ligacao.ate[5:] not in ("", "12"):
+        fim -= 1
+    return inicio, fim
+
+
+def saltos(
+    ligacao: Ligacao, usada: Tabela, linhas: pl.DataFrame
+) -> list[dict[str, object]]:
+    """Códigos rotulados cuja participação salta de um ano para o outro.
+
+    ``linhas`` traz ``uf`` (do arquivo; ``br`` ou vazio nos nacionais), ``ano``,
+    ``valor`` e ``n``. O país é a soma das UFs (sem a cópia nacional, quando há as
+    duas). "Ignorado", branco e zeros sem nome não entram na conta: a mudança de
+    preenchimento não é troca de sentido. ``par`` é o código que, no mesmo lugar e
+    ano, fez o movimento contrário de tamanho comparável (até o dobro).
+    """
+    inicio, fim = anos_inteiros(ligacao)
+    nas_ufs = linhas.filter(~pl.col("uf").is_in(["br", ""]))
+    base = nas_ufs if nas_ufs.height else linhas
+    contagem: dict[str, dict[int, dict[str, int]]] = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(int))
+    )
+    rotulo_de: dict[str, str | None] = {}
+    for uf, ano, valor, n in base.select("uf", "ano", "valor", "n").iter_rows():
+        if valor is None or not valor.strip() or not inicio <= ano <= fim:
+            continue
+        codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+        rotulo = usada.rotulos.get(codigo)
+        if rotulo is None and not codigo.strip("0"):
+            continue
+        if rotulo is not None and _RE_SEM_INFORMACAO.match(rotulo):
+            continue
+        rotulo_de[codigo] = rotulo
+        for lugar in ("*", uf) if uf not in ("br", "") else ("*",):
+            contagem[lugar][ano][codigo] += n
+    saida = []
+    for lugar, por_ano in contagem.items():
+        minimo = _LINHAS_DO_ANO if lugar == "*" else _LINHAS_DO_ANO_NA_UF
+        totais = {a: sum(d.values()) for a, d in por_ano.items()}
+        anos = sorted(a for a, total in totais.items() if total >= minimo)
+        for antes, ano in zip(anos, anos[1:], strict=False):
+            mudou = {}
+            for codigo in por_ano[antes].keys() | por_ano[ano].keys():
+                n0, n1 = por_ano[antes].get(codigo, 0), por_ano[ano].get(codigo, 0)
+                p0, p1 = n0 / totais[antes], n1 / totais[ano]
+                alto, baixo = max(p0, p1), min(p0, p1)
+                if max(n0, n1) < _LINHAS_DO_SALTO:
+                    continue
+                if (
+                    (alto - baixo >= _SALTO_PONTOS and alto >= _SALTO_RAZAO * baixo)
+                    or alto - baixo >= _SALTO_GRANDE
+                    or (alto >= _SALTO_SUMICO and alto >= 10 * baixo)
+                ):
+                    mudou[codigo] = (p0, p1)
+            for codigo, (p0, p1) in mudou.items():
+                if rotulo_de[codigo] is None:
+                    continue
+                pares = [
+                    (abs((q1 - q0) + (p1 - p0)), outro)
+                    for outro, (q0, q1) in mudou.items()
+                    if (q1 - q0) * (p1 - p0) < 0
+                    and 0.5 <= abs(q1 - q0) / abs(p1 - p0) <= 2
+                ]
+                saida.append(
+                    {
+                        "dataset": ligacao.dataset,
+                        "coluna": ligacao.coluna,
+                        "dominio": ligacao.dominio,
+                        "codigo": codigo,
+                        "uf": lugar,
+                        "ano": ano,
+                        "antes": p0,
+                        "depois": p1,
+                        "par": min(pares)[1] if pares else "",
+                    }
+                )
+    return saida + _surtos(ligacao, contagem, rotulo_de)
+
+
+def _surtos(ligacao: Ligacao, contagem: dict, rotulo_de: dict) -> list[dict]:
+    """Código usado numa UF, em alguns anos, muito acima do resto (ver constantes)."""
+    pais = contagem.get("*", {})
+    saida = []
+    for uf, por_ano in contagem.items():
+        totais = {a: sum(d.values()) for a, d in por_ano.items()}
+        anos = [a for a, total in totais.items() if total >= _LINHAS_DO_ANO_NA_UF]
+        if uf == "*" or len(anos) < 2:
+            continue
+        for codigo in {c for a in anos for c in por_ano[a]}:
+            if rotulo_de[codigo] is None:
+                continue
+            fracao = {a: por_ano[a].get(codigo, 0) / totais[a] for a in anos}
+            menor = min(fracao.values())
+            for ano in anos:
+                n, p = por_ano[ano].get(codigo, 0), fracao[ano]
+                fora = sum(pais[ano].values()) - totais[ano]
+                resto = (pais[ano].get(codigo, 0) - n) / fora if fora else p
+                if (
+                    n >= _LINHAS_DO_SALTO
+                    and p >= _SALTO_SUMICO
+                    and p >= _SURTO_RAZAO * max(resto, menor)
+                ):
+                    saida.append(
+                        {
+                            "dataset": ligacao.dataset,
+                            "coluna": ligacao.coluna,
+                            "dominio": ligacao.dominio,
+                            "codigo": codigo,
+                            "uf": uf,
+                            "ano": ano,
+                            "antes": menor,
+                            "depois": p,
+                            "par": "",
+                        }
+                    )
+    return saida
+
+
+def resumir_saltos(achados: list[dict]) -> list[dict[str, object]]:
+    """Uma linha por código: onde e quando saltou, o maior salto e os pares."""
+    por_codigo: dict[tuple, list[dict]] = defaultdict(list)
+    for x in achados:
+        chave = (x["dataset"], x["coluna"], x["dominio"], x["codigo"])
+        por_codigo[chave].append(x)
+    saida = []
+    for chave, xs in sorted(por_codigo.items()):
+        maior = max(
+            xs, key=lambda x: (abs(x["depois"] - x["antes"]), x["uf"], x["ano"])
+        )
+        saida.append(
+            dict(zip(("dataset", "coluna", "dominio", "codigo"), chave, strict=True))
+            | {
+                "pais": " ".join(sorted({str(x["ano"]) for x in xs if x["uf"] == "*"})),
+                "ufs": len({x["uf"] for x in xs} - {"*"}),
+                "anos": _faixa(sorted({x["ano"] for x in xs})),
+                "maior": (
+                    f"{maior['uf']} {maior['ano']}: "
+                    f"{maior['antes']:.1%} > {maior['depois']:.1%}"
+                ),
+                "pares": " ".join(sorted({x["par"] for x in xs if x["par"]})[:6]),
+            }
+        )
+    return saida
+
+
+def por_uf_e_ano(linhas: pl.LazyFrame, coluna: str) -> pl.DataFrame:
+    """``uf`` (do arquivo de origem), ``ano``, ``valor`` e ``n`` da coluna.
+
+    Uma leitura por coluna: agrupar várias juntas multiplica as combinações e
+    estoura a memória nos conjuntos grandes.
+    """
+    return (
+        linhas.group_by(
+            pl.col("_origem").str.extract(r"-([a-z]{2})$").fill_null("").alias("uf"),
+            pl.col("ano").cast(pl.Int32),
+            pl.col(coluna).cast(pl.String).alias("valor"),
+        )
+        .agg(n=pl.len())
+        .collect(engine="streaming")
+    )
 
 
 @dataclass(frozen=True)
@@ -882,6 +1076,37 @@ def cruzar(linhas: pl.LazyFrame, cruzamento: Cruzamento) -> list[dict[str, objec
     ]
 
 
+def saltos_do_lake(
+    dados: Path,
+    dominios: Dominios,
+    datasets: Sequence[str],
+    erro: Callable[[str], None],
+) -> list[dict[str, object]]:
+    """:func:`saltos` de toda ligação por época dos ``datasets``, lidos do lake."""
+    achados: list[dict[str, object]] = []
+    for dataset_id in sorted(datasets):
+        periodos = [x for x, _ in ligacoes(dataset_id) if x.por_epoca]
+        if not periodos:
+            continue
+        print("saltos", dataset_id, file=sys.stderr, flush=True)
+        arquivos = sorted((dados / dataset_id).rglob("*.parquet"))
+        if not arquivos:
+            erro(f"sem dados de {dataset_id} em {dados}")
+        linhas = pl.concat(
+            [pl.scan_parquet(a, hive_partitioning=True) for a in arquivos],
+            how="diagonal_relaxed",
+        )
+        presentes = linhas.collect_schema().names()
+        periodos = [x for x in periodos if x.coluna in presentes]
+        lidas: dict[str, pl.DataFrame] = {}
+        for ligacao in periodos:
+            if ligacao.coluna not in lidas:
+                lidas[ligacao.coluna] = por_uf_e_ano(linhas, ligacao.coluna)
+            usada = dominios.tabela(ligacao.dominio, ligacao.referencia)
+            achados += saltos(ligacao, usada, lidas[ligacao.coluna])
+    return achados
+
+
 def _sem_controle(valor: object) -> str:
     return re.sub(r"[\t\r\n]+", " ", str(valor))
 
@@ -996,7 +1221,15 @@ def main(argv: list[str] | None = None) -> int:
             how="diagonal_relaxed",
         )
         cruzados += cruzar(linhas, cruzamento)
+    saltados = resumir_saltos(
+        saltos_do_lake(args.dados, dominios, args.dataset or META_DATASETS, ap.error)
+    )
     args.saida.mkdir(parents=True, exist_ok=True)
+    _tsv(
+        args.saida / "saltos.tsv",
+        "dataset coluna dominio codigo pais ufs anos maior pares".split(),
+        saltados,
+    )
     _tsv(
         args.saida / "cruzamentos.tsv",
         "dataset coluna codigo mes linhas sem_confirmacao".split(),

@@ -937,7 +937,6 @@ descricao = "Local Provável de Infecção (no período de 90 dias). varchar (1)
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
-dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?. a."
 
 [[coluna]]
