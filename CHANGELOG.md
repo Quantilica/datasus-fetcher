@@ -5,7 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [Não lançado]
 
 ### Adicionado
 
@@ -27,6 +27,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `dominio-comum` perde a tabela `versao`, que é diferente no SIM e no SINASC; cada um passa a tê-la no seu `dominio-<sistema>` (revisão 2 do conversor dos `dominio-*`).
 - No `s_cid` do SIA, o "CID NÇO IDENTIFICADO" sai dos códigos em formato de CID que a tabela não nomeia (C61, N18.5, C56 e outros) e do "0" que o SIA-PA grava onde não há CID, que ficam sem rótulo (revisão 3 do conversor dos `dominio-*`).
 - `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
+- A leitura de `.dbf` pelo dbfread funciona no Python 3.15, que deixou de normalizar o nome do codec: dava `unknown encoding: dbf-auto-latin1`.
 
 ## [0.27.0] - 2026-12-28
 
