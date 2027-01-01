@@ -320,6 +320,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `especialidade`: 1992 a 1999 (`dominio-sih/especial1d`); 2000 a 2007 (`dominio-sih/especial`); de 2008 em diante (`dominio-sih/leitos`).
+  - `codigo_cobranca`: 1992 a 2007 (`dominio-sih/cobrdet`); de 2011 em diante (`dominio-comum/saidaperm`). Sem rótulo no dado em 2008 a 2010.
+  - `codigo_marca_uti`: 1998 a 2007 (`dominio-sih/marcauti`); de 2008 em diante (`dominio-sih/marcauti`).
+  - `codigo_carater_internacao`: 1998 a 1999 (`dominio-sih/carint1d`); 2000 a 2007 (`dominio-sih/carint`); de 2008 em diante (`dominio-sih/caratend`).
+<!-- /gerado:epocas -->
+- **Motivo de cobrança de 1992 a 2007 (`codigo_cobranca`):** os códigos 41 e 51, 43 e 53, 44 e 54 saem com o mesmo rótulo, que não diz que houve óbito. `quantilica lake rotular --niveis` traz também o nível pai ("Óbito com necrópsia" nos 4x, "Óbito sem necrópsia" nos 5x).
+- **Motivo de saída de 2008 a 2010 (`codigo_cobranca`):** fica sem rótulo. Nesses anos os códigos 24 e 25 ainda trazem o sentido antigo (no 24, permanência longa por doença crônica), e não o de doação de órgãos da tabela atual.
 - **Nacionalidade 055 suspeita na fonte:** `codigo_nacionalidade` = `055` ("República Dominicana" na tabela oficial) aparece em cerca de 77 mil linhas, concentradas nas competências de 2015 a 2018. O rótulo é o da tabela, mas o volume indica erro de preenchimento na origem: não leia como internação de dominicanos sem conferir.
 - (i) o RD contém apenas AIH **aprovadas**; AIH rejeitadas estão em `sih-rj`/`sih-er` e podem ser reapresentadas e aprovadas em competência posterior, portanto não some RD+RJ sem deduplicar `N_AIH`; (ii) AIH tipo 5 (`IDENT = 5`) repete-se por competência — exclua-as ao contar admissões; (iii) `MUNIC_RES` `999999`/ignorado vira `null`; (iv) UF do arquivo = UF de gestão (`UF_ZI`), não necessariamente a UF de residência — pacientes de outras UFs aparecem em `MUNIC_RES`; (v) valores monetários são nominais da época (não deflacionados) e mudam de regra com a SIGTAP. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 95 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

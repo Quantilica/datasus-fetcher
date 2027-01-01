@@ -254,6 +254,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2000 a 2006.
+<!-- /gerado:epocas -->
 - a completude dos resultados laboratoriais é frequentemente insuficiente — boa parte dos casos é confirmado por critério clínico-epidemiológico (`CRITERIO = 2`); volume considerável por ano (~38,8 MB em 26 consolidações), pois a LTA é endêmica em dezenas de países municipais, sobretudo no Norte e Centro-Oeste; a ausência de arquivos `PRELIM` no inventário atual para este agravo (ver `quantilica datasus list sinan-ltan`) recomenda o uso dos FINAIS como fonte principal. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Tipo que varia entre períodos:** `tra_peso`, `tra_ampola`, `dt_transrm`, `nu_lote_v`, `nu_lote_h` aparecem com mais de um tipo nas amostras (por exemplo, inteiro em alguns períodos e texto em outros); leia a coluna `Tipo` do dicionário e converta explicitamente antes de empilhar períodos. Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Colunas que não existem em todo o período:** 89 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

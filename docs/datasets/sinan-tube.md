@@ -246,6 +246,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_escolaridade`: de 2018 em diante (`dominio-sinan/escolarnet`). Sem rótulo no dado em 2001 a 2017.
+  - `codigo_pais_residencia`: de 2019 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2001 a 2018.
+<!-- /gerado:epocas -->
 - as bases até 2019 estão em `FINAIS` e os anos 2020 a 2025 apenas em `PRELIM` (sujeitos a revisão); o leiaute da ficha foi atualizado ao longo do tempo (inclusão de `POP_*`, `TEST_MOLEC`, `TEST_SENSI`, `ANT_RETRO`), o que exige tratamento granular por ano e, em alguns registros, valores nulos em campos novos; `NU_IDADE_N` requer decomposição do primeiro dígito (unidade: dia/mês/ano) antes de comparações; os campos de identificação de transferência (`TRANSF`, `UF_TRANSF`, `MUN_TRANSF`, `MIGRADO_W`) indicam movimentação de casos entre unidades/territórios e persistem no DBF para acesso a detalhes de investigação. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 3 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

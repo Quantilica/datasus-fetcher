@@ -288,7 +288,20 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
-- **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem.
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_escolaridade`: de 2002 em diante (`dominio-sim/instruc`). Sem rótulo no dado em 1996 a 2001.
+  - `codigo_escolaridade_mae`: de 2002 em diante (`dominio-sim/instruc`). Sem rótulo no dado em 1996 a 2001.
+  - `filhos_vivos_legado`: de 1997 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996 a 1996.
+  - `filhos_vivos_codigo`: de 1997 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996 a 1996.
+  - `filhos_mortos_codigo`: de 1997 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996 a 1996.
+  - `filhos_mortos_legado`: de 1997 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996 a 1996.
+  - `codigo_semanas_gestacao_faixa`: de 2000 em diante (`dominio-sim/semanas`). Sem rótulo no dado em 1996 a 1999.
+  - `codigo_obito_puerperio`: de 2000 em diante (`dominio-sim/obitopue`). Sem rótulo no dado em 1998 a 1999.
+  - `codigo_estabelecimento`: de 2006 em diante (`dominio-comum/cnes26`). Sem rótulo no dado em 1999 a 2005.
+<!-- /gerado:epocas -->
+- **Filhos mortos de 1999 a cerca de 2010 (`filhos_mortos_codigo`):** a contagem parece incluir o próprio óbito fetal. De 1999 a 2005 quase nenhum registro traz zero e 85% a 90% trazem 1; de 2006 a 2010 a fração de zeros sobe de 30% a 44% e se estabiliza em torno de 55% depois.
+- **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem. Em 2011, 23% a 30% também vêm como `0`, contra 5% ou menos em 2012 e 2013: trate a série 2011-2014 com cautela.
 - **Colunas que não existem em todo o período:** 92 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

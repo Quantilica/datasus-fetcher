@@ -195,6 +195,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Origem do paciente em 2013 (`codigo_origem_paciente`):** no primeiro ano cheio do SIA-PS o código `05` (hospital dia) é 16% das linhas, contra 2% a 4% depois, e só 27% dos pacientes com ele em 2013 o repetem em 2014. Trate 2013 com cautela.
 - (i) em alguns arquivos o cabeçalho DBF traz o nome do campo `TIPPRE` com espaços à direita (`'TIPPRE  '`) — aplique `strip()` aos nomes das colunas antes de selecionar; (ii) `PA_QTDPRO`/`PA_QTDAPR` são texto: use `cast(pl.Int64, strict=False)`; (iii) o CNS é codificado e serve apenas para contar pacientes distintos; (iv) um mesmo paciente tem várias linhas por competência (uma por procedimento/dia). (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 1 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

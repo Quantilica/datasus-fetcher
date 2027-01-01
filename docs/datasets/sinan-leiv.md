@@ -251,6 +251,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2000 a 2006.
+<!-- /gerado:epocas -->
 - casos de LV podem ter demora de encerramento de vários anos (tratamento prolongado e revisão), de modo que consolidações antigas podem ser corrigidas em republicações; por fim, o agravo não tem arquivo anual em `PRELIM` no inventário atual — recomenda-se sempre verificar com `quantilica datasus list sinan-leiv`; códigos de evolução de LV incluem abandono e mudança de diagnóstico, invisíveis nos agravos agudos. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas vazias nas amostras:** `dt_transrm` (tipo nulo: todas as linhas amostradas vieram vazias). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Colunas que não existem em todo o período:** 86 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

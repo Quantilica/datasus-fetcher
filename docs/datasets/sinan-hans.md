@@ -209,6 +209,13 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_escolaridade`: de 2007 em diante (`dominio-sinan/escolarnet`). Sem rótulo no dado em 2001 a 2006.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2001 a 2006.
+  - `esq_ini_n`: de 2007 em diante (`dominio-sinan/esqueter`). Sem rótulo no dado em 2001 a 2006.
+  - `esq_atu_n`: de 2007 em diante (`dominio-sinan/esqueteratu`). Sem rótulo no dado em 2001 a 2006.
+<!-- /gerado:epocas -->
 - a hanseníase cobre tanto **fichas de notificação** quanto **boletins de acompanhamento** de casos transferidos entre municípios/unidades — um caso pode aparecer mais de uma vez seguido de atualizações (`UFATUAL`, `DT_NOTI_AT`), exigindo deduplicação por caso antes de indicadores agregados; contar casos novos exige filtrar `MODOENTR` = 1 (Caso novo); o inventário de bases muda entre `FINAIS` (2001 a 2023) e `PRELIM` (2024 a 2026); a idade em `NU_IDADE_N` requer decomposição do primeiro dígito; e o campo `IN_VINCULA` marca notificações vinculadas pelo sistema a outras fichas (hanseníase/tuberculose). (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

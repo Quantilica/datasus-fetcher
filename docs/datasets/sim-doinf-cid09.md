@@ -204,6 +204,19 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_estado_civil_legado`: 1979 a 1995 (`dominio-sim/estciv`).
+  - `codigo_local_ocorrencia`: 1979 a 1995 (`dominio-sim/lococor`).
+  - `codigo_escolaridade_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_escolaridade_pai_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_escolaridade_mae_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `filhos_vivos_legado`: 1979 a 1995 (`dominio-sim/numfilh`).
+  - `semanas_gestacao_legado`: 1979 a 1995 (`dominio-sim/semanas`).
+  - `codigo_tipo_parto_legado`: 1979 a 1995 (`dominio-sim/parto`).
+  - `codigo_tipo_violencia_legado`: 1979 a 1995 (`dominio-sim/tipoviol`).
+<!-- /gerado:epocas -->
+- **Semanas de gestação (`semanas_gestacao_legado`):** o código 4 sai "Menos 22" e se sobrepõe ao 1 ("Menos 20"); o limite exato da faixa (menos de 21 ou de 22 semanas) não está confirmado.
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

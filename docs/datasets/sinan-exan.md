@@ -252,6 +252,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_autoctone`: até 2017 (`dominio-sinan/autoctone`); de 2019 em diante (`dominio-sinan/autoctone`). Sem rótulo no dado em 2018 a 2018.
+<!-- /gerado:epocas -->
 - os fluxos de sorologia em cadeia (1ª amostra, 2ª amostra e repetida) devem ser interpretados por amostra no cálculo de confirmados; o descarte tem motivo codificado (`CS_DESCART`) e datas específicas (`DT_DESC*`); toda a série está em `PRELIM`, com dados sujeitos a revisão; e, diferentemente das demais fichas do SINAN, `CLASSI_FIN` = 1 significa Sarampo e 2 significa Rubéola (a opção de descartado é 3). (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

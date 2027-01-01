@@ -348,6 +348,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2000 a 2006.
+<!-- /gerado:epocas -->
 - os arquivos do FTP são consolidações nacionais anuais `BR` (`:n_files` pequeno, ~27), a última série de cada ciclo ainda pode estar em `PRELIM` e sujeita a revisão; a ficha unificada Dengue/Chikungunya (desde 2016) exige filtrar por `ID_AGRAVO`/`CLASSI_FIN` para recortar apenas dengue; `CLASSI_FIN` teve categorias históricas distintas (1 - Dengue clássico, 2 - Dengue com complicações, 3 - FHD, 4 - SCD) antes de 2010, o que exige mapeamentos diferentes por período; a idade em `NU_IDADE_N` requer decomposição do primeiro dígito (unidade) antes de comparações; e duplicidades de notificação devem ser verificadas por `NU_NOTIFIC` + município + paciente antes de cálculo de incidência. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 162 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
