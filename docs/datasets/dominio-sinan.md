@@ -71,7 +71,7 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 ## Conteúdo
 
-Reúne as tabelas próprias do SINAN. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 1773 colunas de 56 conjuntos apontam para este.
+Reúne as tabelas próprias do SINAN. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 1772 colunas de 56 conjuntos apontam para este.
 
 572 tabelas (473 de rótulo e 99 de agrupamento) e 768243 linhas, dos pacotes `TAB_SINANNET.zip`, `TAB_SINANONLINE.zip` (medido em 2026-12-31).
 

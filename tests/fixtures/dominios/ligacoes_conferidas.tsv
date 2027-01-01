@@ -3072,7 +3072,6 @@ sinan-viol	codigo_gestante	dominio-sinan/gestante			5384360	5384360
 sinan-viol	codigo_raca_cor	dominio-sinan/raca			5341068	5341068
 sinan-viol	codigo_escolaridade	dominio-sinan/escolarnet			5115775	5115775
 sinan-viol	codigo_municipio_residencia	dominio-sinan/municbr			5383732	5383732
-sinan-viol	codigo_pais_residencia	dominio-sinan/paisnet			5384396	5367807
 sinan-viol	codigo_ocupacao	dominio-sinan/ocupanet			2379498	2361265
 sinan-viol	sit_conjug	dominio-sinan/sit_conjug			5262497	5262497
 sinan-viol	def_trans	dominio-sinan/sim_nao			5300911	5300911

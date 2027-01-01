@@ -3543,6 +3543,7 @@ sinan-varc	tipo_sistema	TP_SISTEMA	sem_def
 sinan-varc	tpuninot	TPUNINOT	coluna_vazia
 sinan-viol	ag_espec	AG_ESPEC	sem_def
 sinan-viol	circ_lesao	CIRC_LESAO	sem_def
+sinan-viol	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: em notificações de 2009 a 2017 parte das linhas usa outra numeração de países e ganha o nome de outro país (12 sai BARBADOS em 93 linhas notificadas em Foz do Iguaçu e Ponta Porã; 13 sai CAMBOJA em 41 de Roraima e Santana do Livramento)	domínio por época no contrato (decisão do responsável)
 sinan-viol	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
 sinan-viol	codigo_uf_residencia	SG_UF	sem_def		dominio-sinan/ufccodig
 sinan-viol	cons_espec	CONS_ESPEC	sem_def
