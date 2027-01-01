@@ -10,6 +10,7 @@ import sys
 from fnmatch import fnmatchcase
 from pathlib import Path
 
+import polars as pl
 import pytest
 
 from datasus_fetcher.meta import datasets as META_DATASETS
@@ -349,3 +350,92 @@ def test_corte_por_mes_so_em_conjunto_mensal() -> None:
         for ligacao, _ in conferir.ligacoes(dataset_id):
             if any("-" in v for v in (ligacao.desde, ligacao.ate) if v):
                 assert dataset_id.startswith(("sia-", "sih-")), ligacao
+
+
+def _periodos_das_ligacoes() -> dict[tuple[str, str], list[tuple[str, str]]]:
+    achados: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for dataset_id in META_DATASETS:
+        for lg, _ in conferir.ligacoes(dataset_id):
+            achados.setdefault((lg.dataset, lg.coluna), []).append(
+                (lg.desde or "0000", lg.ate or "9999")
+            )
+    return achados
+
+
+def _alcanca(periodos: list[tuple[str, str]], mes: str) -> bool:
+    """``mes`` é ``AAAA-MM`` ou, no conjunto anual, ``AAAA``."""
+    return any(
+        desde[: len(mes)] <= mes <= (ate if len(ate) >= len(mes) else ate + "-12")
+        for desde, ate in periodos
+    )
+
+
+def test_nenhum_periodo_alcanca_mes_em_que_o_cruzamento_falha() -> None:
+    """Outra variável do registro desmente o rótulo: não há aceite possível."""
+    periodos = _periodos_das_ligacoes()
+    erradas = [
+        tuple(x[c] for c in ("dataset", "coluna", "codigo", "mes", "sem_confirmacao"))
+        for x in _tsv(_FIX / "cruzamentos.tsv")
+        if x["mes"] != "*"
+        and _alcanca(periodos.get((x["dataset"], x["coluna"]), []), x["mes"])
+    ]
+    assert not erradas, f"rótulo desmentido pelo dado: {erradas[:10]}"
+
+
+def test_todo_cruzamento_de_ligacao_foi_feito() -> None:
+    periodos = _periodos_das_ligacoes()
+    feitos = {
+        (x["dataset"], x["coluna"], x["codigo"])
+        for x in _tsv(_FIX / "cruzamentos.tsv")
+        if x["mes"] == "*"
+    }
+    for cruzamento in conferir.CRUZAMENTOS:
+        chave = (cruzamento.dataset, cruzamento.coluna)
+        if chave not in periodos:
+            continue
+        codigos = cruzamento.codigos or ("",)
+        for codigo in codigos:
+            assert any(
+                f[:2] == chave and codigo in ("", f[2]) for f in feitos
+            ), f"rodar scripts/conferir_dominios.py: {chave} {codigo}"
+
+
+def test_alcance_do_periodo() -> None:
+    periodos = [("1994", "2005-01"), ("2005-04", "2005-06")]
+    assert _alcanca(periodos, "2005-01") and _alcanca(periodos, "2005-05")
+    assert not _alcanca(periodos, "2005-02") and not _alcanca(periodos, "2006-01")
+    assert _alcanca([("2004", "9999")], "2004")
+    assert _alcanca([("1992", "2007")], "2007-12")
+
+
+def test_cruzamento_acusa_o_mes_desmentido() -> None:
+    """``A.P.A.C.`` sem número de APAC: o erro que a contagem anual escondia."""
+    apac = conferir.CRUZAMENTOS[0]
+    linhas = pl.LazyFrame(
+        {
+            "codigo_instrumento_registro": ["A"] * 600,
+            "numero_apac_legado": ["123"] * 300 + [""] * 200 + ["0000"] * 100,
+            "ano": ["2005"] * 600,
+            "mes": ["01"] * 300 + ["02"] * 300,
+        }
+    )
+    achados = conferir.cruzar(linhas, apac)
+    assert [(x["mes"], x["sem_confirmacao"]) for x in achados] == [
+        ("*", 300),
+        ("2005-02", 300),
+    ]
+
+
+def test_aceite_de_sinal_por_ano_traz_numeros() -> None:
+    """A frase genérica escondeu um rótulo errado: cada aceite diz o que mediu."""
+    vagos = [
+        (a["dataset"], a["coluna"])
+        for a in _tsv(_ACEITOS)
+        if a["candidata"] == "anos/codigos"
+        and (
+            not any(c.isdigit() for c in a["motivo"])
+            or "coerentes" in a["motivo"]
+            or "*" in a["dataset"] + a["coluna"]
+        )
+    ]
+    assert not vagos, f"aceite sem evidência: {vagos[:10]}"

@@ -28,7 +28,8 @@ linhas em que um código diferente de zero vira zeros (``06`` lido como ``0``).
 Uso (com o extra ``analysis``)::
 
     python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*>
-        <contagens> [--saida tests/fixtures/dominios] [--detalhe conflitos.tsv]
+        <contagens> --dados <lake dos dados>
+        [--saida tests/fixtures/dominios] [--detalhe conflitos.tsv]
 
 ``<contagens>`` tem um ``<dataset>.parquet`` por dataset com ``coluna``, ``ano``,
 ``valor`` e ``n``. Saem ``ligacoes_conferidas.tsv`` (cada ligação examinada),
@@ -46,6 +47,12 @@ valores dos anos do período, contra a tabela na vigência do fim dele e as cand
 de pacotes que se sobrepõem a ele. ``ligacoes_conferidas.tsv`` traz a cobertura dos
 anos das duas bordas e ``buracos.tsv``, os registros preenchidos de anos sem período
 (ficam sem rótulo). As contagens são anuais: corte por mês se confere no lake.
+
+Onde outra variável do próprio registro confirma o rótulo (:data:`CRUZAMENTOS`: a APAC
+e o número da APAC, o motivo de cobrança e o óbito), o cruzamento é feito mês a mês no
+lake dos dados (``--dados``, a pasta com um diretório por dataset) e sai em
+``cruzamentos.tsv``. O teste recusa, sem aceite possível, o período que alcance um mês
+em que o cruzamento falha.
 """
 
 from __future__ import annotations
@@ -754,6 +761,127 @@ def sinais_por_ano(
     return saida
 
 
+@dataclass(frozen=True)
+class Cruzamento:
+    """Variável do mesmo registro que confirma o rótulo de um código.
+
+    ``confirma`` é verdadeiro na linha em que a outra variável concorda com o rótulo.
+    ``codigos`` restringe o cruzamento (vazio: todos os preenchidos) e ``desde`` e
+    ``ate`` (anos), a época em que o rótulo é o que a expressão descreve.
+    """
+
+    dataset: str
+    coluna: str
+    confirma: pl.Expr
+    codigos: tuple[str, ...] = ()
+    desde: int | None = None
+    ate: int | None = None
+
+
+def _preenchido(coluna: str) -> pl.Expr:
+    """Há valor de fato: nem nulo, nem branco, nem só zeros."""
+    valor = pl.col(coluna).cast(pl.String).str.strip_chars().str.strip_chars_start("0")
+    return valor.fill_null("") != ""
+
+
+def _cruzamentos() -> tuple[Cruzamento, ...]:
+    apac, autorizacao = "numero_apac_legado", "numero_autorizacao"
+    doc, cobranca = "codigo_instrumento_registro", "codigo_cobranca"
+    saida = pl.col("codigo_motivo_saida")
+    mortes = ["41", "42", "43", "65", "66", "67"]
+    achados = [
+        Cruzamento("sia-pa", doc, _preenchido(apac), ("A",), ate=2007),
+        Cruzamento("sia-pa", doc, ~_preenchido(apac), ("B",), ate=2007),
+        Cruzamento("sia-pa", doc, _preenchido(autorizacao), ("P", "S"), desde=2008),
+        Cruzamento(
+            "sih-rd",
+            cobranca,
+            pl.col("obito") == pl.col(cobranca).str.slice(0, 1).is_in(["4", "5"]),
+            ate=2007,
+        ),
+        Cruzamento(
+            "sih-rd",
+            cobranca,
+            pl.col("obito") == pl.col(cobranca).is_in(mortes),
+            desde=2008,
+        ),
+    ]
+    for apac_de in ("ab", "abo", "acf", "ad", "am", "an", "aq", "ar", "atd"):
+        confirma = (
+            pl.when(saida.str.starts_with("1"))
+            .then(pl.col("indicador_alta") == "1")
+            .when(saida.str.starts_with("2"))
+            .then(pl.col("indicador_permanencia") == "1")
+            .otherwise(True)
+        )
+        achados.append(Cruzamento(f"sia-{apac_de}", "codigo_motivo_saida", confirma))
+    grau, mantenedora = "codigo_grau_dependencia", "cnpj_mantenedora"
+    achados += [
+        Cruzamento("cnes-st", grau, _preenchido(mantenedora), ("3",)),
+        Cruzamento("cnes-st", grau, ~_preenchido(mantenedora), ("1",)),
+    ]
+    for dataset in ("siscolo-cc", "siscolo-hc", "sismama-cm", "sismama-hm"):
+        onde = "prestador" if dataset.startswith("sismama") else "laboratorio"
+        for de, municipio in (
+            ("residencia", "codigo_municipio_residencia_paciente"),
+            ("unidade_solicitante", "codigo_municipio_unidade_solicitante"),
+            ("laboratorio", f"codigo_municipio_{onde}"),
+        ):
+            coluna = f"codigo_regiao_{de}"
+            confirma = pl.col(coluna) == pl.col(municipio).str.slice(0, 1)
+            # município em branco não confirma nem desmente
+            confirma = confirma | ~_preenchido(municipio)
+            achados.append(Cruzamento(dataset, coluna, confirma))
+    return tuple(achados)
+
+
+CRUZAMENTOS = _cruzamentos()
+
+#: Fração de linhas desmentidas a partir da qual o mês falha, e o mínimo de linhas.
+_FRACAO_DESMENTIDA = 0.01
+_LINHAS_DESMENTIDAS = 100
+
+
+def cruzar(linhas: pl.LazyFrame, cruzamento: Cruzamento) -> list[dict[str, object]]:
+    """Total por código (``mes`` = ``*``) e uma linha por mês em que ele falha."""
+    coluna = cruzamento.coluna
+    periodo = (
+        pl.concat_str(
+            pl.col("ano").cast(pl.String),
+            pl.col("mes").cast(pl.String).str.zfill(2),
+            separator="-",
+        )
+        if "mes" in linhas.collect_schema().names()
+        else pl.col("ano").cast(pl.String)
+    )
+    filtro = pl.col(coluna).str.strip_chars() != ""
+    if cruzamento.codigos:
+        filtro &= pl.col(coluna).is_in(list(cruzamento.codigos))
+    if cruzamento.desde:
+        filtro &= pl.col("ano").cast(pl.Int32) >= cruzamento.desde
+    if cruzamento.ate:
+        filtro &= pl.col("ano").cast(pl.Int32) <= cruzamento.ate
+    meses = (
+        linhas.filter(filtro)
+        .group_by(pl.col(coluna).alias("codigo"), periodo.alias("mes"))
+        .agg(
+            pl.len().alias("linhas"),
+            (~cruzamento.confirma.fill_null(False)).sum().alias("sem_confirmacao"),
+        )
+        .sort("codigo", "mes")
+        .collect(engine="streaming")
+    )
+    chave = {"dataset": cruzamento.dataset, "coluna": coluna}
+    totais = meses.group_by("codigo").agg(pl.col("linhas", "sem_confirmacao").sum())
+    falhas = meses.filter(
+        (pl.col("sem_confirmacao") >= _LINHAS_DESMENTIDAS)
+        & (pl.col("sem_confirmacao") > _FRACAO_DESMENTIDA * pl.col("linhas"))
+    )
+    return [
+        {**chave, **x} for x in totais.with_columns(mes=pl.lit("*")).to_dicts()
+    ] + [{**chave, **x} for x in falhas.to_dicts()]
+
+
 def _sem_controle(valor: object) -> str:
     return re.sub(r"[\t\r\n]+", " ", str(valor))
 
@@ -771,6 +899,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("auxiliar", type=Path)
     ap.add_argument("dominios", type=Path)
     ap.add_argument("contagens", type=Path)
+    ap.add_argument(
+        "--dados", type=Path, required=True, help="lake dos dados, para os cruzamentos"
+    )
     ap.add_argument("--saida", type=Path, default=Path("tests/fixtures/dominios"))
     ap.add_argument(
         "--categorias",
@@ -851,7 +982,26 @@ def main(argv: list[str] | None = None) -> int:
         for coluna, periodos in epocas.items():
             if achado := buraco(periodos, lidas[coluna]):
                 buracos.append(achado)
+    cruzados: list[dict[str, object]] = []
+    for cruzamento in CRUZAMENTOS:
+        if args.dataset and cruzamento.dataset not in args.dataset:
+            continue
+        print("cruzamento", cruzamento.dataset, cruzamento.coluna, file=sys.stderr)
+        arquivos = sorted((args.dados / cruzamento.dataset).rglob("*.parquet"))
+        if not arquivos:
+            ap.error(f"sem dados de {cruzamento.dataset} em {args.dados}")
+        # um scan por arquivo: coluna que só existe em parte dos anos fica nula
+        linhas = pl.concat(
+            [pl.scan_parquet(a, hive_partitioning=True) for a in arquivos],
+            how="diagonal_relaxed",
+        )
+        cruzados += cruzar(linhas, cruzamento)
     args.saida.mkdir(parents=True, exist_ok=True)
+    _tsv(
+        args.saida / "cruzamentos.tsv",
+        "dataset coluna codigo mes linhas sem_confirmacao".split(),
+        sorted(cruzados, key=lambda x: (x["dataset"], x["coluna"], x["codigo"])),
+    )
     _tsv(
         args.saida / "ligacoes_conferidas.tsv",
         (
