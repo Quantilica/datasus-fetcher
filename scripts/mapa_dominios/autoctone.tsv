@@ -1,5 +1,7 @@
 # Ligação de codigo_autoctone a dominio-sinan/autoctone, agravo por agravo.
-# Regra (fixada antes de olhar o resultado por agravo); liga só quem cumpre as três:
+# Regra; liga só quem cumpre as três. Não foi fixada às cegas: a primeira versão era só o
+# critério (a), e (b) e (c) entraram na revisão, depois de já se ver o resultado por
+# agravo. Os limites são escolha, não derivação.
 #   (a) no máximo 30% dos "Não" comparáveis têm infecção no município de residência;
 #   (b) quando os municípios diferem, pelo menos 90% são "Não" (entre "Sim" e "Não");
 #   (c) pelo menos 100 "Não" comparáveis.

@@ -230,8 +230,7 @@ dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1
 nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
-descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
-dominios_por_epoca = [{dominio = "dominio-sim/numfilh", desde = "1979", ate = "1989"}, {dominio = "dominio-sim/numfilh", desde = "1992", ate = "1995"}]
+descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`). Sem rótulo: em várias UFs o `01` parece preenchimento padrão (estimativa de 410 mil a 460 mil dos 633 mil registros com `01`)."
 
 [[coluna]]
 nome = "filhos_mortos_legado"

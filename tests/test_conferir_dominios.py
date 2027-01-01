@@ -574,18 +574,22 @@ def test_autoctone_ligado_so_onde_cumpre_a_regra_escrita() -> None:
         if x and not x.startswith(("#", "agravo\t"))
     ]
     passa = set()
-    for agravo, _, _, nao, mesma, diferentes, nao_entre, ligado in linhas:
+    for agravo, desde, _, nao, mesma, diferentes, nao_entre, ligado in linhas:
         n, g, d, dn = (int(x) for x in (nao, mesma, diferentes, nao_entre))
         cumpre = n >= 100 and g <= 0.30 * n and dn >= 0.90 * d
         assert (ligado == "sim") == cumpre, agravo
         if cumpre:
-            passa.add(f"sinan-{agravo}")
-    ligados = {
-        dataset
-        for dataset, coluna, dominio, *_ in _ligacoes_dos_contratos()
+            passa.add((f"sinan-{agravo}", desde))
+    assert _anos_do_autoctone() == passa
+
+
+def _anos_do_autoctone() -> set[tuple[str, str]]:
+    """``(conjunto, desde)`` de cada ligação do autóctone nos contratos."""
+    return {
+        (dataset, desde)
+        for dataset, coluna, dominio, _, _, desde, _ in _ligacoes_dos_contratos()
         if coluna == "codigo_autoctone" and dominio == "dominio-sinan/autoctone"
     }
-    assert ligados == passa
 
 
 def test_anos_sem_rotulo_no_meio_nao_escondem_o_salto() -> None:
@@ -598,3 +602,27 @@ def test_anos_sem_rotulo_no_meio_nao_escondem_o_salto() -> None:
         ("621", 1992, "-"),
         ("664", 1992, "+"),
     }
+
+
+def _periodos_por_coluna(dataset: str) -> dict[str, set[tuple[str, str, str]]]:
+    periodos: dict[str, set[tuple[str, str, str]]] = {}
+    for ds, coluna, dominio, _, _, desde, ate in _ligacoes_dos_contratos():
+        if ds == dataset and (desde or ate):
+            periodos.setdefault(coluna, set()).add((dominio, desde, ate))
+    return periodos
+
+
+@pytest.mark.parametrize("cid", ["cid09", "cid10"])
+def test_recortes_dos_demais_obitos_sao_os_do_sim_do(cid: str) -> None:
+    """Os conjuntos menores não têm volume para o detector: valem os anos do sim-do."""
+    geral = _periodos_por_coluna(f"sim-do-{cid}")
+    # colunas que o sim-do não tem: o número de filhos em leiaute antigo no CID-10
+    if cid == "cid10":
+        filhos = geral["filhos_vivos_codigo"]
+        geral = {"filhos_vivos_legado": filhos, "filhos_mortos_legado": filhos} | geral
+    conferidas = 0
+    for conjunto in ("doext", "dofet", "doinf", "domat", "dorext"):
+        for coluna, periodos in _periodos_por_coluna(f"sim-{conjunto}-{cid}").items():
+            assert periodos == geral[coluna], (conjunto, coluna)
+            conferidas += 1
+    assert conferidas

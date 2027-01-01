@@ -327,6 +327,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
   - `codigo_marca_uti`: 1998 a 2007 (`dominio-sih/marcauti`); de 2008 em diante (`dominio-sih/marcauti`).
   - `codigo_carater_internacao`: 1998 a 1999 (`dominio-sih/carint1d`); 2000 a 2007 (`dominio-sih/carint`); de 2008 em diante (`dominio-sih/caratend`).
 <!-- /gerado:epocas -->
+- **Caráter da internação `05` em 2008:** de janeiro a setembro, parte dos hospitais de RS, PE e SC ainda grava o `05` antigo (urgência com AIH pós-emitida), que a tabela de 2008 em diante rotula como acidente de trânsito (no RS, só 33% das linhas têm CID de lesão). De outubro de 2008 em diante o CID confirma o rótulo.
+- **Motivo de cobrança `17` e `18` em RR, 1998-2005:** as linhas são de parturientes (84% a 99% de gravidez e parto), que o rótulo chama de alta por indisciplina e por evasão. No resto do país o perfil não é esse.
+- **Motivo de cobrança `25` em TO, 2025-2026:** o CID confirma doação (Z52), mas o dado não confirma que o doador seja falecido, como diz o rótulo.
 - **Motivo de cobrança de 1992 a 2007 (`codigo_cobranca`):** os códigos 41 e 51, 43 e 53, 44 e 54 saem com o mesmo rótulo, que não diz que houve óbito. `quantilica lake rotular --niveis` traz também o nível pai ("Óbito com necrópsia" nos 4x, "Óbito sem necrópsia" nos 5x).
 - **Motivo de saída de 2008 a 2010 (`codigo_cobranca`):** fica sem rótulo. Nesses anos os códigos 24 e 25 ainda trazem o sentido antigo (no 24, permanência longa por doença crônica), e não o de doação de órgãos da tabela atual.
 - **Nacionalidade 055 suspeita na fonte:** `codigo_nacionalidade` = `055` ("República Dominicana" na tabela oficial) aparece em cerca de 77 mil linhas, concentradas nas competências de 2015 a 2018. O rótulo é o da tabela, mas o volume indica erro de preenchimento na origem: não leia como internação de dominicanos sem conferir.

@@ -64,7 +64,6 @@ sinan-tube	test_sensi	dominio-sinan/sensibil	0	zero não é categoria do campo: 
 sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	0	zero não é categoria do campo: é não preenchido
 sinan-zika	codigo_evolucao	dominio-sinan/curaobit	0	zero não é categoria do campo: é não preenchido
 sim-*-cid09	*	dominio-sim/*	0	tabela da própria época: na CID-9, 0 é ignorado (MTAB16M)
-sim-*-cid09	filhos_vivos_legado	dominio-sim/numfilh	00	tabela da própria época: na CID-9, 0 é ignorado e nenhum é XX (MTAB16M)
 sia-pa	tipo_atendimento	dominio-sia/grupo_at	00	tabela da própria época: a grupo_at de 1994-1999 diz não informado; a grup1199 o chama de grupo não exigido
 sih-rd	codigo_carater_internacao	dominio-sih/carint*	0*	tabela da própria época: 0 e 00 não são categoria de caráter da internação
 sinasc-dn	codigo_pre_natal_legado	dominio-sinasc/prenatal	4	tabela da própria época: 4 não é categoria do leiaute de 1994-1995, e a tabela o trata como ignorado

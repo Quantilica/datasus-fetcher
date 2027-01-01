@@ -812,8 +812,6 @@ sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1993	6621
 sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1995	1995	132672	132672	1995:1.000
 sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1984	1995	5366436	5209154	1984:0.915 1995:0.953
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	6943580	6943580	1979:1.000 1995:1.000
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	3238450	3238040	1979:0.999 1989:1.000
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	2272608	2138596	1992:0.989 1995:0.950
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	6913570	6913570	1979:1.000 1995:1.000
 sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					6921630	1535858	
 sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	362800	362800	1979:1.000
@@ -910,8 +908,6 @@ sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1993	1
 sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1995	1995	1269	1269	1995:1.000
 sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1984	1995	201544	200982	1984:0.949 1995:0.963
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	201400	201400	1979:1.000 1995:1.000
-sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	11175	11173	1979:0.998 1989:1.000
-sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	118258	112608	1992:0.998 1995:0.960
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	201210	201210	1979:1.000 1995:1.000
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					201244	5000	
 sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	923	923	1979:1.000
@@ -1102,8 +1098,6 @@ sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1993	1
 sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1995	1995	65001	65001	1995:1.000
 sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1984	1995	1261960	1183574	1984:0.915 1995:0.953
 sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	2095071	2095071	1979:1.000 1995:1.000
-sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	1619224	1619019	1979:0.999 1989:1.000
-sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	257583	237768	1992:0.929 1995:0.949
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	2080208	2080208	1979:1.000 1995:1.000
 sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					2084226	767451	
 sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	181400	181400	1979:1.000

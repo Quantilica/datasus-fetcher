@@ -71,8 +71,6 @@ sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		4779658	0.721
 sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		69540	0.5241	Ignorado	
 sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		3397014	0.6330	Ignorado	
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		4645412	0.6690	Ignorado	
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		1370160	0.4231	Ignorado	
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		1786920	0.7863	Ignorado	
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		5537916	0.8010	Ignorado	
 sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		242212	0.6676	Ignorado	
 sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		1646474	0.8547	Ignorado	
@@ -103,8 +101,6 @@ sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		190966	0.9
 sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		829	0.6533	Ignorado	
 sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		193086	0.9580	Ignorado	
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		193402	0.9603	Ignorado	
-sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		5024	0.4496	Ignorado	
-sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		110256	0.9323	Ignorado	
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		196832	0.9782	Ignorado	
 sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		685	0.7421	Ignorado	
 sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	8		5	0.0054	Ignorado	
@@ -169,8 +165,6 @@ sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		1030104	0.
 sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		33627	0.5173	Ignorado	
 sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		278853	0.2210	Ignorado	
 sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		946738	0.4519	Ignorado	
-sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		685080	0.4231	Ignorado	
-sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		62982	0.2445	Ignorado	
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		1392790	0.6695	Ignorado	
 sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		121106	0.6676	Ignorado	
 sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		142690	0.5054	Ignorado	

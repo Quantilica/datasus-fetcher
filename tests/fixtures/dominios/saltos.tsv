@@ -884,12 +884,6 @@ sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	612	pb:1
 sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	621	al:1993+ pb:1985+ pb:1992- pb:1993+ pb:1994-	pb 1992: 62.5% > 5.4%	612
 sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	719	pa:1984s pa:1985s pa:1986s pa:1987s pa:1988s pa:1990s	pa 1985: 0.5% > 6.2%	
 sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	985	pe:1988- pe:1989+	pe 1989: 0.1% > 3.0%	
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	01	al:1981+ ba:1980+ ba:1983+ ba:1993- ba:1994- ba:1995+ df:1982+ df:1992- go:1981- ms:1980- ms:1981+ pa:1983+ pb:1988+ pb:1992- pb:1993+ pi:1981+ pr:1981+ rj:1980+ rj:1992- rj:1994+ rj:1995- rn:1981+ rn:1984- rn:1988+ ro:1981+ ro:1982- rs:1987+ rs:1992+ sc:1981+ se:1984+	rj 1994: 27.4% > 79.9%	1
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	02	ba:1993+ ba:1994- ba:1995+ pb:1992+	ba 1995: 0.3% > 23.5%	2
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	03	ba:1993+ ba:1994- ba:1995+ pb:1992+ rj:1992-	ba 1994: 15.1% > 0.4%	3
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	04	ba:1994- ba:1995+ pb:1992+ rj:1980- rj:1992-	ba 1995: 0.0% > 8.5%	3 4
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	05	rj:1980-	rj 1980: 4.7% > 1.6%	
-sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	08	pe:1988- pe:1989+	pe 1988: 3.0% > 0.0%	
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	1	ba:1991+ rj:1986+ rj:1986s rj:1987- rj:1995-	rj 1986: 0.0% > 8.5%	4
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	2	am:1995- df:1995- es:1995- ma:1995- rj:1995- rn:1995- rs:1995- sc:1995-	rn 1995: 25.7% > 2.5%	5 7
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	3	*:1995- am:1995- ba:1995- df:1995- es:1995- go:1995- ma:1995- mg:1995- pe:1995- rj:1995- rn:1995- rs:1995- sc:1995-	am 1995: 82.5% > 0.2%	6

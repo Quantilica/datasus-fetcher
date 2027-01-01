@@ -992,6 +992,7 @@ sim-do-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-do-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-do-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-do-cid09	filhos_mortos_legado	FILHMORT	duvidosa_cobertura_parcial	dominio-sim/numfilh cobertura 0.934; sem rótulo XX:462420 1:1842 2:422	dominio-sim/numfilh
+sim-do-cid09	filhos_vivos_legado	FILHVIVOS	tabela_nao_confere	dominio-sim/numfilh: em várias UFs o 01 é preenchimento padrão (mães de 35 a 45 anos em 1980-84: 40% a 54% com 01 em MG, RJ, AL, BA e SC, contra 5% a 8% em SP, PE, CE e ES; estimativa de 410 mil a 460 mil dos 633 mil 01 do sim-do)	-
 sim-do-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-do-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-do-cid09	numero_registro_legado	REGISTRO	identificador
@@ -1054,6 +1055,7 @@ sim-doext-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doext-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-doext-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doext-cid09	filhos_mortos_legado	FILHMORT	tabela_nao_confere	dominio-sim/numfilh: o dicionário da CID-9 (0 = ignorado, nenhum = XX) contradiz a numfilh de 1979-1995 para filhos mortos	fica sem ligação
+sim-doext-cid09	filhos_vivos_legado	FILHVIVOS	tabela_nao_confere	dominio-sim/numfilh: em várias UFs o 01 é preenchimento padrão (mães de 35 a 45 anos em 1980-84: 40% a 54% com 01 em MG, RJ, AL, BA e SC, contra 5% a 8% em SP, PE, CE e ES; estimativa de 410 mil a 460 mil dos 633 mil 01 do sim-do)	-
 sim-doext-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doext-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-doext-cid09	numero_registro_legado	REGISTRO	identificador
@@ -1208,6 +1210,7 @@ sim-doinf-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doinf-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-doinf-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doinf-cid09	filhos_mortos_legado	FILHMORT	duvidosa_cobertura_parcial	dominio-sim/numfilh cobertura 0.882; sem rótulo XX:231183 1:920 2:211	dominio-sim/numfilh
+sim-doinf-cid09	filhos_vivos_legado	FILHVIVOS	tabela_nao_confere	dominio-sim/numfilh: em várias UFs o 01 é preenchimento padrão (mães de 35 a 45 anos em 1980-84: 40% a 54% com 01 em MG, RJ, AL, BA e SC, contra 5% a 8% em SP, PE, CE e ES; estimativa de 410 mil a 460 mil dos 633 mil 01 do sim-do)	-
 sim-doinf-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doinf-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-doinf-cid09	numero_registro_legado	REGISTRO	identificador

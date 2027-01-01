@@ -9,21 +9,24 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Adicionado
 
-- `dominio-epocas`: para as colunas cujo código muda de sentido com o tempo, a tabela de domínio de cada período, gerado da chave `dominios_por_epoca` dos contratos (fora da assinatura do contrato). São 118 colunas em 25 conjuntos (escolaridade, raça/cor, semanas de gestação e estabelecimento no SIM e no SINASC; colunas da CID-9; especialidade, cobrança, caráter e marca de UTI no SIH; instrumento, tipo de atendimento e gestão no SIA-PA; país de residência no SINAN; número de filhos no SIM CID-10). Período sem entrada fica sem rótulo. Pede `quantilica-cli` com suporte a `dominio-epocas` (um anterior deixa essas colunas sem rótulo) e `quantilica-analytics>=0.31.0`, o novo piso do extra `analysis` (a 0.30.0 recusa os contratos com `dominios_por_epoca`; a 0.31.0 ainda não está publicada no índice).
-- `quantilica_ocupacao` no `dominio-sim`: ocupação dos óbitos da CID-9, de 1984 a 1995, ligada a dez colunas (pai e mãe nos quatro conjuntos; o próprio falecido em `sim-do-cid09` e `sim-doext-cid09`). É tabela nossa, só com nomes do `OCUPACAO.CNV` e da `TABOCUP.DBF`, com a origem linha a linha (`scripts/gerar_ocupacao_cid9.py`); os códigos que o dado desmente (`001`, `540`, `634`, `703`, `971`) ficam sem rótulo, e 1979-1983 também, porque os códigos agropecuários tinham outro sentido.
-- Tabelas próprias, com prefixo `quantilica_` e a fonte do rótulo em `arquivo_origem` (`dominios/proprias.toml`): `quantilica_numfilh` e `quantilica_momento_obito` no `dominio-sim`, `quantilica_gestao` no `dominio-sia` (revisão 4 do conversor dos `dominio-*`). Ligam número de filhos, momento do óbito e gestor do SIA, que não tinham tabela oficial correta. Momento do óbito fica de fora no óbito fetal e infantil, o número de filhos do SIM CID-10 só tem rótulo a partir de 1997, menos em 1998 (em 1996 e, em MG, em 1998 o `00` serve de ignorado), e o gestor do SIA-PA só tem rótulo a partir de 2008 (antes a gestão estadual vinha como `UF9999`).
-- Avisos nas páginas: nacionalidade `055` no `sih-rd`, `indicador_do_nova` de 2011 e 2014 no SIM, filhos mortos de 1999 a 2010 no óbito fetal, semanas de gestação na CID-9, tipo de atendimento e origem no SIA, óbito nos códigos de cobrança do SIH até 2007.
-- Ficam sem rótulo, porque o dado desmente a tabela ou não a confirma: `codigo_autoctone` dos agravos do SINAN que não cumprem a regra de `scripts/mapa_dominios/autoctone.tsv` (no máximo 30% dos "Não" com infecção na residência, ao menos 90% de "Não" quando os municípios diferem e 100 ou mais "Não" comparáveis), e o do `sinan-exan` até 2017; na CID-9 do SIM, a escolaridade do falecido e do pai em 1994, os filhos vivos em 1990-1991 e o tipo de parto em 1980-1991; o número de filhos do SIM CID-10 em 1998; o tipo de atendimento do `sia-pa` antes de 1998.
-- As páginas dos conjuntos com coluna por época trazem o período de cada tabela, gerado dos contratos (`scripts/remissao_epocas.py`).
-- `scripts/conferir_dominios.py --dados`: acusa o salto da participação de um código por ano e por UF e o par de códigos que se compensam (aceites em `saltos_aceitos.tsv`, item a item por código, UF, ano e sentido; os identificadores de cadastro, em bloco), cruza o rótulo com outra variável da mesma linha (número de APAC, óbito, indicador de alta, mantenedora, município) e reprova o período que alcança um mês desmentido.
-- `dominios/defs.toml`: os `.def` do TabWin que valem para cada dataset, por prioridade. Antes a proposta do mapa usava o `.def` que mais campos cobria, o que dava tabelas de outro agravo ou de mortalidade materna.
-- Mapa coluna → domínio aplicado nos contratos: 2.875 colunas com `dominio` (e `dominio_posicao`, `dominio_tamanho`, `dominios_agrupamento` quando cabem), das quais o `dominio-colunas` é gerado. As chaves não entram na assinatura do contrato, que não muda. As demais colunas de texto têm o motivo em `scripts/mapa_dominios/sem_dominio.tsv`, inclusive as que ficaram sem ligação porque o código muda de sentido entre épocas; as ligações com cobertura menor que 99%, em `ressalvas.tsv`.
-- `scripts/cobertura_dominios.py`: fração dos registros com rótulo, por coluna, num lake.
-- `scripts/conferir_dominios.py`: procura rótulo errado comparando cada ligação com as tabelas de outra época, de outro agravo ou de outro `.def` sobre os valores do dado, e ano a ano. O que foi aceito fica em `scripts/mapa_dominios/conflitos_aceitos.tsv`, e os testes falham para divergência sem aceite ou ligação não conferida. O mesmo script lista o código frequente que sai com rótulo genérico ("Ign/Branco" e afins) sem o dicionário oficial o confirmar (`scripts/extrair_categorias_sinan.py` lê os do SINAN); o aceito fica em `genericos_aceitos.tsv`. Lista também o recorte que descarta parte do valor, com o valor bruto (`recortes_aceitos.tsv`), e reprova o que transforma código em zeros.
+- Rótulos para as colunas codificadas: os contratos ligam 2.875 colunas à sua tabela de domínio, publicada em `dominio-colunas`.
+- `dominio-epocas`: nas colunas cujo código muda de sentido com o tempo (115 colunas em 25 conjuntos), a tabela de cada período. Período sem entrada fica sem rótulo. Pede um `quantilica-cli` que leia `dominio-epocas`; um anterior deixa essas colunas sem rótulo.
+- Tabelas próprias, com prefixo `quantilica_` e a fonte de cada rótulo em `arquivo_origem`, onde não há tabela oficial correta: ocupação dos óbitos da CID-9 (1984 a 1995), número de filhos e momento do óbito no SIM e gestor do SIA.
+- Avisos nas páginas dos conjuntos em que o rótulo é o oficial, mas o dado pede cautela.
+
+### Sem rótulo
+
+O código continua no dado; a página de cada conjunto explica o motivo.
+
+- SIM CID-9: número de filhos vivos (todos os anos); ocupação antes de 1984 e os códigos `001`, `540`, `634`, `703` e `971`; escolaridade do falecido e do pai em 1994; tipo de parto de 1980 a 1991.
+- SIM CID-10: número de filhos antes de 1997 e em 1998.
+- SINAN, autóctone: chag, chik, cole, deng, ftif, hant, leiv, lept, pest, raiv, teta, tetn, toxc, toxg, varc, zika e, até 2018, exan.
+- SIA: tipo de atendimento do `sia-pa` antes de 1998; gestor antes de 2008.
+- SIH: motivo de cobrança de 2008 a 2010.
 
 ### Alterado
 
-- Piso `quantilica-analytics>=0.30.0` no extra `analysis`: os contratos usam as chaves de domínio, de coluna derivada e de faixa de data dessa versão.
+- Pisos: `quantilica-core>=0.45.0` e, no extra `analysis`, `quantilica-analytics>=0.31.0`.
 
 ### Corrigido
 
