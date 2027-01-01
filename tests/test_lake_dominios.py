@@ -998,6 +998,11 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 LISTAS_DA_REVISAO = (5, {"dominio-cih": 6}, "bae777dd120a92d3")
 
 
+#: Global e maior marca já publicadas. A global não pode subir para um valor que uma
+#: marca já usou: o ``dominio-*`` dela ficaria com a tabela antiga, sem aviso.
+GLOBAL_PUBLICADA, MAIOR_MARCA_PUBLICADA = 5, 6
+
+
 def test_mudar_as_listas_pede_nova_revisao() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     resumo = hashlib.sha256()
@@ -1015,6 +1020,10 @@ def test_mudar_as_listas_pede_nova_revisao() -> None:
     assert atual == LISTAS_DA_REVISAO
     assert set(marcas) <= set(ld.DATASETS_DE_PACOTE)
     assert all(r > lake_module.REVISAO_DOS_DOMINIOS for r in marcas.values())
+    assert (
+        lake_module.REVISAO_DOS_DOMINIOS == GLOBAL_PUBLICADA
+        or lake_module.REVISAO_DOS_DOMINIOS > MAIOR_MARCA_PUBLICADA
+    )
     assert all(
         lake_module.REVISAO_DO_CONVERSOR[d]
         == marcas.get(d, lake_module.REVISAO_DOS_DOMINIOS)
