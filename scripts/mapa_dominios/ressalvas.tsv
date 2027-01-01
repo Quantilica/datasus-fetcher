@@ -97,7 +97,6 @@ sim-dofet-cid10	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.4007	1.000
 sim-dofet-cid10	codigo_local_acidente_legado	dominio-sim/locacid	0.3891	1.0000	1.0000
 sim-dofet-cid10	codigo_necropsia	dominio-sim/necrops	0.9810	1.0000	1.0000	Q:1
 sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	0.9821	0.9821	0.9996	0:15016 4:336
-sim-dofet-cid10	codigo_obito_puerperio	dominio-sim/obitopue	0.9876	0.9876	0.9876	8:2
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.6187	0.6187	0.6274	00800:138198 008:44114 00600:10588 000:10072 61200:9751
 sim-dofet-cid10	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3052	1.0000	1.0000
 sim-dofet-cid10	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.8669	1.0000	1.0000
@@ -111,7 +110,6 @@ sim-doinf-cid09	codigo_necropsia	dominio-sim/necrops	0.3736	1.0000	1.0000
 sim-doinf-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3713	1.0000	1.0000
 sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.3682	1.0000	1.0000
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.5791	0.5791	0.5791	00800:272036 00600:20555 61200:19397 62100:13699 54000:11994
-sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	0.9608	0.9608	0.9609	8:1594 0:3
 sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.9359	0.9359	0.9359	00800:3 39400:1 62100:1
 sim-dorext-cid10	codigo_pais_residencia	dominio-sim/pais	0.9895	0.9895	0.9982	0:52 999:4 208:2 215:1 218:1
 sinan-acgr	nutempo	dominio-sinan/tempotrab	0.6945	0.6945	1.0000	0:1152076

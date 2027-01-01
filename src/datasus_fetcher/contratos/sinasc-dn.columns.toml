@@ -269,7 +269,7 @@ nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe em anos."
-dominios_por_epoca = [{dominio = "dominio-sinasc/instruc", desde = "2000"}]
+dominios_por_epoca = [{dominio = "dominio-sinasc/instruc", desde = "2004"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"

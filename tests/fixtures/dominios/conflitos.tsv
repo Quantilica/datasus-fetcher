@@ -1264,8 +1264,11 @@ sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_200308-200712/retenc_c
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_200308-200712/retencao	82580743	2003-2007
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	5894993214	1994-2026
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	2111373459	2003-2015
-sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	362629000	2003-2007
-sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	anos/codigos	98685102	1994-2006
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	198395730	2003-2005
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	anos/codigos	20872427	1994-1996
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	69581530	2005-2005
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	69581530	2005-2005
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	164233270	2006-2007
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199407-199910/cid	140175	1999-1999
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199911-200307/cid	5410196	1999-2003
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_200308-200712/cid	7221422	2003-2007
@@ -1336,7 +1339,7 @@ sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	anos/cobertura	2055
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobranca	84627338	1992-1997
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobrdets	79136237	1992-1997
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199801-200307/cobrdets	67874050	1998-2003
-sih-rd	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	79856687	2008-2026
+sih-rd	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	71902250	2011-2026
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/naturezc	91210175	1992-2015
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/regime	295864919	1992-2015
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih_199201-199712/naturezc	10904201	1992-1997
@@ -3285,7 +3288,6 @@ sim-dofet-cid09	cid_causa_basica	dominio-sim/cid9cac	obitos_cid9_tab/cid9_15	810
 sim-dofet-cid09	cid_causa_basica	dominio-sim/cid9cac	obitos_cid9_tab/cid9_16	48	1991-1993
 sim-dofet-cid09	cid_causa_basica	dominio-sim/cid9cac	obitos_cid9_tab/cid9_17	8	1991-1993
 sim-dofet-cid09	cid_causa_basica	dominio-sim/cid9cac	obitos_cid9_tab/cid9_3d	837980	1979-1995
-sim-dofet-cid10	codigo_escolaridade	dominio-sim/instruc	anos/cobertura	116	2012-2012
 sim-dofet-cid10	codigo_idade	dominio-sim/idade	obitos_cid10_tab/fxidad5	92418	1996-2000
 sim-dofet-cid10	codigo_idade	dominio-sim/idade	obitos_cid10_tab/fxidad9	92418	1996-2000
 sim-dofet-cid10	codigo_idade	dominio-sim/idade	obitos_cid10_tab/fxidadp	92418	1996-2000
@@ -4268,8 +4270,6 @@ sim-domat-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab
 sim-domat-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municrj	6	1997-2025
 sim-domat-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municsp	8	1999-2020
 sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	7	2006-2006
-sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/cobertura	3570	1996-1999
-sim-domat-cid10	codigo_obito_puerperio	dominio-sim/obitopue	anos/codigos	1029	1998-1998
 sim-domat-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/caumen	5	1997-2013
 sim-domat-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/cbpoucouteis	51	1997-2023
 sim-domat-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/cid10-lista-04	1174	1996-2023
@@ -5278,7 +5278,6 @@ sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	tab_sinannet/cr
 sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	tab_sinannet/critpfa	12665	2007-2026
 sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	tab_sinannet/critraiv	34183	2007-2026
 sinan-exan	codigo_criterio_confirmacao	dominio-sinan/critexannet	anos/codigos	35763	2018-2020
-sinan-exan	codigo_autoctone	dominio-sinan/autoctone	anos/codigos	9359	2018-2018
 sinan-exan	codigo_uf_infeccao	dominio-sinan/ufcodigo	tab_sinannet/ufccodig	61	2020-2026
 sinan-exan	codigo_municipio_infeccao	dominio-sinan/municbr	tab_sinannet/municba	1	2007-2007
 sinan-exan	codigo_municipio_infeccao	dominio-sinan/municbr	tab_sinannet/municpe	1	2023-2023
@@ -5333,7 +5332,7 @@ sinan-hans	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/munic
 sinan-hans	codigo_idade	dominio-sinan/fxidad2net	tab_sinannet/idadedetnet	1039297	2001-2026
 sinan-hans	codigo_idade	dominio-sinan/fxidad10net	tab_sinannet/idadedetnet	1039297	2001-2026
 sinan-hans	codigo_idade	dominio-sinan/fxidad13net	tab_sinannet/idadedetnet	1017285	2001-2026
-sinan-hans	codigo_escolaridade	dominio-sinan/escolarnet	anos/codigos	471146	2001-2026
+sinan-hans	codigo_escolaridade	dominio-sinan/escolarnet	anos/codigos	159167	2021-2026
 sinan-hans	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/clusterbr	562	2001-2026
 sinan-hans	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municba	12	2001-2012
 sinan-hans	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/municmg	275	2001-2025
@@ -6100,7 +6099,6 @@ sinan-tube	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/munic
 sinan-tube	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municsp	156	2001-2026
 sinan-tube	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municto	16	2007-2026
 sinan-tube	codigo_gestante	dominio-sinan/gestante	anos/codigos	458934	2001-2005
-sinan-tube	codigo_escolaridade	dominio-sinan/escolarnet	anos/codigos	543966	2001-2006
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufccodig	tab_sinannet/ufcodigo	2357296	2001-2026
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufcodigo	tab_sinannet/ufccodig	2357296	2001-2026
 sinan-tube	codigo_municipio_residencia	dominio-sinan/municbr	tab_sinannet/munfront_1	291	2001-2026
@@ -6331,7 +6329,6 @@ sinasc-dn	idade_mae_anos	dominio-sinasc/idadol	arq_para_tabulacao_a_partir_1996/
 sinasc-dn	idade_mae_anos	dominio-sinasc/fxidadz	arq_para_tabulacao_a_partir_1996/idadet	176418672	1996-2026
 sinasc-dn	idade_mae_anos	dominio-sinasc/fxtabnet	arq_para_tabulacao_a_partir_1996/idadet	176423646	1996-2026
 sinasc-dn	codigo_estado_civil_mae	dominio-sinasc/estciv	arq_para_tabulacao_a_partir_1996/sitconju	78456998	1998-2026
-sinasc-dn	codigo_escolaridade_mae	dominio-sinasc/instruc	anos/codigos	18475614	2000-2002
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/cirac	967406	1996-2026
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracc	967406	1996-2026
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracn	967406	1996-2026

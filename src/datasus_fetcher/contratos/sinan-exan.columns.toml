@@ -648,7 +648,7 @@ descricao = "Motivo do descarte do caso (inferido do nome do campo; sem definiç
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
-dominio = "dominio-sinan/autoctone"
+dominios_por_epoca = [{dominio = "dominio-sinan/autoctone", ate = "2017"}, {dominio = "dominio-sinan/autoctone", desde = "2019"}]
 descricao = "O caso é Autóctone de. a."
 
 [[coluna]]

@@ -120,7 +120,7 @@ descricao = "Situação conjugal do falecido informada pelos familiares."
 nome = "codigo_escolaridade"
 nome_na_fonte = ["ESC"]
 tipo = "string"
-dominio = "dominio-sim/instruc"
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "2002"}]
 descricao = "Escolaridade em anos."
 
 [[coluna]]
@@ -174,7 +174,7 @@ nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe em anos."
-dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "2000"}]
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "2002"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"
@@ -242,7 +242,7 @@ descricao = "Óbito na gravidez."
 nome = "codigo_obito_puerperio"
 nome_na_fonte = ["OBITOPUERP"]
 tipo = "string"
-dominio = "dominio-sim/obitopue"
+dominios_por_epoca = [{dominio = "dominio-sim/obitopue", desde = "2000"}]
 descricao = "Óbito no puerpério."
 
 [[coluna]]
