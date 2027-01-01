@@ -73,7 +73,9 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 Reúne as tabelas próprias do CIH. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 8 colunas de 1 conjuntos apontam para este.
 
-163 tabelas (95 de rótulo e 68 de agrupamento) e 616254 linhas, dos pacotes `TAB_CIH.zip` (medido em 2026-12-31).
+164 tabelas (96 de rótulo e 68 de agrupamento) e 616275 linhas, dos pacotes `TAB_CIH.zip` (medido em 2026-12-31).
+
+**Tabela própria da Quantilica** (não vem assim do DATASUS, tem o prefixo `quantilica_` e `arquivo_origem` começando por "tabela própria Quantilica"): `quantilica_saidaperm`, o motivo de saída do [`cih-cr`](cih-cr.md). É a `SAIDAPERM.CNV` do CIH sem os códigos `24` e `25`, que ela rotula como doação de órgãos em linhas sem CID de doador.
 
 Tabela hierárquica tem uma linha por nível para o mesmo código (`nivel`, 0 é o mais amplo). Pacote encerrado entra com a sua vigência (`data_inicio_vigencia` a `data_fim_vigencia`); o pacote vigente tem o fim nulo.
 

@@ -112,6 +112,11 @@ SOURCE_ID = "datasus"
 #      4: tabelas próprias ``quantilica_*`` (``dominios/proprias.toml``).
 #      5: ``quantilica_saidaperm`` (motivo de saída do SIH de 2008 a 2010).
 #
+#   ``REVISAO_POR_DOMINIO``: quando só um ``dominio-*`` muda, para não reconverter os
+#   demais. Cada marca é maior que ``REVISAO_DOS_DOMINIOS``; ao subir a global, pule
+#   para acima da maior marca e apague as entradas (o teste do mapa exige).
+#      6 em ``dominio-cih``: ``quantilica_saidaperm`` do CIH.
+#
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
     {
@@ -145,8 +150,10 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
 )
 DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
 REVISAO_DOS_DOMINIOS = 5
+REVISAO_POR_DOMINIO: dict[str, int] = {"dominio-cih": 6}
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
+    **REVISAO_POR_DOMINIO,
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_IDADE)},
     # depois da 1: o dataset que está nas duas fica com a 2

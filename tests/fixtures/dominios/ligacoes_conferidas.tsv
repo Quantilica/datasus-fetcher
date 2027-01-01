@@ -20,7 +20,7 @@ cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupos	1	3			1263522	1263522
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupo	1	3			1263522	1263522	
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10cac	1	3			1263522	1263522	
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupoc	1	3			1263522	1263522	
-cih-cr	codigo_cobranca	dominio-cih/saidaperm					7676888	7581674	
+cih-cr	codigo_cobranca	dominio-cih/quantilica_saidaperm					7676888	7581521	
 cih-cr	codigo_natureza	dominio-cih/natureza					7676888	7676888	
 cih-cr	tipo_gestao	dominio-cih/gestao					7676888	7676459	
 cih-cr	codigo_municipio_movimento	dominio-cih/municbr					7676888	7676888	

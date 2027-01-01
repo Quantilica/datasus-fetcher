@@ -105,6 +105,25 @@ def test_saida_de_2008_a_2010_e_a_oficial_sem_os_codigos_de_doacao() -> None:
     assert _proprias("sih", "TAB_SIH_199201-199712", [oficial]) == {}
 
 
+def test_saida_do_cih_e_a_do_pacote_sem_os_codigos_de_doacao() -> None:
+    oficial = _tabela(
+        "saidaperm",
+        [
+            ("23", "Permanência por impossibilidade sócio-familiar", 1, 0, False),
+            ("24", "Permanência proc doação órg, tec, cél-doador vivo", 2, 0, False),
+            ("25", "Permanência proc doação órg, tec, cél-doador morto", 3, 0, False),
+        ],
+    )
+    (propria,) = _proprias("cih", "TAB_CIH", [oficial]).values()
+    assert propria.tabela == "quantilica_saidaperm"
+    assert propria.linhas == [oficial.linhas[0]]
+    assert propria.origem.startswith("tabela própria Quantilica: ")
+    assert oficial.origem in propria.origem
+    pacote = ld.pacotes()["cih", "tab_cih"]
+    quadro = ld.frame_dominio([propria], pacote)
+    assert quadro["data_fim_vigencia"].unique().to_list() == [pacote.fim]
+
+
 def test_proprias_vao_para_o_dominio_do_sistema() -> None:
     destino = ld.escolher_destino(ld.pacotes()["sim", "obitos_cid10_tab"], [])
     nomes = [t.tabela for t in destino.por_dataset["dominio-sim"]]

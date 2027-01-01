@@ -714,7 +714,7 @@ cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupoc	tab_cih/cidx20d	119	20
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupoc	tab_cih/cidx20e	292	2008-2010
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupoc	tab_cih/cidx20f	3351	2008-2010
 cih-cr	cid_diagnostico_secundario	dominio-cih/cid10grupoc	tab_cih/cidx21	59120	2008-2010
-cih-cr	codigo_cobranca	dominio-cih/saidaperm	tab_cih/saidapermc	566930	2008-2010
+cih-cr	codigo_cobranca	dominio-cih/quantilica_saidaperm	tab_cih/saidapermc	566778	2008-2010
 cih-cr	codigo_natureza	dominio-cih/natureza	tab_cih/naturezc	7207139	2008-2010
 cih-cr	codigo_municipio_movimento	dominio-cih/municbr	tab_cih/distrfederal	8736	2008-2010
 cih-cr	codigo_municipio_movimento	dominio-cih/munidb	tab_cih/capital	2388995	2008-2010

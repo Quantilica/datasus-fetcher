@@ -165,7 +165,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
-- **Motivo de cobrança `24` e `25`, 2008 a 2011:** saem rotulados como doação de órgãos, mas nenhuma das 153 linhas tem CID de doador (Z52). Não leia como doação.
+- **Motivo de cobrança `24` e `25`:** ficam sem rótulo (153 linhas, de 2008 a 2011). A tabela do CIH os chama de permanência por doação de órgãos, mas nenhuma dessas linhas tem CID de doador (Z52). Os outros códigos que a tabela do CIH traz saem por `dominio-cih/quantilica_saidaperm`, que é nossa: a tabela do CIH sem esses dois.
+- **Motivos de cobrança fora da tabela do CIH:** 95.214 linhas ficam sem rótulo, quase todas com `61` (86.736) ou `62` (8.152).
 - **Motivo de cobrança `51` ("Encerramento administrativo"):** as 37.817 linhas vêm todas com o campo `obito` marcado. A suspeita é do campo da fonte: não conte óbitos por ele nessas linhas sem conferir.
 - (i) é uma série **encerrada** e pequena; (ii) não substitui o SIH — não há identificador de AIH, portanto não é possível deduplicar contra o `sih-rd` pelo número; (iii) `CGC_HOSP` e `CNES` identificam o hospital, mas a cobertura varia por UF (24 UFs com arquivo); (iv) a CIH foi sucedida pelo `ciha` a partir de 2011-01 — há sobreposição em 2011-01 a 2011-04, cuja deduplicação deve ser feita por hospital+competência. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

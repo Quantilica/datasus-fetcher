@@ -121,7 +121,7 @@ descricao = "Diagnóstico secundário segundo a CID-10."
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
-dominio = "dominio-cih/saidaperm"
+dominio = "dominio-cih/quantilica_saidaperm"
 descricao = "Código do motivo de cobrança ou saída."
 
 [[coluna]]

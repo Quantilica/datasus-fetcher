@@ -3,7 +3,7 @@
 # scripts/cobertura_dominios.py. `historico` vale com qualquer vigência; `sem_zeros`, sem os
 # valores só de zeros.
 dataset	coluna	dominio	vigente	historico	sem_zeros	sem_rotulo
-cih-cr	codigo_cobranca	dominio-cih/saidaperm	0.9876	0.9876	0.9876	61:86736 62:8152 63:182 64:117 32:10
+cih-cr	codigo_cobranca	dominio-cih/quantilica_saidaperm	0.9876	0.9876	0.9876	61:86736 62:8152 63:182 64:117 32:10
 cnes-dc	codigo_esfera_administrativa	dominio-cnes/esferadm	0.9823	0.9823	0.9823	M:29094 E:11144 D:2262
 cnes-sr	codigo_estabelecimento_terceiro	dominio-cnes/terceiro	0.8744	0.8744	1.0000	0:5369670
 cnes-sr	codigo_servico_unico	dominio-cnes/srn_ord_a	0.9279	0.9279	0.9279	032:796333 031:623243 016:543946 013:465507 024:463849

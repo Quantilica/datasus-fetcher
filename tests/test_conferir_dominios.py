@@ -453,6 +453,16 @@ def test_saidaperm_oficial_so_vale_de_2011() -> None:
     assert desde == {("sih-rd", "2011"), ("sih-rj", "2011")}
 
 
+def test_cih_cr_le_o_motivo_de_saida_pela_tabela_propria() -> None:
+    """A do pacote chama de doação linhas que não têm CID de doador."""
+    dominios = [
+        ligacao.dominio
+        for ligacao, _ in conferir.ligacoes("cih-cr")
+        if ligacao.coluna == "codigo_cobranca"
+    ]
+    assert dominios == ["dominio-cih/quantilica_saidaperm"]
+
+
 _SALTOS = _RAIZ / "scripts" / "mapa_dominios" / "saltos_aceitos.tsv"
 _CHAVE_DO_SALTO = ("dataset", "coluna", "dominio", "codigo")
 
