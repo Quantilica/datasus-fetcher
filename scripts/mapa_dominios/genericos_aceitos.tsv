@@ -69,3 +69,4 @@ sia-pa	tipo_atendimento	dominio-sia/grupo_at	00	tabela da própria época: a gru
 sih-rd	codigo_carater_internacao	dominio-sih/carint*	0*	tabela da própria época: 0 e 00 não são categoria de caráter da internação
 sinasc-dn	codigo_pre_natal_legado	dominio-sinasc/prenatal	4	tabela da própria época: 4 não é categoria do leiaute de 1994-1995, e a tabela o trata como ignorado
 sim-*-cid09	codigo_ocupacao*	dominio-sim/quantilica_ocupacao	000	000 é o ignorado da ocupação na CID-9 (OCUPACAO.CNV); não há ocupação com esse código na TABOCUP
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	8	8 é Ignorado na própria tabela de tipo de parto; são 5 linhas, e só pesam porque quase nada ali é informado

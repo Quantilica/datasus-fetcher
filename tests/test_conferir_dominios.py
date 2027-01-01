@@ -445,28 +445,69 @@ _SALTOS = _RAIZ / "scripts" / "mapa_dominios" / "saltos_aceitos.tsv"
 _CHAVE_DO_SALTO = ("dataset", "coluna", "dominio", "codigo")
 
 
+def _chave(salto: dict[str, str], onde: str) -> tuple[str, ...]:
+    return (*(salto[c] for c in _CHAVE_DO_SALTO), onde)
+
+
+def _aceite_dos_saltos(
+    saltos: list[dict[str, str]], aceitos: list[dict[str, str]]
+) -> tuple[set[tuple[str, ...]], set[tuple[str, ...]]]:
+    """``(saltos sem aceite, aceites sem salto)``, item a item (código, UF e ano)."""
+    blocos = [a for a in aceitos if a["codigo"] == "*"]
+    listados = {
+        _chave(a, onde)
+        for a in aceitos
+        if a not in blocos
+        for onde in a["onde"].split()
+    }
+    vistos: set[tuple[str, ...]] = set()
+    blocos_usados: set[int] = set()
+    sem_aceite = set()
+    for salto in saltos:
+        if salto["coluna"] in conferir.CADASTRO:
+            for i, bloco in enumerate(blocos):
+                if all(fnmatchcase(salto[c], bloco[c]) for c in _CHAVE_DO_SALTO[:3]):
+                    blocos_usados.add(i)
+                    break
+            else:
+                sem_aceite.add(_chave(salto, "*"))
+            continue
+        for onde in salto["onde"].split():
+            vistos.add(_chave(salto, onde))
+    sobram = listados - vistos
+    sobram |= {_chave(b, "*") for i, b in enumerate(blocos) if i not in blocos_usados}
+    return sem_aceite | (vistos - listados), sobram
+
+
 def test_todo_salto_tem_aceite_e_nenhum_aceite_sobra() -> None:
     ligadas = {x[:3] for x in _ligacoes_dos_contratos()}
     aceitos = _tsv(_SALTOS)
     assert all(a["motivo"] for a in aceitos)
-    usados: set[int] = set()
-    sem_aceite = []
-    for salto in _tsv(_FIX / "saltos.tsv"):
-        if tuple(salto[c] for c in _CHAVE_DO_SALTO[:3]) not in ligadas:
+    for a in aceitos:
+        if a["coluna"] in conferir.CADASTRO:
             continue
-        for i, aceito in enumerate(aceitos):
-            if all(fnmatchcase(salto[c], aceito[c]) for c in _CHAVE_DO_SALTO):
-                usados.add(i)
-                break
-        else:
-            sem_aceite.append(tuple(salto[c] for c in _CHAVE_DO_SALTO))
-    assert not sem_aceite, f"código que pode ter mudado de sentido: {sem_aceite}"
-    sobram = [
-        tuple(a[c] for c in _CHAVE_DO_SALTO)
-        for i, a in enumerate(aceitos)
-        if i not in usados
+        assert not any(c in a[k] for k in _CHAVE_DO_SALTO for c in "*?["), a
+        assert a["onde"] != "*", a
+    saltos = [
+        s
+        for s in _tsv(_FIX / "saltos.tsv")
+        if tuple(s[c] for c in _CHAVE_DO_SALTO[:3]) in ligadas
     ]
-    assert not sobram, f"aceite que não casa com nada: {sobram}"
+    sem_aceite, sobram = _aceite_dos_saltos(saltos, aceitos)
+    assert not sem_aceite, (
+        f"código que pode ter mudado de sentido: {sorted(sem_aceite)}"
+    )
+    assert not sobram, f"aceite que não casa com nada: {sorted(sobram)}"
+
+
+def test_salto_novo_em_codigo_ja_aceito_reprova() -> None:
+    aceito = {"dataset": "d", "coluna": "c", "dominio": "t", "codigo": "1"}
+    salto = aceito | {"onde": "ba:1990+ ba:1991-"}
+    lista = [aceito | {"onde": "ba:1990+", "motivo": "m"}]
+    assert _aceite_dos_saltos([salto], lista) == (
+        {("d", "c", "t", "1", "ba:1991-")},
+        set(),
+    )
 
 
 def _anos(linhas: list[tuple[str, int, str, int]]) -> pl.DataFrame:
@@ -522,3 +563,38 @@ def test_ano_cortado_pelo_mes_fica_fora_do_salto() -> None:
         "d", "c", "dominio-x/t", None, None, "1999-11", "2007-03"
     )
     assert conferir.anos_inteiros(ligacao) == (2000, 2006)
+
+
+def test_autoctone_ligado_so_onde_cumpre_a_regra_escrita() -> None:
+    linhas = [
+        x.split("\t")
+        for x in (_RAIZ / "scripts" / "mapa_dominios" / "autoctone.tsv")
+        .read_text("utf-8")
+        .splitlines()
+        if x and not x.startswith(("#", "agravo\t"))
+    ]
+    passa = set()
+    for agravo, _, _, nao, mesma, diferentes, nao_entre, ligado in linhas:
+        n, g, d, dn = (int(x) for x in (nao, mesma, diferentes, nao_entre))
+        cumpre = n >= 100 and g <= 0.30 * n and dn >= 0.90 * d
+        assert (ligado == "sim") == cumpre, agravo
+        if cumpre:
+            passa.add(f"sinan-{agravo}")
+    ligados = {
+        dataset
+        for dataset, coluna, dominio, *_ in _ligacoes_dos_contratos()
+        if coluna == "codigo_autoctone" and dominio == "dominio-sinan/autoctone"
+    }
+    assert ligados == passa
+
+
+def test_anos_sem_rotulo_no_meio_nao_escondem_o_salto() -> None:
+    antes = conferir.Ligacao("d", "c", "dominio-x/t", None, None, "1979", "1979")
+    depois = conferir.Ligacao("d", "c", "dominio-x/t", None, None, "1992", "1992")
+    linhas = _anos([("al", 1979, "621", 900), ("al", 1992, "664", 900)])
+    assert conferir.por_tabela([antes, depois]) == [[depois, antes]]
+    achados = conferir.saltos(depois, _OCUPACOES, linhas, [depois, antes])
+    assert {(x["codigo"], x["ano"], x["sinal"]) for x in achados} >= {
+        ("621", 1992, "-"),
+        ("664", 1992, "+"),
+    }

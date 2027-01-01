@@ -816,9 +816,8 @@ sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	3238450	3238040
 sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	2272608	2138596	1992:0.989 1995:0.950
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	6913570	6913570	1979:1.000 1995:1.000
 sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					6921630	1535858	
-sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1985	2276662	2276662	1979:1.000 1985:1.000
-sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1987	1987	246628	246628	1987:1.000
-sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1989	1995	3893602	3893602	1989:1.000 1995:1.000
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	362800	362800	1979:1.000
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1992	1995	1926412	1926412	1992:1.000 1995:1.000
 sim-do-cid09	codigo_assistencia_medica	dominio-sim/assmedic					27088986	18884146	
 sim-do-cid09	codigo_atestante	dominio-sim/atestant					26772900	17890744	
 sim-do-cid09	codigo_exame	dominio-sim/exame					26578532	12243452	
@@ -915,9 +914,8 @@ sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	11175	11173	
 sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	118258	112608	1992:0.998 1995:0.960
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	201210	201210	1979:1.000 1995:1.000
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					201244	5000	
-sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1985	6753	6753	1979:1.000 1985:1.000
-sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1987	1987	1092	1092	1987:1.000
-sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1989	1995	191160	191160	1989:1.000 1995:1.000
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	923	923	1979:1.000
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1992	1995	91346	91346	1992:1.000 1995:1.000
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic					1523972	973137	
 sim-doext-cid09	codigo_atestante	dominio-sim/atestant					1525324	1269727	
 sim-doext-cid09	codigo_exame	dominio-sim/exame					1496999	452208	
@@ -1007,9 +1005,8 @@ sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1984	1995	
 sim-dofet-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	821193	821193	1979:1.000 1995:1.000
 sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	824904	824904	1979:1.000 1995:1.000
 sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					824966	607440	
-sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1985	404703	404703	1979:1.000 1985:1.000
-sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1987	1987	49404	49404	1987:1.000
-sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1989	1995	274743	274743	1989:1.000 1995:1.000
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	69159	69159	1979:1.000
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1992	1995	143710	143710	1992:1.000 1995:1.000
 sim-dofet-cid09	codigo_assistencia_medica	dominio-sim/assmedic					822482	500538	
 sim-dofet-cid09	codigo_atestante	dominio-sim/atestant					819574	497297	
 sim-dofet-cid09	codigo_exame	dominio-sim/exame					813424	275647	
@@ -1109,9 +1106,8 @@ sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1989	1619224	1619
 sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh			1992	1995	257583	237768	1992:0.929 1995:0.949
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	2080208	2080208	1979:1.000 1995:1.000
 sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					2084226	767451	
-sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1985	1138331	1138331	1979:1.000 1985:1.000
-sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1987	1987	123314	123314	1987:1.000
-sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1989	1995	570226	570226	1989:1.000 1995:1.000
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1979	1979	181400	181400	1979:1.000
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto			1992	1995	282304	282304	1992:1.000 1995:1.000
 sim-doinf-cid09	codigo_assistencia_medica	dominio-sim/assmedic					2124351	1380626	
 sim-doinf-cid09	codigo_atestante	dominio-sim/atestant					2107608	1255081	
 sim-doinf-cid09	codigo_exame	dominio-sim/exame					2092765	779049	
@@ -2512,7 +2508,6 @@ sinan-lept	cli_hemopu	dominio-sinan/sim_nao					321548	321548
 sinan-lept	cli_outros	dominio-sinan/sim_nao					311560	311560	
 sinan-lept	codigo_classificacao_final	dominio-sinan/classifi					330121	330121	
 sinan-lept	codigo_criterio_confirmacao	dominio-sinan/confdescb					312049	312049	
-sinan-lept	codigo_autoctone	dominio-sinan/autoctone					3766	3766	
 sinan-lept	codigo_uf_infeccao	dominio-sinan/ufcodigo					70666	70666	
 sinan-lept	codigo_pais_infeccao	dominio-sinan/paisnet					343255	73762	
 sinan-lept	codigo_municipio_infeccao	dominio-sinan/municbr					70536	70536	
@@ -2714,7 +2709,6 @@ sinan-pest	codigo_uf_infeccao	dominio-sinan/ufcodigo					26	26
 sinan-pest	codigo_pais_infeccao	dominio-sinan/paisnet					158	26	
 sinan-pest	codigo_municipio_infeccao	dominio-sinan/municbr					12	12	
 sinan-pest	codigo_evolucao	dominio-sinan/curaobit					119	119	
-sinan-pest	codigo_autoctone	dominio-sinan/autoctone					12	12	
 sinan-pfan	codigo_agravo	dominio-sinan/listcompnet4					10396	10396	
 sinan-pfan	codigo_municipio_notificacao	dominio-sinan/municbr					10396	10396	
 sinan-pfan	codigo_idade	dominio-sinan/idadedetnet					10396	10395	
@@ -3068,7 +3062,6 @@ sinan-tetn	codigo_origem	dominio-sinan/origtet					51	51
 sinan-tetn	codigo_hospita	dominio-sinan/sim_nao					50	50	
 sinan-tetn	codigo_vacinac	dominio-sinan/sim_nao					41	41	
 sinan-tetn	codigo_classificacao_final	dominio-sinan/classifi					52	52	
-sinan-tetn	codigo_autoctone	dominio-sinan/autoctone					37	37	
 sinan-tetn	codigo_uf_infeccao	dominio-sinan/ufccodig					34	34	
 sinan-tetn	codigo_uf_infeccao	dominio-sinan/ufcodigo					34	34	
 sinan-tetn	codigo_pais_infeccao	dominio-sinan/paisnet					52	33	

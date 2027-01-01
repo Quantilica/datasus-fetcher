@@ -35,6 +35,7 @@ cih-cr	*cid*	dominio-cih/idb*	*/*	granularidade: nível ou lista temática da CI
 *	*municipio*	*/mesobr	*/*	granularidade: recorte territorial do mesmo município
 *	*municipio*	*/microbr	*/*	granularidade: recorte territorial do mesmo município
 *	*municipio*	*/munidb	*/*	granularidade: recorte territorial do mesmo município
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	anos/codigos	1995 repete a distribuição de 1979 (1=Espontâneo em 22% das linhas preenchidas contra 20%); a mediana baixa vem de 1992-1993, com 99% das linhas em 0 (Ignorado)
 sinasc-dnex	codigo_estabelecimento	*/esfera*	*/*	granularidade: nível de gestão pública ou privada do mesmo estabelecimento
 cih-cr	codigo_cobranca	dominio-cih/saidaperm	tab_cih/saidapermc	grafia: redação abreviada na mesma versão da tabela
 cnes-lt	tipo_leito	dominio-cnes/tip1leit	tab_cnes/lt_h_com	granularidade: tipo de leito detalhado e agrupado

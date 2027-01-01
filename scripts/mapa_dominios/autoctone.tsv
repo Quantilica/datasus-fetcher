@@ -1,0 +1,29 @@
+# Ligação de codigo_autoctone a dominio-sinan/autoctone, agravo por agravo.
+# Regra (fixada antes de olhar o resultado por agravo); liga só quem cumpre as três:
+#   (a) no máximo 30% dos "Não" comparáveis têm infecção no município de residência;
+#   (b) quando os municípios diferem, pelo menos 90% são "Não" (entre "Sim" e "Não");
+#   (c) pelo menos 100 "Não" comparáveis.
+# Comparável: município de residência e de infecção preenchidos no lake.
+# desde: primeiro ano conferido (e ligado); vazio é a série toda.
+agravo	desde	linhas	nao_comparaveis	nao_mesma_residencia	sim_ou_nao_com_municipios_diferentes	nao_entre_eles	ligado
+chag		87636	724	343	402	381	não
+chik		2535018	12460	4919	73224	7541	não
+cole		3	0	0	0	0	não
+deng		27099940	251877	81767	536523	170110	não
+esqu		169721	24041	3454	20636	20587	sim
+exan	2019	109872	1252	291	986	961	sim
+fmac		82844	1615	383	1288	1232	sim
+ftif		9502	201	75	277	126	não
+hant		24996	402	123	293	279	não
+leiv		214666	4039	1795	2662	2244	não
+lept		431596	77	21	66	56	não
+ltan		566667	42601	10329	32731	32272	sim
+mala		71159	8975	443	8585	8532	sim
+pest		158	0	0	0	0	não
+raiv		1730	19	16	3	3	não
+teta		11711	398	257	177	141	não
+tetn		52	1	0	2	1	não
+toxc		36254	1604	1434	187	170	não
+toxg		87469	3616	3136	503	480	não
+varc		1502834	24875	23455	1592	1420	não
+zika		609639	4624	3599	23778	1025	não

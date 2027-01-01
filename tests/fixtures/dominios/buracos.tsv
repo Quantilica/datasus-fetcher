@@ -8,7 +8,7 @@ sim-do-cid09	codigo_ocupacao_pai_legado	1979-1983	1705034
 sim-do-cid09	codigo_escolaridade_pai_legado	1994	175678
 sim-do-cid09	codigo_ocupacao_mae	1979-1983	1705034
 sim-do-cid09	filhos_vivos_legado	1990-1991	1752358
-sim-do-cid09	codigo_tipo_parto_legado	1986, 1988	504938
+sim-do-cid09	codigo_tipo_parto_legado	1980-1991	4632618
 sim-do-cid10	codigo_raca_cor	1996-2000	5006866
 sim-do-cid10	codigo_escolaridade	1996-2001	6425338
 sim-do-cid10	codigo_escolaridade_mae	1996-2001	372022
@@ -23,7 +23,7 @@ sim-doext-cid09	codigo_ocupacao_pai_legado	1979-1983	4842
 sim-doext-cid09	codigo_escolaridade_pai_legado	1994	3144
 sim-doext-cid09	codigo_ocupacao_mae	1979-1983	4842
 sim-doext-cid09	filhos_vivos_legado	1990-1991	98631
-sim-doext-cid09	codigo_tipo_parto_legado	1986, 1988	2218
+sim-doext-cid09	codigo_tipo_parto_legado	1980-1991	108954
 sim-doext-cid10	codigo_raca_cor	1996-2000	342896
 sim-doext-cid10	codigo_escolaridade	1996-2001	380495
 sim-doext-cid10	codigo_escolaridade_mae	1996-2001	3274
@@ -36,7 +36,7 @@ sim-dofet-cid09	codigo_escolaridade_legado	1994	5759
 sim-dofet-cid09	codigo_ocupacao_pai_legado	1979-1983	310494
 sim-dofet-cid09	codigo_escolaridade_pai_legado	1994	31086
 sim-dofet-cid09	codigo_ocupacao_mae	1979-1983	310494
-sim-dofet-cid09	codigo_tipo_parto_legado	1986, 1988	96989
+sim-dofet-cid09	codigo_tipo_parto_legado	1980-1991	612970
 sim-dofet-cid10	codigo_escolaridade	1996-1997, 1999-2001	40486
 sim-dofet-cid10	codigo_escolaridade_mae	1996-2001	171838
 sim-dofet-cid10	filhos_vivos_legado	1996, 1998	55197
@@ -51,7 +51,7 @@ sim-doinf-cid09	codigo_ocupacao_pai_legado	1979-1983	852517
 sim-doinf-cid09	codigo_escolaridade_pai_legado	1994	72373
 sim-doinf-cid09	codigo_ocupacao_mae	1979-1983	852517
 sim-doinf-cid09	filhos_vivos_legado	1990-1991	180767
-sim-doinf-cid09	codigo_tipo_parto_legado	1986, 1988	252469
+sim-doinf-cid09	codigo_tipo_parto_legado	1980-1991	1620636
 sim-doinf-cid10	codigo_raca_cor	1996-2000	152834
 sim-doinf-cid10	codigo_escolaridade	1996-2001	244976
 sim-doinf-cid10	codigo_escolaridade_mae	1996-2001	184215

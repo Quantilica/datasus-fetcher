@@ -2970,6 +2970,7 @@ sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	anos/codigos	
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	97639	1991-1991
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	52	1979-1995
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	anos/codigos	97638	1991-1991
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	anos/codigos	1226	1995-1995
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	41504	1979-1995
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	anos/cobertura	1409084	1979-1994
 sim-doext-cid09	codigo_atestante	dominio-sim/atestant	obitos_cid9_tab/atestant	16	1995-1995

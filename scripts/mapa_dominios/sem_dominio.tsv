@@ -2531,6 +2531,7 @@ sinan-lept	cli_desc_o	CLI_DESC_O	sem_def
 sinan-lept	cli_otrdes	CLI_OTRDES	sem_def
 sinan-lept	cli_outras	CLI_OUTRAS	sem_def		dominio-sinan/sim_nao
 sinan-lept	cli_pantur	CLI_PANTUR	sem_def
+sinan-lept	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: 77 'Não' comparáveis (mínimo 100) e só 84,8% 'Não' quando os municípios diferem; regra: (a) até 30% dos 'Não' com infecção na residência; (b) ao menos 90% 'Não' quando os municípios diferem; (c) 100 ou mais 'Não' comparáveis	-
 sinan-lept	codigo_distrito_residencia	ID_DT_RESI	sem_def
 sinan-lept	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-lept	codigo_duplicidade	NDUPLIC_N	sem_def
@@ -2967,6 +2968,7 @@ sinan-pair	tptempo	TPTEMPO	sem_def		dominio-sinan/tptempotrab
 sinan-pair	trab_doe	TRAB_DOE	sem_def
 sinan-pair	tube	TUBE	sem_def
 sinan-pair	zumbido	ZUMBIDO	sem_def
+sinan-pest	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: nenhum 'Não' comparável (mínimo 100); regra: (a) até 30% dos 'Não' com infecção na residência; (b) ao menos 90% 'Não' quando os municípios diferem; (c) 100 ou mais 'Não' comparáveis	-
 sinan-pest	codigo_criterio_confirmacao	CRITERIO	tabela_nao_confere	dominio-sinan/confdesca: pelo dicionário 2 é clínico e 3 indeterminado; saem como clínico-epidemiológico e clínico	domínio por época no contrato (decisão do responsável)
 sinan-pest	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-pest	codigo_focal	CO_FOCAL	sem_def
@@ -3313,6 +3315,7 @@ sinan-teta	tipo_notificacao	TP_NOT	sem_def
 sinan-teta	tipo_origem	TP_ORIGEM	sem_def
 sinan-teta	tipo_vacina	TP_VACINA	sem_def
 sinan-tetn	codigo_analise	CS_ANALISE	sem_def
+sinan-tetn	codigo_autoctone	TPAUTOCTO	tabela_nao_confere	dominio-sinan/autoctone: 1 'Não' comparável (mínimo 100); regra: (a) até 30% dos 'Não' com infecção na residência; (b) ao menos 90% 'Não' quando os municípios diferem; (c) 100 ou mais 'Não' comparáveis	-
 sinan-tetn	codigo_buscaat	CS_BUSCAAT	sem_def
 sinan-tetn	codigo_cadastr	CS_CADASTR	sem_def
 sinan-tetn	codigo_cobertu	CS_COBERTU	sem_def

@@ -63,7 +63,7 @@ import sys
 import unicodedata
 import zipfile
 from collections import defaultdict
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
 from difflib import SequenceMatcher
@@ -785,6 +785,9 @@ _SURTO_RAZAO = 5.0
 #: Linhas informativas do ano, no país e na UF, para a participação valer; e linhas
 #: do código no lado maior.
 _LINHAS_DO_ANO, _LINHAS_DO_ANO_NA_UF, _LINHAS_DO_SALTO = 1_000, 500, 100
+#: Identificadores de cadastro: o código abre, fecha e muda de dono do registro, mas
+#: não de sentido. O salto deles sai sem lugar e ano (``*``) e é aceito em bloco.
+CADASTRO = frozenset({"codigo_estabelecimento", "codigo_municipio_gestao"})
 
 
 def anos_inteiros(ligacao: Ligacao) -> tuple[int, int]:
@@ -799,7 +802,10 @@ def anos_inteiros(ligacao: Ligacao) -> tuple[int, int]:
 
 
 def saltos(
-    ligacao: Ligacao, usada: Tabela, linhas: pl.DataFrame
+    ligacao: Ligacao,
+    usada: Tabela,
+    linhas: pl.DataFrame,
+    periodos: Sequence[Ligacao] = (),
 ) -> list[dict[str, object]]:
     """Códigos rotulados cuja participação salta de um ano para o outro.
 
@@ -808,8 +814,15 @@ def saltos(
     duas). "Ignorado", branco e zeros sem nome não entram na conta: a mudança de
     preenchimento não é troca de sentido. ``par`` é o código que, no mesmo lugar e
     ano, fez o movimento contrário de tamanho comparável (até o dobro).
+
+    ``periodos`` são os da mesma coluna que usam a mesma tabela (sem eles, o de
+    ``ligacao``): os anos de todos entram numa série só e cada ano se compara com o
+    anterior ligado, mesmo com anos sem rótulo no meio.
     """
-    inicio, fim = anos_inteiros(ligacao)
+    ligados: set[int] = set()
+    for periodo in periodos or (ligacao,):
+        inicio, fim = anos_inteiros(periodo)
+        ligados.update(range(inicio, min(fim, 2100) + 1))
     nas_ufs = linhas.filter(~pl.col("uf").is_in(["br", ""]))
     base = nas_ufs if nas_ufs.height else linhas
     contagem: dict[str, dict[int, dict[str, int]]] = defaultdict(
@@ -817,7 +830,7 @@ def saltos(
     )
     rotulo_de: dict[str, str | None] = {}
     for uf, ano, valor, n in base.select("uf", "ano", "valor", "n").iter_rows():
-        if valor is None or not valor.strip() or not inicio <= ano <= fim:
+        if valor is None or not valor.strip() or ano not in ligados:
             continue
         codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
         rotulo = usada.rotulos.get(codigo)
@@ -867,6 +880,7 @@ def saltos(
                         "antes": p0,
                         "depois": p1,
                         "par": min(pares)[1] if pares else "",
+                        "sinal": "+" if p1 > p0 else "-",
                     }
                 )
     return saida + _surtos(ligacao, contagem, rotulo_de)
@@ -906,6 +920,7 @@ def _surtos(ligacao: Ligacao, contagem: dict, rotulo_de: dict) -> list[dict]:
                             "antes": menor,
                             "depois": p,
                             "par": "",
+                            "sinal": "s",
                         }
                     )
     return saida
@@ -925,9 +940,11 @@ def resumir_saltos(achados: list[dict]) -> list[dict[str, object]]:
         saida.append(
             dict(zip(("dataset", "coluna", "dominio", "codigo"), chave, strict=True))
             | {
-                "pais": " ".join(sorted({str(x["ano"]) for x in xs if x["uf"] == "*"})),
-                "ufs": len({x["uf"] for x in xs} - {"*"}),
-                "anos": _faixa(sorted({x["ano"] for x in xs})),
+                "onde": "*"
+                if chave[1] in CADASTRO
+                else " ".join(
+                    sorted({f"{x['uf']}:{x['ano']}{x['sinal']}" for x in xs})
+                ),
                 "maior": (
                     f"{maior['uf']} {maior['ano']}: "
                     f"{maior['antes']:.1%} > {maior['depois']:.1%}"
@@ -1076,6 +1093,15 @@ def cruzar(linhas: pl.LazyFrame, cruzamento: Cruzamento) -> list[dict[str, objec
     ]
 
 
+def por_tabela(periodos: Iterable[Ligacao]) -> list[list[Ligacao]]:
+    """Os períodos agrupados por coluna, tabela e recorte, o mais recente na frente."""
+    grupos: dict[tuple, list[Ligacao]] = defaultdict(list)
+    for x in periodos:
+        chave = (x.coluna, x.dominio, x.posicao, x.tamanho)
+        grupos[chave].append(x)
+    return [sorted(g, key=lambda x: x.anos, reverse=True) for g in grupos.values()]
+
+
 def saltos_do_lake(
     dados: Path,
     dominios: Dominios,
@@ -1099,11 +1125,12 @@ def saltos_do_lake(
         presentes = linhas.collect_schema().names()
         periodos = [x for x in periodos if x.coluna in presentes]
         lidas: dict[str, pl.DataFrame] = {}
-        for ligacao in periodos:
+        for grupo in por_tabela(periodos):
+            ligacao = grupo[0]
             if ligacao.coluna not in lidas:
                 lidas[ligacao.coluna] = por_uf_e_ano(linhas, ligacao.coluna)
             usada = dominios.tabela(ligacao.dominio, ligacao.referencia)
-            achados += saltos(ligacao, usada, lidas[ligacao.coluna])
+            achados += saltos(ligacao, usada, lidas[ligacao.coluna], grupo)
     return achados
 
 
@@ -1227,7 +1254,7 @@ def main(argv: list[str] | None = None) -> int:
     args.saida.mkdir(parents=True, exist_ok=True)
     _tsv(
         args.saida / "saltos.tsv",
-        "dataset coluna dominio codigo pais ufs anos maior pares".split(),
+        "dataset coluna dominio codigo onde maior pares".split(),
         saltados,
     )
     _tsv(

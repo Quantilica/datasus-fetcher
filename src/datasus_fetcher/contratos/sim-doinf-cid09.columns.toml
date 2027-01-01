@@ -258,7 +258,7 @@ nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPOPARTO"]
 tipo = "string"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`)."
-dominios_por_epoca = [{dominio = "dominio-sim/parto", desde = "1979", ate = "1985"}, {dominio = "dominio-sim/parto", desde = "1987", ate = "1987"}, {dominio = "dominio-sim/parto", desde = "1989", ate = "1995"}]
+dominios_por_epoca = [{dominio = "dominio-sim/parto", desde = "1979", ate = "1979"}, {dominio = "dominio-sim/parto", desde = "1992", ate = "1995"}]
 
 [[coluna]]
 nome = "peso_nascer_codigo_legado"
