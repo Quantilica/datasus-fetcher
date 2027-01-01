@@ -5,7 +5,7 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.28.0] - 2027-01-01
 
 ### Adicionado
 
@@ -14,9 +14,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - Tabelas próprias, com prefixo `quantilica_` e a fonte de cada rótulo em `arquivo_origem`, onde não há tabela oficial correta: ocupação dos óbitos da CID-9 (1984 a 1995), número de filhos e momento do óbito no SIM e gestor do SIA.
 - Avisos nas páginas dos conjuntos em que o rótulo é o oficial, mas o dado pede cautela.
 
-### Sem rótulo
-
-O código continua no dado; a página de cada conjunto explica o motivo.
+**Colunas que ficam sem rótulo.** O código continua no dado; a página de cada conjunto explica o motivo.
 
 - SIM CID-9: número de filhos vivos (todos os anos); ocupação antes de 1984 e os códigos `001`, `540`, `634`, `703` e `971`; escolaridade do falecido e do pai em 1994; tipo de parto de 1980 a 1991.
 - SIM CID-10: número de filhos antes de 1997 e em 1998.
