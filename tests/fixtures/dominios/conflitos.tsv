@@ -1171,6 +1171,7 @@ po	codigo_idade	dominio-po/faixa_etaria	painel_oncologia/idade	5692388	2013-2026
 po	codigo_estadiamento	dominio-po/estadiamento	anos/codigos	318612	2013-2014
 resp	codigo_exantema_gestacao	dominio-resp/exant_ges	anos/codigos	17176	2016-2016
 resp	codigo_classificacao_final	dominio-resp/classifin	anos/codigos	3207	2023-2024
+sia-ab	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	101980	2008-2025
 sia-ab	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	149211	2008-2015
 sia-ab	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	149211	2008-2015
 sia-ab	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	74764	2016-2025
@@ -1179,9 +1180,11 @@ sia-ab	tipo_apac	dominio-sia/tp_apac	anos/codigos	5015	2009-2009
 sia-ab	codigo_motivo_saida	dominio-sia/motsaipe	anos/codigos	24797	2009-2025
 sia-ab	indicador_permanencia	dominio-sia/permanen	anos/codigos	5015	2009-2009
 sia-ab	indicador_alta	dominio-sia/alta	anos/codigos	5015	2009-2009
+sia-abo	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	329243	2014-2026
 sia-abo	codigo_mantida_individual	dominio-sia/mant_ind	anos/codigos	125709	2014-2016
 sia-abo	codigo_raca_cor	dominio-sia/raca_cor	anos/codigos	29600	2023-2023
 sia-acf	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	13061	2014-2014
+sia-acf	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	159315	2014-2026
 sia-acf	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	39568	2014-2015
 sia-acf	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	39568	2014-2015
 sia-acf	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	373294	2016-2026
@@ -1189,6 +1192,7 @@ sia-acf	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	44527	2014-2015
 sia-acf	codigo_mantida_individual	dominio-sia/mant_ind	anos/codigos	31466	2015-2015
 sia-ad	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia/tpgest_c	49	2015-2015
 sia-ad	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	28050109	2008-2015
+sia-ad	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	23017277	2008-2026
 sia-ad	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	27699717	2008-2015
 sia-ad	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	27699717	2008-2015
 sia-ad	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	34477094	2016-2026
@@ -1198,6 +1202,7 @@ sia-ad	tipo_apac	dominio-sia/tp_apac	anos/codigos	21809090	2008-2012
 sia-ad	codigo_motivo_saida	dominio-sia/motsaipe	anos/codigos	21809090	2008-2012
 sia-ad	indicador_permanencia	dominio-sia/permanen	anos/codigos	21809090	2008-2012
 sia-ad	indicador_alta	dominio-sia/alta	anos/codigos	21809090	2008-2012
+sia-am	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	399449569	2008-2026
 sia-am	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	101147728	2008-2015
 sia-am	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	101147728	2008-2015
 sia-am	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	295369290	2016-2026
@@ -1205,6 +1210,7 @@ sia-am	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	104093738	2008-20
 sia-am	codigo_raca_cor	dominio-sia/raca_cor	anos/codigos	141283188	2023-2026
 sia-am	tipo_atendimento	dominio-sia/tp_atend	anos/codigos	31513726	2008-2010
 sia-am	codigo_motivo_saida	dominio-sia/motsaipe	anos/codigos	12254573	2011-2011
+sia-an	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	2333266	2008-2014
 sia-an	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	6534272	2008-2014
 sia-an	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	6534272	2008-2014
 sia-an	codigo_tipo_prestador	dominio-sia/esfera	tab_sia/esfera_c	6127518	2008-2014
@@ -1212,11 +1218,13 @@ sia-an	codigo_tipo_prestador	dominio-sia/esfera	tab_sia/tipopres	6534272	2008-20
 sia-an	codigo_tipo_prestador	dominio-sia/esfera_c	tab_sia/esfera	6127518	2008-2014
 sia-an	codigo_tipo_prestador	dominio-sia/esfera_c	tab_sia/tipopres	6534272	2008-2014
 sia-aq	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	16926121	2008-2014
+sia-aq	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	27421441	2008-2026
 sia-aq	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	19435590	2008-2015
 sia-aq	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	19435590	2008-2015
 sia-aq	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	43565567	2016-2026
 sia-aq	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	19940907	2008-2015
 sia-ar	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	2001451	2008-2015
+sia-ar	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	1500785	2008-2026
 sia-ar	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	1955297	2008-2015
 sia-ar	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	1955297	2008-2015
 sia-ar	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	2112866	2016-2026
@@ -1225,6 +1233,7 @@ sia-ar	codigo_motivo_saida	dominio-sia/motsaipe	anos/codigos	1067348	2020-2026
 sia-ar	indicador_permanencia	dominio-sia/permanen	anos/codigos	1067348	2020-2026
 sia-ar	indicador_alta	dominio-sia/alta	anos/codigos	1067348	2020-2026
 sia-atd	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	1671540	2014-2015
+sia-atd	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/municbr	5868693	2014-2026
 sia-atd	codigo_municipio_estabelecimento	dominio-sia/municbr	tab_sia/munic_df	29640	2014-2017
 sia-atd	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	1471676	2014-2015
 sia-atd	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	1471676	2014-2015
@@ -1240,7 +1249,11 @@ sia-pa	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia_199911-200307/tpgestao	24
 sia-pa	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia_200308-200712/tpgest_c	360146882	2003-2007
 sia-pa	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia_200308-200712/tpgestao	362626157	2003-2007
 sia-pa	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	2061373979	1994-2014
+sia-pa	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	1834787196	2008-2026
 sia-pa	codigo_especialidade	dominio-sia/ativprof	tab_sia_199407-199910/atvprf02	2298496	1994-1999
+sia-pa	tipo_atendimento	dominio-sia/grupo_at	tab_sia_199911-200307/grup1199	22439974	1999-1999
+sia-pa	tipo_atendimento	dominio-sia/grup1199	tab_sia_199407-199910/grupo_at	22439974	1999-1999
+sia-pa	tipo_atendimento	dominio-sia/grup1199	tab_sia_199407-199910/grupocol	23350346	1999-1999
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera	2032147146	1994-2015
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia/esfera_c	2032147146	1994-2015
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_199407-199910/tipoesp	208	1994-1995
@@ -1251,6 +1264,8 @@ sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_200308-200712/retenc_c
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	tab_sia_200308-200712/retencao	82580743	2003-2007
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	anos/cobertura	5894993214	1994-2026
 sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	anos/codigos	2111373459	2003-2015
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	tab_sia_200308-200712/docorig	362629000	2003-2007
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	anos/codigos	98685102	1994-2006
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199407-199910/cid	140175	1999-1999
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_199911-200307/cid	5410196	1999-2003
 sia-pa	cid_principal	dominio-sia/s_cid	tab_sia_200308-200712/cid	7221422	2003-2007
@@ -1265,6 +1280,7 @@ sia-pa	codigo_natureza_juridica	dominio-comum/esferajurc	tab_sia/natjur	59460884
 sia-pa	codigo_natureza_juridica	dominio-comum/esferajurc	tab_sia/natjurc	5946088417	2014-2026
 sia-pa	codigo_natureza_juridica	dominio-comum/esferajur	tab_sia/natjur	5946204619	2014-2026
 sia-pa	codigo_natureza_juridica	dominio-comum/esferajur	tab_sia/natjurc	5946204617	2014-2026
+sia-ps	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	7352502	2012-2026
 sia-ps	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia/tp_gest_c	146	2015-2015
 sia-ps	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	23766170	2012-2015
 sia-ps	codigo_municipio_residencia_paciente	dominio-sia/municbr	tab_sia/br_municip	21986	2013-2026
@@ -1284,6 +1300,7 @@ sia-ps	codigo_natureza_juridica	dominio-sia/natjur	tab_sia/esferajurc	147401932	
 sia-ps	codigo_natureza_juridica	dominio-comum/esferajur	tab_sia/esferajurc	146205528	2014-2026
 sia-ps	codigo_natureza_juridica	dominio-comum/esferajur	tab_sia/natjur	147409196	2014-2026
 sia-ps	codigo_natureza_juridica	dominio-comum/esferajur	tab_sia/natjurc	147409196	2014-2026
+sia-sad	codigo_municipio_gestao	dominio-sia/quantilica_gestao	tab_sia/br_municgestor	341586	2012-2016
 sia-sad	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia/tp_gest_c	23554	2012-2015
 sia-sad	sigla_tipo_gestao	dominio-sia/tp_gestao	anos/codigos	164644	2016-2018
 sia-sad	codigo_raca_cor	dominio-sia/raca_cor	anos/codigos	6074	2017-2018
@@ -1304,6 +1321,8 @@ sih-er	codigo_cnes	dominio-sih/tcnesbr	tab_sih/huf_mec	398337	2011-2026
 sih-rd	codigo_ano_competencia	dominio-sih/anomes	tab_sih_199801-200307/ano	73668958	1998-2003
 sih-rd	codigo_ano_competencia	dominio-sih/anomes	tab_sih_200308-200712/ano	59370895	2003-2007
 sih-rd	codigo_ano_competencia	dominio-sih/anomes	anos/cobertura	84627338	1992-1997
+sih-rd	especialidade	dominio-sih/especial	tab_sih_199801-200307/especial1d	48981950	2000-2003
+sih-rd	especialidade	dominio-sih/especial	tab_sih_200308-200712/especial1d	59370895	2003-2007
 sih-rd	cnpj_hospital	dominio-sih/tchbr	tab_sih_199201-199712/tchbr	36803482	1992-1997
 sih-rd	cnpj_hospital	dominio-sih/tchbr	tab_sih_199801-200307/tchbr	37335472	1998-2003
 sih-rd	cnpj_hospital	dominio-sih/tchbr	tab_sih_200308-200712/tchbr	34501009	2003-2007
@@ -1314,6 +1333,10 @@ sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	tab_sih/p040604	258
 sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	tab_sih/p040605	40649	2008-2026
 sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	tab_sih/procobs2b	13754827	2008-2026
 sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	anos/cobertura	205572316	1992-2007
+sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobranca	84627338	1992-1997
+sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobrdets	79136237	1992-1997
+sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199801-200307/cobrdets	67874050	1998-2003
+sih-rd	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	79856687	2008-2026
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/naturezc	91210175	1992-2015
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/regime	295864919	1992-2015
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih_199201-199712/naturezc	10904201	1992-1997
@@ -1480,6 +1503,9 @@ sih-rd	cid_diagnostico_secundario	dominio-sih/cid10_3d	tab_sih_200308-200712/cid
 sih-rd	cid_diagnostico_secundario	dominio-sih/cid10_3d	anos/cobertura	150898872	1998-2026
 sih-rd	codigo_gestao	dominio-sih/gestao	anos/codigos	73668958	1998-2003
 sih-rd	codigo_nacionalidade	dominio-sih/nacion3d	anos/cobertura	120941595	1998-2007
+sih-rd	codigo_carater_internacao	dominio-sih/carint	tab_sih_199801-200307/carint1d	47012601	2000-2003
+sih-rd	codigo_carater_internacao	dominio-sih/carint	tab_sih_200308-200712/carint1d	56739145	2003-2007
+sih-rd	codigo_carater_internacao	dominio-sih/caratend	tab_sih/caratendc	2007045	2008-2026
 sih-rd	cid_notificacao	dominio-sih/cid10_3d	tab_sih/cid10_09	3271	1999-2007
 sih-rd	cid_notificacao	dominio-sih/cid10_3d	tab_sih/cid10_15	79531	1999-2026
 sih-rd	cid_notificacao	dominio-sih/cid10_3d	tab_sih/cidx09	3271	1999-2007
@@ -2587,6 +2613,8 @@ sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/mu
 sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	866	1996-2026
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	85342	2006-2026
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	794754	1996-2005
+sim-do-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	384500	1996-2026
+sim-do-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	1207846	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	407324	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/afoga	383420	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/asterisc	48	2017-2026
@@ -2891,8 +2919,10 @@ sim-do-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/npcb	16278	1
 sim-do-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/sexofem	910608	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/sexomas	893144	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/suicid	655238	1996-2026
+sim-do-cid10	codigo_estabelecimento	dominio-comum/cnes26	obitos_cid10_tab/cnes24	77090	2006-2026
 sim-do-cid10	cid_causa_materna	dominio-sim/matext_sn	obitos_cid10_tab/causamat1	778	2011-2026
 sim-do-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	4793900	2011-2014
+sim-do-cid10	tipo_obito_ocorrencia	dominio-sim/quantilica_momento_obito	obitos_cid10_tab/invest_mod_sn	2124036	2009-2026
 sim-do-cid10	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	35093610	2014-2026
 sim-do-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	621740	2012-2026
 sim-do-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	621740	2012-2026
@@ -2922,8 +2952,12 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid10_tab/idadzero	3564
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxidawho	61711	1979-1995
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/idade	1543548	1979-1995
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	50059	1979-1995
+sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	anos/codigos	97638	1991-1991
+sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	anos/codigos	97638	1991-1991
+sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	97639	1991-1991
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	52	1979-1995
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	anos/codigos	97638	1991-1991
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	anos/codigos	143279	1991-1992
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	41504	1979-1995
 sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	anos/cobertura	1409084	1979-1994
 sim-doext-cid09	codigo_atestante	dominio-sim/atestant	obitos_cid9_tab/atestant	16	1995-1995
@@ -3040,6 +3074,8 @@ sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab
 sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	79	1996-2025
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	1325	2006-2025
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	6527	1996-2005
+sim-doext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	2545	1996-2025
+sim-doext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	13975	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/caupresu0509	1349	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/causasexcl	10438	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/cbpoucouteis	463607	1996-2025
@@ -3062,6 +3098,7 @@ sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_br	obitos_cid10_tab/cid10_20_
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_br	obitos_cid10_tab/cid10_plenamente_alcool	2396	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_br	obitos_cid10_tab/maldefcbpu	80461	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_br	obitos_cid10_tab/sexofem	10	1997-2025
+sim-doext-cid10	codigo_estabelecimento	dominio-comum/cnes26	obitos_cid10_tab/cnes24	1065	2006-2025
 sim-doext-cid10	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	878630	2020-2025
 sim-doext-cid10	cid_causa_materna	dominio-sim/matext_sn	obitos_cid10_tab/causamat1	373	2011-2025
 sim-doext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	8602	2012-2025
@@ -3069,6 +3106,7 @@ sim-doext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	obitos_cid1
 sim-doext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	1380039	2012-2025
 sim-doext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	1380039	2012-2025
 sim-doext-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	302608	2011-2014
+sim-doext-cid10	tipo_obito_ocorrencia	dominio-sim/quantilica_momento_obito	obitos_cid10_tab/invest_mod_sn	169660	2009-2025
 sim-dofet-cid09	sexo	dominio-sim/sexoc	obitos_cid10_tab/sexo	837151	1979-1995
 sim-dofet-cid09	codigo_idade	dominio-sim/idade	obitos_cid10_tab/fxidad5	185524	1991-1995
 sim-dofet-cid09	codigo_idade	dominio-sim/idade	obitos_cid10_tab/fxidad9	185524	1991-1995
@@ -3150,6 +3188,7 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxinfan1	40033
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxinfan2	40033	1991-1991
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/idade	185524	1991-1995
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	356	1991-1995
+sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	37899	1995-1995
 sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	2627	1979-1995
 sim-dofet-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	26	1979-1995
 sim-dofet-cid09	codigo_atestante	dominio-sim/atestant	obitos_cid9_tab/atestant	3	1979-1995
@@ -3387,6 +3426,10 @@ sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	obitos_cid10_tab
 sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	obitos_cid10_tab/munign	15771	1996-2025
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	33018	2006-2025
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	274928	1996-2005
+sim-dofet-cid10	filhos_vivos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	17069	1996-1998
+sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	283132	1996-2025
+sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	268399	1996-2025
+sim-dofet-cid10	filhos_mortos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	12312	1996-1998
 sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	anos/codigos	117767	1996-1998
 sim-dofet-cid10	codigo_exame	dominio-sim/exame	anos/cobertura	30883	1996-1996
 sim-dofet-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	22491	1996-2025
@@ -3588,6 +3631,7 @@ sim-dofet-cid10	codigo_ocupacao	dominio-sim/cbo2002	obitos_cid10_tab/grupo4	810	
 sim-dofet-cid10	codigo_ocupacao	dominio-sim/cbo2002	obitos_cid10_tab/grupocup	820	2006-2023
 sim-dofet-cid10	codigo_ocupacao	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	74	2006-2009
 sim-dofet-cid10	codigo_ocupacao	dominio-sim/cbo2002	obitos_cid10_tab/ocupign	599	2006-2014
+sim-dofet-cid10	codigo_estabelecimento	dominio-comum/cnes26	obitos_cid10_tab/cnes24	852	2006-2025
 sim-dofet-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	63734	2011-2014
 sim-dofet-cid10	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	156422	2020-2025
 sim-dofet-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	255159	2014-2025
@@ -3831,6 +3875,8 @@ sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab
 sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	13	1997-2015
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	31421	2006-2025
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	395510	1996-2005
+sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	188398	1996-2025
+sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	590058	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	153276	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/afoga	1012	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/caumater	1480	1996-2025
@@ -4130,6 +4176,7 @@ sim-doinf-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/npcb	3	20
 sim-doinf-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/sexofem	210	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/sexomas	192	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/suicid	3	2016-2024
+sim-doinf-cid10	codigo_estabelecimento	dominio-comum/cnes26	obitos_cid10_tab/cnes24	687	2006-2025
 sim-doinf-cid10	codigo_fonte_investigacao	dominio-sim/fonteinv	anos/codigos	13559	2008-2008
 sim-doinf-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	78141	2011-2014
 sim-doinf-cid10	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	180843	2020-2025
@@ -4296,8 +4343,10 @@ sim-domat-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/cid10_3dn
 sim-domat-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/cinvalid	11	2016-2024
 sim-domat-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/indmortalidade	626	1996-2022
 sim-domat-cid10	cid_causa_basica	dominio-sim/dpremat1	obitos_cid10_tab/sexofem	49619	1996-2025
+sim-domat-cid10	codigo_estabelecimento	dominio-comum/cnes26	obitos_cid10_tab/cnes24	23	2010-2025
 sim-domat-cid10	cid_causa_materna	dominio-sim/matext_sn	obitos_cid10_tab/causamat1	3	2013-2022
 sim-domat-cid10	indicador_do_nova	dominio-sim/donova	anos/codigos	3348	2011-2014
+sim-domat-cid10	tipo_obito_ocorrencia	dominio-sim/quantilica_momento_obito	obitos_cid10_tab/invest_mod_sn	25587	2009-2025
 sim-domat-cid10	versao_seletor_causa_basica	dominio-sim/verscb	anos/codigos	9953	2020-2025
 sim-domat-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	15797	2014-2025
 sim-domat-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	15797	2014-2025
@@ -4399,6 +4448,8 @@ sim-dorext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_ta
 sim-dorext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/mun_pt	2	2019-2021
 sim-dorext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municrj	10	2013-2023
 sim-dorext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	10	2013-2024
+sim-dorext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	156	2013-2025
+sim-dorext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	432	2013-2025
 sim-dorext-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	88	2013-2025
 sim-dorext-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/afoga	158	2013-2025
 sim-dorext-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/caumater	101	2013-2025
@@ -4685,6 +4736,7 @@ sim-dorext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	obitos_cid
 sim-dorext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	131	2015-2025
 sim-dorext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	obitos_cid10_tab/escagr2	1074	2015-2025
 sim-dorext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	obitos_cid10_tab/escagr1	1074	2015-2025
+sim-dorext-cid10	tipo_obito_ocorrencia	dominio-sim/quantilica_momento_obito	obitos_cid10_tab/invest_mod_sn	139	2013-2025
 sinan-acbi	codigo_agravo	dominio-sinan/dtrabalho	tab_sinannet/dtrabalhc	1152318	2006-2026
 sinan-acbi	codigo_agravo	dominio-sinan/dtrabalho	tab_sinannet/listcompnet4	1152318	2006-2026
 sinan-acbi	codigo_municipio_notificacao	dominio-sinan/municbr	tab_sinannet/municmg	423	2007-2026
@@ -6233,6 +6285,9 @@ sinan-zika	codigo_evolucao	dominio-sinan/curaobit	tab_sinannet/vivoobit	397554	2
 sinasc-dn	codigo_local_ocorrencia_legado	dominio-sinasc/lococor	arq_para_tabulacao_ate_1995/lococor	116929	1994-1995
 sinasc-dn	sexo	dominio-sinasc/sexo	arq_para_tabulacao_ate_1995/sexo	5360705	1994-1995
 sinasc-dn	sexo	dominio-sinasc/sexo	anos/codigos	5958518	2014-2014
+sinasc-dn	codigo_estabelecimento	dominio-comum/cnes26	arq_para_tabulacao_a_partir_1996/cnes24	165908	2006-2026
+sinasc-dn	codigo_estabelecimento	dominio-comum/cnes26	arq_para_tabulacao_a_partir_1996/hamigo	27453700	2006-2026
+sinasc-dn	codigo_estabelecimento	dominio-comum/cnes26	arq_para_tabulacao_a_partir_1996/ndn	63949156	2006-2026
 sinasc-dn	codigo_municipio_nascimento	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/cirac	996020	1996-2026
 sinasc-dn	codigo_municipio_nascimento	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracc	996020	1996-2026
 sinasc-dn	codigo_municipio_nascimento	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracn	996020	1996-2026
@@ -6276,6 +6331,7 @@ sinasc-dn	idade_mae_anos	dominio-sinasc/idadol	arq_para_tabulacao_a_partir_1996/
 sinasc-dn	idade_mae_anos	dominio-sinasc/fxidadz	arq_para_tabulacao_a_partir_1996/idadet	176418672	1996-2026
 sinasc-dn	idade_mae_anos	dominio-sinasc/fxtabnet	arq_para_tabulacao_a_partir_1996/idadet	176423646	1996-2026
 sinasc-dn	codigo_estado_civil_mae	dominio-sinasc/estciv	arq_para_tabulacao_a_partir_1996/sitconju	78456998	1998-2026
+sinasc-dn	codigo_escolaridade_mae	dominio-sinasc/instruc	anos/codigos	18475614	2000-2002
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/cirac	967406	1996-2026
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracc	967406	1996-2026
 sinasc-dn	codigo_municipio_residencia	dominio-sinasc/municbr	arq_para_tabulacao_a_partir_1996/ciracn	967406	1996-2026

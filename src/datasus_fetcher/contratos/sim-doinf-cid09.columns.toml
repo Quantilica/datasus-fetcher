@@ -72,6 +72,7 @@ nome = "codigo_estado_civil_legado"
 nome_na_fonte = ["ESTCIVIL"]
 tipo = "string"
 descricao = "Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`)."
+dominios_por_epoca = [{dominio = "dominio-sim/estciv", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "sexo"
@@ -137,6 +138,7 @@ nome = "codigo_local_ocorrencia"
 nome_na_fonte = ["LOCOCOR"]
 tipo = "string"
 descricao = "Local de ocorrência do óbito."
+dominios_por_epoca = [{dominio = "dominio-sim/lococor", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_registro_legado"
@@ -188,6 +190,7 @@ nome = "codigo_escolaridade_legado"
 nome_na_fonte = ["INSTRUCAO"]
 tipo = "string"
 descricao = "Escolaridade do falecido (leiaute antigo; equivale a `ESC`)."
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_pai_legado"
@@ -200,6 +203,7 @@ nome = "codigo_escolaridade_pai_legado"
 nome_na_fonte = ["INSTRPAI"]
 tipo = "string"
 descricao = "Escolaridade do pai (leiaute antigo)."
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"
@@ -218,12 +222,14 @@ nome = "codigo_escolaridade_mae_legado"
 nome_na_fonte = ["INSTRMAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
+dominios_por_epoca = [{dominio = "dominio-sim/numfilh", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "filhos_mortos_legado"
@@ -236,6 +242,7 @@ nome = "semanas_gestacao_legado"
 nome_na_fonte = ["SEMANGEST"]
 tipo = "string"
 descricao = "Semanas de gestação (leiaute antigo; equivale a `GESTACAO`)."
+dominios_por_epoca = [{dominio = "dominio-sim/semanas", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_tipo_gravidez_legado"
@@ -249,6 +256,7 @@ nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPOPARTO"]
 tipo = "string"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`)."
+dominios_por_epoca = [{dominio = "dominio-sim/parto", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "peso_nascer_codigo_legado"
@@ -318,6 +326,7 @@ nome = "codigo_tipo_violencia_legado"
 nome_na_fonte = ["TIPOVIOL"]
 tipo = "string"
 descricao = "Tipo de violência (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominios_por_epoca = [{dominio = "dominio-sim/tipoviol", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_tipo_acidente_legado"

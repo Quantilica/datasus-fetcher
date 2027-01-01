@@ -253,6 +253,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 
 ## Exemplos

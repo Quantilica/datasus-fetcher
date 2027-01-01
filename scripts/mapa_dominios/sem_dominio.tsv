@@ -641,7 +641,6 @@ sia-ab	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-ab	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-ab	codigo_etnia	AP_ETNIA	sem_def
 sia-ab	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-ab	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-ab	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-ab	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ab	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -672,7 +671,6 @@ sia-abo	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac dom
 sia-abo	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-abo	codigo_etnia	AP_ETNIA	sem_def
 sia-abo	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-abo	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-abo	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-abo	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-abo	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -691,7 +689,6 @@ sia-acf	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac dom
 sia-acf	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-acf	codigo_etnia	AP_ETNIA	sem_def
 sia-acf	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-acf	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-acf	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-acf	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-acf	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -719,7 +716,6 @@ sia-ad	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-ad	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-ad	codigo_etnia	AP_ETNIA	sem_def
 sia-ad	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-ad	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-ad	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-ad	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ad	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -736,7 +732,6 @@ sia-am	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-am	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-am	codigo_etnia	AP_ETNIA	sem_def
 sia-am	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-am	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-am	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-am	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-am	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -754,7 +749,6 @@ sia-an	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-an	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-an	codigo_etnia	AP_ETNIA	sem_def
 sia-an	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-an	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-an	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-an	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-an	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -781,7 +775,6 @@ sia-aq	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-aq	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-aq	codigo_etnia	AP_ETNIA	sem_def
 sia-aq	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-aq	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-aq	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-aq	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-aq	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -803,7 +796,6 @@ sia-ar	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac domi
 sia-ar	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-ar	codigo_etnia	AP_ETNIA	sem_def
 sia-ar	codigo_municipio_estabelecimento	AP_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-ar	codigo_municipio_gestao	AP_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-ar	codigo_municipio_residencia_paciente	AP_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-ar	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-ar	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
@@ -825,7 +817,6 @@ sia-atd	cns_paciente	AP_CNSPCN	identificador
 sia-atd	codigo_cnes_executante	AP_CODUNI	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-atd	codigo_cnes_solicitante	AP_UNISOL	tabela_ausente	dominio-sia/cadgerac dominio-sia/cadgeral dominio-sia/cadgeram
 sia-atd	codigo_etnia	AP_ETNIA	sem_def
-sia-atd	codigo_municipio_gestao	AP_GESTAO	tabela_nao_confere	dominio-sia/municbr: UF0000 é gestão estadual (Informe Técnico SIASUS 2019-07) e sai como Município ignorado	tabela de gestão com UF0000 = gestão estadual
 sia-atd	codigo_orgao_emissor	AP_CODEMI	sem_def
 sia-atd	codigo_unidade_idade	AP_COIDADE	componente_de_codigo	dominio-comum/idadedet
 sia-atd	dialise_albumina_texto	ATD_ALBUMI	sem_def
@@ -850,11 +841,9 @@ sia-pa	codigo_cnes_executante	PA_CODUNI	tabela_ausente	dominio-comum/huf_filial 
 sia-pa	codigo_etnia	PA_ETNIA	sem_def
 sia-pa	codigo_fonte_orcamentaria	PA_FNTORC	duvidosa_cobertura_baixa	dominio-comum/fonterem cobertura 0.203; sem rótulo 00:1583851 N:111369 0:33848	dominio-comum/fonterem
 sia-pa	codigo_ine_equipe	PA_INE	tabela_ausente	dominio-sia/ine_equipe_ac dominio-sia/ine_equipe_al dominio-sia/ine_equipe_am
-sia-pa	codigo_instrumento_registro	PA_DOCORIG	codificacao_por_epoca	dominio-sia/do_origc, dominio-sia/docorig: docorig e do_origc vigentes: B = RAAS; antes de 2008, B é BPA (401,9 milhões de linhas) e A é APAC (193,4 milhões)	domínio por época no contrato (decisão do responsável)
 sia-pa	codigo_morfologia	PA_MORFOL	duvidosa_cobertura_baixa	dominio-sia/s_cidm cobertura 0.043; sem rótulo 0:245127815 0000:140775 M00000:113491	dominio-sia/s_cidm
 sia-pa	codigo_municipio_atendimento_legado	PA_MUNAT	sem_def
 sia-pa	codigo_municipio_estabelecimento	PA_UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-pa	codigo_municipio_gestao	PA_GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-pa	codigo_municipio_residencia_paciente	PA_MUNPCN	outra_fonte	base-territorial-conversao/br_municip
 sia-pa	codigo_ocorrencia	PA_CODOCO	duvidosa_cobertura_baixa	dominio-sia/codoco cobertura 0.000; sem rótulo 1:7149642601 S01:557326683 5:161896935	dominio-sia/codoco
 sia-pa	codigo_procedimento_legado	PA_CODPRO	duvidosa_cobertura_parcial	dominio-sia/grpr1199 cobertura 0.942; sem rótulo 481:1084812 523:1069515 474:1060735	dominio-sia/grpr1199
@@ -872,7 +861,6 @@ sia-pa	indicador_uf_diferente	PA_UFDIF	duvidosa_cobertura_parcial	dominio-sia/in
 sia-pa	numero_apac_legado	PA_NUMAPA	coluna_vazia
 sia-pa	numero_autorizacao	PA_AUTORIZ	identificador
 sia-pa	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
-sia-pa	tipo_atendimento	PA_TIPATE	codificacao_por_epoca	dominio-sia/grup1199: grup1199 vigente diverge de grupo_at (1994-1999) em 75 de 80 códigos; 50, 51 e 57 saem GRUPO INEXISTENTE	domínio por época no contrato (decisão do responsável)
 sia-pa	tipo_procedimento	PA_TIPPRO	duvidosa_so_agrupa	dominio-sia/tipatend cobertura 1.000	dominio-sia/tipatend
 sia-ps	cnpj_estabelecimento_executante	CNPJCPF	identificador
 sia-ps	cnpj_mantenedora	CNPJMNT	identificador
@@ -883,7 +871,6 @@ sia-ps	codigo_cnes_executante	CNES_EXEC	tabela_ausente	dominio-sia/cadgerac domi
 sia-ps	codigo_etnia	ETNIA	componente_de_codigo	dominio-comum/etnia
 sia-ps	codigo_mantida_individual	MN_IND	sem_def		dominio-sia/mant_ind
 sia-ps	codigo_municipio_estabelecimento	UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-ps	codigo_municipio_gestao	GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-ps	codigo_nacionalidade_paciente	NACION_PAC	componente_de_codigo	dominio-sia/ufnacio
 sia-ps	codigo_permanencia	PERMANEN	sem_def
 sia-ps	codigo_servico_especializado	PA_SRV	componente_de_codigo	dominio-comum/s_classen
@@ -904,7 +891,6 @@ sia-sad	codigo_equipe	PA_EQUIPE	sem_def
 sia-sad	codigo_etnia	ETNIA	componente_de_codigo	dominio-comum/etnia
 sia-sad	codigo_ine_equipe	CO_INE	tabela_ausente	dominio-sia/ine_equipe_ac dominio-sia/ine_equipe_al dominio-sia/ine_equipe_am
 sia-sad	codigo_municipio_estabelecimento	UFMUN	outra_fonte	base-territorial-conversao/br_municip
-sia-sad	codigo_municipio_gestao	GESTAO	outra_fonte	base-territorial-conversao/br_municgestor
 sia-sad	codigo_municipio_residencia_paciente	MUNPAC	outra_fonte	base-territorial-conversao/br_municip
 sia-sad	codigo_nacionalidade_paciente	NACION_PAC	componente_de_codigo	dominio-sia/ufnacio
 sia-sad	codigo_permanencia	PERMANEN	sem_def
@@ -927,12 +913,9 @@ sih-rd	cid_diagnostico_secundario_9	DIAGSEC9	componente_de_codigo	dominio-sih/ci
 sih-rd	cid_diagnostico_secundario_legado	DIAG_SEC	duvidosa_so_agrupa	dominio-sih/cid9_cap cobertura 1.000	dominio-sih/cid9_cap
 sih-rd	cnpj_mantenedora_legado	CGC_MANT	identificador
 sih-rd	codigo_arquivo	COD_ARQ	sem_def
-sih-rd	codigo_carater_internacao	CAR_INT	codificacao_por_epoca	dominio-sih/caratend: caratend vale de 2008; antes a tabela é carint (05 = urgência/emergência, sai como acidente de trânsito); cerca de 75,6 milhões de linhas	domínio por época no contrato (decisão do responsável)
 sih-rd	codigo_cbo	CBOR	duvidosa_cobertura_baixa	dominio-comum/cbo cobertura 0.000; sem rótulo 000000:229246404 000:50789016 999:135957	dominio-comum/cbo
 sih-rd	codigo_cnae	CNAER	duvidosa_so_agrupa	dominio-sih/cnaeg cobertura 1.000; sem rótulo .00:2 ? A:1 ?U:1	dominio-sih/cnaeg
-sih-rd	codigo_cobranca	COBRANCA	codificacao_por_epoca	dominio-comum/saidaperm, dominio-sih/saidapermc: antes de 2008 a tabela é cobranca/cobrdet (51 = óbito sem necropsia, sai como encerramento administrativo)	domínio por época no contrato (decisão do responsável)
 sih-rd	codigo_fonte_orcamentaria	FONTE_ORC	componente_de_codigo	dominio-comum/fonterem
-sih-rd	codigo_marca_uti	MARCA_UTI	codificacao_por_epoca	dominio-sih/marcauti: marcauti de 1998-2007 rotula de outro modo os mesmos códigos	domínio por época no contrato (decisão do responsável)
 sih-rd	codigo_municipio_movimento	MUNIC_MOV	outra_fonte	base-territorial-conversao/br_municip
 sih-rd	codigo_municipio_residencia	MUNIC_RES	outra_fonte	base-territorial-conversao/br_municip
 sih-rd	codigo_seguranca_aih	COD_SEG	identificador
@@ -940,7 +923,6 @@ sih-rd	codigo_uf_gestao	UF_ZI	outra_fonte	base-territorial-conversao/br_municges
 sih-rd	codigo_unidade_idade	COD_IDADE	componente_de_codigo	dominio-comum/idadedet
 sih-rd	cpf_auditor	CPF_AUT	identificador
 sih-rd	cpf_gestor	GESTOR_CPF	identificador
-sih-rd	especialidade	ESPEC	codificacao_por_epoca	dominio-sih/leitos: 09 era hospital-dia psiquiatria antes de 2008 e a tabela vigente diz leito dia cirúrgico	domínio por época no contrato (decisão do responsável)
 sih-rd	indicador_gestacao_risco	GESTRISCO	tabela_nao_confere	dominio-sih/simnao: de 2008 em diante 99% das AIH, de qualquer sexo, trazem 1, que sairia como gestação de risco: Sim	leiaute do SIH
 sih-rd	indicador_homonimo	HOMONIMO	sem_def
 sih-rd	justificativa_auditoria	AUD_JUST	texto_livre
@@ -1003,30 +985,21 @@ sim-do-cid09	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
 sim-do-cid09	codigo_coordenadoria_ocorrencia	CRSOCOR	sem_def
 sim-do-cid09	codigo_coordenadoria_residencia	CRSRES	sem_def
 sim-do-cid09	codigo_critica	CRITICA	sem_def
-sim-do-cid09	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_estado_civil_legado	ESTCIVIL	codificacao_por_epoca	dominio-sim/estciv: CID-9: 5 = outro; a tabela vigente diz união estável	domínio por época no contrato (decisão do responsável)
 sim-do-cid09	codigo_etnia	ETNIA	coluna_vazia
-sim-do-cid09	codigo_local_ocorrencia	LOCOCOR	codificacao_por_epoca	dominio-sim/lococor: CID-9: 2 = via pública (1,18 milhão de linhas em do) e 4 = outro; a vigente diz outro estabelecimento de saúde e via pública	domínio por época no contrato (decisão do responsável)
 sim-do-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-do-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
-sim-do-cid09	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_ocupacao_mae	OCUPMAE	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
+sim-do-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-do-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-do-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-do-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-do-cid09	codigo_registro_legado	CODIGO	sem_def
-sim-do-cid09	codigo_tipo_parto_legado	TIPOPARTO	codificacao_por_epoca	dominio-sim/parto: parto da CID-9 numera de outro modo que a vigente	domínio por época no contrato (decisão do responsável)
-sim-do-cid09	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: CID-9: 1 = homicídio e 3 = acidente; a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
 sim-do-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-do-cid09	filhos_mortos_legado	FILHMORT	duvidosa_cobertura_parcial	dominio-sim/numfilh cobertura 0.934; sem rótulo XX:462420 1:1842 2:422	dominio-sim/numfilh
-sim-do-cid09	filhos_vivos_legado	FILHVIVOS	codificacao_por_epoca	dominio-sim/numfilh: numfilh da CID-9: 20 = ignorado; a vigente diz 20 filhos	domínio por época no contrato (decisão do responsável)
 sim-do-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-do-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-do-cid09	numero_registro_legado	REGISTRO	identificador
 sim-do-cid09	numero_sequencial_registro	CONTADOR	identificador
 sim-do-cid09	peso_nascer_codigo_legado	PESONASC	quantidade	dominio-sim/peso (só faixas)
-sim-do-cid09	semanas_gestacao_legado	SEMANGEST	codificacao_por_epoca	dominio-sim/semanas: semanas da CID-9 (1 = menos de 20, 7 = 37 a 41) difere da vigente	domínio por época no contrato (decisão do responsável)
 sim-do-cid09	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sim-do-cid09	texto_data_nascimento_legado	DATANASC	data_em_texto
 sim-do-cid09	texto_data_obito_legado	DATAOBITO	data_em_texto
@@ -1043,11 +1016,8 @@ sim-do-cid10	codigo_bairro_ocorrencia	CODBAIOCOR	sem_def
 sim-do-cid10	codigo_bairro_residencia	CODBAIRES	sem_def
 sim-do-cid10	codigo_cartorio_registro	CODCART	sem_def
 sim-do-cid10	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
-sim-do-cid10	codigo_escolaridade	ESC	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 1,16 milhão de linhas (59% das preenchidas)	domínio por época no contrato (decisão do responsável)
 sim-do-cid10	codigo_escolaridade_2010	ESC2010	tabela_ausente	dominio-sim/escciclo
-sim-do-cid10	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 37 mil linhas (33% das preenchidas)	domínio por época no contrato (decisão do responsável)
 sim-do-cid10	codigo_escolaridade_mae_2010	ESCMAE2010	tabela_ausente	dominio-sim/escciclo
-sim-do-cid10	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
 sim-do-cid10	codigo_fontes_investigacao	FONTES	multivalor	dominio-sim/fontes_imm2
 sim-do-cid10	codigo_fontes_investigacao_infantil	FONTESINF	multivalor
 sim-do-cid10	codigo_morte_parto	MORTEPARTO	sem_def
@@ -1055,12 +1025,8 @@ sim-do-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-do-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-do-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000; sem rótulo .0000:12 00.00:8 --700:4	dominio-sim/grupocup
 sim-do-cid10	codigo_origem_registro	ORIGEM	sem_def
-sim-do-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 32 mil de 60 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
-sim-do-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-do-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-do-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
-sim-do-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-do-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-do-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-do-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-do-cid10	numero_crm_medico	CRM	identificador
@@ -1076,7 +1042,6 @@ sim-do-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-do-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-do-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-do-cid10	tipo_assinatura	TPASSINA	coluna_vazia
-sim-do-cid10	tipo_obito_ocorrencia	TPOBITOCOR	duvidosa_so_agrupa	dominio-sim/invest_mod_sn cobertura 1.000	dominio-sim/invest_mod_sn
 sim-do-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.384; sem rótulo 3.2.30:19167156 3.2.02:2658254 3.2.50:533246	dominio-sim/versao
 sim-doext-cid09	codigo_area_residencia_legado	AREARES	sem_def
 sim-doext-cid09	codigo_bairro_residencia_legado	BAIRES	sem_def
@@ -1085,30 +1050,21 @@ sim-doext-cid09	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
 sim-doext-cid09	codigo_coordenadoria_ocorrencia	CRSOCOR	sem_def
 sim-doext-cid09	codigo_coordenadoria_residencia	CRSRES	sem_def
 sim-doext-cid09	codigo_critica	CRITICA	sem_def
-sim-doext-cid09	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_estado_civil_legado	ESTCIVIL	codificacao_por_epoca	dominio-sim/estciv: CID-9: 5 = outro; a tabela vigente diz união estável	domínio por época no contrato (decisão do responsável)
 sim-doext-cid09	codigo_etnia	ETNIA	coluna_vazia
-sim-doext-cid09	codigo_local_ocorrencia	LOCOCOR	codificacao_por_epoca	dominio-sim/lococor: CID-9: 2 = via pública (1,18 milhão de linhas em do) e 4 = outro; a vigente diz outro estabelecimento de saúde e via pública	domínio por época no contrato (decisão do responsável)
 sim-doext-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-doext-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
-sim-doext-cid09	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_ocupacao_mae	OCUPMAE	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
+sim-doext-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-doext-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-doext-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-doext-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doext-cid09	codigo_registro_legado	CODIGO	sem_def
-sim-doext-cid09	codigo_tipo_parto_legado	TIPOPARTO	codificacao_por_epoca	dominio-sim/parto: parto da CID-9 numera de outro modo que a vigente	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: CID-9: 1 = homicídio e 3 = acidente; a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
 sim-doext-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
-sim-doext-cid09	filhos_mortos_legado	FILHMORT	codificacao_por_epoca	dominio-sim/numfilh: numfilh da CID-9: 20 = ignorado; a vigente diz 20 filhos	domínio por época no contrato (decisão do responsável)
-sim-doext-cid09	filhos_vivos_legado	FILHVIVOS	codificacao_por_epoca	dominio-sim/numfilh: numfilh da CID-9: 20 = ignorado; a vigente diz 20 filhos	domínio por época no contrato (decisão do responsável)
+sim-doext-cid09	filhos_mortos_legado	FILHMORT	tabela_nao_confere	dominio-sim/numfilh: o dicionário da CID-9 (0 = ignorado, nenhum = XX) contradiz a numfilh de 1979-1995 para filhos mortos	fica sem ligação
 sim-doext-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doext-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-doext-cid09	numero_registro_legado	REGISTRO	identificador
 sim-doext-cid09	numero_sequencial_registro	CONTADOR	identificador
 sim-doext-cid09	peso_nascer_codigo_legado	PESONASC	quantidade	dominio-sim/peso (só faixas)
-sim-doext-cid09	semanas_gestacao_legado	SEMANGEST	codificacao_por_epoca	dominio-sim/semanas: semanas da CID-9 (1 = menos de 20, 7 = 37 a 41) difere da vigente	domínio por época no contrato (decisão do responsável)
 sim-doext-cid09	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sim-doext-cid09	texto_data_nascimento_legado	DATANASC	data_em_texto
 sim-doext-cid09	texto_data_obito_legado	DATAOBITO	data_em_texto
@@ -1125,11 +1081,8 @@ sim-doext-cid10	codigo_bairro_ocorrencia	CODBAIOCOR	sem_def
 sim-doext-cid10	codigo_bairro_residencia	CODBAIRES	sem_def
 sim-doext-cid10	codigo_cartorio_registro	CODCART	sem_def
 sim-doext-cid10	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
-sim-doext-cid10	codigo_escolaridade	ESC	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 35 mil linhas	domínio por época no contrato (decisão do responsável)
 sim-doext-cid10	codigo_escolaridade_2010	ESC2010	tabela_ausente	dominio-sim/escciclo
-sim-doext-cid10	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 246 linhas	domínio por época no contrato (decisão do responsável)
 sim-doext-cid10	codigo_escolaridade_mae_2010	ESCMAE2010	tabela_ausente	dominio-sim/escciclo
-sim-doext-cid10	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
 sim-doext-cid10	codigo_fontes_investigacao	FONTES	multivalor	dominio-sim/fontes_imm2
 sim-doext-cid10	codigo_fontes_investigacao_infantil	FONTESINF	multivalor
 sim-doext-cid10	codigo_morte_parto	MORTEPARTO	sem_def
@@ -1137,12 +1090,8 @@ sim-doext-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-doext-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-doext-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000; sem rótulo 00+00:2 00.00:2	dominio-sim/grupocup
 sim-doext-cid10	codigo_origem_registro	ORIGEM	sem_def
-sim-doext-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 1,9 mil de 5 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
-sim-doext-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-doext-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doext-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
-sim-doext-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-doext-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-doext-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doext-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-doext-cid10	numero_crm_medico	CRM	identificador
@@ -1157,7 +1106,6 @@ sim-doext-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-doext-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-doext-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-doext-cid10	tipo_assinatura	TPASSINA	coluna_vazia
-sim-doext-cid10	tipo_obito_ocorrencia	TPOBITOCOR	duvidosa_so_agrupa	dominio-sim/invest_mod_sn cobertura 1.000	dominio-sim/invest_mod_sn
 sim-doext-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.426; sem rótulo 3.2.30:855576 3.2.02:169316 3.2.50:29507	dominio-sim/versao
 sim-dofet-cid09	codigo_area_residencia_legado	AREARES	sem_def
 sim-dofet-cid09	codigo_bairro_residencia_legado	BAIRES	sem_def
@@ -1166,33 +1114,25 @@ sim-dofet-cid09	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
 sim-dofet-cid09	codigo_coordenadoria_ocorrencia	CRSOCOR	sem_def
 sim-dofet-cid09	codigo_coordenadoria_residencia	CRSRES	sem_def
 sim-dofet-cid09	codigo_critica	CRITICA	sem_def
-sim-dofet-cid09	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_estado_civil_legado	ESTCIVIL	codificacao_por_epoca	dominio-sim/estciv: CID-9: 5 = outro; a tabela vigente diz união estável	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid09	codigo_etnia	ETNIA	coluna_vazia
-sim-dofet-cid09	codigo_local_ocorrencia	LOCOCOR	codificacao_por_epoca	dominio-sim/lococor: CID-9: 2 = via pública (1,18 milhão de linhas em do) e 4 = outro; a vigente diz outro estabelecimento de saúde e via pública	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-dofet-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
 sim-dofet-cid09	codigo_obito_fetal_1_legado	OBITOFE1	coluna_vazia
 sim-dofet-cid09	codigo_obito_fetal_2_legado	OBITOFE2	coluna_vazia
-sim-dofet-cid09	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_ocupacao_mae	OCUPMAE	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
+sim-dofet-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-dofet-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-dofet-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-dofet-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-dofet-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-dofet-cid09	codigo_tipo_acidente_legado	TIPOACID	duvidosa_so_agrupa	dominio-sim/tipoacid cobertura 1.000	dominio-sim/tipoacid
-sim-dofet-cid09	codigo_tipo_parto_legado	TIPOPARTO	codificacao_por_epoca	dominio-sim/parto: parto da CID-9 numera de outro modo que a vigente	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid09	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: CID-9: 1 = homicídio e 3 = acidente; a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
-sim-dofet-cid09	filhos_mortos_legado	FILHMORT	codificacao_por_epoca	dominio-sim/numfilh: numfilh da CID-9: 20 = ignorado; a vigente diz 20 filhos	domínio por época no contrato (decisão do responsável)
+sim-dofet-cid09	filhos_mortos_legado	FILHMORT	tabela_nao_confere	dominio-sim/numfilh: o dicionário da CID-9 (0 = ignorado, nenhum = XX) contradiz a numfilh de 1979-1995 para filhos mortos	fica sem ligação
 sim-dofet-cid09	filhos_vivos_legado	FILHVIVOS	duvidosa_cobertura_parcial	dominio-sim/numfilh cobertura 0.930; sem rótulo XX:51479 1:1660 2:894	dominio-sim/numfilh
 sim-dofet-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-dofet-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-dofet-cid09	numero_registro_legado	REGISTRO	identificador
 sim-dofet-cid09	numero_sequencial_registro	CONTADOR	identificador
 sim-dofet-cid09	peso_nascer_codigo_legado	PESONASC	quantidade	dominio-sim/peso (só faixas)
-sim-dofet-cid09	semanas_gestacao_legado	SEMANGEST	codificacao_por_epoca	dominio-sim/semanas: semanas da CID-9 (1 = menos de 20, 7 = 37 a 41) difere da vigente	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid09	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sim-dofet-cid09	texto_data_nascimento_legado	DATANASC	data_em_texto
 sim-dofet-cid09	texto_data_obito_legado	DATAOBITO	data_em_texto
@@ -1221,12 +1161,10 @@ sim-dofet-cid10	codigo_coordenadoria_ocorrencia	CRSOCOR	sem_def
 sim-dofet-cid10	codigo_coordenadoria_residencia	CRSRES	sem_def
 sim-dofet-cid10	codigo_critica	CRITICA	sem_def
 sim-dofet-cid10	codigo_escolaridade_2010	ESC2010	tabela_ausente	dominio-sim/escciclo
-sim-dofet-cid10	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid10	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 17 mil linhas	domínio por época no contrato (decisão do responsável)
+sim-dofet-cid10	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
 sim-dofet-cid10	codigo_escolaridade_mae_2010	ESCMAE2010	tabela_ausente	dominio-sim/escciclo
-sim-dofet-cid10	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid10	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid10	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
+sim-dofet-cid10	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
+sim-dofet-cid10	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: colunas no leiaute da CID-9 (2 = 1º grau) rotuladas pela tabela de anos de estudo; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
 sim-dofet-cid10	codigo_etnia	ETNIA	sem_def
 sim-dofet-cid10	codigo_fontes_investigacao	FONTES	multivalor	dominio-sim/fontes_imm2
 sim-dofet-cid10	codigo_fontes_investigacao_infantil	FONTESINF	multivalor
@@ -1234,20 +1172,15 @@ sim-dofet-cid10	codigo_medico_atestante	MEDICO	sem_def
 sim-dofet-cid10	codigo_morte_parto	MORTEPARTO	sem_def
 sim-dofet-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-dofet-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
-sim-dofet-cid10	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado no leiaute da CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-dofet-cid10	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado no leiaute da CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
+sim-dofet-cid10	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado no leiaute da CID-9 e sai como Outros; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
+sim-dofet-cid10	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado no leiaute da CID-9 e sai como Outros; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
 sim-dofet-cid10	codigo_origem_registro	ORIGEM	sem_def
 sim-dofet-cid10	codigo_raca_cor	RACACOR	duvidosa_cobertura_baixa	dominio-sim/racacor cobertura 0.352; sem rótulo 9:64862	dominio-sim/racacor
 sim-dofet-cid10	codigo_registro_legado	CODIGO	sem_def
-sim-dofet-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-dofet-cid10	codigo_tipo_parto_legado	TIPOPARTO	duvidosa_cobertura_parcial	dominio-sim/parto cobertura 0.798; sem rótulo 0:6407 3:736 4:269	dominio-sim/parto
-sim-dofet-cid10	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: coluna no leiaute da CID-9 (1 = homicídio, 3 = acidente); a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
+sim-dofet-cid10	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: coluna no leiaute da CID-9 (1 = homicídio, 3 = acidente); a vigente traz o contrário; a vigência da CID-9 termina em 1995 e não cobre 1996-1998	fica sem ligação
 sim-dofet-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-dofet-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
-sim-dofet-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-dofet-cid10	filhos_mortos_legado	FILHMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-dofet-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-dofet-cid10	filhos_vivos_legado	FILHVIVOS	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-dofet-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-dofet-cid10	numero_crm_medico	CRM	identificador
 sim-dofet-cid10	numero_exportacao	NUMEXPORT	identificador
@@ -1264,7 +1197,7 @@ sim-dofet-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-dofet-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-dofet-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-dofet-cid10	tipo_assinatura	TPASSINA	coluna_vazia
-sim-dofet-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	dominio-sim/invest_mod_sn: a tabela só marca que houve investigação: 9 (óbito fora das circunstâncias) sai como Investigado	domínio do momento do óbito (dicionário do SIM)
+sim-dofet-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	campo da morte materna; em óbito fetal e infantil só há um preenchimento em massa de 2011 (mais da metade das linhas com 9), sem leitura segura	fica sem ligação
 sim-dofet-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.457; sem rótulo 3.2.30:151680 3.2.02:32748 3.2.50:3991	dominio-sim/versao
 sim-doinf-cid09	codigo_area_residencia_legado	AREARES	sem_def
 sim-doinf-cid09	codigo_bairro_residencia_legado	BAIRES	sem_def
@@ -1273,32 +1206,23 @@ sim-doinf-cid09	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
 sim-doinf-cid09	codigo_coordenadoria_ocorrencia	CRSOCOR	sem_def
 sim-doinf-cid09	codigo_coordenadoria_residencia	CRSRES	sem_def
 sim-doinf-cid09	codigo_critica	CRITICA	sem_def
-sim-doinf-cid09	codigo_escolaridade_legado	INSTRUCAO	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_escolaridade_mae_legado	INSTRMAE	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_escolaridade_pai_legado	INSTRPAI	codificacao_por_epoca	dominio-sim/instruc: CID-9: 2 = 1º grau, 3 = 2º grau, 4 = superior; a vigente diz anos de estudo	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_estado_civil_legado	ESTCIVIL	codificacao_por_epoca	dominio-sim/estciv: CID-9: 5 = outro; a tabela vigente diz união estável	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid09	codigo_etnia	ETNIA	coluna_vazia
-sim-doinf-cid09	codigo_local_ocorrencia	LOCOCOR	codificacao_por_epoca	dominio-sim/lococor: CID-9: 2 = via pública (1,18 milhão de linhas em do) e 4 = outro; a vigente diz outro estabelecimento de saúde e via pública	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-doinf-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
 sim-doinf-cid09	codigo_obito_fetal_1_legado	OBITOFE1	coluna_vazia
 sim-doinf-cid09	codigo_obito_fetal_2_legado	OBITOFE2	coluna_vazia
-sim-doinf-cid09	codigo_ocupacao_legado	OCUPACAO	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_ocupacao_mae	OCUPMAE	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_ocupacao_pai_legado	OCUPPAI	codificacao_por_epoca	dominio-sim/ocupacao, dominio-sim/sgrpocup, dominio-sim/grupocup: 000 é ignorado na CID-9 e sai como Outros	domínio por época no contrato (decisão do responsável)
+sim-doinf-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-doinf-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-doinf-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-doinf-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doinf-cid09	codigo_registro_legado	CODIGO	sem_def
-sim-doinf-cid09	codigo_tipo_parto_legado	TIPOPARTO	codificacao_por_epoca	dominio-sim/parto: parto da CID-9 numera de outro modo que a vigente	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid09	codigo_tipo_violencia_legado	TIPOVIOL	codificacao_por_epoca	dominio-sim/tipoviol: CID-9: 1 = homicídio e 3 = acidente; a vigente traz o contrário	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doinf-cid09	filhos_mortos_legado	FILHMORT	duvidosa_cobertura_parcial	dominio-sim/numfilh cobertura 0.882; sem rótulo XX:231183 1:920 2:211	dominio-sim/numfilh
-sim-doinf-cid09	filhos_vivos_legado	FILHVIVOS	codificacao_por_epoca	dominio-sim/numfilh: numfilh da CID-9: 20 = ignorado; a vigente diz 20 filhos	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid09	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doinf-cid09	numero_exportacao	NUMEXPORT	identificador
 sim-doinf-cid09	numero_registro_legado	REGISTRO	identificador
 sim-doinf-cid09	numero_sequencial_registro	CONTADOR	identificador
 sim-doinf-cid09	peso_nascer_codigo_legado	PESONASC	quantidade	dominio-sim/peso (só faixas)
-sim-doinf-cid09	semanas_gestacao_legado	SEMANGEST	codificacao_por_epoca	dominio-sim/semanas: semanas da CID-9 (1 = menos de 20, 7 = 37 a 41) difere da vigente	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid09	sigla_uf_arquivo	SIGLA_UF_ARQUIVO	do_nome_do_arquivo
 sim-doinf-cid09	texto_data_nascimento_legado	DATANASC	data_em_texto
 sim-doinf-cid09	texto_data_obito_legado	DATAOBITO	data_em_texto
@@ -1317,21 +1241,15 @@ sim-doinf-cid10	codigo_bairro_residencia	CODBAIRES	sem_def
 sim-doinf-cid10	codigo_cartorio_registro	CODCART	sem_def
 sim-doinf-cid10	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
 sim-doinf-cid10	codigo_escolaridade_2010	ESC2010	tabela_ausente	dominio-sim/escciclo
-sim-doinf-cid10	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 19 mil linhas (33% das preenchidas)	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid10	codigo_escolaridade_mae_2010	ESCMAE2010	tabela_ausente	dominio-sim/escciclo
-sim-doinf-cid10	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
 sim-doinf-cid10	codigo_fontes_investigacao	FONTES	multivalor	dominio-sim/fontes_imm2
 sim-doinf-cid10	codigo_fontes_investigacao_infantil	FONTESINF	multivalor
 sim-doinf-cid10	codigo_morte_parto	MORTEPARTO	sem_def
 sim-doinf-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-doinf-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-doinf-cid10	codigo_origem_registro	ORIGEM	sem_def
-sim-doinf-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 1,4 mil de 2,2 mil linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
-sim-doinf-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-doinf-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-doinf-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
-sim-doinf-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-doinf-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-doinf-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-doinf-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-doinf-cid10	numero_crm_medico	CRM	identificador
@@ -1346,7 +1264,7 @@ sim-doinf-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-doinf-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-doinf-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-doinf-cid10	tipo_assinatura	TPASSINA	coluna_vazia
-sim-doinf-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	dominio-sim/invest_mod_sn: a tabela só marca que houve investigação: 9 (óbito fora das circunstâncias) sai como Investigado	domínio do momento do óbito (dicionário do SIM)
+sim-doinf-cid10	tipo_obito_ocorrencia	TPOBITOCOR	tabela_nao_confere	campo da morte materna; em óbito fetal e infantil só há um preenchimento em massa de 2011 (mais da metade das linhas com 9), sem leitura segura	fica sem ligação
 sim-doinf-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.454; sem rótulo 3.2.30:177370 3.2.02:39473 3.2.50:5003	dominio-sim/versao
 sim-domat-cid10	cid_atestado	ATESTADO	multivalor
 sim-domat-cid10	cid_causa_basica_original	CAUSABAS_O	sem_def
@@ -1360,12 +1278,9 @@ sim-domat-cid10	codigo_bairro_ocorrencia	CODBAIOCOR	sem_def
 sim-domat-cid10	codigo_bairro_residencia	CODBAIRES	sem_def
 sim-domat-cid10	codigo_cartorio_registro	CODCART	sem_def
 sim-domat-cid10	codigo_cirurgia	CIRURGIA	outra_fonte	cir-pendente/cirurgia
-sim-domat-cid10	codigo_escolaridade	ESC	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 563 linhas	domínio por época no contrato (decisão do responsável)
 sim-domat-cid10	codigo_escolaridade_2010	ESC2010	tabela_ausente	dominio-sim/escciclo
-sim-domat-cid10	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sim/instruc: 1996-1998 usa só 1, 5, 8 e 9 (outra codificação); 1 sai como Nenhuma em 1 linha (mesmo leiaute dos demais)	domínio por época no contrato (decisão do responsável)
 sim-domat-cid10	codigo_escolaridade_mae_2010	ESCMAE2010	coluna_vazia
 sim-domat-cid10	codigo_escolaridade_mae_agregada	ESCMAEAGR1	coluna_vazia
-sim-domat-cid10	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
 sim-domat-cid10	codigo_fontes_investigacao	FONTES	multivalor	dominio-sim/fontes_imm2
 sim-domat-cid10	codigo_fontes_investigacao_infantil	FONTESINF	multivalor
 sim-domat-cid10	codigo_morte_parto	MORTEPARTO	coluna_vazia
@@ -1373,12 +1288,8 @@ sim-domat-cid10	codigo_municipio_cartorio	CODMUNCART	sem_def
 sim-domat-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-domat-cid10	codigo_ocupacao	OCUP	duvidosa_so_agrupa	dominio-sim/grupocup cobertura 1.000	dominio-sim/grupocup
 sim-domat-cid10	codigo_origem_registro	ORIGEM	sem_def
-sim-domat-cid10	codigo_raca_cor	RACACOR	codificacao_por_epoca	dominio-sim/racacor: em 1996, 3 é o código mais frequente e sai como Amarela em 16 de 44 linhas (1997 em diante confere)	domínio por época no contrato (decisão do responsável)
-sim-domat-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-domat-cid10	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sim-domat-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
-sim-domat-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-domat-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-domat-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-domat-cid10	indicador_diferenca_data_exportacao	EXPDIFDATA	quantidade
 sim-domat-cid10	numero_crm_medico	CRM	identificador
@@ -1394,7 +1305,6 @@ sim-domat-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-domat-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-domat-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-domat-cid10	tipo_assinatura	TPASSINA	coluna_vazia
-sim-domat-cid10	tipo_obito_ocorrencia	TPOBITOCOR	duvidosa_so_agrupa	dominio-sim/invest_mod_sn cobertura 1.000	dominio-sim/invest_mod_sn
 sim-domat-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.407; sem rótulo 3.2.30:9929 3.2.02:1810 3.2.50:335	dominio-sim/versao
 sim-dorext-cid10	cid_atestado	ATESTADO	multivalor
 sim-dorext-cid10	cid_causa_basica_alternativa	CB_ALT	coluna_vazia
@@ -1415,11 +1325,8 @@ sim-dorext-cid10	codigo_morte_parto	MORTEPARTO	sem_def
 sim-dorext-cid10	codigo_municipio_residencia	CODMUNRES	outra_fonte	cir-pendente/cirac
 sim-dorext-cid10	codigo_municipio_svo_iml	COMUNSVOIM	sem_def
 sim-dorext-cid10	codigo_origem_registro	ORIGEM	sem_def
-sim-dorext-cid10	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sim/semanas: 1996-1998 usa a numeração anterior (1 em do e doinf; 5 e 6 em dofet) e sai com a faixa da numeração atual	domínio por época no contrato (decisão do responsável)
 sim-dorext-cid10	descricao_estabelecimento_ocorrencia	ESTABDESCR	texto_livre
 sim-dorext-cid10	digito_verificador_do	NUMERODV	sem_def
-sim-dorext-cid10	filhos_mortos_codigo	QTDFILMORT	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
-sim-dorext-cid10	filhos_vivos_codigo	QTDFILVIVO	tabela_nao_confere	dominio-sim/numfilh: 0 e 00 são nenhum filho e saem como Ignorado	tabela própria de número de filhos
 sim-dorext-cid10	idade_mae_anos	IDADEMAE	quantidade	dominio-sim/idademae (só faixas)
 sim-dorext-cid10	numero_do	NUMERODO	quantidade	dominio-sim/modeldonum (só faixas)
 sim-dorext-cid10	numero_lote	NUMEROLOTE	identificador
@@ -1432,7 +1339,6 @@ sim-dorext-cid10	texto_data_nascimento	DTNASC	data_em_texto
 sim-dorext-cid10	texto_data_obito	DTOBITO	data_em_texto
 sim-dorext-cid10	texto_hora_obito	HORAOBITO	data_em_texto
 sim-dorext-cid10	tipo_alteracao	TP_ALTERA	coluna_vazia
-sim-dorext-cid10	tipo_obito_ocorrencia	TPOBITOCOR	duvidosa_so_agrupa	dominio-sim/invest_mod_sn cobertura 1.000	dominio-sim/invest_mod_sn
 sim-dorext-cid10	versao_sistema	VERSAOSIST	duvidosa_cobertura_baixa	dominio-sim/versao cobertura 0.155; sem rótulo 3.2.30:1581 3.2.02:108 3.2.50:1	dominio-sim/versao
 sinan-acbi	anti_hbs	ANTI_HBS	sem_def
 sinan-acbi	anti_hcv	ANTI_HCV	sem_def
@@ -1480,7 +1386,6 @@ sinan-acgr	cid_acid	CID_ACID	tabela_ausente	dominio-sinan/agravnet
 sinan-acgr	cid_lesao	CID_LESAO	tabela_ausente	dominio-sinan/agravnet
 sinan-acgr	cnae	CNAE	duvidosa_cobertura_parcial	dominio-sinan/cnaenet cobertura 0.567; sem rótulo 41204:52810 47113:38693 01610:24212	dominio-sinan/cnaenet
 sinan-acgr	cnae_prin	CNAE_PRIN	duvidosa_cobertura_parcial	dominio-sinan/cnaenet cobertura 0.629; sem rótulo 41204:1040 43991:894 81214:555	dominio-sinan/cnaenet
-sinan-acgr	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-acgr	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:379000 1342:120551 1608:120386	dominio-sinan/regionet
 sinan-acgr	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1331:351902 1608:116818 1342:116798	dominio-sinan/regionet
 sinan-acgr	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -1581,7 +1486,7 @@ sinan-antr	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
 sinan-antr	codigo_uf_residencia	SG_UF	sem_def		dominio-sinan/ufccodig
 sinan-antr	codigo_unidade_notificadora	ID_UNIDADE	duvidosa_cobertura_baixa	dominio-sinan/unidanet cobertura 0.492; sem rótulo 2561417:75683 2080583:69165 590:58146	dominio-sinan/unidanet
 sinan-antr	doses	DOSES	quantidade
-sinan-antr	fim_animal	FIM_ANIMAL	codificacao_por_epoca	dominio-sinan/fim_animal: de 2011 a 2019 o código 1 some e 2 (negativo de laboratório) passa a ser mais da metade: outra codificação	domínio por época no contrato (decisão do responsável)
+sinan-antr	fim_animal	FIM_ANIMAL	codificacao_por_epoca	dominio-sinan/fim_animal: de 2011 a 2019 o código 1 some e 2 (negativo de laboratório) passa a ser mais da metade: outra codificação	fica sem ligação
 sinan-antr	herbiv_des	HERBIV_DES	sem_def
 sinan-antr	id_cns_sus	ID_CNS_SUS	coluna_vazia
 sinan-antr	lab_sor_de	LAB_SOR_DE	sem_def
@@ -1763,7 +1668,6 @@ sinan-chag	cefaleia	CEFALEIA	sem_def		dominio-sinan/sim_nao
 sinan-chag	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-chag	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-chag	codigo_escolar	CS_ESCOLAR	sem_def
-sinan-chag	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-chag	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1489:12902 1484:7423 1496:4271	dominio-sinan/regionet
 sinan-chag	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1489:13234 1484:4947 1496:4694	dominio-sinan/regionet
 sinan-chag	codigo_uf_infeccao	COUFINF	duvidosa_cobertura_parcial	dominio-sinan/ufsigla cobertura 0.681; sem rótulo 0:3750	dominio-sinan/ufsigla
@@ -1952,7 +1856,6 @@ sinan-deng	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-deng	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-deng	codigo_flxret	CS_FLXRET	sem_def
 sinan-deng	codigo_idade	NU_IDADE_N	duvidosa_so_agrupa	dominio-sinan/idadedetnet cobertura 0.999; sem rótulo 4000:2637 0:337 23:309	dominio-sinan/idadedetnet
-sinan-deng	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-deng	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:1613931 1331:935066 1342:861994	dominio-sinan/regionet
 sinan-deng	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:1607431 1331:887636 1342:855890	dominio-sinan/regionet
 sinan-deng	codigo_uf_hospital	UF_HOSPITAL	sem_def
@@ -2303,7 +2206,6 @@ sinan-ftif	vinc_out	VINC_OUT	sem_def
 sinan-ftif	vomitos	VOMITOS	sem_def
 sinan-hans	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-hans	codigo_flxret	CS_FLXRET	coluna_vazia
-sinan-hans	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-hans	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1497:49780 1494:28336 1578:25326	dominio-sinan/regionet
 sinan-hans	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1497:48608 1494:28541 1578:24458	dominio-sinan/regionet
 sinan-hans	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -2313,8 +2215,6 @@ sinan-hans	dtalta_n	DTALTA_N	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.0
 sinan-hans	dtinictrat	DTINICTRAT	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-hans	dtmudesq	DTMUDESQ	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
 sinan-hans	dtultcomp	DTULTCOMP	duvidosa_so_agrupa	dominio-sinan/anos cobertura 1.000	dominio-sinan/anos
-sinan-hans	esq_atu_n	ESQ_ATU_N	codificacao_por_epoca	dominio-sinan/esqueteratu: em 2001-2002, 3 tem 42% das linhas (no lugar da multibacilar) e sai como outros esquemas substitutivos	domínio por época no contrato (decisão do responsável)
-sinan-hans	esq_ini_n	ESQ_INI_N	codificacao_por_epoca	dominio-sinan/esqueter: em 2001-2002, 3 tem 42% das linhas (no lugar da multibacilar) e sai como outros esquemas substitutivos	domínio por época no contrato (decisão do responsável)
 sinan-hans	flxrecebi	FLXRECEBI	coluna_vazia
 sinan-hans	in_vincula	IN_VINCULA	sem_def
 sinan-hans	migrado_w	MIGRADO_W	tabela_nao_confere	dominio-sinan/migrado: os anos migrados do SINAN anterior (2001-2006) trazem 1, que a tabela rotula como Não	dicionário de dados do agravo
@@ -2340,7 +2240,6 @@ sinan-hant	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-hant	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-hant	codigo_mening	CS_MENING	coluna_vazia
 sinan-hant	codigo_ocupacao	ID_OCUPA_N	componente_de_codigo	dominio-sinan/ocupanet
-sinan-hant	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-hant	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1779:1511 1548:1145 1553:949	dominio-sinan/regionet
 sinan-hant	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1548:1167 1348:889 1553:851	dominio-sinan/regionet
 sinan-hant	codigo_suspeit	CS_SUSPEIT	coluna_vazia
@@ -2554,7 +2453,6 @@ sinan-leiv	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-leiv	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-leiv	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-leiv	codigo_flxret	CS_FLXRET	coluna_vazia
-sinan-leiv	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-leiv	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:13467 001:8706 1519:8293	dominio-sinan/regionet
 sinan-leiv	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1449:12022 1519:5558 1975:5231	dominio-sinan/regionet
 sinan-leiv	codigo_uf_1	CO_UF_1	sem_def
@@ -2641,7 +2539,6 @@ sinan-lept	codigo_doenca_trabalho	DOENCA_TRA	sem_def		dominio-sinan/sim_nao
 sinan-lept	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-lept	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-lept	codigo_flxret	CS_FLXRET	coluna_vazia
-sinan-lept	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-lept	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 001:27472 1331:21709 1356:21260	dominio-sinan/regionet
 sinan-lept	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 001:24212 1356:20702 1331:20265	dominio-sinan/regionet
 sinan-lept	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -2780,7 +2677,6 @@ sinan-ltan	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-ltan	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-ltan	codigo_flxret	CS_FLXRET	coluna_vazia
 sinan-ltan	codigo_ocupacao	ID_OCUPA_N	duvidosa_cobertura_parcial	dominio-sinan/ocupanet cobertura 0.850; sem rótulo 1368:7159 2424:7023 2425:3331	dominio-sinan/ocupanet
-sinan-ltan	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-ltan	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 005:17727 1492:17110 5584:12451	dominio-sinan/regionet
 sinan-ltan	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1492:17696 1384:13632 1385:13236	dominio-sinan/regionet
 sinan-ltan	codigo_uf_des3	CO_UF_DES3	coluna_vazia
@@ -2855,7 +2751,6 @@ sinan-mala	cloroq	CLOROQ	sem_def
 sinan-mala	cloroqi	CLOROQI	sem_def
 sinan-mala	codigo_escolar	CS_ESCOLAR	sem_def
 sinan-mala	codigo_outro	CD_OUTRO	sem_def
-sinan-mala	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-mala	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1508:3571 1510:3321 001:3183	dominio-sinan/regionet
 sinan-mala	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 1508:3531 1510:3029 1385:2617	dominio-sinan/regionet
 sinan-mala	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
@@ -3506,7 +3401,6 @@ sinan-tube	bacilosc_e	BACILOSC_E	sem_def
 sinan-tube	codigo_duplicidade	NDUPLIC_N	sem_def
 sinan-tube	codigo_flxret	CS_FLXRET	coluna_vazia
 sinan-tube	codigo_ocupacao	ID_OCUPA_N	duvidosa_cobertura_baixa	dominio-sinan/ocupanet cobertura 0.000; sem rótulo 0:176505 99:172043 71:38730	dominio-sinan/ocupanet
-sinan-tube	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: antes de 2007 parte das linhas usa a numeração anterior de países e ganha o nome de outro país (805 linhas nos dez conjuntos)	domínio por época no contrato (decisão do responsável)
 sinan-tube	codigo_regional_notificacao	ID_REGIONA	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 0:399929 1497:99650 1331:88666	dominio-sinan/regionet
 sinan-tube	codigo_regional_residencia	ID_RG_RESI	duvidosa_cobertura_baixa	dominio-sinan/regionet cobertura 0.000; sem rótulo 0:403083 1497:95451 1331:85286	dominio-sinan/regionet
 sinan-tube	extrapu1_n	EXTRAPU1_N	duvidosa_cobertura_parcial	dominio-sinan/extrapulnet cobertura 0.712; sem rótulo .:657183	dominio-sinan/extrapulnet
@@ -3543,14 +3437,13 @@ sinan-varc	tipo_sistema	TP_SISTEMA	sem_def
 sinan-varc	tpuninot	TPUNINOT	coluna_vazia
 sinan-viol	ag_espec	AG_ESPEC	sem_def
 sinan-viol	circ_lesao	CIRC_LESAO	sem_def
-sinan-viol	codigo_pais_residencia	ID_PAIS	codificacao_por_epoca	dominio-sinan/paisnet: em notificações de 2009 a 2017 parte das linhas usa outra numeração de países e ganha o nome de outro país (12 sai BARBADOS em 93 linhas notificadas em Foz do Iguaçu e Ponta Porã; 13 sai CAMBOJA em 41 de Roraima e Santana do Livramento)	domínio por época no contrato (decisão do responsável)
 sinan-viol	codigo_uf_notificacao	SG_UF_NOT	sem_def		dominio-sinan/ufccodig
 sinan-viol	codigo_uf_residencia	SG_UF	sem_def		dominio-sinan/ufccodig
 sinan-viol	cons_espec	CONS_ESPEC	sem_def
 sinan-viol	def_espec	DEF_ESPEC	sem_def
 sinan-viol	enc_espec	ENC_ESPEC	sem_def
 sinan-viol	enc_mpu	ENC_MPU	sem_def
-sinan-viol	enc_saude	ENC_SAUDE	codificacao_por_epoca	dominio-sinan/enc_saude: 1 e 2 são categorias antigas até 2014 e Sim/Não de 2022 em diante; a tabela é uma só	domínio por época no contrato (decisão do responsável)
+sinan-viol	enc_saude	ENC_SAUDE	codificacao_por_epoca	dominio-sinan/enc_saude: 1 e 2 são categorias antigas até 2014 e Sim/Não de 2022 em diante; a tabela é uma só	fica sem ligação
 sinan-viol	lesao_espe	LESAO_ESPE	sem_def
 sinan-viol	local_espe	LOCAL_ESPE	sem_def
 sinan-viol	nduplic	NDUPLIC	coluna_vazia
@@ -3592,9 +3485,6 @@ sinasc-dn	codigo_cartorio	CARTORIO	sem_def
 sinasc-dn	codigo_cartorio_registro	CODCART	sem_def
 sinasc-dn	codigo_coordenadoria_ocorrencia	CRS_OCOR	sem_def
 sinasc-dn	codigo_coordenadoria_residencia_mae	CRS_MAE	sem_def
-sinasc-dn	codigo_escolaridade_mae	ESCMAE	codificacao_por_epoca	dominio-sinasc/instruc: 1996-1999 usa 6, 7 e 8 (43% a 54% em 6), que a tabela vigente rotula como ignorado	domínio por época no contrato (decisão do responsável)
-sinasc-dn	codigo_escolaridade_mae_legado	INSTR_MAE	codificacao_por_epoca	dominio-sinasc/instruc: 1994-1995: instruc de outra codificação (2 = 1º grau incompleto)	domínio por época no contrato (decisão do responsável)
-sinasc-dn	codigo_estabelecimento	CODESTAB	codificacao_por_epoca	dominio-comum/cnes26: até 2005 o código é de outra numeração: a cobertura cai a cerca de 20% e os rotulados são de outro estabelecimento; de 2006 em diante confere	dominio-comum/cnes26 por época no contrato (decisão do responsável)
 sinasc-dn	codigo_estabelecimento_ocorrencia_legado	ESTAB_OCOR	sem_def
 sinasc-dn	codigo_etnia	ETNIA	sem_def
 sinasc-dn	codigo_local_nascimento	LOCNASC	tabela_nao_confere	dominio-sinasc/lococor: lococor diz 5 = Ignorado; o 5 só aparece de 2013 em diante (51 mil linhas em sinasc-dn) e é aldeia indígena na declaração de nascido vivo	rótulo do 5 pelo dicionário da DN ou tabela própria; escolha do responsável
@@ -3604,13 +3494,9 @@ sinasc-dn	codigo_municipio_residencia_mae_legado	MUNI_MAE	outra_fonte	base-terri
 sinasc-dn	codigo_naturalidade_mae	NATURALMAE	sem_def
 sinasc-dn	codigo_ocupacao_mae	CODOCUPMAE	duvidosa_so_agrupa	dominio-sinasc/grupocup cobertura 0.976; sem rótulo 252105:644736 251510:303714 252210:271980	dominio-sinasc/grupocup
 sinasc-dn	codigo_paridade	PARIDADE	sem_def
-sinasc-dn	codigo_pre_natal_legado	PRE_NATAL	codificacao_por_epoca	dominio-sinasc/prenatal: 1994-1995: 3 = mais de 6 consultas e sai como 4 a 6	domínio por época no contrato (decisão do responsável)
-sinasc-dn	codigo_raca_cor_legado	RACCOR	codificacao_por_epoca	dominio-sinasc/racacor: 1994-1995: 1 = amarela, 2 = branca, 3 = indígena	domínio por época no contrato (decisão do responsável)
 sinasc-dn	codigo_raca_cor_rn_intermediario	RACACORN	sem_def
 sinasc-dn	codigo_raca_cor_rn_legado	RACACOR_RN	sem_def
-sinasc-dn	codigo_semanas_gestacao_faixa	GESTACAO	codificacao_por_epoca	dominio-sinasc/semanas: 1994-1995: 4 = 37 a 41 semanas (72% das linhas) e a vigente diz 32 a 36	domínio por época no contrato (decisão do responsável)
-sinasc-dn	codigo_tipo_gravidez_legado	TIPO_GRAV	codificacao_por_epoca	dominio-sinasc/gravidez: 1994-1995: 4 = mais de 3 e sai como ignorado	domínio por época no contrato (decisão do responsável)
-sinasc-dn	codigo_tipo_parto_legado	TIPO_PARTO	codificacao_por_epoca	dominio-sinasc/parto: 1994-1995: parto de outra codificação	domínio por época no contrato (decisão do responsável)
+sinasc-dn	codigo_tipo_gravidez_legado	TIPO_GRAV	codificacao_por_epoca	dominio-sinasc/gravidez: em 1994-1995 os códigos 3 e 4 têm peso ao nascer de gestação única, o que a tabela da época não explica	fica sem ligação
 sinasc-dn	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
 sinasc-dn	diferenca_dias_nascimento_recebimento	DIFDATA	quantidade
 sinasc-dn	endereco_residencia_mae	ENDRES	coluna_vazia

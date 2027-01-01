@@ -18,6 +18,7 @@ nome = "codigo_municipio_gestao"
 nome_na_fonte = ["GESTAO"]
 tipo = "string"
 descricao = "Código da Unidade da Federação + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual."
+dominio = "dominio-sia/quantilica_gestao"
 
 [[coluna]]
 nome = "sigla_tipo_gestao"

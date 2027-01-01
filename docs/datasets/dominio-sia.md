@@ -75,6 +75,8 @@ Reúne as tabelas próprias do SIA/SUS. As de conteúdo igual em outro sistema e
 
 432 tabelas (369 de rótulo e 63 de agrupamento) e 2401952 linhas, dos pacotes `TAB_SIA.zip`, `TAB_SIA_199407-199910.zip`, `TAB_SIA_199911-200307.zip`, `TAB_SIA_200308-200712.zip` (medido em 2026-12-31).
 
+**Tabelas próprias da Quantilica** (não vêm do DATASUS, têm o prefixo `quantilica_` e `arquivo_origem` começando por "tabela própria Quantilica"): `quantilica_gestao` (gestor: a `municbr` do pacote mais `UF0000` = gestão estadual; fonte: Informe Técnico SIASUS 2019-07).
+
 Tabela hierárquica tem uma linha por nível para o mesmo código (`nivel`, 0 é o mais amplo). Pacote encerrado entra com a sua vigência (`data_inicio_vigencia` a `data_fim_vigencia`); o pacote vigente tem o fim nulo.
 
 ## Variáveis

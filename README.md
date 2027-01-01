@@ -623,6 +623,7 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
   - [`dominio-cmd`](docs/datasets/dominio-cmd.md)
   - [`dominio-cnes`](docs/datasets/dominio-cnes.md)
   - [`dominio-colunas`](docs/datasets/dominio-colunas.md)
+  - [`dominio-epocas`](docs/datasets/dominio-epocas.md)
   - [`dominio-comum`](docs/datasets/dominio-comum.md)
   - [`dominio-pce`](docs/datasets/dominio-pce.md)
   - [`dominio-po`](docs/datasets/dominio-po.md)
@@ -707,7 +708,10 @@ os dados e os `.cnv` oficiais. As colunas originais continuam. Saem três coluna
 As colunas de código ficam como a fonte as publica. Os rótulos são dado do lake: os
 conjuntos `dominio-comum` e `dominio-<sistema>`, convertidos das tabelas do TabWin
 (`.cnv` e `.dbf` dos pacotes que `sync --aux` baixa), e `dominio-colunas`, que diz qual
-tabela vale para cada coluna de cada conjunto. Para juntar os rótulos:
+tabela vale para cada coluna de cada conjunto. Onde o código muda de sentido com o tempo, a
+tabela de cada período está em `dominio-epocas`, e a linha de um ano sem tabela conferida
+fica sem rótulo. As tabelas com prefixo `quantilica_` são nossas, não do DATASUS. Para
+juntar os rótulos:
 
 ```bash
 quantilica lake rotular datasus sim-do-cid10 -p ano=2022 -c sexo,cid_causa_basica -o do.csv

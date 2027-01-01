@@ -27,6 +27,7 @@ nome = "codigo_municipio_gestao"
 nome_na_fonte = ["AP_GESTAO"]
 tipo = "string"
 descricao = "Código da Unidade de Federação + Código do Município de Gestão, ou UF0000 se o estabelecimento está sob Gestão Estadual."
+dominio = "dominio-sia/quantilica_gestao"
 
 [[coluna]]
 nome = "codigo_cnes_executante"

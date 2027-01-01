@@ -99,6 +99,7 @@ nome = "codigo_raca_cor_legado"
 nome_na_fonte = ["RACCOR"]
 tipo = "string"
 descricao = "Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominios_por_epoca = [{dominio = "dominio-sinasc/racacor", desde = "1994", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_etnia"
@@ -123,6 +124,7 @@ nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
 descricao = "Faixas de semanas de gestação."
+dominios_por_epoca = [{dominio = "dominio-sinasc/semanas", desde = "2001"}]
 
 [[coluna]]
 nome = "codigo_tipo_gravidez_legado"
@@ -135,12 +137,14 @@ nome = "codigo_tipo_parto_legado"
 nome_na_fonte = ["TIPO_PARTO"]
 tipo = "string"
 descricao = "Tipo de parto (leiaute antigo; equivale a `PARTO`) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominios_por_epoca = [{dominio = "dominio-sinasc/parto", desde = "1994", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_pre_natal_legado"
 nome_na_fonte = ["PRE_NATAL"]
 tipo = "string"
 descricao = "Número de consultas de pré-natal (leiaute antigo; equivale a `CONSULTAS`) (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominios_por_epoca = [{dominio = "dominio-sinasc/prenatal", desde = "1994", ate = "1995"}]
 
 [[coluna]]
 nome = "idade_mae_anos_legado"
@@ -153,6 +157,7 @@ nome = "codigo_escolaridade_mae_legado"
 nome_na_fonte = ["INSTR_MAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`)."
+dominios_por_epoca = [{dominio = "dominio-sinasc/instruc", desde = "1994", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_area_residencia_legado"
@@ -227,6 +232,7 @@ nome_na_fonte = ["CODESTAB"]
 tipo = "string"
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
+dominios_por_epoca = [{dominio = "dominio-comum/cnes26", desde = "2006"}]
 
 [[coluna]]
 nome = "codigo_bairro_nascimento"
@@ -264,6 +270,7 @@ nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe em anos."
+dominios_por_epoca = [{dominio = "dominio-sinasc/instruc", desde = "2000"}]
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"

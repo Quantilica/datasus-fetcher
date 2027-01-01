@@ -223,3 +223,17 @@ sinan-hepa	forma	dominio-sinan/hepagcrnet	tab_sinannet/hepagcrnet	o .def lê o p
 sinan-hepa	forma	dominio-sinan/hepagcrnet	anos/codigos	preenchimento: em 2007 há mais formas agudas; os rótulos seguem coerentes
 sinan-*	codigo_pais_infeccao	dominio-sinan/paisnet	anos/cobertura	preenchimento: o 0 (país não informado) fica sem rótulo e pesa mais em parte dos anos; a coluna não tem dado anterior a 2007
 sia-pa	cid_*	dominio-sia/s_cid	anos/cobertura	preenchimento: o 0 que o SIA-PA grava onde não há CID fica sem rótulo
+sia-*	codigo_municipio_gestao	dominio-sia/quantilica_gestao	*munic*	tabela própria: UF0000 é gestão estadual (Informe Técnico SIASUS 2019-07); a municbr diz município ignorado
+sim-*	filhos_*	dominio-sim/quantilica_numfilh	*/numfilh	tabela própria: 00 é nenhum filho; a NUMFILH do SIM junta 00 e ignorado
+sim-*	tipo_obito_ocorrencia	dominio-sim/quantilica_momento_obito	*/invest_mod_sn	tabela própria: momento do óbito pelo dicionário; a invest_mod_sn só diz se houve investigação
+sia-pa	tipo_atendimento	dominio-sia/gr*	*	artefato da contagem anual: o corte é 1999-11 e o ano de 1999 tem as duas codificações; conferido por mês no lake
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	*/docorig	B é BPA nas duas; a docorig de 2003-2007 o chama de BPA-C
+sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	anos/codigos	APAC ainda não existia em 1994
+sih-rd	especialidade	dominio-sih/especial	*/especial1d	a candidata lê o código de um dígito das AIH de antes de 2000; de 2000 a 2007 o código tem dois
+sih-rd	codigo_cobranca	dominio-sih/cobrdet	*/cobr*	a candidata é o agrupamento do mesmo motivo de cobrança
+sih-rd	codigo_cobranca	dominio-comum/saidaperm	*/saidapermc	mesma tabela com o rótulo abreviado
+sih-rd	codigo_carater_internacao	dominio-sih/carint	*/carint1d	a candidata lê um dígito; de 2000 a 2007 o código tem dois
+sih-rd	codigo_carater_internacao	dominio-sih/caratend	*/caratendc	redação abreviada; 05 é outro tipo de acidente de trânsito na caratend
+sim-doext-cid09	*	dominio-sim/*	anos/codigos	1991 a 1993 têm preenchimento em massa com 0 (ignorado); os demais códigos não mudam
+sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	em 1995 entram os códigos 4 a 8 da própria tabela da CID-9 (faixas finas), ao lado de 1 a 3
+sinasc-dn	codigo_escolaridade_mae	dominio-sinasc/instruc	anos/codigos	tendência contínua de alta da escolaridade de 2000 em diante, sem salto de codificação

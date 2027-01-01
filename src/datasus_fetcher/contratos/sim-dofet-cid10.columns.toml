@@ -203,6 +203,7 @@ nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
 descricao = "Escolaridade da mãe em anos."
+dominios_por_epoca = [{dominio = "dominio-sim/instruc", desde = "2000"}]
 
 [[coluna]]
 nome = "codigo_escolaridade_mae_legado"
@@ -215,24 +216,28 @@ nome = "filhos_vivos_legado"
 nome_na_fonte = ["FILHVIVOS"]
 tipo = "string"
 descricao = "Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`)."
+dominio = "dominio-sim/quantilica_numfilh"
 
 [[coluna]]
 nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
 descricao = "Número de filhos vivos."
+dominio = "dominio-sim/quantilica_numfilh"
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
+dominio = "dominio-sim/quantilica_numfilh"
 
 [[coluna]]
 nome = "filhos_mortos_legado"
 nome_na_fonte = ["FILHMORT"]
 tipo = "string"
 descricao = "Número de filhos tidos mortos pela mãe (leiaute antigo; equivale a `QTDFILMORT`)."
+dominio = "dominio-sim/quantilica_numfilh"
 
 [[coluna]]
 nome = "semanas_gestacao_legado"
@@ -245,6 +250,7 @@ nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
 descricao = "Faixas de semanas de gestação."
+dominios_por_epoca = [{dominio = "dominio-sim/semanas", desde = "2000"}]
 
 [[coluna]]
 nome = "codigo_tipo_gravidez_legado"
@@ -446,6 +452,7 @@ nome_na_fonte = ["CODESTAB"]
 tipo = "string"
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
+dominios_por_epoca = [{dominio = "dominio-comum/cnes26", desde = "2006"}]
 
 [[coluna]]
 nome = "cid_linha_a"

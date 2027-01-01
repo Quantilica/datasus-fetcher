@@ -76,6 +76,8 @@ Reúne as tabelas próprias do SIM. As de conteúdo igual em outro sistema estã
 
 343 tabelas (216 de rótulo e 127 de agrupamento) e 517514 linhas, dos pacotes `OBITOS_CID10_TAB.zip`, `OBITOS_CID9_TAB.zip` (medido em 2026-12-31).
 
+**Tabelas próprias da Quantilica** (não vêm do DATASUS, têm o prefixo `quantilica_` e `arquivo_origem` começando por "tabela própria Quantilica"): `quantilica_numfilh` (número de filhos: `00` = nenhum; fonte: TIDOS.CNV do SINASC e NUMFILH.CNV do SIM) e `quantilica_momento_obito` (momento do óbito; fonte: dicionário de dados do SIM, campo `TPOBITOCOR`).
+
 Tabela hierárquica tem uma linha por nível para o mesmo código (`nivel`, 0 é o mais amplo). Pacote encerrado entra com a sua vigência (`data_inicio_vigencia` a `data_fim_vigencia`); o pacote vigente tem o fim nulo.
 
 ## Variáveis

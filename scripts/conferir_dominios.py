@@ -40,6 +40,12 @@ esteja entre as examinadas e que todo conflito dela tenha linha em
 ``genericos_aceitos.tsv``, e todo recorte, em ``recortes_aceitos.tsv``, com o motivo.
 Ligação nova ou trocada pede rodar de novo. ``<pasta _auxiliar>`` precisa ter os pacotes
 de todos os sistemas: sem eles não há tabela candidata, e o script para.
+
+Ligação por época (``dominios_por_epoca``) é conferida período a período: só os
+valores dos anos do período, contra a tabela na vigência do fim dele e as candidatas
+de pacotes que se sobrepõem a ele. ``ligacoes_conferidas.tsv`` traz a cobertura dos
+anos das duas bordas e ``buracos.tsv``, os registros preenchidos de anos sem período
+(ficam sem rótulo). As contagens são anuais: corte por mês se confere no lake.
 """
 
 from __future__ import annotations
@@ -50,7 +56,9 @@ import sys
 import unicodedata
 import zipfile
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import date, timedelta
 from difflib import SequenceMatcher
 from functools import cache
 from pathlib import Path
@@ -109,27 +117,56 @@ class Ligacao:
     dominio: str
     posicao: int | None
     tamanho: int | None
+    desde: str | None = None
+    ate: str | None = None
+
+    @property
+    def por_epoca(self) -> bool:
+        return self.desde is not None or self.ate is not None
+
+    @property
+    def anos(self) -> tuple[int, int]:
+        """Primeiro e último ano do período (0 e 9999 nas pontas abertas)."""
+        return (
+            int(self.desde[:4]) if self.desde else 0,
+            int(self.ate[:4]) if self.ate else 9999,
+        )
+
+    @property
+    def referencia(self) -> date | None:
+        """A data da vigência que o ``rotular`` usa no período; ``None``: a corrente."""
+        if self.ate is None:
+            return None
+        ano, _, mes = self.ate.partition("-")
+        if not mes or mes == "12":
+            return date(int(ano), 12, 31)
+        return date(int(ano), int(mes) + 1, 1) - timedelta(days=1)
 
 
 def ligacoes(dataset_id: str) -> list[tuple[Ligacao, tuple[str, ...]]]:
-    """``(ligação, campos da fonte)`` do contrato, principal e agrupamentos."""
+    """``(ligação, campos da fonte)``: principal, agrupamentos e uma por época."""
     try:
         campos = contrato(dataset_id).fields
     except FileNotFoundError:
         return []
     saida = []
     for c in campos:
-        for dominio in (c.dominio, *(c.dominios_agrupamento or ())):
-            if dominio:
-                ligacao = Ligacao(
-                    dataset_id,
-                    c.name,
-                    dominio,
-                    c.dominio_posicao,
-                    c.dominio_tamanho,
-                )
-                fontes = tuple(str(f).upper() for f in c.nome_na_fonte or ())
-                saida.append((ligacao, fontes))
+        alvos = [
+            (d, None, None) for d in (c.dominio, *(c.dominios_agrupamento or ())) if d
+        ]
+        alvos += [(e.dominio, e.desde, e.ate) for e in c.dominios_por_epoca]
+        fontes = tuple(str(f).upper() for f in c.nome_na_fonte or ())
+        for dominio, desde, ate in alvos:
+            ligacao = Ligacao(
+                dataset_id,
+                c.name,
+                dominio,
+                c.dominio_posicao,
+                c.dominio_tamanho,
+                desde,
+                ate,
+            )
+            saida.append((ligacao, fontes))
     return saida
 
 
@@ -298,7 +335,7 @@ class Dominios:
         self._pasta = lake / "datasus"
         self._datasets: dict[str, pl.DataFrame] = {}
 
-    def tabela(self, dominio: str) -> Tabela:
+    def tabela(self, dominio: str, referencia: date | None = None) -> Tabela:
         dataset, _, tabela = dominio.partition("/")
         if dataset not in self._datasets:
             arquivos = sorted((self._pasta / dataset).rglob("*.parquet"))
@@ -308,8 +345,15 @@ class Dominios:
         )
         todas = linhas.select(pl.col("codigo").str.strip_chars().str.len_chars())
         fim = pl.col("data_fim_vigencia")
-        correntes = linhas.filter(fim.is_null())
-        if correntes.is_empty():
+        if referencia is None:
+            correntes = linhas.filter(fim.is_null())
+        else:
+            ini = pl.col("data_inicio_vigencia")
+            correntes = linhas.filter(
+                (ini.is_null() | (ini <= referencia))
+                & (fim.is_null() | (fim >= referencia))
+            )
+        if correntes.is_empty() and referencia is None:
             correntes = linhas.filter(fim == fim.max())
         correntes = correntes.sort(
             "nivel",
@@ -573,6 +617,58 @@ def recorte_da_ligacao(
     }
 
 
+def do_periodo(
+    ligacao: Ligacao, valores: list[tuple[str, int, int]]
+) -> list[tuple[str, int, int]]:
+    """Os valores dos anos do período da ligação (todos, sem época)."""
+    inicio, fim = ligacao.anos
+    return [v for v in valores if not ligacao.por_epoca or inicio <= v[1] <= fim]
+
+
+def bordas(ligacao: Ligacao, usada: Tabela, valores: list[tuple[str, int, int]]) -> str:
+    """``ano:cobertura`` do primeiro e do último ano com dado no período."""
+    if not ligacao.por_epoca:
+        return ""
+    por_ano: dict[int, list[int]] = defaultdict(lambda: [0, 0])
+    for valor, ano, n in valores:
+        if valor.strip():
+            codigo = recorte(valor, ligacao.posicao, ligacao.tamanho, usada.largura)
+            por_ano[ano][0] += n
+            por_ano[ano][1] += n if codigo in usada.rotulos else 0
+    anos = sorted(por_ano)
+    return " ".join(
+        f"{a}:{por_ano[a][1] / por_ano[a][0]:.3f}"
+        for a in dict.fromkeys(anos[:1] + anos[-1:])
+    )
+
+
+def buraco(
+    periodos: list[Ligacao], valores: list[tuple[str, int, int]]
+) -> dict[str, object] | None:
+    """Registros preenchidos de anos que nenhum período da coluna cobre."""
+    fora: dict[int, int] = defaultdict(int)
+    for valor, ano, n in valores:
+        if valor.strip() and not any(x.anos[0] <= ano <= x.anos[1] for x in periodos):
+            fora[ano] += n
+    if not fora:
+        return None
+    return {
+        "dataset": periodos[0].dataset,
+        "coluna": periodos[0].coluna,
+        "anos": _faixa(sorted(fora)),
+        "registros": sum(fora.values()),
+    }
+
+
+def _sobrepoe(ligacao: Ligacao, sistema: str, pacote: str) -> bool:
+    """Se a vigência do pacote toca o período da ligação."""
+    p = ld.pacotes()[sistema, pacote]
+    inicio, fim = ligacao.anos
+    return (p.inicio.year if p.inicio else 0) <= fim and (
+        p.fim.year if p.fim else 9999
+    ) >= inicio
+
+
 def _faixa(anos: list[int]) -> str:
     return f"{anos[0]}-{anos[-1]}"
 
@@ -662,7 +758,9 @@ def _sem_controle(valor: object) -> str:
     return re.sub(r"[\t\r\n]+", " ", str(valor))
 
 
-def _tsv(caminho: Path, colunas: list[str], linhas: list[dict[str, object]]) -> None:
+def _tsv(
+    caminho: Path, colunas: Sequence[str], linhas: list[dict[str, object]]
+) -> None:
     texto = ["\t".join(colunas)]
     texto += ["\t".join(_sem_controle(x[c]) for c in colunas) for x in linhas]
     caminho.write_text("\n".join(texto) + "\n", "utf-8")
@@ -690,6 +788,7 @@ def main(argv: list[str] | None = None) -> int:
     achados: list[dict[str, object]] = []
     genericos: list[dict[str, object]] = []
     recortes: list[dict[str, object]] = []
+    buracos: list[dict[str, object]] = []
     oficiais = categorias(args.categorias)
     for dataset_id in sorted(args.dataset or META_DATASETS):
         do_dataset = ligacoes(dataset_id)
@@ -703,19 +802,23 @@ def main(argv: list[str] | None = None) -> int:
                 ap.error(f"sem pacotes de {sistema} em {args.auxiliar / sistema}")
         arquivo = args.contagens / f"{dataset_id}.parquet"
         lidas: dict[str, list[tuple[str, int, int]]] = {}
+        epocas: dict[str, list[Ligacao]] = defaultdict(list)
         for ligacao, campos in do_dataset:
             if ligacao.coluna not in lidas:
                 lidas[ligacao.coluna] = (
                     contagens(arquivo, ligacao.coluna) if arquivo.is_file() else []
                 )
-            valores = lidas[ligacao.coluna]
-            usada = dominios.tabela(ligacao.dominio)
+            if ligacao.por_epoca:
+                epocas[ligacao.coluna].append(ligacao)
+            valores = do_periodo(ligacao, lidas[ligacao.coluna])
+            usada = dominios.tabela(ligacao.dominio, ligacao.referencia)
             tabela = ligacao.dominio.partition("/")[2].removeprefix("online_")
             candidatas = [
                 (c, pacotes[sistema].tabelas[c.pacote, c.tabela])
                 for c in pacotes[sistema].candidatas(
                     dataset_id, campos, tabela, ligacao.posicao
                 )
+                if not ligacao.por_epoca or _sobrepoe(ligacao, sistema, c.pacote)
             ]
             achados += conflitos_da_ligacao(ligacao, usada, candidatas, valores)
             achados += sinais_por_ano(ligacao, usada, valores)
@@ -738,16 +841,26 @@ def main(argv: list[str] | None = None) -> int:
                     "dominio": ligacao.dominio,
                     "posicao": ligacao.posicao or "",
                     "tamanho": ligacao.tamanho or "",
+                    "desde": ligacao.desde or "",
+                    "ate": ligacao.ate or "",
                     "preenchidos": preenchidos,
                     "rotulados": rotulados,
+                    "bordas": bordas(ligacao, usada, valores),
                 }
             )
+        for coluna, periodos in epocas.items():
+            if achado := buraco(periodos, lidas[coluna]):
+                buracos.append(achado)
     args.saida.mkdir(parents=True, exist_ok=True)
     _tsv(
         args.saida / "ligacoes_conferidas.tsv",
-        "dataset coluna dominio posicao tamanho preenchidos rotulados".split(),
+        (
+            "dataset coluna dominio posicao tamanho desde ate "
+            "preenchidos rotulados bordas"
+        ).split(),
         feitas,
     )
+    _tsv(args.saida / "buracos.tsv", "dataset coluna anos registros".split(), buracos)
     _tsv(
         args.saida / "rotulos_genericos.tsv",
         (

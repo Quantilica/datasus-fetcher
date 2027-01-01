@@ -649,7 +649,10 @@ def test_toda_coluna_de_texto_tem_dominio_ou_justificativa() -> None:
         (dataset_id, c.name)
         for dataset_id, ct in _contratos_de_origem()
         for c in ct.fields
-        if c.dtype == pl.String and not c.derivada and not c.dominio
+        if c.dtype == pl.String
+        and not c.derivada
+        and not c.dominio
+        and not c.dominios_por_epoca
     }
     assert sorted(sem_dominio - set(justificadas)) == [], "coluna sem justificativa"
     assert sorted(set(justificadas) - sem_dominio) == [], "justificativa que sobrou"
@@ -990,13 +993,14 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (3, "626e29d6b9c7d6fd")
+LISTAS_DA_REVISAO = (4, "ea9d19f9d294c5c4")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     resumo = hashlib.sha256()
-    for nome in ("comum.toml", "excecoes.toml", "pacotes.toml", "territorial.txt"):
+    nomes = ("comum.toml", "excecoes.toml", "pacotes.toml", "proprias.toml")
+    for nome in (*nomes, "territorial.txt"):
         resumo.update((raiz / nome).read_bytes().replace(b"\r\n", b"\n"))
     atual = (lake_module.REVISAO_DOS_DOMINIOS, resumo.hexdigest()[:16])
     assert atual == LISTAS_DA_REVISAO

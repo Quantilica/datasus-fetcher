@@ -18,6 +18,7 @@ nome = "codigo_municipio_gestao"
 nome_na_fonte = ["PA_GESTAO"]
 tipo = "string"
 descricao = "Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual."
+dominios_por_epoca = [{dominio = "dominio-sia/quantilica_gestao", desde = "2008"}]
 
 [[coluna]]
 nome = "codigo_cnes_executante"
@@ -61,6 +62,7 @@ nome = "tipo_atendimento"
 nome_na_fonte = ["PA_TIPATE"]
 tipo = "string"
 descricao = "Tipo de atendimento (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominios_por_epoca = [{dominio = "dominio-sia/grupo_at", desde = "1994-07", ate = "1999-10"}, {dominio = "dominio-sia/grup1199", desde = "1999-11", ate = "2007-12"}]
 
 [[coluna]]
 nome = "quantidade_produzida"
@@ -144,6 +146,7 @@ nome = "codigo_instrumento_registro"
 nome_na_fonte = ["PA_DOCORIG"]
 tipo = "string"
 descricao = "Instrumento de Registro (conforme explicado na página 2)."
+dominios_por_epoca = [{dominio = "dominio-sia/doc_orig", desde = "1994", ate = "2007"}, {dominio = "dominio-sia/do_origc", desde = "2008"}]
 
 [[coluna]]
 nome = "codigo_faixa_etaria"

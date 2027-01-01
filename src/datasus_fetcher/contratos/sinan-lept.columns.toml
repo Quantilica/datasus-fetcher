@@ -138,6 +138,7 @@ nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
 descricao = "País (se residente fora do Brasil)."
+dominios_por_epoca = [{dominio = "dominio-sinan/paisnet", desde = "2007"}]
 
 [[coluna]]
 nome = "codigo_uf_residencia"

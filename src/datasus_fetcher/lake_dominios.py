@@ -50,6 +50,10 @@ from datasus_fetcher.lake_cnv import (
 SOURCE_ID = "datasus"
 COMUM = "dominio-comum"
 COLUNAS = "dominio-colunas"
+#: Vínculo por período das colunas cujo código muda de sentido com o tempo.
+EPOCAS = "dominio-epocas"
+#: Datasets gerados dos contratos (sem tabela de domínio).
+GERADOS: tuple[str, ...] = (COLUNAS, EPOCAS)
 #: Chave do rodapé que diz do que um Parquet sem arquivo bruto foi gerado.
 _GERADO_DE = "quantilica.generated_from"
 PREFIXO = "dominio-"
@@ -73,11 +77,11 @@ SISTEMAS: tuple[str, ...] = (
 )
 DATASETS: tuple[str, ...] = (
     COMUM,
-    COLUNAS,
+    *GERADOS,
     *(f"{PREFIXO}{s}" for s in sorted(SISTEMAS)),
 )
-#: Datasets lidos dos pacotes (todos menos ``dominio-colunas``, gerado dos contratos).
-DATASETS_DE_PACOTE: tuple[str, ...] = tuple(d for d in DATASETS if d != COLUNAS)
+#: Datasets lidos dos pacotes (todos menos os gerados dos contratos).
+DATASETS_DE_PACOTE: tuple[str, ...] = tuple(d for d in DATASETS if d not in GERADOS)
 
 _PERIODO = re.compile(r"(\d{6})-(\d{6})")
 _CIR = re.compile(r"^cir")
@@ -107,6 +111,11 @@ SCHEMA_COLUNAS: dict[str, Any] = {
     "posicao": pl.Int32,
     "tamanho": pl.Int32,
     "principal": pl.Boolean,
+}
+SCHEMA_EPOCAS: dict[str, Any] = {
+    **{k: v for k, v in SCHEMA_COLUNAS.items() if k != "principal"},
+    "desde": pl.String,
+    "ate": pl.String,
 }
 
 
@@ -561,11 +570,76 @@ class Destino:
     omitidas: Counter[str] = field(default_factory=Counter)
 
 
+@cache
+def proprias() -> dict[str, Any]:
+    """Tabelas nossas (``dominios/proprias.toml``): conteúdo e fonte do rótulo."""
+    return tomllib.loads(_recurso("proprias.toml"))
+
+
+PREFIXO_PROPRIA = "quantilica_"
+
+
+def _propria(nome: str, fonte: str, linhas: list[tuple[str, str]]) -> TabelaDominio:
+    return TabelaDominio(
+        f"{PREFIXO_PROPRIA}{nome}",
+        "quantilica",
+        f"tabela própria Quantilica: {fonte}",
+        "rotulo",
+        [
+            (codigo, rotulo, i, 0, rotulo == "Ignorado")
+            for i, (codigo, rotulo) in enumerate(linhas, 1)
+        ],
+    )
+
+
+def _linhas_numfilh(d: dict[str, Any]) -> list[tuple[str, str]]:
+    linhas = [("00", d["nenhum"]), ("01", "1 filho")]
+    linhas += [(f"{n:02d}", f"{n} filhos") for n in range(2, d["maximo"] + 1)]
+    acima = range(d["maximo"] + 1, d["teto"] + 1)
+    linhas += [(f"{n:02d}", d["acima"]) for n in acima]
+    return [*linhas, (d["ignorado"], "Ignorado")]
+
+
+def tabelas_proprias(
+    pacote: Pacote, tabelas: list[TabelaDominio]
+) -> list[TabelaDominio]:
+    """As tabelas ``quantilica_*`` que saem junto do pacote vigente de um sistema."""
+    saida: list[TabelaDominio] = []
+    for nome, d in proprias().items():
+        if (pacote.sistema, pacote.arquivo) != (d["sistema"], d["pacote"].lower()):
+            continue
+        if nome == "numfilh":
+            saida.append(_propria(nome, d["fonte"], _linhas_numfilh(d)))
+        elif nome == "momento_obito":
+            saida.append(_propria(nome, d["fonte"], list(d["codigos"].items())))
+        elif nome == "gestao":
+            base = next((x for x in tabelas if x.tabela == d["base"]), None)
+            if base is None:
+                continue
+            uf = {
+                f"{codigo}0000": f"{d['rotulo_uf']}{estado}"
+                for codigo, estado in d["uf"].items()
+            }
+            linhas = [x for x in base.linhas if x[0] not in uf]
+            inicio = max((x[2] for x in linhas), default=0)
+            linhas += [
+                (codigo, rotulo, inicio + i, 0, False)
+                for i, (codigo, rotulo) in enumerate(uf.items(), 1)
+            ]
+            saida.append(
+                replace(
+                    _propria(nome, d["fonte"], []),
+                    linhas=linhas,
+                )
+            )
+    return saida
+
+
 def escolher_destino(pacote: Pacote, tabelas: list[TabelaDominio]) -> Destino:
     """Separa as tabelas de um pacote em ``dominio-comum`` e ``dominio-<sistema>``."""
     destino = Destino()
     lista_comum = comuns()
-    for t in tabelas:
+    for t in [*tabelas, *tabelas_proprias(pacote, tabelas)]:
         if t.tabela in territoriais():
             destino.omitidas["territorial"] += 1
         elif _CIR.match(t.tabela):
@@ -729,7 +803,7 @@ def _gravar(  # noqa: PLR0913
 def _separar_dominio(dominio: str) -> tuple[str, str]:
     """``<dataset>/<tabela>`` do contrato; só vale dataset no esquema de domínio."""
     dataset, _, tabela = dominio.partition("/")
-    if dataset not in DATASETS or dataset == COLUNAS or not tabela:
+    if dataset not in DATASETS or dataset in GERADOS or not tabela:
         raise ValueError(
             f"dominio {dominio!r} fora do esquema de dominio "
             "(use dominio-comum ou dominio-<sistema>)"
@@ -776,6 +850,46 @@ def linhas_colunas(
     return saida
 
 
+def linhas_epocas(
+    dataset_id: str, contrato: Any, tipos: TiposDeTabela | None = None
+) -> list[tuple[Any, ...]]:
+    """Linhas de ``dominio-epocas`` de um contrato: uma por período da coluna."""
+    tipos = tipos or {}
+    saida: list[tuple[Any, ...]] = []
+    for campo in contrato.fields:
+        fonte = campo.nome_na_fonte
+        for epoca in getattr(campo, "dominios_por_epoca", ()) or ():
+            ds, tabela = _separar_dominio(epoca.dominio)
+            saida.append(
+                (dataset_id, campo.name, fonte[0] if fonte else campo.name, ds, tabela,
+                 tipos.get((ds, tabela)),
+                 getattr(campo, "dominio_posicao", None),
+                 getattr(campo, "dominio_tamanho", None),
+                 epoca.desde, epoca.ate)
+            )  # fmt: skip
+    return saida
+
+
+def _quadro(
+    linhas_de: Callable[..., list[tuple[Any, ...]]],
+    esquema: dict[str, Any],
+    contratos: Iterable[tuple[str, Any]],
+    tipos: TiposDeTabela | None,
+) -> pl.DataFrame:
+    linhas: list[tuple[Any, ...]] = []
+    for dataset_id, contrato in sorted(contratos, key=lambda x: x[0]):
+        linhas.extend(linhas_de(dataset_id, contrato, tipos))
+    dados = {c: [linha[i] for linha in linhas] for i, c in enumerate(esquema)}
+    return pl.DataFrame(dados, schema=esquema)
+
+
+def frame_epocas(
+    contratos: Iterable[tuple[str, Any]], tipos: TiposDeTabela | None = None
+) -> pl.DataFrame:
+    """``dominio-epocas`` a partir de ``(dataset, contrato)``."""
+    return _quadro(linhas_epocas, SCHEMA_EPOCAS, contratos, tipos)
+
+
 def frame_colunas(
     contratos: Iterable[tuple[str, Any]], tipos: TiposDeTabela | None = None
 ) -> pl.DataFrame:
@@ -784,29 +898,24 @@ def frame_colunas(
     Funciona com zero ou mais colunas mapeadas: sem nenhuma, volta vazio com o
     esquema certo.
     """
-    linhas: list[tuple[Any, ...]] = []
-    for dataset_id, contrato in sorted(contratos, key=lambda x: x[0]):
-        linhas.extend(linhas_colunas(dataset_id, contrato, tipos))
-    colunas = list(SCHEMA_COLUNAS)
-    dados = {c: [linha[i] for linha in linhas] for i, c in enumerate(colunas)}
-    return pl.DataFrame(dados, schema=SCHEMA_COLUNAS)
+    return _quadro(linhas_colunas, SCHEMA_COLUNAS, contratos, tipos)
 
 
-def _quadro_gravado(dataset_dir: Path) -> pl.DataFrame | None:
-    """O ``dominio-colunas`` já no lake (sem a coluna ``_origem``), ou ``None``.
+def _quadro_gravado(
+    dataset_dir: Path, dataset_id: str, esquema: dict[str, Any]
+) -> pl.DataFrame | None:
+    """O ``dataset_id`` gerado já no lake (sem a coluna ``_origem``), ou ``None``.
 
     Arquivo sem ``quantilica.generated_from`` no rodapé também dá ``None``: sem a
     declaração a auditoria do lake o reprova, então ele é regravado.
     """
-    arquivos = sorted(dataset_dir.rglob(f"{COLUNAS}*.parquet"))
+    arquivos = sorted(dataset_dir.rglob(f"{dataset_id}*.parquet"))
     if not arquivos:
         return None
     try:
         if any(not pl.read_parquet_metadata(a).get(_GERADO_DE) for a in arquivos):
             return None
-        return pl.concat([pl.read_parquet(a) for a in arquivos]).select(
-            list(SCHEMA_COLUNAS)
-        )
+        return pl.concat([pl.read_parquet(a) for a in arquivos]).select(list(esquema))
     except Exception:  # noqa: BLE001 - arquivo ilegível: regrava
         return None
 
@@ -824,6 +933,7 @@ def _tipos_no_lake(
             for chave in (
                 getattr(campo, "dominio", None),
                 *(getattr(campo, "dominios_agrupamento", ()) or ()),
+                *(e.dominio for e in getattr(campo, "dominios_por_epoca", ()) or ()),
             ):
                 if chave:
                     alvos.add(_separar_dominio(chave)[0])
@@ -852,7 +962,7 @@ def convert_colunas(
     contrato_de: Callable[[str], Any],
     dataset_ids: Iterable[str],
 ) -> None:
-    """Gera ``dominio-colunas`` dos contratos de ``dataset_ids`` e grava se mudou."""
+    """Gera ``dominio-colunas`` e ``dominio-epocas`` e grava o que mudou."""
     contratos = []
     for dataset_id in sorted(set(dataset_ids)):
         try:
@@ -860,21 +970,25 @@ def convert_colunas(
         except FileNotFoundError:
             continue  # dataset sem contrato de colunas: sem colunas mapeadas
     tipos = _tipos_no_lake(writer_for, contratos)
-    quadro = frame_colunas(contratos, tipos)
-    escritor = writer_for(COLUNAS, [])
-    atual = _quadro_gravado(escritor.dataset_dir)
-    if atual is not None and atual.equals(quadro):
-        result.skipped += 1
-        return
-    escritor.write_polars(
-        quadro,
-        None,
-        file_key_name=COLUNAS,
-        contract=contrato_de(COLUNAS),
-        converter=converter,
-        generated_from="contratos",
-    )
-    result.converted += 1
+    for dataset_id, montar, esquema in (
+        (COLUNAS, frame_colunas, SCHEMA_COLUNAS),
+        (EPOCAS, frame_epocas, SCHEMA_EPOCAS),
+    ):
+        quadro = montar(contratos, tipos)
+        escritor = writer_for(dataset_id, [])
+        atual = _quadro_gravado(escritor.dataset_dir, dataset_id, esquema)
+        if atual is not None and atual.equals(quadro):
+            result.skipped += 1
+            continue
+        escritor.write_polars(
+            quadro,
+            None,
+            file_key_name=dataset_id,
+            contract=contrato_de(dataset_id),
+            converter=converter,
+            generated_from="contratos",
+        )
+        result.converted += 1
 
 
 # -- mapa coluna → domínio (proposta e auditoria contra o ``.def``) -----------------
@@ -1081,10 +1195,12 @@ def divergencias_def(
 ) -> list[str]:
     """Divergências entre as chaves ``dominio`` do contrato e os ``.def``.
 
-    Só olha colunas que já têm ``dominio`` (o mapa é curado à mão e entra aos poucos):
+    Só olha colunas que já têm ``dominio`` ou ``dominios_por_epoca`` (o mapa é curado à
+    mão e entra aos poucos). Tabela própria (``quantilica_*``) não está em ``.def`` e
+    não é conferida aqui.
 
     - ``def_nao_aponta``: o ``.def`` traz o campo, mas nenhuma de suas tabelas é a do
-      ``dominio`` da coluna (nem as de ``dominios_agrupamento``);
+      ``dominio`` da coluna (nem as de ``dominios_agrupamento`` ou das épocas);
     - ``fora_do_def``: o contrato aponta tabela de domínio para um campo que o ``.def``
       não traz.
 
@@ -1092,20 +1208,28 @@ def divergencias_def(
     (``sem_dominio``) em dataset que já tem ao menos uma coluna mapeada.
     """
     campos_def = campos_do_dataset(dataset_id, contrato, campos)
-    mapeadas = [c for c in contrato.fields if getattr(c, "dominio", None)]
+    mapeadas = [
+        c
+        for c in contrato.fields
+        if getattr(c, "dominio", None) or getattr(c, "dominios_por_epoca", ())
+    ]
     saida: list[str] = []
     for coluna in contrato.fields:
         dominio = getattr(coluna, "dominio", None)
+        epocas = getattr(coluna, "dominios_por_epoca", ()) or ()
         linhas = [
             linha
             for fonte in _fontes_da_coluna(coluna)
             for linha in campos_def.get(fonte, [])
         ]
-        if dominio:
+        if dominio or epocas:
+            alvos = [dominio] if dominio else [e.dominio for e in epocas]
             alvo = {
-                dominio.partition("/")[2],
-                *(a.partition("/")[2] for a in coluna.dominios_agrupamento),
+                a.partition("/")[2]
+                for a in (*alvos, *getattr(coluna, "dominios_agrupamento", ()))
             }
+            if all(a.startswith(PREFIXO_PROPRIA) for a in alvo):
+                continue
             if not linhas:
                 saida.append(f"{dataset_id}|{coluna.name}|fora_do_def")
             elif not alvo & {c.arquivo.rsplit(".", 1)[0] for c in linhas}:

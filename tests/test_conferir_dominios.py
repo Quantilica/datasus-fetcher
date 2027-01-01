@@ -38,21 +38,26 @@ def _tsv(caminho: Path) -> list[dict[str, str]]:
     return [dict(zip(cabecalho, ln.split("\t"), strict=True)) for ln in linhas[1:]]
 
 
-def _ligacoes_dos_contratos() -> set[tuple[str, str, str, str, str]]:
+def _ligacoes_dos_contratos() -> set[tuple[str, ...]]:
     return {
-        (lg.dataset, lg.coluna, lg.dominio, *map(_texto, (lg.posicao, lg.tamanho)))
+        (
+            lg.dataset,
+            lg.coluna,
+            lg.dominio,
+            *map(_texto, (lg.posicao, lg.tamanho, lg.desde, lg.ate)),
+        )
         for dataset_id in META_DATASETS
         for lg, _ in conferir.ligacoes(dataset_id)
     }
 
 
-def _texto(numero: int | None) -> str:
-    return "" if numero is None else str(numero)
+def _texto(valor: object) -> str:
+    return "" if valor is None else str(valor)
 
 
 def test_toda_ligacao_dos_contratos_foi_conferida() -> None:
     conferidas = {
-        tuple(x[c] for c in ("dataset", "coluna", "dominio", "posicao", "tamanho"))
+        tuple(x[c] for c in "dataset coluna dominio posicao tamanho desde ate".split())
         for x in _tsv(_FIX / "ligacoes_conferidas.tsv")
     }
     faltam = sorted(_ligacoes_dos_contratos() - conferidas)
@@ -311,3 +316,36 @@ def test_sem_pacotes_o_exame_para(tmp_path: Path) -> None:
     """Sem os pacotes de um sistema não há candidata, e o conflito sumia calado."""
     with pytest.raises(SystemExit):
         conferir.main([str(tmp_path)] * 3 + ["--saida", str(tmp_path / "saida")])
+
+
+def _periodo(desde: str | None, ate: str | None) -> "conferir.Ligacao":
+    return conferir.Ligacao("d", "c", "dominio-x/t", None, None, desde, ate)
+
+
+def test_periodo_so_ve_os_seus_anos_e_as_bordas() -> None:
+    ligacao = _periodo("2000", "2001")
+    valores = [("1", 1999, 5), ("1", 2000, 9), ("7", 2000, 1), ("1", 2001, 4)]
+    dentro = conferir.do_periodo(ligacao, valores)
+    assert [v[1] for v in dentro] == [2000, 2000, 2001]
+    tabela = conferir.Tabela({"1": "A"}, 1)
+    assert conferir.bordas(ligacao, tabela, dentro) == "2000:0.900 2001:1.000"
+    assert ligacao.referencia is not None and ligacao.referencia.year == 2001
+    assert _periodo("2000", "1999-10").referencia.day == 31
+    assert _periodo("2000", None).referencia is None
+
+
+def test_buraco_conta_o_que_nenhum_periodo_cobre() -> None:
+    periodos = [_periodo(None, "1999"), _periodo("2002", None)]
+    valores = [("1", 1999, 5), ("1", 2000, 3), ("", 2001, 8), ("2", 2001, 1)]
+    achado = conferir.buraco(periodos, valores)
+    assert achado is not None
+    assert (achado["anos"], achado["registros"]) == ("2000-2001", 4)
+    assert conferir.buraco(periodos, [("1", 2002, 1)]) is None
+
+
+def test_corte_por_mes_so_em_conjunto_mensal() -> None:
+    """Conjunto anual não tem ``mes`` no lake: o ``rotular`` recusaria."""
+    for dataset_id in META_DATASETS:
+        for ligacao, _ in conferir.ligacoes(dataset_id):
+            if any("-" in v for v in (ligacao.desde, ligacao.ate) if v):
+                assert dataset_id.startswith(("sia-", "sih-")), ligacao

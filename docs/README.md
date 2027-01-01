@@ -222,7 +222,7 @@ A coleção `base-territorial` (o ZIP mensal de tabelas territoriais) não é um
 
 ### Domínios (`dominio-*`)
 
-As tabelas do TabWin que dão o rótulo dos códigos, convertidas dos pacotes de tabelas auxiliares, e o vínculo de cada coluna codificada com a sua tabela (`dominio-colunas`). Para juntar os rótulos a um dataset: `quantilica lake rotular datasus <dataset>`.
+As tabelas do TabWin que dão o rótulo dos códigos, convertidas dos pacotes de tabelas auxiliares, e o vínculo de cada coluna codificada com a sua tabela (`dominio-colunas`, ou `dominio-epocas` quando a tabela muda com o tempo). Para juntar os rótulos a um dataset: `quantilica lake rotular datasus <dataset>`.
 
 | Dataset | O que é | Origem no FTP | Estado no lake | Página |
 |---|---|---|---|---|
@@ -231,6 +231,7 @@ As tabelas do TabWin que dão o rótulo dos códigos, convertidas dos pacotes de
 | `dominio-cmd` | Tabelas de domínio do CMD (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-cmd](datasets/dominio-cmd.md) |
 | `dominio-cnes` | Tabelas de domínio do CNES (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-cnes](datasets/dominio-cnes.md) |
 | `dominio-colunas` | Para cada coluna codificada dos conjuntos do DATASUS, a tabela de domínio que dá o rótulo do código. | pacotes de tabelas | `convertido` | [dominio-colunas](datasets/dominio-colunas.md) |
+| `dominio-epocas` | Para as colunas cujo código muda de sentido com o tempo, a tabela de domínio de cada período. | pacotes de tabelas | `convertido` | [dominio-epocas](datasets/dominio-epocas.md) |
 | `dominio-comum` | Tabelas de domínio do DATASUS com conteúdo igual em mais de um sistema (CID-10, SIGTAP, CBO e outras): código e rótulo. | pacotes de tabelas | `convertido` | [dominio-comum](datasets/dominio-comum.md) |
 | `dominio-pce` | Tabelas de domínio do PCE (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-pce](datasets/dominio-pce.md) |
 | `dominio-po` | Tabelas de domínio do Painel de Oncologia (DATASUS): código e rótulo das colunas codificadas. | pacotes de tabelas | `convertido` | [dominio-po](datasets/dominio-po.md) |

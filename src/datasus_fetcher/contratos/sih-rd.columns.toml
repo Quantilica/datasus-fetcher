@@ -30,6 +30,7 @@ nome = "especialidade"
 nome_na_fonte = ["ESPEC"]
 tipo = "string"
 descricao = "Especialidade do Leito."
+dominios_por_epoca = [{dominio = "dominio-sih/especial1d", desde = "1992", ate = "1999"}, {dominio = "dominio-sih/especial", desde = "2000", ate = "2007"}, {dominio = "dominio-sih/leitos", desde = "2008"}]
 
 [[coluna]]
 nome = "cnpj_hospital"
@@ -202,6 +203,7 @@ nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
 descricao = "Motivo de Saída/Permanência."
+dominios_por_epoca = [{dominio = "dominio-sih/cobrdet", desde = "1992", ate = "2007"}, {dominio = "dominio-comum/saidaperm", desde = "2008"}]
 
 [[coluna]]
 nome = "codigo_natureza"
@@ -328,6 +330,7 @@ nome = "codigo_marca_uti"
 nome_na_fonte = ["MARCA_UTI"]
 tipo = "string"
 descricao = "Indica qual o tipo de UTI utilizada pelo paciente."
+dominios_por_epoca = [{dominio = "dominio-sih/marcauti", desde = "1998", ate = "2007"}, {dominio = "dominio-sih/marcauti", desde = "2008"}]
 
 [[coluna]]
 nome = "dias_uti_intermediaria_inicial"
@@ -434,6 +437,7 @@ nome = "codigo_carater_internacao"
 nome_na_fonte = ["CAR_INT"]
 tipo = "string"
 descricao = "Caráter da internação."
+dominios_por_epoca = [{dominio = "dominio-sih/carint1d", desde = "1998", ate = "1999"}, {dominio = "dominio-sih/carint", desde = "2000", ate = "2007"}, {dominio = "dominio-sih/caratend", desde = "2008"}]
 
 [[coluna]]
 nome = "total_pontos_sp"

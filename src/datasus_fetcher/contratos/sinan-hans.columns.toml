@@ -172,6 +172,7 @@ nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
 descricao = "País (se residente fora do Brasil)."
+dominios_por_epoca = [{dominio = "dominio-sinan/paisnet", desde = "2007"}]
 
 [[coluna]]
 nome = "codigo_duplicidade"
@@ -345,6 +346,7 @@ nome = "esq_ini_n"
 nome_na_fonte = ["ESQ_INI_N"]
 tipo = "string"
 descricao = "Esquema terapêutico inicial."
+dominios_por_epoca = [{dominio = "dominio-sinan/esqueter", desde = "2007"}]
 
 [[coluna]]
 nome = "contreg"
@@ -425,6 +427,7 @@ nome = "esq_atu_n"
 nome_na_fonte = ["ESQ_ATU_N"]
 tipo = "string"
 descricao = "Esquema terapêutico atual. utico_atual."
+dominios_por_epoca = [{dominio = "dominio-sinan/esqueteratu", desde = "2007"}]
 
 [[coluna]]
 nome = "dose_receb"

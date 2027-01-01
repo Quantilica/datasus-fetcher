@@ -109,6 +109,7 @@ SOURCE_ID = "datasus"
 #      (``tests/test_lake_dominios.py`` confere o hash das listas). 2: ``versao`` saiu
 #      do ``dominio-comum`` (SIM e SINASC têm tabelas diferentes). 3: saiu do
 #      ``s_cid`` do SIA o "CID NÇO IDENTIFICADO" dos códigos em formato de CID e do "0".
+#      4: tabelas próprias ``quantilica_*`` (``dominios/proprias.toml``).
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
@@ -142,7 +143,7 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
     }
 )
 DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
-REVISAO_DOS_DOMINIOS = 3
+REVISAO_DOS_DOMINIOS = 4
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
@@ -597,10 +598,13 @@ class LakeConverter:
         lake_dominios.convert_dominio_zips(
             vigentes, writer_for, result, converter, contrato, allowed
         )
-        pedido = allowed is not None and lake_dominios.COLUNAS in allowed
-        if (varredura and (dominio_zips or pedido)) and lake_dominios.wants_dominio(
-            lake_dominios.COLUNAS, allowed
-        ):
+        pedido = allowed is not None and bool(
+            allowed.intersection(lake_dominios.GERADOS)
+        )
+        gerar = any(
+            lake_dominios.wants_dominio(d, allowed) for d in lake_dominios.GERADOS
+        )
+        if varredura and (dominio_zips or pedido) and gerar:
             lake_dominios.convert_colunas(
                 writer_for, result, converter, contrato, meta.datasets
             )
