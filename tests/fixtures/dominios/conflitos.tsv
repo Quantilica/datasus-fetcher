@@ -2613,8 +2613,8 @@ sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/mu
 sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	866	1996-2026
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	85342	2006-2026
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	794754	1996-2005
-sim-do-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	384500	1996-2026
-sim-do-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	1207846	1996-2026
+sim-do-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	357442	1997-2026
+sim-do-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	1170094	1997-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	407324	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/afoga	383420	1996-2026
 sim-do-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/asterisc	48	2017-2026
@@ -3074,8 +3074,8 @@ sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab
 sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	79	1996-2025
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	1325	2006-2025
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	6527	1996-2005
-sim-doext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	2545	1996-2025
-sim-doext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	13975	1996-2025
+sim-doext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	2244	1997-2025
+sim-doext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	13558	1997-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/caupresu0509	1349	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/causasexcl	10438	1996-2025
 sim-doext-cid10	cid_causa_basica	dominio-sim/cid10_20	obitos_cid10_tab/cbpoucouteis	463607	1996-2025
@@ -3426,10 +3426,10 @@ sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	obitos_cid10_tab
 sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	obitos_cid10_tab/munign	15771	1996-2025
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	33018	2006-2025
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	274928	1996-2005
-sim-dofet-cid10	filhos_vivos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	17069	1996-1998
-sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	283132	1996-2025
-sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	268399	1996-2025
-sim-dofet-cid10	filhos_mortos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	12312	1996-1998
+sim-dofet-cid10	filhos_vivos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	7820	1998-1998
+sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	273883	1997-2025
+sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	261178	1997-2025
+sim-dofet-cid10	filhos_mortos_legado	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	5091	1998-1998
 sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	anos/codigos	117767	1996-1998
 sim-dofet-cid10	codigo_exame	dominio-sim/exame	anos/cobertura	30883	1996-1996
 sim-dofet-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	22491	1996-2025
@@ -3875,8 +3875,8 @@ sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab
 sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	obitos_cid10_tab/municto	13	1997-2015
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	obitos_cid10_tab/ocupa	31421	2006-2025
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	anos/cobertura	395510	1996-2005
-sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	188398	1996-2025
-sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	590058	1996-2025
+sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	174927	1997-2025
+sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh	obitos_cid10_tab/numfilh	571249	1997-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/acprior2025	153276	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/afoga	1012	1996-2025
 sim-doinf-cid10	cid_causa_basica	dominio-sim/cid10_3dn	obitos_cid10_tab/caumater	1480	1996-2025

@@ -839,8 +839,8 @@ sim-do-cid10	codigo_local_ocorrencia	dominio-sim/lococor					73372774	73372522
 sim-do-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6			73453628	73453618	
 sim-do-cid10	codigo_escolaridade_mae	dominio-sim/instruc			2000		1812258	1794454	2000:0.999 2026:1.000
 sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					2021418	1226730	
-sim-do-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					2287944	2283936	
-sim-do-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					2314696	2310880	
+sim-do-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		2186716	2185918	1997:0.999 2026:1.000
+sim-do-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		2248636	2247836	1997:0.999 2026:1.000
 sim-do-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					2262586	2262504	
 sim-do-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		1836602	1836020	2000:0.996 2026:1.000
 sim-do-cid10	codigo_tipo_parto	dominio-sim/parto					2257296	2257226	
@@ -926,8 +926,8 @@ sim-doext-cid10	codigo_local_ocorrencia	dominio-sim/lococor					4176706	4176642
 sim-doext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6			4184850	4184848	
 sim-doext-cid10	codigo_escolaridade_mae	dominio-sim/instruc			2000		177710	177455	2000:0.999 2025:1.000
 sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					24175	17668	
-sim-doext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					38379	38329	
-sim-doext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					51751	51697	
+sim-doext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		37385	37378	1997:0.999 2025:1.000
+sim-doext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		51105	51099	1997:1.000 2025:1.000
 sim-doext-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					178840	178819	
 sim-doext-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		174607	174586	2000:0.999 2025:1.000
 sim-doext-cid10	codigo_tipo_parto	dominio-sim/parto					178691	178671	
@@ -1008,10 +1008,10 @@ sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	1	6			990422	990
 sim-dofet-cid10	codigo_naturalidade	dominio-sim/nat1213					673415	673401	
 sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					720932	446005	
 sim-dofet-cid10	codigo_escolaridade_mae	dominio-sim/instruc			2000		691068	690063	2000:1.000 2025:1.000
-sim-dofet-cid10	filhos_vivos_legado	dominio-sim/quantilica_numfilh					55197	53912	
-sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					758296	756700	
-sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					740842	739233	
-sim-dofet-cid10	filhos_mortos_legado	dominio-sim/quantilica_numfilh					59062	57740	
+sim-dofet-cid10	filhos_vivos_legado	dominio-sim/quantilica_numfilh			1997		28578	28573	1998:1.000
+sim-dofet-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		731677	731361	1997:1.000 2025:1.000
+sim-dofet-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		711349	711050	1997:0.999 2025:1.000
+sim-dofet-cid10	filhos_mortos_legado	dominio-sim/quantilica_numfilh			1997		29569	29557	1998:1.000
 sim-dofet-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		765504	765223	2000:0.994 2025:1.000
 sim-dofet-cid10	codigo_tipo_gravidez_legado	dominio-sim/gravidez					72286	62664	
 sim-dofet-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					922312	918766	
@@ -1104,8 +1104,8 @@ sim-doinf-cid10	codigo_local_ocorrencia	dominio-sim/lococor					1381895	1381890
 sim-doinf-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6			1385128	1385128	
 sim-doinf-cid10	codigo_escolaridade_mae	dominio-sim/instruc			2000		881171	874150	2000:0.999 2025:1.000
 sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					939604	544093	
-sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					1010637	1008640	
-sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					865458	863557	
+sim-doinf-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		960218	959821	1997:0.999 2025:1.000
+sim-doinf-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		832569	832172	1997:0.999 2025:1.000
 sim-doinf-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					1113287	1113280	
 sim-doinf-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		905363	905107	2000:0.996 2025:1.000
 sim-doinf-cid10	codigo_tipo_parto	dominio-sim/parto					1111325	1111324	
@@ -1159,8 +1159,8 @@ sim-domat-cid10	codigo_local_ocorrencia	dominio-sim/lococor					50729	50729
 sim-domat-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr	1	6			50781	50781	
 sim-domat-cid10	codigo_escolaridade_mae	dominio-sim/instruc			2000		1784	1784	2002:1.000 2014:1.000
 sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					78	73	
-sim-domat-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					177	177	
-sim-domat-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					383	383	
+sim-domat-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		175	175	1999:1.000 2010:1.000
+sim-domat-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		382	382	2002:1.000
 sim-domat-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					1748	1748	
 sim-domat-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		1741	1741	2002:1.000 2014:1.000
 sim-domat-cid10	codigo_tipo_parto	dominio-sim/parto					1746	1746	
@@ -1218,8 +1218,8 @@ sim-dorext-cid10	codigo_estabelecimento	dominio-sim/esfera25					4357	4345
 sim-dorext-cid10	codigo_municipio_ocorrencia	dominio-sim/municbr					6005	6005	
 sim-dorext-cid10	codigo_escolaridade_mae	dominio-sim/instruc					658	658	
 sim-dorext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002					578	578	
-sim-dorext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh					650	650	
-sim-dorext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh					609	609	
+sim-dorext-cid10	filhos_vivos_codigo	dominio-sim/quantilica_numfilh			1997		650	650	2013:1.000 2025:1.000
+sim-dorext-cid10	filhos_mortos_codigo	dominio-sim/quantilica_numfilh			1997		609	609	2013:1.000 2025:1.000
 sim-dorext-cid10	codigo_tipo_gravidez	dominio-sim/gravidez					696	696	
 sim-dorext-cid10	semanas_gestacao_codigo	dominio-sim/sgestac					604	604	
 sim-dorext-cid10	codigo_semanas_gestacao_faixa	dominio-sim/semanas			2000		605	605	2013:1.000 2025:1.000
@@ -3107,7 +3107,7 @@ sinan-tube	codigo_escolaridade	dominio-sinan/escolarnet					2295643	2295643
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufccodig					2362011	2357296	
 sinan-tube	codigo_uf_residencia	dominio-sinan/ufcodigo					2362011	2357296	
 sinan-tube	codigo_municipio_residencia	dominio-sinan/municbr					2362000	2357040	
-sinan-tube	codigo_pais_residencia	dominio-sinan/paisnet			2007		1621454	1518515	2007:1.000 2026:1.000
+sinan-tube	codigo_pais_residencia	dominio-sinan/paisnet			2019		598687	598687	2019:1.000 2026:1.000
 sinan-tube	texto_tratamento	dominio-sinan/cuabtrfa2					2362011	2362011	
 sinan-tube	institucio	dominio-sinan/institutb					1494523	1494523	
 sinan-tube	raiox_tora	dominio-sinan/sunopanr					2345864	2345864	
@@ -3322,7 +3322,6 @@ sinan-zika	codigo_municipio_infeccao	dominio-sinan/municbr					187155	164198
 sinan-zika	codigo_evolucao	dominio-sinan/curaobit					435814	435814	
 sinasc-dn	codigo_local_ocorrencia_legado	dominio-sinasc/lococor					5395580	5395580	
 sinasc-dn	sexo	dominio-sinasc/sexo					182449193	182412887	
-sinasc-dn	codigo_raca_cor_legado	dominio-sinasc/racacor			1994	1995	560	560	1994:1.000 1995:1.000
 sinasc-dn	codigo_semanas_gestacao_faixa	dominio-sinasc/semanas			2001		143938456	143938456	2001:1.000 2026:1.000
 sinasc-dn	codigo_tipo_parto_legado	dominio-sinasc/parto			1994	1995	5395156	5395156	1994:1.000 1995:1.000
 sinasc-dn	codigo_pre_natal_legado	dominio-sinasc/prenatal			1994	1995	1885900	1885900	1994:1.000 1995:1.000

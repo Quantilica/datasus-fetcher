@@ -3494,6 +3494,7 @@ sinasc-dn	codigo_municipio_residencia_mae_legado	MUNI_MAE	outra_fonte	base-terri
 sinasc-dn	codigo_naturalidade_mae	NATURALMAE	sem_def
 sinasc-dn	codigo_ocupacao_mae	CODOCUPMAE	duvidosa_so_agrupa	dominio-sinasc/grupocup cobertura 0.976; sem rótulo 252105:644736 251510:303714 252210:271980	dominio-sinasc/grupocup
 sinasc-dn	codigo_paridade	PARIDADE	sem_def
+sinasc-dn	codigo_raca_cor_legado	RACCOR	tabela_nao_confere	dominio-sinasc/racacor: 560 registros preenchidos em 1994-1995 e a distribuição é implausível com a tabela (indígena de 12% a 23%); sem leiaute oficial do campo RACCOR	fica sem ligação
 sinasc-dn	codigo_raca_cor_rn_intermediario	RACACORN	sem_def
 sinasc-dn	codigo_raca_cor_rn_legado	RACACOR_RN	sem_def
 sinasc-dn	codigo_tipo_gravidez_legado	TIPO_GRAV	codificacao_por_epoca	dominio-sinasc/gravidez: em 1994-1995 os códigos 3 e 4 têm peso ao nascer de gestação única, o que a tabela da época não explica	fica sem ligação

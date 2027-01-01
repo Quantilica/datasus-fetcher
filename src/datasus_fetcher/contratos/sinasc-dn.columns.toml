@@ -99,7 +99,6 @@ nome = "codigo_raca_cor_legado"
 nome_na_fonte = ["RACCOR"]
 tipo = "string"
 descricao = "Raça/cor do recém-nascido (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada)."
-dominios_por_epoca = [{dominio = "dominio-sinasc/racacor", desde = "1994", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_etnia"

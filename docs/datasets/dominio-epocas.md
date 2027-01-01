@@ -67,7 +67,7 @@ Este conjunto não vem do FTP: o conversor o gera a partir da chave `dominios_po
 
 ## Conteúdo
 
-93 linhas (período por coluna) de 85 colunas em 24 conjuntos.
+106 linhas (período por coluna) de 98 colunas em 24 conjuntos.
 
 Um período só entra quando a tabela confere com o dado e com o dicionário ou leiaute oficial em todos os anos dele.
 
