@@ -57,7 +57,7 @@ sia-*	sigla_tipo_gestao	dominio-sia/tp_gestao	tab_sia*/tp*	granularidade: outra 
 po	codigo_idade	dominio-po/faixa_etaria	painel_oncologia/idade	granularidade: faixa etária do painel e idade em anos
 sih-rd	codigo_ano_competencia	dominio-sih/anomes	tab_sih*/ano	grafia: a tabela ano só traz Ign/outros para o ano
 sih-rj	codigo_carater_internacao	dominio-sih/caratend	tab_sih/caratendc	grafia: descrição abreviada da mesma versão da tabela
-sih-rj	codigo_cobranca	*/saidaperm*	tab_sih/saidaperm*	grafia: descrição abreviada da mesma versão da tabela
+sih-rj	codigo_cobranca	*/*saidaperm*	tab_sih/saidaperm*	grafia: descrição abreviada da mesma versão da tabela
 sih-rj	codigo_cnae	dominio-sih/cnaeg	tab_sih/cnae	granularidade: seção e divisão da CNAE
 sih-rj	codigo_natureza	dominio-sih/natureza	tab_sih/*	granularidade: regime e natureza são níveis do mesmo código
 sih-rj	codigo_natureza	dominio-sih/regime	tab_sih/naturezc	granularidade: regime e natureza são níveis do mesmo código
@@ -146,7 +146,7 @@ sia-pa	tipo_atendimento	dominio-sia/gr*	*	artefato da contagem anual: o corte é
 sia-pa	codigo_instrumento_registro	dominio-sia/doc_orig	*/docorig	B é BPA nas duas; a docorig de 2003-2007 o chama de BPA-C
 sih-rd	especialidade	dominio-sih/especial	*/especial1d	a candidata lê o código de um dígito das AIH de antes de 2000; de 2000 a 2007 o código tem dois
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	*/cobr*	a candidata é o agrupamento do mesmo motivo de cobrança
-sih-rd	codigo_cobranca	dominio-comum/saidaperm	*/saidapermc	mesma tabela com o rótulo abreviado
+sih-rd	codigo_cobranca	*/*saidaperm	*/saidapermc	mesma tabela com o rótulo abreviado
 sih-rd	codigo_carater_internacao	dominio-sih/carint	*/carint1d	a candidata lê um dígito; de 2000 a 2007 o código tem dois
 sih-rd	codigo_carater_internacao	dominio-sih/caratend	*/caratendc	redação abreviada; 05 é outro tipo de acidente de trânsito na caratend
 ciha	codigo_fonte_remuneracao	dominio-ciha/fonte	anos/codigos	só o 13 Consórcio cresce (1% para 24% em 2025-2026); 01, 02, 06 e 09 mantêm a ordem (46-64%, 9-12%, 8-10%, 4-5%); anos marcados 2025-2026 contra os outros, % entre códigos informativos: 01=CONVENIO PLANO PRIVA:46/64 13=CONSORCIO:24/1 02=PARTICULAR PESSOA FI:9/12 06=CONVENIO PLANO PUBLI:8/10 09=PARTICULAR PESSOA JU:4/5 03=GRATUITO:3/3; informativos 100% x 100% das linhas

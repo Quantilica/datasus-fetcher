@@ -73,7 +73,9 @@ Baixados com `sync --aux` de qualquer conjunto do sistema e guardados em `_auxil
 
 Reúne as tabelas próprias do SIH/SUS. As de conteúdo igual em outro sistema estão no `dominio-comum`; as de município e território, no `base-territorial-conversao`. 79 colunas de 4 conjuntos apontam para este.
 
-234 tabelas (107 de rótulo e 127 de agrupamento) e 1594150 linhas, dos pacotes `TAB_SIH.zip`, `TAB_SIH_199201-199712.zip`, `TAB_SIH_199801-200307.zip`, `TAB_SIH_200308-200712.zip` (medido em 2026-12-31).
+235 tabelas (108 de rótulo e 127 de agrupamento) e 1594179 linhas, dos pacotes `TAB_SIH.zip`, `TAB_SIH_199201-199712.zip`, `TAB_SIH_199801-200307.zip`, `TAB_SIH_200308-200712.zip` (medido em 2026-12-31).
+
+**Tabela própria da Quantilica** (não vem assim do DATASUS, tem o prefixo `quantilica_` e `arquivo_origem` começando por "tabela própria Quantilica"): `quantilica_saidaperm`, o motivo de saída de 2008 a 2010. É a `SAIDAPERM.CNV` oficial sem os códigos `24` e `25`, que nesses anos ainda aparecem no sentido antigo (permanência), e não no de doação de órgãos.
 
 Tabela hierárquica tem uma linha por nível para o mesmo código (`nivel`, 0 é o mais amplo). Pacote encerrado entra com a sua vigência (`data_inicio_vigencia` a `data_fim_vigencia`); o pacote vigente tem o fim nulo.
 

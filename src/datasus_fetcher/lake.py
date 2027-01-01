@@ -110,6 +110,7 @@ SOURCE_ID = "datasus"
 #      do ``dominio-comum`` (SIM e SINASC têm tabelas diferentes). 3: saiu do
 #      ``s_cid`` do SIA o "CID NÇO IDENTIFICADO" dos códigos em formato de CID e do "0".
 #      4: tabelas próprias ``quantilica_*`` (``dominios/proprias.toml``).
+#      5: ``quantilica_saidaperm`` (motivo de saída do SIH de 2008 a 2010).
 #
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
@@ -143,7 +144,7 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
     }
 )
 DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
-REVISAO_DOS_DOMINIOS = 4
+REVISAO_DOS_DOMINIOS = 5
 REVISAO_DO_CONVERSOR: dict[str, int] = {
     **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},

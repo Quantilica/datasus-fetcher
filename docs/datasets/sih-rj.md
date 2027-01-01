@@ -256,6 +256,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_cobranca`: 2008 a 2010 (`dominio-sih/quantilica_saidaperm`); de 2011 em diante (`dominio-comum/saidaperm`).
+<!-- /gerado:epocas -->
+- **Motivo de saída de 2008 a 2010 (`codigo_cobranca`):** os códigos `24` e `25` ficam sem rótulo, como em `sih-rd`: nesses anos eles ainda aparecem no sentido antigo, de permanência. Os demais saem por `dominio-sih/quantilica_saidaperm`, que é nossa.
 - (i) o RJ **não** contém o motivo da rejeição — junte com `sih-er` pelo número da AIH, CNES e competência; (ii) a mesma AIH pode ser rejeitada em mais de uma competência e depois aprovada, então deduplique antes de calcular taxas; (iii) os valores representam o que o hospital apresentou e **não foi pago**, não despesa do SUS; (iv) `ST_SITUAC`/`ST_BLOQ`/`ST_MOT_BLO` seguem tabelas de domínio do SIHSUS presentes em `TAB_SIH.zip`. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

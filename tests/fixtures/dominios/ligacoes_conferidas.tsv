@@ -683,6 +683,7 @@ sih-rd	codigo_identificacao_aih	dominio-sih/ident					434843705	434843705
 sih-rd	sexo	dominio-sih/sexo					434843705	434843705	
 sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw					434843705	229271389	
 sih-rd	codigo_cobranca	dominio-sih/cobrdet			1992	2007	205572316	205572316	1992:1.000 2007:1.000
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm			2008	2010	34348088	34337890	2008:1.000 2010:1.000
 sih-rd	codigo_cobranca	dominio-comum/saidaperm			2011		194923301	194923301	2011:1.000 2026:1.000
 sih-rd	codigo_natureza	dominio-sih/natureza					434843705	434843503	
 sih-rd	codigo_natureza	dominio-sih/regime					434843705	434843503	
@@ -750,8 +751,8 @@ sih-rj	cid_diagnostico_principal	dominio-comum/cid10grupo	1	3			15674485	1567447
 sih-rj	cid_diagnostico_principal	dominio-sih/cid10cac	1	3			15674485	15674484	
 sih-rj	cid_diagnostico_principal	dominio-comum/cid10grupoc	1	3			15674485	15674475	
 sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	1	3			10603978	1002984	
-sih-rj	codigo_cobranca	dominio-comum/saidaperm					15674522	15674309	
-sih-rj	codigo_cobranca	dominio-sih/saidapermc					15674522	15674309	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm			2008	2010	2721687	2720257	2008:0.999 2010:0.999
+sih-rj	codigo_cobranca	dominio-comum/saidaperm			2011		12952835	12952835	2011:1.000 2026:1.000
 sih-rj	codigo_natureza	dominio-sih/natureza					15674522	15674522	
 sih-rj	codigo_natureza	dominio-sih/regime					15674522	15674522	
 sih-rj	codigo_gestao	dominio-sih/gestao					15674522	15674522	

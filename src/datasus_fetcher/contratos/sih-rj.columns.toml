@@ -317,9 +317,8 @@ descricao = "Código do diagnostico secundário (CID10). Preenchido com zeros a 
 nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
-dominio = "dominio-comum/saidaperm"
-dominios_agrupamento = ["dominio-sih/saidapermc"]
 descricao = "Motivo de Saída/Permanência."
+dominios_por_epoca = [{dominio = "dominio-sih/quantilica_saidaperm", desde = "2008", ate = "2010"}, {dominio = "dominio-comum/saidaperm", desde = "2011"}]
 
 [[coluna]]
 nome = "codigo_natureza"

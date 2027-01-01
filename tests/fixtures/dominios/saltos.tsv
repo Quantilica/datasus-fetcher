@@ -833,6 +833,12 @@ sih-rd	codigo_cobranca	dominio-sih/cobrdet	36	ac:2006s ac:2007s am:2003s am:2004
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	37	ac:1992s ac:2001s ac:2002s ac:2003s ac:2004s ac:2005s ac:2006s am:1993s am:1994s am:1995s am:1999s am:2003s am:2004s am:2005s ap:1999s ap:2000s ap:2001s mt:2006s	ap 2000: 0.1% > 1.9%	
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	39	ac:2001s ac:2002s	ac 2002: 0.0% > 2.6%	
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	71	ap:1999s ap:2000s ap:2001s ap:2002s ap:2003s	ap 2003: 0.0% > 1.9%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	15	ro:2010+	ro 2010: 0.0% > 1.5%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	17	am:2010+ pb:2010+ pi:2010+ ro:2010+	am 2010: 1.4% > 7.6%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	18	ba:2009-	ba 2009: 1.2% > 0.1%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	28	df:2010s	df 2010: 0.1% > 1.3%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	51	rr:2010+	rr 2010: 0.2% > 2.4%	
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	61	*:2010+ ac:2010+ al:2010+ am:2010+ ap:2010+ ba:2010+ ce:2010+ df:2010+ es:2010+ go:2010+ ma:2010+ mg:2010+ ms:2010+ mt:2010+ pa:2010+ pb:2010+ pe:2010+ pi:2010+ pr:2010+ rj:2010+ rn:2010+ ro:2010+ rr:2010+ rs:2010+ sc:2010+ se:2010+ sp:2010+ to:2010+	ap 2010: 0.0% > 12.5%	
 sih-rd	codigo_marca_uti	dominio-sih/marcauti	01	*:2008- ac:2008- al:2008- am:2008- ap:2008- ba:2008- ce:2008- df:2008- es:2008- go:2008- mg:2008- ms:2008- mt:2008- pa:2008- pb:2001+ pb:2008- pe:2008- pi:2008- pr:2008- rj:2008- rn:2008- rr:2008- rs:2008- sc:1999+ sc:2008- sp:1999+ sp:2008- to:2008-	pr 2008: 3.8% > 0.0%	74 75
 sih-rd	codigo_marca_uti	dominio-sih/marcauti	51	*:2020+ *:2022- ac:2020+ ac:2022- al:2020+ al:2022- am:2020+ am:2022- ap:2022- ba:2020+ ba:2022- ce:2020+ ce:2022- df:2020+ df:2022- es:2020+ es:2022- es:2023- go:2020+ go:2021+ go:2022- ma:2020+ ma:2022- mg:2020+ mg:2021+ mg:2022- ms:2020+ ms:2021+ ms:2022- mt:2020+ mt:2021+ mt:2022- pb:2020+ pb:2021+ pb:2022- pe:2020+ pe:2021+ pe:2022- pe:2023- pi:2020+ pi:2022- pr:2020+ pr:2021+ pr:2022- rj:2020+ rj:2021+ rj:2022- rn:2020+ rn:2021+ rn:2022- ro:2020+ rr:2020+ rr:2022- rs:2020+ rs:2021+ rs:2022- sc:2020+ sc:2021+ sc:2022- se:2020+ se:2022- sp:2020+ sp:2022- to:2020+	go 2022: 4.6% > 0.4%	
 sih-rd	codigo_marca_uti	dominio-sih/marcauti	74	al:2008+ al:2010s ap:2008+ ap:2013s ap:2014s ap:2015s ap:2016s ap:2018s ap:2019s ap:2020s ap:2021s mg:2008+ pb:2008+ pb:2022s rj:2008+ rj:2011s rj:2012s rj:2013s rj:2014s rj:2015s rj:2016s rj:2017s rj:2018s rj:2019s rj:2020s rj:2021s rj:2022s rs:2008+ se:2008+ sp:2008+	pb 2008: 0.0% > 1.5%	01 06
@@ -851,6 +857,38 @@ sih-rd	especialidade	dominio-sih/leitos	05	se:2013- to:2014-	se 2013: 4.1% > 1.4
 sih-rd	especialidade	dominio-sih/leitos	09	df:2026+ ms:2012+ sp:2014s sp:2015s sp:2016s sp:2017s sp:2018s sp:2019s sp:2020s sp:2021s sp:2022s sp:2023s sp:2024s sp:2025s sp:2026s	sp 2024: 0.5% > 5.9%	
 sih-rd	especialidade	dominio-sih/leitos	14	pr:2008s pr:2009s pr:2010s pr:2011s	pr 2008: 0.0% > 0.9%	
 sih-rd	especialidade	dominio-sih/leitos	87	ac:2014+ ac:2014s ac:2015s ac:2016s ac:2017s ac:2018s ac:2019s rs:2023s to:2017s	ac 2014: 0.0% > 1.8%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	11	al:2016- am:2024+ am:2025- ap:2024+ ap:2024s ap:2025s ap:2026s mt:2013- pa:2024+ pe:2022+ pr:2020+ rn:2021- rn:2026+ ro:2013+ ro:2016+ ro:2018- ro:2022+ rs:2020- se:2017- se:2018+ se:2020- se:2024s	ap 2025: 6.0% > 47.9%	12 21 27
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	12	ac:2016- ap:2024- rr:2012+ rr:2015- se:2024- se:2025+	rr 2012: 52.9% > 90.9%	11 31 61
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	14	rj:2011s rj:2013-	rj 2011: 0.1% > 5.2%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	15	ac:2018+ ce:2016- df:2012+ es:2016+ mt:2014+ mt:2020- rn:2012+ ro:2014+ ro:2026+ sc:2014-	ro 2026: 2.7% > 14.8%	42
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	18	df:2013+ df:2013s df:2014s df:2015- df:2019s df:2020s df:2021s ro:2016+ ro:2016s ro:2017s ro:2018- ro:2023+ ro:2023s ro:2024- to:2012+ to:2012s to:2013-	ro 2017: 0.0% > 6.5%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	19	rn:2019+ rn:2019s rn:2020-	rn 2019: 0.0% > 0.8%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	21	ac:2022- al:2016+ al:2022- es:2025- ms:2013+ rn:2026+ ro:2014+ rs:2013+ rs:2021- to:2012+ to:2013-	al 2022: 5.6% > 1.0%	11 27 62
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	22	al:2025- am:2025+ ba:2017+ ba:2020s df:2014+ df:2016- df:2022+ es:2021+ se:2016s se:2017s se:2018s se:2022+	se 2017: 1.4% > 14.3%	11
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	23	al:2011s ma:2018+ ma:2018s ma:2019s ma:2020- ma:2025+ ma:2025s ma:2026- pb:2012s pb:2020+ pb:2020s pb:2021- pe:2020s pe:2021-	ma 2019: 0.0% > 3.2%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	25	ce:2012s ce:2013s ce:2014s pb:2011s	ce 2014: 0.1% > 1.9%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	26	al:2011s am:2026+ ma:2014+ pa:2021+ pi:2026+ pr:2021- to:2015- to:2022-	al 2011: 1.1% > 7.3%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	27	am:2025+ df:2019- es:2016+ es:2025+ ms:2013+ pi:2022+ pr:2022+ to:2015-	to 2015: 6.1% > 1.0%	11 21
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	28	es:2015+ es:2015s es:2016s es:2026s mt:2016s mt:2022s pa:2022+ pa:2022s pa:2023- rj:2013-	pa 2022: 0.1% > 4.9%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	31	ro:2024s rr:2015+ rr:2025- to:2020+	ro 2024: 4.0% > 28.3%	12
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	41	df:2022- se:2020+ to:2020+	se 2020: 6.2% > 22.5%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	42	df:2011s df:2012- df:2020+ df:2020s es:2020+ es:2020s	df 2011: 0.1% > 11.7%	15
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	43	am:2012s am:2017s pb:2017s	pb 2017: 0.0% > 1.7%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	51	df:2011s df:2012- ms:2011s mt:2020- rn:2015+ ro:2014+ se:2019+ se:2020s se:2021s	df 2011: 1.0% > 22.8%	
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	61	ac:2016+ ac:2017- df:2014- df:2022+ df:2024- mt:2022+ mt:2024- rn:2024s rn:2026- ro:2013+ ro:2024- ro:2026- rr:2012- rr:2026+ rr:2026s rs:2017- sc:2026+ se:2022+ se:2024s to:2015+ to:2020-	rr 2026: 0.5% > 41.1%	12
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	62	am:2024- pe:2020+ pe:2021s rn:2013+ rn:2013s rn:2024s rn:2025s rn:2026- se:2023+ se:2024s se:2026- to:2012s to:2013s to:2014s to:2015s to:2016-	se 2024: 0.0% > 5.8%	21
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	11	ce:2010- df:2009-	df 2009: 12.0% > 1.4%	31
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	15	ba:2010+ ma:2010+ ms:2010+ mt:2010- rn:2009- ro:2010+	rn 2009: 6.7% > 0.3%	18 61
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	17	df:2008s df:2009- df:2010+ ma:2009+ mt:2009+ pb:2010+	df 2009: 19.6% > 0.3%	31
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	18	ba:2009- ms:2010-	ms 2010: 1.6% > 0.1%	15
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	22	ms:2010+ pb:2010+	pb 2010: 0.3% > 5.7%	18
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	23	al:2010+ pe:2008s	al 2010: 0.8% > 2.8%	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	26	al:2010+ pe:2010+	al 2010: 0.7% > 3.3%	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	28	ce:2009- rj:2008s	rj 2008: 0.2% > 1.8%	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	31	df:2009+	df 2009: 5.4% > 16.8%	11
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	42	df:2010+ df:2010s go:2010s	df 2010: 0.0% > 11.2%	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	51	df:2010+ df:2010s	df 2010: 1.2% > 10.2%	
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	61	*:2010+ ac:2010+ al:2010+ am:2010+ ba:2010+ ce:2010+ es:2010+ go:2010+ ma:2010+ mg:2010+ ms:2010+ mt:2010+ pa:2010+ pb:2010+ pe:2010+ pi:2010+ pr:2010+ rj:2010+ rn:2010+ ro:2010+ rs:2010+ sc:2010+ sp:2010+	rn 2010: 0.0% > 9.1%	15 18
 sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	1	pb:1993+ ro:1981- ro:1982+	ro 1981: 64.5% > 38.6%	2
 sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	2	ro:1981+ ro:1982-	ro 1981: 33.5% > 58.6%	1
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	1	pa:1993- pb:1993+	pb 1993: 54.4% > 79.3%	2

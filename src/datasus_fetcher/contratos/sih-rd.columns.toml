@@ -203,7 +203,7 @@ nome = "codigo_cobranca"
 nome_na_fonte = ["COBRANCA"]
 tipo = "string"
 descricao = "Motivo de Saída/Permanência."
-dominios_por_epoca = [{dominio = "dominio-sih/cobrdet", desde = "1992", ate = "2007"}, {dominio = "dominio-comum/saidaperm", desde = "2011"}]
+dominios_por_epoca = [{dominio = "dominio-sih/cobrdet", desde = "1992", ate = "2007"}, {dominio = "dominio-sih/quantilica_saidaperm", desde = "2008", ate = "2010"}, {dominio = "dominio-comum/saidaperm", desde = "2011"}]
 
 [[coluna]]
 nome = "codigo_natureza"

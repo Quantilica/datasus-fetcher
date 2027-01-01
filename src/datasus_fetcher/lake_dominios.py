@@ -620,6 +620,13 @@ def tabelas_proprias(
             saida.append(_propria(nome, d["fonte"], list(d["codigos"].items())))
         elif nome == "ocupacao":
             saida.append(_propria(nome, d["fonte"], _linhas_tsv(d["arquivo"])))
+        elif "excluir" in d:
+            base = next((x for x in tabelas if x.tabela == d["base"]), None)
+            if base is None:
+                continue
+            fonte = f"{base.origem}, {d['fonte']}"
+            linhas = [x for x in base.linhas if x[0] not in d["excluir"]]
+            saida.append(replace(_propria(nome, fonte, []), linhas=linhas))
         elif nome == "gestao":
             base = next((x for x in tabelas if x.tabela == d["base"]), None)
             if base is None:

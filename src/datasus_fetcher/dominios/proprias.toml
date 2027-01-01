@@ -79,3 +79,13 @@ rotulo_uf = "Gestão estadual - "
 51 = "Mato Grosso"
 52 = "Goiás"
 53 = "Distrito Federal"
+
+# Motivo de saída do SIH de 2008 a 2010: a SAIDAPERM.CNV do pacote vigente sem os
+# códigos 24 e 25, que nesses anos ainda aparecem no sentido antigo (permanência),
+# e não no de doação de órgãos. Sai da tabela oficial por regra, na conversão.
+[saidaperm]
+sistema = "sih"
+pacote = "TAB_SIH"
+base = "saidaperm"
+excluir = ["24", "25"]
+fonte = "para 2008 a 2010, sem os códigos 24 e 25"
