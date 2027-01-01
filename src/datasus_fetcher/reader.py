@@ -396,6 +396,8 @@ def _decode_cell(raw: bytes, codec: str) -> str:
 
 def _search_auto_codec(name: str) -> codecs.CodecInfo | None:
     """Codec ``dbf-auto-<página>`` para o dbfread: ``_decode_cell`` em cada valor."""
+    # até o Python 3.14 o nome chega com "_"; do 3.15 em diante, como foi pedido
+    name = name.replace("-", "_")
     prefix = "dbf_auto_"
     if not name.startswith(prefix):
         return None
