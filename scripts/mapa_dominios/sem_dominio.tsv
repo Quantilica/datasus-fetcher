@@ -988,9 +988,6 @@ sim-do-cid09	codigo_critica	CRITICA	sem_def
 sim-do-cid09	codigo_etnia	ETNIA	coluna_vazia
 sim-do-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-do-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
-sim-do-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-do-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-do-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-do-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-do-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-do-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
@@ -1053,9 +1050,6 @@ sim-doext-cid09	codigo_critica	CRITICA	sem_def
 sim-doext-cid09	codigo_etnia	ETNIA	coluna_vazia
 sim-doext-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-territorial-conversao/br_municip
 sim-doext-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
-sim-doext-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-doext-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-doext-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
 sim-doext-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doext-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-doext-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf
@@ -1119,9 +1113,7 @@ sim-dofet-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-ter
 sim-dofet-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
 sim-dofet-cid09	codigo_obito_fetal_1_legado	OBITOFE1	coluna_vazia
 sim-dofet-cid09	codigo_obito_fetal_2_legado	OBITOFE2	coluna_vazia
-sim-dofet-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-dofet-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-dofet-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-dofet-cid09	codigo_ocupacao_legado	OCUPACAO	coluna_vazia	óbito fetal não tem ocupação do falecido: 99,98% dos valores são 000	-
 sim-dofet-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-dofet-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-dofet-cid09	codigo_tipo_acidente_legado	TIPOACID	duvidosa_so_agrupa	dominio-sim/tipoacid cobertura 1.000	dominio-sim/tipoacid
@@ -1211,9 +1203,7 @@ sim-doinf-cid09	codigo_municipio_ocorrencia_legado	MUNIOCOR	outra_fonte	base-ter
 sim-doinf-cid09	codigo_municipio_residencia_legado	MUNIRES	outra_fonte	base-territorial-conversao/br_municip
 sim-doinf-cid09	codigo_obito_fetal_1_legado	OBITOFE1	coluna_vazia
 sim-doinf-cid09	codigo_obito_fetal_2_legado	OBITOFE2	coluna_vazia
-sim-doinf-cid09	codigo_ocupacao_legado	OCUPACAO	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-doinf-cid09	codigo_ocupacao_mae	OCUPMAE	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
-sim-doinf-cid09	codigo_ocupacao_pai_legado	OCUPPAI	tabela_nao_confere	dominio-sim/ocupacao de 1979-1995: dá Ignorado a códigos que a TABOCUP da CID-9 nomeia (310 funcionário público, 846 mecânico, 990 sem especificação e outros)	tabela própria a partir da TABOCUP (não decidida)
+sim-doinf-cid09	codigo_ocupacao_legado	OCUPACAO	coluna_vazia	falecido com menos de um ano: 99,9% dos valores são 000, e há 005 (desempregado) em 1.749 bebês	-
 sim-doinf-cid09	codigo_raca_cor	RACACOR	coluna_vazia
 sim-doinf-cid09	codigo_registro_legado	CODIGO	sem_def
 sim-doinf-cid09	codigo_uf_informante	UFINFORM	outra_fonte	base-territorial-conversao/br_uf

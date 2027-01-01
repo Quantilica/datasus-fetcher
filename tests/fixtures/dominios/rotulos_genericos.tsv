@@ -62,9 +62,12 @@ sim-do-cid09	codigo_idade	dominio-sim/fxidad9	000		253656	0.0093	Ign
 sim-do-cid09	codigo_idade	dominio-sim/fxidadp	000		253656	0.0093	Ign	
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho	000		253656	0.0093	Ign	
 sim-do-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		526512	0.0193	Ignorado	
+sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		6697672	0.2479	Ignorado	
 sim-do-cid09	codigo_naturalidade	dominio-sim/natural	000		627778	0.0230	Ignorado	
 sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		8184250	0.3042	Ignorado	
+sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		4267610	0.6056	Ignorado	
 sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		4955612	0.7151	Ignorado	
+sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		3736584	0.5284	Ignorado	
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		4645412	0.6690	Ignorado	
 sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		4669796	0.6429	Ignorado	
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		5537916	0.8010	Ignorado	
@@ -87,9 +90,12 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidad9	000		35643	0.0231	Ign
 sim-doext-cid09	codigo_idade	dominio-sim/fxidadp	000		35643	0.0231	Ign	
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	000		35643	0.0231	Ign	
 sim-doext-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		39259	0.0255	Ignorado	
+sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		253478	0.1662	Ignorado	
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural	000		71673	0.0466	Ignorado	
 sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		570269	0.3756	Ignorado	
+sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		196731	0.9534	Ignorado	
 sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		194528	0.9659	Ignorado	
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		194719	0.9435	Ignorado	
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		193402	0.9603	Ignorado	
 sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		212459	0.9316	Ignorado	
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		196832	0.9782	Ignorado	
@@ -114,7 +120,9 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	000		145476	0.7841	Ign
 sim-dofet-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		24037	0.0288	Ignorado	
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural	000		88926	0.5170	Ignorado	
 sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		91557	0.9996	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		301184	0.3681	Ignorado	
 sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		417095	0.5117	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		142535	0.1723	Ignorado	
 sim-dofet-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		313376	0.3816	Ignorado	
 sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		170126	0.2062	Ignorado	
 sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		215597	0.2611	Ignorado	
@@ -143,7 +151,9 @@ sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	400		13813	0.0064	Ign <1
 sim-doinf-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		49661	0.0232	Ignorado	
 sim-doinf-cid09	codigo_naturalidade	dominio-sim/natural	000		63183	0.0295	Ignorado	
 sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		272856	0.1294	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		713966	0.3396	Ignorado	
 sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		1101671	0.5276	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		448638	0.2122	Ignorado	
 sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		946738	0.4519	Ignorado	
 sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh	00		816003	0.3966	Ignorado	
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		1392790	0.6695	Ignorado	

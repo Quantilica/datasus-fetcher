@@ -204,14 +204,57 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 - **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
   - `codigo_estado_civil_legado`: 1979 a 1995 (`dominio-sim/estciv`).
   - `codigo_local_ocorrencia`: 1979 a 1995 (`dominio-sim/lococor`).
+  - `codigo_ocupacao_legado`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
   - `codigo_escolaridade_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_ocupacao_pai_legado`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
   - `codigo_escolaridade_pai_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_ocupacao_mae`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
   - `codigo_escolaridade_mae_legado`: 1979 a 1995 (`dominio-sim/instruc`).
   - `filhos_vivos_legado`: 1979 a 1995 (`dominio-sim/numfilh`).
   - `semanas_gestacao_legado`: 1979 a 1995 (`dominio-sim/semanas`).
   - `codigo_tipo_parto_legado`: 1979 a 1995 (`dominio-sim/parto`).
   - `codigo_tipo_violencia_legado`: 1979 a 1995 (`dominio-sim/tipoviol`).
 <!-- /gerado:epocas -->
+- **Ocupação (`codigo_ocupacao_legado`, `codigo_ocupacao_pai_legado`, `codigo_ocupacao_mae`): a tabela de rótulo é nossa, não é oficial.** `dominio-sim/quantilica_ocupacao` é montada pela Quantilica só com nomes que o DATASUS publica: os do `OCUPACAO.CNV` (pacote `OBITOS_CID9_TAB.zip`) e, em 33 códigos que esse arquivo junta em "Ignorado", um nome da `TABOCUP.DBF` (`Docs-Tabs-CID9.zip`), com " e afins" quando a TABOCUP dá mais de um nome ao código. `000` é "Ignorado". O código `001` ("procura primeiro emprego") fica sem rótulo: a idade mediana dos falecidos com ele fica entre 55 e 76 anos. Em 1980 há uso de `005` (desempregado) em crianças (2.041 das 2.473 linhas daquele ano, nos arquivos das UFs do `do`, são de menores de 10 anos); é preenchimento da fonte. Códigos fora da TABOCUP (607, 401, 216, 705 e outros, menos de 0,2% dos preenchidos no total) ficam sem rótulo.
+
+  Onde a nossa tabela diverge da oficial (a oficial diz "Ignorado"), em linhas do lake nas colunas ligadas de cada conjunto (no `do`, só os arquivos das UFs, sem a cópia `br`; `doext`, `dofet` e `doinf` são recortes):
+
+  | Código | Rótulo em `quantilica_ocupacao` | `do` | `doext` | `dofet` | `doinf` |
+  |---|---|---:|---:|---:|---:|
+  | 310 | Funcionario publico sem especificacao e afins | 132.387 | 16.954 | 9.088 | 18.429 |
+  | 990 | Operario sem especificacao e afins | 82.901 | 14.482 | 12.273 | 32.666 |
+  | 846 | Mecanico sem especificacao e afins | 74.003 | 20.469 | 9.650 | 21.550 |
+  | 398 | Comerciario sem especificacao | 72.436 | 15.667 | 9.279 | 19.296 |
+  | 930 | Pintor sem especificacao (sem curso superior) | 59.859 | 14.429 | 6.646 | 17.605 |
+  | 991 | Industriario sem especificacao | 55.660 | 11.271 | 8.370 | 20.179 |
+  | 140 | Professor sem especificacao e afins | 49.258 | 5.151 | 8.884 | 14.285 |
+  | 962 | Operador sem especificacao e afins | 37.767 | 7.613 | 7.498 | 17.606 |
+  | 850 | Eletricista sem especificacao | 37.491 | 9.808 | 4.907 | 11.555 |
+  | 390 | Bancario sem especificacao e afins | 26.684 | 6.125 | 4.876 | 9.011 |
+  | 665 | Pescador sem especificacao | 21.937 | 4.080 | 2.125 | 6.468 |
+  | 300 | Chefe sem especificacao e afins | 15.714 | 2.813 | 2.508 | 4.672 |
+  | 230 | Diretor sem especificacao e afins | 15.711 | 2.976 | 990 | 1.894 |
+  | 397 | Ferroviario sem especificaçao e afins | 14.968 | 1.251 | 922 | 1.711 |
+  | 992 | Metalurgico sem especificacao e afins | 13.732 | 3.326 | 1.835 | 3.729 |
+  | 987 | Tratorista sem especificacao | 11.844 | 3.179 | 1.950 | 5.307 |
+  | 996 | Montador sem especificacao e afins | 10.004 | 2.665 | 1.957 | 4.703 |
+  | 240 | Gerente sem especificacao e afins | 9.342 | 2.086 | 1.259 | 2.379 |
+  | 040 | Tecnico sem especificacao e afins | 7.874 | 1.614 | 1.326 | 2.553 |
+  | 920 | Grafico sem especificacao e afins | 6.439 | 1.376 | 692 | 1.552 |
+  | 993 | Acabador sem especificacao e afins | 5.724 | 1.209 | 895 | 1.935 |
+  | 130 | Professor de ensino superior s/especificacao | 4.675 | 552 | 642 | 1.180 |
+  | 994 | Prensista sem especificacao e afins | 4.229 | 811 | 669 | 2.112 |
+  | 998 | Forneiro sem especificacao e afins | 3.493 | 638 | 510 | 1.331 |
+  | 940 | Confeccionador sem especificacao e afins | 3.155 | 772 | 385 | 895 |
+  | 392 | Securitario sem especificacao | 1.889 | 288 | 311 | 564 |
+  | 440 | Publicitario sem especificacao | 1.683 | 338 | 188 | 391 |
+  | 870 | Cortador sem especificacao e afins | 1.614 | 366 | 272 | 676 |
+  | 995 | Moldador sem especificacao e afins | 1.406 | 253 | 293 | 612 |
+  | 997 | Laminador sem especificacao e afins | 1.228 | 245 | 203 | 495 |
+  | 396 | Aeroviario sem especificao | 1.214 | 182 | 152 | 303 |
+  | 170 | Artista sem especificacao e afins | 623 | 77 | 35 | 135 |
+  | 980 | Transportador sem especificacao e afins | 450 | 100 | 98 | 156 |
+  | **Total** | | 787.394 | 153.166 | 101.688 | 227.935 |
 - **Semanas de gestação (`semanas_gestacao_legado`):** o código 4 sai "Menos 22" e se sobrepõe ao 1 ("Menos 20"); o limite exato da faixa (menos de 21 ou de 22 semanas) não está confirmado.
 - **Contagem em dobro:** a fonte publica um arquivo nacional e também os estaduais, e o lake guarda os dois. Em todos os anos (1979 a 1995) as linhas `br` somam o mesmo que as das UFs, então somar tudo dobra o total. Use só um dos lados: `dados.filter(pl.col("sigla_uf_arquivo") == "br")` ou `!= "br"`.
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

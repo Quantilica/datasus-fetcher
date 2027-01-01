@@ -600,6 +600,12 @@ def _linhas_numfilh(d: dict[str, Any]) -> list[tuple[str, str]]:
     return [*linhas, (d["ignorado"], "Ignorado")]
 
 
+def _linhas_tsv(arquivo: str) -> list[tuple[str, str]]:
+    """``(codigo, rotulo)`` de uma tabela própria gerada (TSV com ``#`` e cabeçalho)."""
+    linhas = [x for x in _recurso(arquivo).splitlines() if not x.startswith("#")]
+    return [(x.split("\t")[0], x.split("\t")[1]) for x in linhas[1:]]
+
+
 def tabelas_proprias(
     pacote: Pacote, tabelas: list[TabelaDominio]
 ) -> list[TabelaDominio]:
@@ -612,6 +618,8 @@ def tabelas_proprias(
             saida.append(_propria(nome, d["fonte"], _linhas_numfilh(d)))
         elif nome == "momento_obito":
             saida.append(_propria(nome, d["fonte"], list(d["codigos"].items())))
+        elif nome == "ocupacao":
+            saida.append(_propria(nome, d["fonte"], _linhas_tsv(d["arquivo"])))
         elif nome == "gestao":
             base = next((x for x in tabelas if x.tabela == d["base"]), None)
             if base is None:

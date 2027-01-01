@@ -33,6 +33,15 @@ fonte = "dicionário de dados do SIM (Estrutura do SIM, campo TPOBITOCOR)"
 8 = "Mais de um ano após o parto"
 9 = "O óbito não ocorreu nas circunstâncias anteriores"
 
+# Ocupação dos óbitos até 1995 (SIM CID-9). O OCUPACAO.CNV do pacote joga em
+# "Ignorado" 33 códigos que a TABOCUP da CID-9 nomeia. A tabela não é escrita à
+# mão: sai de scripts/gerar_ocupacao_cid9.py, com a origem linha a linha.
+[ocupacao]
+sistema = "sim"
+pacote = "OBITOS_CID9_TAB"
+fonte = "OCUPACAO.CNV do SIM (CID-9) e, nos códigos que ele junta em Ignorado, TABOCUP.DBF"
+arquivo = "quantilica_ocupacao.tsv"
+
 # Gestor no SIA: a municbr do pacote dá "Município ignorado" para UF0000, que é a
 # gestão estadual. Os demais códigos são os da municbr.
 [gestao]

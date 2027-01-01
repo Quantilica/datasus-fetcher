@@ -177,6 +177,7 @@ nome = "codigo_ocupacao_legado"
 nome_na_fonte = ["OCUPACAO"]
 tipo = "string"
 descricao = "Ocupação do falecido (leiaute antigo; equivale a `OCUP`)."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_naturalidade"
@@ -197,6 +198,7 @@ nome = "codigo_ocupacao_pai_legado"
 nome_na_fonte = ["OCUPPAI"]
 tipo = "string"
 descricao = "Ocupação do pai (leiaute antigo)."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "codigo_escolaridade_pai_legado"
@@ -210,6 +212,7 @@ nome = "codigo_ocupacao_mae"
 nome_na_fonte = ["OCUPMAE"]
 tipo = "string"
 descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_ocupacao", desde = "1979", ate = "1995"}]
 
 [[coluna]]
 nome = "idade_mae_anos"

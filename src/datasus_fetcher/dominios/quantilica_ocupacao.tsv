@@ -1,0 +1,387 @@
+# Gerado por scripts/gerar_ocupacao_cid9.py; não editar à mão.
+# OCUPACAO.CNV: OBITOS_CID9_TAB.zip (2015-05-19), sha256 bcac6e41514a4eb341788fe5ba209251751e9e29a668cff3ea5e643584672224
+# TABOCUP.DBF: Docs-Tabs-CID9.zip (2018-06-05), sha256 9b41fe5684f6907880fef30326de106b3b806909a31d93392f088c405640bade
+codigo	rotulo	fonte
+000	Ignorado	OCUPACAO.CNV
+002	Ocup nao identificavel	OCUPACAO.CNV
+003	Ocup nao declarada	OCUPACAO.CNV
+004	Militar	OCUPACAO.CNV
+005	Desempregado	OCUPACAO.CNV
+006	Estudante	OCUPACAO.CNV
+007	Aposentado/pension	OCUPACAO.CNV
+008	Dona-de-casa	OCUPACAO.CNV
+011	Quimico	OCUPACAO.CNV
+012	Fisico	OCUPACAO.CNV
+019	Out quimicos/fisicos	OCUPACAO.CNV
+021	Eng civil/arquiteto	OCUPACAO.CNV
+022	Eng oper/des indust	OCUPACAO.CNV
+023	Eng eletric/eletron	OCUPACAO.CNV
+024	Eng mecanico	OCUPACAO.CNV
+025	Eng quimico	OCUPACAO.CNV
+026	Eng metalurg	OCUPACAO.CNV
+027	Eng minas/geologo	OCUPACAO.CNV
+028	Eng O&M	OCUPACAO.CNV
+029	Out eng/arquit	OCUPACAO.CNV
+030	Tecn contab/estat	OCUPACAO.CNV
+031	Tec biolog/agron	OCUPACAO.CNV
+032	Tecn miner/metal/geo	OCUPACAO.CNV
+033	Tecn edif/agrim/sane	OCUPACAO.CNV
+034	Tecn eletr/telecom	OCUPACAO.CNV
+035	Tecn mecanica	OCUPACAO.CNV
+036	Tecn quimica	OCUPACAO.CNV
+037	Tecn texteis	OCUPACAO.CNV
+038	Desenh tecnico	OCUPACAO.CNV
+039	Out tecn/desenh	OCUPACAO.CNV
+040	Tecnico sem especificacao e afins	TABOCUP.DBF
+041	Pilotos/out aero	OCUPACAO.CNV
+042	Oficiais/out naveg	OCUPACAO.CNV
+043	Oficiais maquinistas	OCUPACAO.CNV
+051	Biologista	OCUPACAO.CNV
+052	Bacteriol/farmacolog	OCUPACAO.CNV
+053	Eng agronomo	OCUPACAO.CNV
+061	Medico	OCUPACAO.CNV
+063	Dentista	OCUPACAO.CNV
+065	Veterinario	OCUPACAO.CNV
+067	Farmaceutico	OCUPACAO.CNV
+068	Nutricionista	OCUPACAO.CNV
+071	Enfermeiro	OCUPACAO.CNV
+072	Pess enfermagem	OCUPACAO.CNV
+074	Parteira	OCUPACAO.CNV
+075	Ortoptista/otico	OCUPACAO.CNV
+076	Terapeuta	OCUPACAO.CNV
+077	Oper equip med/odont	OCUPACAO.CNV
+079	Out med/dent/vet/enf	OCUPACAO.CNV
+081	Estatistico	OCUPACAO.CNV
+082	Matematico/atuario	OCUPACAO.CNV
+083	Analista sistema	OCUPACAO.CNV
+084	Program computador	OCUPACAO.CNV
+091	Economista	OCUPACAO.CNV
+092	Tecn administracao	OCUPACAO.CNV
+110	Contador	OCUPACAO.CNV
+121	Advogado	OCUPACAO.CNV
+129	Out juristas	OCUPACAO.CNV
+130	Professor de ensino superior s/especificacao	TABOCUP.DBF
+131	Prof pedagogia sup	OCUPACAO.CNV
+132	Prof fis/quimica sup	OCUPACAO.CNV
+133	Prof eng/arquit	OCUPACAO.CNV
+134	Prof matem/estat sup	OCUPACAO.CNV
+135	Prof econ/admin sup	OCUPACAO.CNV
+136	Prof humanas sup	OCUPACAO.CNV
+137	Prof biol/medica sup	OCUPACAO.CNV
+138	Prof ling/liter sup	OCUPACAO.CNV
+139	Out professor sup	OCUPACAO.CNV
+140	Professor sem especificacao e afins	TABOCUP.DBF
+141	Prof 2o. grau	OCUPACAO.CNV
+142	Prof 1o. grau	OCUPACAO.CNV
+143	Prof pre-escolar	OCUPACAO.CNV
+144	Prof form profiss	OCUPACAO.CNV
+145	Prof ensino especial	OCUPACAO.CNV
+149	Out professor	OCUPACAO.CNV
+151	Escritor/critico	OCUPACAO.CNV
+152	Jornalista/redator	OCUPACAO.CNV
+153	Locutor radio/TV	OCUPACAO.CNV
+159	Out escrit/jornal	OCUPACAO.CNV
+161	Escultor/pintor	OCUPACAO.CNV
+162	Desenh com/decorad	OCUPACAO.CNV
+163	Fotografo/camera	OCUPACAO.CNV
+170	Artista sem especificacao e afins	TABOCUP.DBF
+171	Musicos/composit	OCUPACAO.CNV
+172	Coreog/bailarino	OCUPACAO.CNV
+173	Ator/diretor espet	OCUPACAO.CNV
+174	Empres/prod espet	OCUPACAO.CNV
+175	Artista circo	OCUPACAO.CNV
+179	Out artistas	OCUPACAO.CNV
+181	Tecn desportista	OCUPACAO.CNV
+182	Atleta	OCUPACAO.CNV
+189	Out desportistas	OCUPACAO.CNV
+191	Bibliot/arquivol	OCUPACAO.CNV
+192	Sociolog/antropol	OCUPACAO.CNV
+193	Assistente social	OCUPACAO.CNV
+194	Psicologo	OCUPACAO.CNV
+195	Filol/tradut/interpr	OCUPACAO.CNV
+196	Religioso	OCUPACAO.CNV
+197	Anal carg/salarios	OCUPACAO.CNV
+199	Out cient/tecn/art	OCUPACAO.CNV
+211	Legislativo sup	OCUPACAO.CNV
+212	Executivo sup	OCUPACAO.CNV
+213	Judiciario sup	OCUPACAO.CNV
+214	Func publico sup	OCUPACAO.CNV
+221	Diplomata	OCUPACAO.CNV
+230	Diretor sem especificacao e afins	TABOCUP.DBF
+231	Diretor empr manuf	OCUPACAO.CNV
+232	Diretor empr agrop	OCUPACAO.CNV
+233	Dir emp luz/agua/gas	OCUPACAO.CNV
+234	Diretor empr constr	OCUPACAO.CNV
+235	Diretor empr com/hot	OCUPACAO.CNV
+236	Dir empr transp/com	OCUPACAO.CNV
+237	Dir empr financ/imob	OCUPACAO.CNV
+238	Diretor empr sociais	OCUPACAO.CNV
+239	Diretor out empresas	OCUPACAO.CNV
+240	Gerente sem especificacao e afins	TABOCUP.DBF
+241	Gerente administr	OCUPACAO.CNV
+242	Gerente producao	OCUPACAO.CNV
+243	Gerente financ/com	OCUPACAO.CNV
+249	Gerente out empr	OCUPACAO.CNV
+300	Chefe sem especificacao e afins	TABOCUP.DBF
+301	Chefe administrativo	OCUPACAO.CNV
+302	Chefe cont/financ	OCUPACAO.CNV
+309	Out chefes	OCUPACAO.CNV
+310	Funcionario publico sem especificacao e afins	TABOCUP.DBF
+311	Agente administr	OCUPACAO.CNV
+312	Tecn trib/arrecad	OCUPACAO.CNV
+313	Agente policia	OCUPACAO.CNV
+314	Servent justica	OCUPACAO.CNV
+319	Out agentes publ	OCUPACAO.CNV
+321	Secretario	OCUPACAO.CNV
+323	Datilog/estenog	OCUPACAO.CNV
+331	Aux contab/caixa	OCUPACAO.CNV
+332	Atend guiche	OCUPACAO.CNV
+339	Out contab/caixa	OCUPACAO.CNV
+341	Oper maq cont/calc	OCUPACAO.CNV
+342	Oper computador	OCUPACAO.CNV
+343	Digitador	OCUPACAO.CNV
+351	Agente ferroviario	OCUPACAO.CNV
+352	Chefe correios/telec	OCUPACAO.CNV
+353	Chefe serv aereos	OCUPACAO.CNV
+354	Chefe rodoviario	OCUPACAO.CNV
+355	Chefe maritimo	OCUPACAO.CNV
+360	Desp/fisc transp col	OCUPACAO.CNV
+370	Carteiro/mensag	OCUPACAO.CNV
+380	Telefonista/telegr	OCUPACAO.CNV
+390	Bancario sem especificacao e afins	TABOCUP.DBF
+391	Trab abast/armaz	OCUPACAO.CNV
+392	Securitario sem especificacao	TABOCUP.DBF
+393	Auxiliar escritorio	OCUPACAO.CNV
+394	Recepcionista	OCUPACAO.CNV
+395	Arquivista	OCUPACAO.CNV
+396	Aeroviario sem especificao	TABOCUP.DBF
+397	Ferroviario sem especificaçao e afins	TABOCUP.DBF
+398	Comerciario sem especificacao	TABOCUP.DBF
+399	Out trab admin	OCUPACAO.CNV
+410	Comerciante	OCUPACAO.CNV
+421	Superv vendas	OCUPACAO.CNV
+422	Comprador	OCUPACAO.CNV
+431	Agente vendas	OCUPACAO.CNV
+432	Vend prac/rep comerc	OCUPACAO.CNV
+440	Publicitario sem especificacao	TABOCUP.DBF
+441	Corretor	OCUPACAO.CNV
+442	Ag venda servicos	OCUPACAO.CNV
+443	Leiloeiro/avaliador	OCUPACAO.CNV
+451	Vendedor	OCUPACAO.CNV
+452	Ambulante/jornaleiro	OCUPACAO.CNV
+453	Demonstrador	OCUPACAO.CNV
+490	Out comercio	OCUPACAO.CNV
+500	Ger hotel/restaur	OCUPACAO.CNV
+520	Mordomo/governanta	OCUPACAO.CNV
+531	Cozinheiro	OCUPACAO.CNV
+532	Garcom	OCUPACAO.CNV
+540	Domestica/trab serv	OCUPACAO.CNV
+541	Comissario	OCUPACAO.CNV
+551	Trab adm edificio	OCUPACAO.CNV
+552	Serv edific/lograd	OCUPACAO.CNV
+560	Lavadeiro/tintureiro	OCUPACAO.CNV
+570	Cabeleireiro/beleza	OCUPACAO.CNV
+581	Bombeiro	OCUPACAO.CNV
+582	Policial	OCUPACAO.CNV
+583	Guarda seguranca	OCUPACAO.CNV
+584	Guarda transito	OCUPACAO.CNV
+589	Out seguranca	OCUPACAO.CNV
+591	Ag viagens/guia tur	OCUPACAO.CNV
+592	Agente funerario	OCUPACAO.CNV
+599	Out trab servicos	OCUPACAO.CNV
+600	Adm agropecuaria	OCUPACAO.CNV
+601	Capataz agropec	OCUPACAO.CNV
+611	Prod agropec poliv	OCUPACAO.CNV
+612	Prod agropec espec	OCUPACAO.CNV
+621	Trab agropec poliv	OCUPACAO.CNV
+631	Trab cult gramineas	OCUPACAO.CNV
+632	Trab cult fibrosas	OCUPACAO.CNV
+633	Trab hortigranjeiro	OCUPACAO.CNV
+634	Trab floricultura	OCUPACAO.CNV
+635	Trab fruticultura	OCUPACAO.CNV
+636	Trab cult cafe/cacau	OCUPACAO.CNV
+637	Trab cult oleagin	OCUPACAO.CNV
+638	Trab cult arom/medic	OCUPACAO.CNV
+639	Out trab agricolas	OCUPACAO.CNV
+641	Trab pecuar gr.porte	OCUPACAO.CNV
+642	Trab pecuar med.port	OCUPACAO.CNV
+643	Trab pecuar peq.port	OCUPACAO.CNV
+644	Trab pecuar insetos	OCUPACAO.CNV
+649	Out trab pecuaria	OCUPACAO.CNV
+651	Trab flor madeira	OCUPACAO.CNV
+652	Trab flor gomas	OCUPACAO.CNV
+653	Trab flor fibra/oleo	OCUPACAO.CNV
+654	Trab flor aliment	OCUPACAO.CNV
+655	Trab flor arom/medic	OCUPACAO.CNV
+659	Out trab florestais	OCUPACAO.CNV
+661	Patrao pesca	OCUPACAO.CNV
+662	Pescador industrial	OCUPACAO.CNV
+663	Pescador artesanal	OCUPACAO.CNV
+664	Trab aquicultura	OCUPACAO.CNV
+665	Pescador sem especificacao	TABOCUP.DBF
+669	Out pescadores	OCUPACAO.CNV
+671	Oper maq agricola	OCUPACAO.CNV
+672	Oper maq pecuaria	OCUPACAO.CNV
+673	Oper maq florestal	OCUPACAO.CNV
+701	Mestre manuf/c.civil	OCUPACAO.CNV
+702	Mestre empr mineral	OCUPACAO.CNV
+703	Mestre luz/agua/gas	OCUPACAO.CNV
+704	Contramestre textil	OCUPACAO.CNV
+711	Mineiro/canteiro	OCUPACAO.CNV
+712	Oper maq mineral	OCUPACAO.CNV
+713	Trab benef mineral	OCUPACAO.CNV
+714	Sondador petrol/gas	OCUPACAO.CNV
+715	Sondador pocos	OCUPACAO.CNV
+716	Salineiro	OCUPACAO.CNV
+719	Out trab minerais	OCUPACAO.CNV
+721	Forneiro 1a fusao	OCUPACAO.CNV
+722	Oper laminacao	OCUPACAO.CNV
+723	Forneiro 2a fusao	OCUPACAO.CNV
+724	Fundidor metal	OCUPACAO.CNV
+725	Moldador/macheiro	OCUPACAO.CNV
+726	Trab term/termoq met	OCUPACAO.CNV
+727	Trefilador/estirador	OCUPACAO.CNV
+728	Galvaniz/recobridor	OCUPACAO.CNV
+729	Out metal/siderurg	OCUPACAO.CNV
+731	Trab trat madeira	OCUPACAO.CNV
+732	Oper maq madeira	OCUPACAO.CNV
+733	Prep pasta papel	OCUPACAO.CNV
+734	Oper maq papel	OCUPACAO.CNV
+735	Prep compens/aglomer	OCUPACAO.CNV
+739	Out trab madeira	OCUPACAO.CNV
+741	Oper britad/triturad	OCUPACAO.CNV
+742	Oper inst termicas	OCUPACAO.CNV
+743	Oper filtrag/separ	OCUPACAO.CNV
+744	Oper destil/reacao	OCUPACAO.CNV
+745	Oper refin petroleo	OCUPACAO.CNV
+746	Oper coqueria	OCUPACAO.CNV
+747	Trab prod medicam	OCUPACAO.CNV
+749	Out trab quimicos	OCUPACAO.CNV
+751	Trab prep fibras	OCUPACAO.CNV
+752	Fiandeiros	OCUPACAO.CNV
+753	Trab prep tecelagem	OCUPACAO.CNV
+754	Tecelao	OCUPACAO.CNV
+755	Tecelao malhas	OCUPACAO.CNV
+756	Trab acabam textil	OCUPACAO.CNV
+759	Out trab texteis	OCUPACAO.CNV
+761	Curtidor couro/pele	OCUPACAO.CNV
+771	Moleiro	OCUPACAO.CNV
+772	Trab acucar	OCUPACAO.CNV
+773	Magarefe	OCUPACAO.CNV
+774	Trab indust alimento	OCUPACAO.CNV
+775	Trab laticinios	OCUPACAO.CNV
+776	Padeiro/confeiteiro	OCUPACAO.CNV
+777	Trab prep cafe/cacau	OCUPACAO.CNV
+778	Trab cerveja/vinho	OCUPACAO.CNV
+779	Out trab alim/bebida	OCUPACAO.CNV
+781	Preparador fumo	OCUPACAO.CNV
+782	Charuteiro	OCUPACAO.CNV
+783	Cigarreiro	OCUPACAO.CNV
+791	Alfaiate/costureiro	OCUPACAO.CNV
+793	Chapeleiro	OCUPACAO.CNV
+794	Modelista/cortador	OCUPACAO.CNV
+795	Costureiro em serie	OCUPACAO.CNV
+796	Estofador	OCUPACAO.CNV
+797	Bordador/cerzideiro	OCUPACAO.CNV
+799	Out trab costura	OCUPACAO.CNV
+801	Sapateiro	OCUPACAO.CNV
+802	Trab calcados	OCUPACAO.CNV
+803	Trab artef couro	OCUPACAO.CNV
+811	Marceneiro	OCUPACAO.CNV
+812	Oper maq lavrar mad	OCUPACAO.CNV
+819	Out trab madeira	OCUPACAO.CNV
+820	Cort/polidor pedra	OCUPACAO.CNV
+831	Forjador	OCUPACAO.CNV
+832	Ferrament/modelador	OCUPACAO.CNV
+833	Torneiro/fresador	OCUPACAO.CNV
+834	Prep maq-ferramenta	OCUPACAO.CNV
+835	Oper maq-ferramenta	OCUPACAO.CNV
+836	Polidor metal/afiad	OCUPACAO.CNV
+839	Out trab usinagem	OCUPACAO.CNV
+840	Ajustador mecanico	OCUPACAO.CNV
+841	Montador maquinas	OCUPACAO.CNV
+842	Relojoeiros	OCUPACAO.CNV
+843	Mecanico veiculos	OCUPACAO.CNV
+844	Mecanico aeronaves	OCUPACAO.CNV
+845	Mecanico manut maq	OCUPACAO.CNV
+846	Mecanico sem especificacao e afins	TABOCUP.DBF
+849	Out trab mecanicos	OCUPACAO.CNV
+850	Eletricista sem especificacao	TABOCUP.DBF
+851	Montador eletrico	OCUPACAO.CNV
+852	Montador eletronico	OCUPACAO.CNV
+854	Repar eletr/eletron	OCUPACAO.CNV
+855	Eletricista instalac	OCUPACAO.CNV
+856	Inst/repar telecomun	OCUPACAO.CNV
+857	Inst/rep linhas elet	OCUPACAO.CNV
+859	Out trab eletricos	OCUPACAO.CNV
+861	Oper radio/TV	OCUPACAO.CNV
+862	Oper som/cinema	OCUPACAO.CNV
+870	Cortador sem especificacao e afins	TABOCUP.DBF
+871	Encanador/tubulac	OCUPACAO.CNV
+872	Soldador/oxicortador	OCUPACAO.CNV
+873	Chapeador/caldeir	OCUPACAO.CNV
+874	Mont estrut metalica	OCUPACAO.CNV
+880	Joalheiro/ourives	OCUPACAO.CNV
+890	Soprador/mold vidro	OCUPACAO.CNV
+891	Cortador/polid vidro	OCUPACAO.CNV
+892	Ceramista	OCUPACAO.CNV
+893	Forneiro vidro	OCUPACAO.CNV
+894	Gravador vidro	OCUPACAO.CNV
+895	Pintor/decor vidro	OCUPACAO.CNV
+899	Out trab vidro/ceram	OCUPACAO.CNV
+901	Trab prod borracha	OCUPACAO.CNV
+902	Trab pneumaticos	OCUPACAO.CNV
+903	Trab prod plastico	OCUPACAO.CNV
+910	Trab produto papel	OCUPACAO.CNV
+920	Grafico sem especificacao e afins	TABOCUP.DBF
+921	Compositor tipograf	OCUPACAO.CNV
+922	Impressor tipograf	OCUPACAO.CNV
+923	Ester/eletrotipista	OCUPACAO.CNV
+924	Gravador/clicherista	OCUPACAO.CNV
+925	Fotogravador	OCUPACAO.CNV
+926	Encadernador	OCUPACAO.CNV
+927	Trab labor fotograf	OCUPACAO.CNV
+929	Out trab graficos	OCUPACAO.CNV
+930	Pintor sem especificacao (sem curso superior)	TABOCUP.DBF
+931	Pintor obras/estrut	OCUPACAO.CNV
+939	Out pintores	OCUPACAO.CNV
+940	Confeccionador sem especificacao e afins	TABOCUP.DBF
+941	Conf instr musicais	OCUPACAO.CNV
+942	Cesteiro/prod vime	OCUPACAO.CNV
+943	Trab mineral nao metal	OCUPACAO.CNV
+949	Out confeccionadores	OCUPACAO.CNV
+951	Pedreiro/estucador	OCUPACAO.CNV
+952	Trab concr armado	OCUPACAO.CNV
+953	Telhador	OCUPACAO.CNV
+954	Carpinteiro	OCUPACAO.CNV
+955	Ladrilh/parqueteiro	OCUPACAO.CNV
+956	Inst mat isolante	OCUPACAO.CNV
+957	Vidraceiro	OCUPACAO.CNV
+959	Out const civil	OCUPACAO.CNV
+961	Oper energ eletrica	OCUPACAO.CNV
+962	Operador sem especificacao e afins	TABOCUP.DBF
+969	Oper maq fixas	OCUPACAO.CNV
+971	Estivador/carregador	OCUPACAO.CNV
+972	Aparelhador/emend	OCUPACAO.CNV
+973	Oper guindaste	OCUPACAO.CNV
+974	Oper maq const civil	OCUPACAO.CNV
+979	Out manip mercadoria	OCUPACAO.CNV
+980	Transportador sem especificacao e afins	TABOCUP.DBF
+981	Contram/marinheiro	OCUPACAO.CNV
+982	Maquin/foguista emb	OCUPACAO.CNV
+983	Maquin/foguista trem	OCUPACAO.CNV
+984	Ag/aux manobras	OCUPACAO.CNV
+985	Condutor veiculos	OCUPACAO.CNV
+986	Condutor animais	OCUPACAO.CNV
+987	Tratorista sem especificacao	TABOCUP.DBF
+989	Out condutores	OCUPACAO.CNV
+990	Operario sem especificacao e afins	TABOCUP.DBF
+991	Industriario sem especificacao	TABOCUP.DBF
+992	Metalurgico sem especificacao e afins	TABOCUP.DBF
+993	Acabador sem especificacao e afins	TABOCUP.DBF
+994	Prensista sem especificacao e afins	TABOCUP.DBF
+995	Moldador sem especificacao e afins	TABOCUP.DBF
+996	Montador sem especificacao e afins	TABOCUP.DBF
+997	Laminador sem especificacao e afins	TABOCUP.DBF
+998	Forneiro sem especificacao e afins	TABOCUP.DBF
+999	Out trab bracais	OCUPACAO.CNV

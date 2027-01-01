@@ -395,9 +395,9 @@ def test_todo_cruzamento_de_ligacao_foi_feito() -> None:
             continue
         codigos = cruzamento.codigos or ("",)
         for codigo in codigos:
-            assert any(
-                f[:2] == chave and codigo in ("", f[2]) for f in feitos
-            ), f"rodar scripts/conferir_dominios.py: {chave} {codigo}"
+            assert any(f[:2] == chave and codigo in ("", f[2]) for f in feitos), (
+                f"rodar scripts/conferir_dominios.py: {chave} {codigo}"
+            )
 
 
 def test_alcance_do_periodo() -> None:

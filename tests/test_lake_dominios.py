@@ -993,13 +993,19 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (4, "ea9d19f9d294c5c4")
+LISTAS_DA_REVISAO = (4, "af13bdba3d93d2ba")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:
     raiz = Path(ld.__file__).parent / "dominios"
     resumo = hashlib.sha256()
-    nomes = ("comum.toml", "excecoes.toml", "pacotes.toml", "proprias.toml")
+    nomes = (
+        "comum.toml",
+        "excecoes.toml",
+        "pacotes.toml",
+        "proprias.toml",
+        "quantilica_ocupacao.tsv",
+    )
     for nome in (*nomes, "territorial.txt"):
         resumo.update((raiz / nome).read_bytes().replace(b"\r\n", b"\n"))
     atual = (lake_module.REVISAO_DOS_DOMINIOS, resumo.hexdigest()[:16])

@@ -877,9 +877,9 @@ def cruzar(linhas: pl.LazyFrame, cruzamento: Cruzamento) -> list[dict[str, objec
         (pl.col("sem_confirmacao") >= _LINHAS_DESMENTIDAS)
         & (pl.col("sem_confirmacao") > _FRACAO_DESMENTIDA * pl.col("linhas"))
     )
-    return [
-        {**chave, **x} for x in totais.with_columns(mes=pl.lit("*")).to_dicts()
-    ] + [{**chave, **x} for x in falhas.to_dicts()]
+    return [{**chave, **x} for x in totais.with_columns(mes=pl.lit("*")).to_dicts()] + [
+        {**chave, **x} for x in falhas.to_dicts()
+    ]
 
 
 def _sem_controle(valor: object) -> str:

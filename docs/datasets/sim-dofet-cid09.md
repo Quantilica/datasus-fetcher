@@ -209,12 +209,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
   - `codigo_estado_civil_legado`: 1979 a 1995 (`dominio-sim/estciv`).
   - `codigo_local_ocorrencia`: 1979 a 1995 (`dominio-sim/lococor`).
   - `codigo_escolaridade_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_ocupacao_pai_legado`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
   - `codigo_escolaridade_pai_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `codigo_ocupacao_mae`: 1979 a 1995 (`dominio-sim/quantilica_ocupacao`).
   - `codigo_escolaridade_mae_legado`: 1979 a 1995 (`dominio-sim/instruc`).
   - `semanas_gestacao_legado`: 1979 a 1995 (`dominio-sim/semanas`).
   - `codigo_tipo_parto_legado`: 1979 a 1995 (`dominio-sim/parto`).
   - `codigo_tipo_violencia_legado`: 1979 a 1995 (`dominio-sim/tipoviol`).
 <!-- /gerado:epocas -->
+- **Ocupação (`codigo_ocupacao_pai_legado`, `codigo_ocupacao_mae`): a tabela de rótulo é nossa, não é oficial.** `dominio-sim/quantilica_ocupacao` é montada pela Quantilica só com nomes que o DATASUS publica: os do `OCUPACAO.CNV` (pacote `OBITOS_CID9_TAB.zip`) e, em 33 códigos que esse arquivo junta em "Ignorado", um nome da `TABOCUP.DBF` (`Docs-Tabs-CID9.zip`), com " e afins" quando a TABOCUP dá mais de um nome ao código. `000` é "Ignorado". O código `001` ("procura primeiro emprego") fica sem rótulo: a idade mediana dos falecidos com ele fica entre 55 e 76 anos. Em 1980 há uso de `005` (desempregado) em crianças (2.041 das 2.473 linhas daquele ano, nos arquivos das UFs do `do`, são de menores de 10 anos); é preenchimento da fonte. Códigos fora da TABOCUP (607, 401, 216, 705 e outros, menos de 0,2% dos preenchidos no total) ficam sem rótulo. A ocupação do próprio falecido (`codigo_ocupacao_legado`) não é ligada aqui: óbito fetal não tem ocupação do falecido, e 99,98% dos valores são `000`. A lista dos 33 códigos em que ela diverge da oficial, com o volume de linhas, está em [`sim-do-cid09`](sim-do-cid09.md).
 - **Semanas de gestação (`semanas_gestacao_legado`):** o código 4 sai "Menos 22" e se sobrepõe ao 1 ("Menos 20"); o limite exato da faixa (menos de 21 ou de 22 semanas) não está confirmado.
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

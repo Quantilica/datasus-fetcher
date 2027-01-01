@@ -2390,7 +2390,10 @@ sim-do-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid10_tab/idade2	27386446	
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid10_tab/idadzero	253656	1979-1995
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxidawho	5076708	1979-1995
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/idade	27386446	1979-1995
+sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	1118592	1979-1995
 sim-do-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	1281702	1979-1995
+sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	378712	1979-1995
+sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	77484	1979-1995
 sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	11822	1979-1995
 sim-do-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	542392	1979-1995
 sim-do-cid09	codigo_assistencia_medica	dominio-sim/assmedic	anos/cobertura	20411826	1979-1991
@@ -2954,8 +2957,12 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid10_tab/idade2	154354
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid10_tab/idadzero	35643	1979-1995
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxidawho	61711	1979-1995
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/idade	1543548	1979-1995
+sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	151146	1979-1995
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	50059	1979-1995
+sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	1640	1979-1995
 sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	anos/codigos	97638	1991-1991
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	380	1981-1995
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/sgrpocup	2677	1979-1995
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	anos/codigos	97638	1991-1991
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	97639	1991-1991
 sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	52	1979-1995
@@ -3191,6 +3198,8 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxinfan1	40033
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/fxinfan2	40033	1991-1991
 sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	obitos_cid9_tab/idade	185524	1991-1995
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	356	1991-1995
+sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	79972	1979-1995
+sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	21716	1979-1995
 sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	anos/codigos	37899	1995-1995
 sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	2627	1979-1995
 sim-dofet-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	26	1979-1995
@@ -3660,6 +3669,8 @@ sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	obitos_cid10_tab/idade	2147409
 sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	obitos_cid9_tab/fxinfan2	2147409	1979-1995
 sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	obitos_cid9_tab/idade	2147409	1979-1995
 sim-doinf-cid09	codigo_naturalidade	dominio-sim/natural	obitos_cid10_tab/nat1213	45548	1979-1995
+sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	189218	1979-1995
+sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	obitos_cid9_tab/ocupacao	38717	1979-1995
 sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	obitos_cid9_tab/gravidez	5905	1979-1995
 sim-doinf-cid09	codigo_assistencia_medica	dominio-sim/assmedic	obitos_cid9_tab/assmedic	24852	1979-1995
 sim-doinf-cid09	codigo_assistencia_medica	dominio-sim/assmedic	anos/cobertura	1883903	1979-1993

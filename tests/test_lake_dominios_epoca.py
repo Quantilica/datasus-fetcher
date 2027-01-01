@@ -43,7 +43,21 @@ def test_numero_de_filhos_e_momento_do_obito_no_pacote_vigente_do_sim() -> None:
     assert sorted(momento) == [str(n) for n in range(1, 10)]
     for t in tabelas.values():
         assert t.origem.startswith("tabela própria Quantilica: ")
-    assert _proprias("sim", "OBITOS_CID9_TAB", []) == {}
+
+
+def test_ocupacao_da_cid9_completa_o_cnv_com_a_tabocup() -> None:
+    (tabela,) = _proprias("sim", "OBITOS_CID9_TAB", []).values()
+    assert tabela.tabela == "quantilica_ocupacao"
+    assert tabela.origem.startswith("tabela própria Quantilica: ")
+    rotulos = _rotulos(tabela)
+    assert len(rotulos) == len(tabela.linhas) == 383
+    assert all(len(codigo) == 3 for codigo in rotulos)
+    assert rotulos["000"] == "Ignorado"
+    assert [c for c, r in rotulos.items() if r == "Ignorado"] == ["000"]
+    assert rotulos["008"] == "Dona-de-casa"
+    assert rotulos["310"] == "Funcionario publico sem especificacao e afins"
+    # desmentido pela idade dos falecidos: fica sem rótulo
+    assert "001" not in rotulos
 
 
 def test_gestao_estadual_sobre_a_municbr_do_sia() -> None:

@@ -803,9 +803,12 @@ sim-do-cid09	codigo_idade	dominio-sim/fxidad9					27386446	27386446
 sim-do-cid09	codigo_idade	dominio-sim/fxidadp					27386446	27386446	
 sim-do-cid09	codigo_idade	dominio-sim/fxidawho					27386446	27386446	
 sim-do-cid09	codigo_local_ocorrencia	dominio-sim/lococor			1979	1995	27325056	27325056	1979:1.000 1995:1.000
+sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao			1979	1995	27014346	27009414	1979:0.999 1995:1.000
 sim-do-cid09	codigo_naturalidade	dominio-sim/natural					27313170	27313040	
 sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc			1979	1995	26900192	26900192	1979:1.000 1995:1.000
+sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao			1979	1995	7046952	7045656	1979:0.999 1995:1.000
 sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1995	6930270	6930270	1979:1.000 1995:1.000
+sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1979	1995	7071470	7071040	1979:1.000 1995:1.000
 sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	6943580	6943580	1979:1.000 1995:1.000
 sim-do-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1995	7263416	7128990	1979:0.999 1995:0.950
 sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	6913570	6913570	1979:1.000 1995:1.000
@@ -892,9 +895,12 @@ sim-doext-cid09	codigo_idade	dominio-sim/fxidad9					1543548	1543548
 sim-doext-cid09	codigo_idade	dominio-sim/fxidadp					1543548	1543548	
 sim-doext-cid09	codigo_idade	dominio-sim/fxidawho					1543548	1543548	
 sim-doext-cid09	codigo_local_ocorrencia	dominio-sim/lococor			1979	1995	1539822	1539822	1979:1.000 1995:1.000
+sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao			1979	1995	1525136	1524792	1979:0.999 1995:1.000
 sim-doext-cid09	codigo_naturalidade	dominio-sim/natural					1538427	1538411	
 sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc			1979	1995	1518446	1518446	1979:1.000 1995:1.000
+sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao			1979	1995	206337	206314	1979:1.000 1995:0.998
 sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1995	201389	201389	1979:1.000 1995:1.000
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1979	1995	206386	206378	1979:1.000 1995:0.999
 sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	201400	201400	1979:1.000 1995:1.000
 sim-doext-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1995	228064	222412	1979:0.998 1995:0.960
 sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	201210	201210	1979:1.000 1995:1.000
@@ -979,7 +985,9 @@ sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho					185524	185524
 sim-dofet-cid09	codigo_local_ocorrencia	dominio-sim/lococor			1979	1995	834680	834680	1979:1.000 1995:1.000
 sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural					171991	171940	
 sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc			1979	1995	91590	91590	1991:1.000 1995:1.000
+sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao			1979	1995	818322	817762	1979:0.998 1995:0.998
 sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1995	815041	815041	1979:1.000 1995:1.000
+sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1979	1995	827354	827240	1979:1.000 1995:1.000
 sim-dofet-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	821193	821193	1979:1.000 1995:1.000
 sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	824904	824904	1979:1.000 1995:1.000
 sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez					824966	607440	
@@ -1069,7 +1077,9 @@ sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2					2147409	2147409
 sim-doinf-cid09	codigo_local_ocorrencia	dominio-sim/lococor			1979	1995	2143706	2143706	1979:1.000 1995:1.000
 sim-doinf-cid09	codigo_naturalidade	dominio-sim/natural					2138958	2138945	
 sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc			1979	1995	2107940	2107940	1979:1.000 1995:1.000
+sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao			1979	1995	2102180	2101575	1979:0.999 1995:1.000
 sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc			1979	1995	2088242	2088242	1979:1.000 1995:1.000
+sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao			1979	1995	2114477	2114277	1979:1.000 1995:1.000
 sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc			1979	1995	2095071	2095071	1979:1.000 1995:1.000
 sim-doinf-cid09	filhos_vivos_legado	dominio-sim/numfilh			1979	1995	2057574	2037552	1979:0.999 1995:0.949
 sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas			1979	1995	2080208	2080208	1979:1.000 1995:1.000
