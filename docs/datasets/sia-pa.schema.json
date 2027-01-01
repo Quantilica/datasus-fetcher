@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sia-pa",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -26,9 +26,9 @@
       ]
     },
     {
-      "nome": "texto_competencia_referencia",
+      "nome": "competencia_referencia",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -80,9 +80,9 @@
       ]
     },
     {
-      "nome": "texto_competencia_processamento",
+      "nome": "competencia_processamento",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -323,6 +323,12 @@
       "nome": "idade_paciente_texto",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {

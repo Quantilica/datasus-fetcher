@@ -105,12 +105,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `codigo_municipio_ibge` | `COD_MUN` | texto | Código IBGE do município, com 7 dígitos (com dígito verificador). | — | 2000 a 2026 |
+| `codigo_municipio_ibge` | `COD_MUN` | texto | Código IBGE do município, com 7 dígitos (com dígito verificador). | — | — |
 | `ano` | `ANO` | inteiro | Ano de referência da estimativa; coincide com a partição ano e não é gravado dentro do arquivo. | — | — |
-| `sexo` | `SEXO` | texto | Sexo da população estimada (1 masculino; 2 feminino). | — | 2000 a 2026 |
-| `idade` | `IDADE` | texto | Idade simples em anos completos (000 a 079) e 080 representando a faixa consolidada de 80 anos e mais. | — | 2000 a 2026 |
-| `quantidade_populacao` | `POP` | inteiro | População residente estimada para a combinação de município, ano, sexo e idade. | pessoas | 2000 a 2026 |
-| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | 2000 a 2026 |
+| `sexo` | `SEXO` | texto | Sexo da população estimada (1 masculino; 2 feminino). | — | — |
+| `idade` | `IDADE` | texto | Idade simples em anos completos (000 a 079) e 080 representando a faixa consolidada de 80 anos e mais. | — | — |
+| `quantidade_populacao` | `POP` | inteiro | População residente estimada para a combinação de município, ano, sexo e idade. | pessoas | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 

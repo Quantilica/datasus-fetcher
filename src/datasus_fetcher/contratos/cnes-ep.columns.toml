@@ -4,6 +4,7 @@
 id = "cnes-ep"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -36,12 +37,14 @@ descricao = "CPF do estabelecimento, caso pessoa física ou CNPJ, caso pessoa ju
 nome = "codigo_pessoa_fisica_juridica"
 nome_na_fonte = ["PF_PJ"]
 tipo = "string"
+dominio = "dominio-cnes/tp_pfpj"
 descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
 
 [[coluna]]
 nome = "codigo_grau_dependencia"
 nome_na_fonte = ["NIV_DEP"]
 tipo = "string"
+dominio = "dominio-cnes/niveldep"
 descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
 
 [[coluna]]
@@ -55,6 +58,7 @@ descricao = "CNPJ da mantenedora do estabelecimento."
 nome = "codigo_retencao_tributos_mantenedora"
 nome_na_fonte = ["COD_IR"]
 tipo = "string"
+dominio = "dominio-cnes/retenman"
 descricao = "Indica o tipo de retenção de tributos da mantenedora."
 
 [[coluna]]
@@ -85,12 +89,14 @@ descricao = "Inicialmente chamado Distrito Administrativo, atualmente Código do
 nome = "codigo_vinculo_sus"
 nome_na_fonte = ["VINC_SUS"]
 tipo = "string"
+dominio = "dominio-cnes/vinc_sus"
 descricao = "Vínculo com SUS: 1-Sim 0-Não."
 
 [[coluna]]
 nome = "tipo_gestao"
 nome_na_fonte = ["TPGESTAO"]
 tipo = "string"
+dominio = "dominio-cnes/tpgestao"
 descricao = "Gestão de saúde."
 
 [[coluna]]
@@ -103,48 +109,56 @@ descricao = "Código da esfera administrativa."
 nome = "codigo_retencao_tributos"
 nome_na_fonte = ["RETENCAO"]
 tipo = "string"
+dominio = "dominio-cnes/retencao"
 descricao = "Código de retenção de tributos."
 
 [[coluna]]
 nome = "codigo_atividade_ensino"
 nome_na_fonte = ["ATIVIDAD"]
 tipo = "string"
+dominio = "dominio-cnes/ativ_ens"
 descricao = "Código da atividade de ensino/pesquisa."
 
 [[coluna]]
 nome = "codigo_natureza_organizacao"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cnes/natureza"
 descricao = "Código da natureza da organização."
 
 [[coluna]]
 nome = "codigo_fluxo_clientela"
 nome_na_fonte = ["CLIENTEL"]
 tipo = "string"
+dominio = "dominio-cnes/flux_cli"
 descricao = "Código de FLUXO da clientela."
 
 [[coluna]]
 nome = "tipo_unidade"
 nome_na_fonte = ["TP_UNID"]
 tipo = "string"
+dominio = "dominio-cnes/tp_estab"
 descricao = "Tipo de unidade (estabelecimento)."
 
 [[coluna]]
 nome = "codigo_turno_atendimento"
 nome_na_fonte = ["TURNO_AT"]
 tipo = "string"
+dominio = "dominio-cnes/turnosat"
 descricao = "Código de turno de atendimento."
 
 [[coluna]]
 nome = "codigo_nivel_hierarquia"
 nome_na_fonte = ["NIV_HIER"]
 tipo = "string"
+dominio = "dominio-cnes/niv_hier"
 descricao = "Código do nível de hierarquia."
 
 [[coluna]]
 nome = "codigo_estabelecimento_terceiro"
 nome_na_fonte = ["TERCEIRO"]
 tipo = "string"
+dominio = "dominio-cnes/terceiro"
 descricao = "O estabelecimento é terceiro: 1-Sim 0-Não."
 
 [[coluna]]
@@ -505,6 +519,7 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "tipo_equipe"
 nome_na_fonte = ["TIPO_EQP"]
 tipo = "string"
+dominio = "dominio-cnes/tipoeqpc"
 descricao = "Tipo de Equipe."
 
 [[coluna]]
@@ -541,19 +556,35 @@ descricao = "Descrição do Segmento."
 nome = "tipo_segmento"
 nome_na_fonte = ["TIPOSEGM"]
 tipo = "string"
+dominio = "dominio-cnes/tiposegm"
 descricao = "Tipo do Segmento: 1–Urbano 2–Rural."
 
 [[coluna]]
-nome = "texto_competencia_ativacao"
+nome = "competencia_ativacao"
 nome_na_fonte = ["DT_ATIVA"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Data de ATIVAÇÃO da Equipe."
 
 [[coluna]]
 nome = "texto_competencia_desativacao"
 nome_na_fonte = ["DT_DESAT"]
 tipo = "string"
-descricao = "Ano e Mês da Data de DESATIVAÇÃO da Equipe."
+descricao = "Ano e mês da data de desativação da equipe, como veio (AAAAMM). `900001` quer dizer equipe não desativada; a competência válida está em `competencia_desativacao`."
+
+[[coluna]]
+nome = "competencia_desativacao"
+nome_na_fonte = ["DT_DESAT_DATA"]
+tipo = "date"
+formato = "aaaamm"
+sentinelas = ["900001"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DT_DESAT"]
+descricao = "Ano e mês da data de desativação da equipe, derivada de `texto_competencia_desativacao` (AAAAMM): nula quando a equipe não foi desativada (`900001`)."
 
 [[coluna]]
 nome = "indicador_atende_quilombolas"
@@ -595,12 +626,14 @@ descricao = "Atende População Assistida Geral: 1-Sim 0-Não."
 nome = "codigo_motivo_desativacao"
 nome_na_fonte = ["MOTDESAT"]
 tipo = "string"
+dominio = "dominio-cnes/motdesat"
 descricao = "Código do Motivo de Desativação da Equipe Código do Tipo de Desativação da Equipe."
 
 [[coluna]]
 nome = "tipo_desativacao_equipe"
 nome_na_fonte = ["TP_DESAT"]
 tipo = "string"
+dominio = "dominio-cnes/tp_desat"
 descricao = "Código do Tipo de Desativação da Equipe."
 
 [[coluna]]
@@ -608,12 +641,16 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "1 – Temporário 2 - Definitivo Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-cnes/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-cnes/natjur", "dominio-comum/esferajur"]
 descricao = "Natureza Jurídica de Habilitações - Nomenclatura (HB*.dbf )."
 
 [[coluna]]

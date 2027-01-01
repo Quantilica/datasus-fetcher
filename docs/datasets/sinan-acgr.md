@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 56
+    colunas: 58
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -154,17 +154,20 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `codigo_regional_notificacao` | `ID_REGIONA` | texto | (campo interno). Regional de saúde onde está localizado o município da unidade de saúde ou outra fonte notificadora. | — | — |
 | `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
-| `texto_data_acid` | `DT_ACID` | texto | Data do acidente. | — | — |
+| `data_acid` | `DT_ACID` | data | Data do acidente. | — | — |
 | `sem_acid` | `SEM_ACID` | texto | Semana epidemiológica do acidente (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -194,7 +197,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `mais_trab` | `MAIS_TRAB` | texto | Houve Outros Trabalhadores Atingidos?. | — | — |
 | `numero_trab` | `NU_TRAB` | texto | Se Sim, Quantos. | — | — |
 | `atende_med` | `ATENDE_MED` | texto | Ocorreu Atendimento Médico ?. | — | — |
-| `texto_data_atende` | `DT_ATENDE` | texto | Data do Atendimento. | — | — |
+| `data_atende` | `DT_ATENDE` | data | Data do Atendimento. | — | — |
 | `uf_atende` | `UF_ATENDE` | texto | UF. Unidade Federativa do local do atendimento. | — | — |
 | `mun_atende` | `MUN_ATENDE` | texto | Município do Atendimento. | — | — |
 | `uni_atende` | `UNI_ATENDE` | texto | Nome da Unidade de Saúde de Atendimento. | — | — |
@@ -219,6 +222,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2006.
+<!-- /gerado:epocas -->
 - este dataset cobre apenas acidentes graves/fatais; acidentes com material biológico estão em `sinan-acbi` e acidentes leves não são notificados no SINAN. O `CID_ACID` (causa, V01–Y98) não deve ser confundido com o diagnóstico da lesão (campo de diagnóstico, CID-10 de lesão). Os arquivos `BR` reúnem todas as UFs; use `SG_UF_NOT` (notificação) ou `ID_MN_RESI` (residência) conforme a pergunta. Arquivos do diretório PRELIM (2023+) são preliminares; como `NU_NOTIFIC` não consta dos arquivos públicos, deduplique por combinação de campos (ex.: `ID_UNIDADE`, `DT_NOTIFIC`, `ID_MN_RESI`, `ANO_NASC`, `CS_SEXO`) ao combinar as duas fontes. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

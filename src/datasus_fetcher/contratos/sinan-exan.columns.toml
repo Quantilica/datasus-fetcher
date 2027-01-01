@@ -4,6 +4,7 @@
 id = "sinan-exan"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -15,6 +16,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -22,12 +24,16 @@ descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação 
 nome = "codigo_suspeit"
 nome_na_fonte = ["CS_SUSPEIT"]
 tipo = "string"
+dominio = "dominio-sinan/sararube"
 descricao = "Tipo suspeito 1 - Sarampo / 2 - Rubéola. Identifica se a suspeita na notificação foi de sarampo ou rubéola."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -53,6 +59,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -74,6 +81,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -93,30 +102,61 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -130,6 +170,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -143,6 +184,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -156,42 +198,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]
@@ -217,12 +285,15 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação. Data em que ocorreu a investigação – informar a Data da 1ª visita ao paciente."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação. Atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
 
@@ -230,78 +301,99 @@ descricao = "Ocupação. Atividade exercida pelo paciente no setor formal, infor
 nome = "codigo_vacina"
 nome_na_fonte = ["CS_VACINA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Tomou vacina contra sarampo e rubéola (dupla ou triviral). Informa se o paciente já foi vacinado ou não, contra sarampo e rubéola (vacina dupla ou tríplice viral), após verificar documentação/caderneta."
 
 [[coluna]]
-nome = "texto_data_dose_n"
+nome = "data_dose_n"
 nome_na_fonte = ["DT_DOSE_N"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da ultima dose. data da última dose da vacina contra tríplice viral ou dupla viral que o paciente tomou."
 
 [[coluna]]
 nome = "codigo_fonte"
 nome_na_fonte = ["CS_FONTE"]
 tipo = "string"
+dominio = "dominio-sinan/localconnet"
 descricao = "Contato com caso suspeito ou confirmado de sarampo ou rubéola (até 23 dias antes do início dos sinais e sintomas). local em que o paciente teve contato c/ suspeito ou confirmado de sarampo ou rubéola (até 23 dias antes do início dos sinais e sintomas)."
 
 [[coluna]]
-nome = "texto_data_inicio"
+nome = "data_inicio"
 nome_na_fonte = ["DT_INICIO_"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do inicio do exantema (manchas vermelhas no corpo). Data do início do exantema."
 
 [[coluna]]
-nome = "texto_data_febre"
+nome = "data_febre"
 nome_na_fonte = ["DT_FEBRE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do inicio da febre. Data do início da febre."
 
 [[coluna]]
 nome = "id_tosse"
 nome_na_fonte = ["ID_TOSSE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (tosse). Informa se o paciente apresentou tosse."
 
 [[coluna]]
 nome = "id_coriza"
 nome_na_fonte = ["ID_CORIZA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (coriza, nariz escorrendo). Informa se o paciente apresentou coriza."
 
 [[coluna]]
 nome = "id_conjunt"
 nome_na_fonte = ["ID_CONJUNT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (conjuntivite, olhos avermelhados). Informa se o paciente apresentou conjuntivite."
 
 [[coluna]]
 nome = "id_artralg"
 nome_na_fonte = ["ID_ARTRALG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (artralgia/artrite, dores nas juntas). Informa se o paciente apresentou artralgia/artrite."
 
 [[coluna]]
 nome = "id_ganglio"
 nome_na_fonte = ["ID_GANGLIO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (presença de gânglios retroauriculares/occ ipitais, caroço atrás da orelha). Informa se o paciente apresentou presença de gânglios retroauriculares/occipitais."
 
 [[coluna]]
 nome = "id_retro"
 nome_na_fonte = ["ID_RETRO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Outros sinais e sintomas (dor retro- auricular, dor acima dos olhos). Informa se o paciente apresentou dor retro auricular."
 
 [[coluna]]
 nome = "id_hospit"
 nome_na_fonte = ["ID_HOSPIT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu hospitalização."
 
 [[coluna]]
-nome = "texto_data_interna"
+nome = "data_interna"
 nome_na_fonte = ["DT_INTERNA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da internação. Informa a data de internação, caso tenha ocorrido."
 
 [[coluna]]
@@ -314,126 +406,151 @@ descricao = "UF. Informe a sigla da UF onde o paciente foi internado."
 nome = "nome_mun_hos"
 nome_na_fonte = ["NM_MUN_HOS"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Nome do município do hospital (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
-nome = "texto_data_col_1"
+nome = "data_col_1"
 nome_na_fonte = ["DT_COL_1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (data da coleta da 1ª amostra s1). Data coleta da 1ª sorologia."
 
 [[coluna]]
-nome = "texto_data_col_2"
+nome = "data_col_2"
 nome_na_fonte = ["DT_COL_2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (data da coleta da 2ª amostra – s2). Data da coleta da 2ª amostra para sorologia."
 
 [[coluna]]
 nome = "id_s1_igm"
 nome_na_fonte = ["ID_S1_IGM"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM s1 para sarampo. Resultado da 1ª amostra para sorologia para sarampo – IgM."
 
 [[coluna]]
 nome = "id_s1_igg"
 nome_na_fonte = ["ID_S1_IGG"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s1 para sarampo. Resultado da 1ª sorologia para sarampo – IgG."
 
 [[coluna]]
 nome = "id_s1_igm_2"
 nome_na_fonte = ["ID_S1_IGM_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM s1 para rubéola. Resultado da 1ª sorologia para rubéola - IgM."
 
 [[coluna]]
 nome = "id_s1_igg_2"
 nome_na_fonte = ["ID_S1_IGG_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s1 para rubéola. Resultado da 1ª sorologia para rubéola – IgG."
 
 [[coluna]]
 nome = "id_s1_ig_1"
 nome_na_fonte = ["ID_S1_IG_1"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM s1 para outras exantemáticas. Resultado da 1ª sorologia para outras exantemáticas - IgM."
 
 [[coluna]]
 nome = "id_s1_ig_2"
 nome_na_fonte = ["ID_S1_IG_2"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s1 para outras exantemáticas. Resultado da 1ª sorologia para outras exantemáticas - IgG."
 
 [[coluna]]
 nome = "id_s2_igm"
 nome_na_fonte = ["ID_S2_IGM"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM s2 para sarampo. Resultado da 2ª sorologia para sarampo – IgM."
 
 [[coluna]]
 nome = "id_s2_igg"
 nome_na_fonte = ["ID_S2_IGG"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s2 para sarampo. Resultado da 2ª sorologia para sarampo - IgG."
 
 [[coluna]]
 nome = "id_s2_igm_2"
 nome_na_fonte = ["ID_S2_IGM_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Doenças exantemáticas (`ID_S2_IGM_`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
 nome = "id_s2_igg_2"
 nome_na_fonte = ["ID_S2_IGG_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s2 para rubéola. Resultado da 2ª sorologia para rubéola - IgG."
 
 [[coluna]]
 nome = "id_s2_ig_1"
 nome_na_fonte = ["ID_S2_IG_1"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM s2 para outras exantemáticas. Resultado da 2ª sorologia para outras exantemáticas - IgM."
 
 [[coluna]]
 nome = "id_s2_ig_2"
 nome_na_fonte = ["ID_S2_IG_2"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG s2 para outras exantemáticas. Resultado da 2ª sorologia para outras exantemáticas – IgG."
 
 [[coluna]]
 nome = "id_re_igm"
 nome_na_fonte = ["ID_RE_IGM"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM re-teste. e."
 
 [[coluna]]
 nome = "id_re_igg"
 nome_na_fonte = ["ID_RE_IGG"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG re-teste para sarampo. e."
 
 [[coluna]]
 nome = "id_re_igm_2"
 nome_na_fonte = ["ID_RE_IGM_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM re-teste para rubéola. Resultado do re-teste de sorologia para rubéola - IgM."
 
 [[coluna]]
 nome = "id_re_igg_2"
 nome_na_fonte = ["ID_RE_IGG_"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG re-teste para rubéola. Resultado do re-teste de sorologia para rubéola - IgG."
 
 [[coluna]]
 nome = "id_re_ig_1"
 nome_na_fonte = ["ID_RE_IG_1"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgM re-teste para outras exantemáticas. Resultado do re-teste de sorologia para outras exantemáticas - IgM."
 
 [[coluna]]
 nome = "id_re_ig_2"
 nome_na_fonte = ["ID_RE_IG_2"]
 tipo = "string"
+dominio = "dominio-sinan/reagente"
 descricao = "Resultado do exame IgG re-teste outras exantemáticas. Resultado do re-teste de sorologia para outras exantemáticas - IgG."
 
 [[coluna]]
@@ -518,6 +635,7 @@ descricao = "Classificação. Classificação final do."
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/critexannet"
 descricao = "Critério de confirmação / descarte. critério utilizado para confirmação ou descarte da suspeita de sarampo ou de rubéola."
 
 [[coluna]]
@@ -530,12 +648,14 @@ descricao = "Motivo do descarte do caso (inferido do nome do campo; sem definiç
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
+dominios_por_epoca = [{dominio = "dominio-sinan/autoctone", desde = "2019"}]
 descricao = "O caso é Autóctone de. a."
 
 [[coluna]]
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufcodigo"
 chave_cruzamento = true
 descricao = "UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado."
 
@@ -543,12 +663,14 @@ descricao = "UF (provável da fonte de infecção). Sigla da unidade federada on
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção). Código do município onde o paciente foi provavelmente infectado. O nome está associado ao código na tabela de municípios."
 
@@ -556,6 +678,7 @@ descricao = "Município (provável da fonte de infecção). Código do municípi
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução do caso. evolução do caso confirmado."
 
 [[coluna]]
@@ -563,6 +686,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito. Data em que ocorreu o óbito."
 
 [[coluna]]
@@ -570,60 +695,80 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do encerramento. Data do encerramento do caso."
 
 [[coluna]]
-nome = "texto_data_desc1"
+nome = "data_desc1"
 nome_na_fonte = ["DT_DESC1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1."
 
 [[coluna]]
-nome = "texto_data_desc2"
+nome = "data_desc2"
 nome_na_fonte = ["DT_DESC2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2."
 
 [[coluna]]
-nome = "texto_data_desc3"
+nome = "data_desc3"
 nome_na_fonte = ["DT_DESC3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3."
 
 [[coluna]]
 nome = "codigo_uf_des1"
 nome_na_fonte = ["CO_UF_DES1"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Informações complementares e observações UF deslocamento 1. 1."
 
 [[coluna]]
 nome = "codigo_uf_des2"
 nome_na_fonte = ["CO_UF_DES2"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Informações complementares e observações UF deslocamento 2. 2."
 
 [[coluna]]
 nome = "codigo_uf_des3"
 nome_na_fonte = ["CO_UF_DES3"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 descricao = "Informações complementares e. 3."
 
 [[coluna]]
 nome = "mun_des1"
 nome_na_fonte = ["MUN_DES1"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Informações complementares e observações Município deslocamento 1. mento_1."
 
 [[coluna]]
 nome = "mun_des2"
 nome_na_fonte = ["MUN_DES2"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Informações complementares e observações Município deslocamento 2. mento_2."
 
 [[coluna]]
 nome = "mun_des3"
 nome_na_fonte = ["MUN_DES3"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Informações complementares e observações Município deslocamento 3. mento_3."
 
 [[coluna]]

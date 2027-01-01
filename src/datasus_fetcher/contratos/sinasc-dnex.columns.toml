@@ -4,17 +4,21 @@
 id = "sinasc-dnex"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_origem_registro"
 nome_na_fonte = ["ORIGEM"]
 tipo = "string"
+dominio = "dominio-sinasc/origem"
 descricao = "Origem do registro (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_estabelecimento"
 nome_na_fonte = ["CODESTAB"]
 tipo = "string"
+dominio = "dominio-comum/cnes26"
+dominios_agrupamento = ["dominio-comum/esfera24", "dominio-comum/esfera26"]
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
 
@@ -22,6 +26,7 @@ descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional
 nome = "codigo_municipio_nascimento"
 nome_na_fonte = ["CODMUNNASC"]
 tipo = "string"
+dominio = "dominio-sinasc/municbr"
 chave_cruzamento = true
 descricao = "Código do município de ocorrência do nascimento (IBGE)."
 
@@ -35,24 +40,29 @@ descricao = "Local de ocorrência do nascimento: 1 hospital; 2 outro estabelecim
 nome = "idade_mae_anos"
 nome_na_fonte = ["IDADEMAE"]
 tipo = "string"
+dominio = "dominio-sinasc/idadet"
+dominios_agrupamento = ["dominio-sinasc/idade5", "dominio-sinasc/idademae", "dominio-sinasc/idadol", "dominio-sinasc/fxidadz", "dominio-sinasc/fxtabnet"]
 descricao = "Idade da mãe."
 
 [[coluna]]
 nome = "codigo_estado_civil_mae"
 nome_na_fonte = ["ESTCIVMAE"]
 tipo = "string"
+dominio = "dominio-sinasc/estciv"
 descricao = "Situação conjugal da mãe."
 
 [[coluna]]
 nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
+dominio = "dominio-sinasc/instruc"
 descricao = "Escolaridade da mãe em anos."
 
 [[coluna]]
 nome = "codigo_ocupacao_mae"
 nome_na_fonte = ["CODOCUPMAE"]
 tipo = "string"
+dominio = "dominio-sinasc/cbo2002"
 descricao = "Ocupação habitual da mãe (CBO)."
 
 [[coluna]]
@@ -78,24 +88,28 @@ descricao = "Código do município de residência. Em caso de óbito fetal, cons
 nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
+dominio = "dominio-sinasc/semanas"
 descricao = "Faixas de semanas de gestação."
 
 [[coluna]]
 nome = "codigo_tipo_gravidez"
 nome_na_fonte = ["GRAVIDEZ"]
 tipo = "string"
+dominio = "dominio-sinasc/gravidez"
 descricao = "Tipo de gravidez."
 
 [[coluna]]
 nome = "codigo_tipo_parto"
 nome_na_fonte = ["PARTO"]
 tipo = "string"
+dominio = "dominio-sinasc/parto"
 descricao = "Tipo de parto."
 
 [[coluna]]
 nome = "faixa_consultas_pre_natal"
 nome_na_fonte = ["CONSULTAS"]
-tipo = "int32"
+tipo = "string"
+dominio = "dominio-sinasc/consult"
 descricao = "Número de consultas de pré-natal (categorias) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -103,6 +117,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
 
 [[coluna]]
@@ -115,6 +131,7 @@ descricao = "Hora do nascimento."
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-sinasc/sexo"
 descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo."
 
 [[coluna]]
@@ -133,6 +150,7 @@ descricao = "Índice de Apgar no 5º minuto."
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACACOR"]
 tipo = "string"
+dominio = "dominio-sinasc/raca"
 descricao = "Cor informada pelo responsável pelas informações do falecido."
 
 [[coluna]]
@@ -146,13 +164,16 @@ descricao = "Peso ao nascer em gramas."
 nome = "codigo_anomalia_congenita"
 nome_na_fonte = ["IDANOMAL"]
 tipo = "string"
+dominio = "dominio-sinasc/idanomal"
 descricao = "Indica se foi detectada anomalia congênita (1 sim; 2 não; 9 ignorado)."
 
 [[coluna]]
 nome = "data_cadastro"
 nome_na_fonte = ["DTCADASTRO"]
 tipo = "date"
-formato = "ddmmaaaa"
+formato = ["ddmmaaaa", "dmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro do óbito."
 
 [[coluna]]
@@ -179,6 +200,8 @@ nome = "data_recebimento"
 nome_na_fonte = ["DTRECEBIM"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do recebimento."
 
 [[coluna]]
@@ -192,6 +215,8 @@ nome = "data_recebimento_original"
 nome_na_fonte = ["DTRECORIGA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo Criado no Tratamento para Data do recebimento original."
 
 [[coluna]]
@@ -204,6 +229,7 @@ descricao = "Naturalidade da mãe (inferido do nome do campo; sem definição na
 nome = "codigo_municipio_naturalidade_mae"
 nome_na_fonte = ["CODMUNNATU"]
 tipo = "string"
+dominio = "dominio-sinasc/municbr"
 chave_cruzamento = true
 descricao = "Código do município de naturalidade do falecido."
 
@@ -217,6 +243,7 @@ descricao = "Código da UF de naturalidade da mãe (inferido do nome do campo; s
 nome = "codigo_escolaridade_mae_2010"
 nome_na_fonte = ["ESCMAE2010"]
 tipo = "string"
+dominio = "dominio-sinasc/esc2010"
 descricao = "Escolaridade 2010. Nível da última série concluída pela mãe."
 
 [[coluna]]
@@ -230,12 +257,15 @@ nome = "data_nascimento_mae"
 nome_na_fonte = ["DTNASCMAE"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da mãe."
 
 [[coluna]]
 nome = "codigo_raca_cor_mae"
 nome_na_fonte = ["RACACORMAE"]
 tipo = "string"
+dominio = "dominio-sinasc/raca"
 descricao = "Raça/cor da mãe."
 
 [[coluna]]
@@ -248,12 +278,14 @@ descricao = "Número de gestações anteriores."
 nome = "partos_normais_codigo"
 nome_na_fonte = ["QTDPARTNOR"]
 tipo = "string"
+dominio = "dominio-sinasc/parton"
 descricao = "Número de partos vaginais anteriores."
 
 [[coluna]]
 nome = "partos_cesareos_codigo"
 nome_na_fonte = ["QTDPARTCES"]
 tipo = "string"
+dominio = "dominio-sinasc/parton"
 descricao = "Número de partos cesáreos anteriores."
 
 [[coluna]]
@@ -267,18 +299,22 @@ nome = "data_ultima_menstruacao"
 nome_na_fonte = ["DTULTMENST"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da última menstruação (DUM)."
 
 [[coluna]]
 nome = "semanas_gestacao_codigo"
 nome_na_fonte = ["SEMAGESTAC"]
 tipo = "string"
+dominio = "dominio-sinasc/semadum"
 descricao = "Semanas de gestação com dois algarismos."
 
 [[coluna]]
 nome = "tipo_metodo_estimativa_gestacao"
 nome_na_fonte = ["TPMETESTIM"]
 tipo = "string"
+dominio = "dominio-sinasc/tpmetodo"
 descricao = "Método usado para estimar a idade gestacional."
 
 [[coluna]]
@@ -291,30 +327,35 @@ descricao = "Número de consultas de pré-natal (categorias) (inferido do nome d
 nome = "mes_inicio_pre_natal_codigo"
 nome_na_fonte = ["MESPRENAT"]
 tipo = "string"
+dominio = "dominio-comum/megest"
 descricao = "Mês de gestação em que o pré-natal começou."
 
 [[coluna]]
 nome = "tipo_apresentacao_recem_nascido"
 nome_na_fonte = ["TPAPRESENT"]
 tipo = "string"
+dominio = "dominio-sinasc/parapre"
 descricao = "Tipo de apresentação do recém-nascido (cefálico, pélvico ou transverso)."
 
 [[coluna]]
 nome = "codigo_trabalho_parto_induzido"
 nome_na_fonte = ["STTRABPART"]
 tipo = "string"
+dominio = "dominio-sinasc/anomal"
 descricao = "Trabalho de parto induzido (1 sim; 2 não; 3 não se aplica)."
 
 [[coluna]]
 nome = "codigo_cesarea_antes_trabalho_parto"
 nome_na_fonte = ["STCESPARTO"]
 tipo = "string"
+dominio = "dominio-sinasc/stparto"
 descricao = "Cesárea ocorreu antes do trabalho de parto (1 sim; 2 não; 3 não se aplica)."
 
 [[coluna]]
 nome = "tipo_assistencia_nascimento"
 nome_na_fonte = ["TPNASCASSI"]
 tipo = "string"
+dominio = "dominio-sinasc/tpassist"
 descricao = "Nascimento assistido por (médico, enfermeira/obstetriz, parteira ou outro)."
 
 [[coluna]]
@@ -334,12 +375,15 @@ nome = "data_declaracao"
 nome_na_fonte = ["DTDECLARAC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da declaração de nascido vivo."
 
 [[coluna]]
 nome = "codigo_escolaridade_mae_agregada"
 nome_na_fonte = ["ESCMAEAGR1"]
 tipo = "string"
+dominio = "dominio-sinasc/escagr1"
 descricao = "Escolaridade da mãe agregada (ormulário a partir de 2010)."
 
 [[coluna]]
@@ -358,12 +402,14 @@ descricao = "Indicador de formulário novo da DN (campo interno) (inferido do no
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["CODPAISRES"]
 tipo = "string"
+dominio = "dominio-sinasc/pais"
 descricao = "Código do país de residência da mãe (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
 nome = "codigo_grupo_robson"
 nome_na_fonte = ["TPROBSON"]
 tipo = "string"
+dominio = "dominio-sinasc/robson"
 descricao = "Grupo de Robson (classificação de partos por perfil obstétrico)."
 
 [[coluna]]
@@ -376,6 +422,7 @@ descricao = "Indica se a mãe teve gestações anteriores (0 nulípara; 1 multí
 nome = "indice_kotelchuck"
 nome_na_fonte = ["KOTELCHUCK"]
 tipo = "string"
+dominio = "dominio-sinasc/kotelchuck"
 descricao = "Índice de Kotelchuck de adequação do pré-natal (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

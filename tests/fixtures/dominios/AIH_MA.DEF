@@ -1,0 +1,85 @@
+;Movimento de AIH - Maranhão
+AD:\MA\MA\MA*.DBC
+NMUNICMA.CNV
+DMunicípio MA,    MUNIC_MOV, 1,      MUNICMA.CNV
+SMunicípio MA,    MUNIC_MOV, 1,      MUNICMA.CNV
+DMicrorreg MA,    MUNIC_MOV, 1,      MICROMA.CNV
+SMicrorreg MA,    MUNIC_MOV, 1,      MICROMA.CNV
+DMesorreg  MA,    MUNIC_MOV, 1,      MESOMA.CNV
+SMesorreg  MA,    MUNIC_MOV, 1,      MESOMA.CNV
+DHospital,        CGC_HOSP,  RAZAO,  D:\MA\CHMA.DBF
+SHospital,        CGC_HOSP,  RAZAO,  D:\MA\CHMA.DBF
+DNatureza,        NATUREZA,  1,      NATUREZA.CNV
+SNatureza,        NATUREZA,  1,      NATUREZA.CNV
+CNatureza,        NATUREZA,  1,      NATUREZC.CNV
+TEspecialidade,   ESPEC,     1,      ESPECIAL.CNV
+SEspecialidade,   ESPEC,     1,      ESPECIAL.CNV
+LProced Realiz,   PROC_REA,  IP_DSCR,D:\TABELAS\PROC.DBF
+SProced Realiz,   PROC_REA,  IP_DSCR,D:\TABELAS\PROC.DBF
+DGrupo Proc Real, PROC_REA,  1,      GRUPOPRC.CNV
+SGrupo Proc Real, PROC_REA,  1,      GRUPOPRC.CNV
+LProced Solic,    PROC_SOL,  IP_DSCR,D:\TABELAS\PROC.DBF
+SProced Solic,    PROC_SOL,  IP_DSCR,D:\TABELAS\PROC.DBF
+DGrupo Proc Solic,PROC_SOL,  1,      GRUPOPRC.CNV
+SGrupo Proc Solic,PROC_SOL,  1,      GRUPOPRC.CNV
+TCobrança,        COBRANCA,  1,      COBRANCA.CNV
+SCobrança,        COBRANCA,  1,      COBRANCA.CNV
+LCobrança Detalh, COBRANCA,  1,      COBRDET.CNV
+DUF Res,          MUNIC_RES, 1,      UFIBGE.CNV
+SUF Res,          MUNIC_RES, 1,      UFIBGE.CNV
+CUF Res,          MUNIC_RES, 1,      UFIBGEC.CNV
+LMunic Res BR,    MUNIC_RES, 1,      MUNICBR.CNV
+SMunic Res BR,    MUNIC_RES, 1,      MUNICBR.CNV
+DMicro Res BR,    MUNIC_RES, 1,      MICROBR.CNV
+SMicro Res BR,    MUNIC_RES, 1,      MICROBR.CNV
+DMeso  Res BR,    MUNIC_RES, 1,      MESOBR.CNV
+SMeso  Res BR,    MUNIC_RES, 1,      MESOBR.CNV
+DMunic Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+SMunic Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+DMicro Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+SMicro Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+DMeso  Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+SMeso  Res MA,    MUNIC_RES, 1,      MUNICMA.CNV
+DCID Capítulos,   DIAG_PRINC,1,      CAUSCAPB.CNV
+SCID Capítulos,   DIAG_PRINC,1,      CAUSCAPB.CNV
+LCID 3 dígitos,   DIAG_PRINC,1,      CAUSA3D.CNV
+SCID 3 dígitos,   DIAG_PRINC,1,      CAUSA3D.CNV
+TSexo,            SEXO,      1,      SEXO.CNV
+SSexo,            SEXO,      1,      SEXO.CNV
+TFaixa Etária (5),COD_IDADE, 1,      IDADEBAS.CNV
+TFaixa Etária (9),COD_IDADE, 1,      IDADEPUB.CNV
+SFaixa Etária (9),COD_IDADE, 1,      IDADEPUB.CNV
+TTipo AIH,        IDENT,     1,      IDENT.CNV
+STipo AIH,        IDENT,     1,      IDENT.CNV
+TCarát Intern,    CAR_INT,   1,      CARINT.CNV
+SCarát Intern,    CAR_INT,   1,      CARINT.CNV
+TAno Apresent,    ANO_APRES, 1,      ANO.CNV
+SAno Apresent,    ANO_APRES, 1,      ANO.CNV
+TMês Apresent,    DEC_APRES, 1,      MESES.CNV
+SMês Apresent,    DEC_APRES, 1,      MESES.CNV
+TAno Intern,      DT_INTER,  1,      ANO.CNV
+SAno Intern,      DT_INTER,  1,      ANO.CNV
+TMês Intern,      DT_INTER,  3,      MESES.CNV
+SMês Intern,      DT_INTER,  3,      MESES.CNV
+TAno Saída,       DT_SAIDA,  1,      ANO.CNV
+SAno Saída,       DT_SAIDA,  1,      ANO.CNV
+TMês Saída,       DT_SAIDA,  3,      MESES.CNV
+SMês Saída,       DT_SAIDA,  3,      MESES.CNV
+IValor Total,     VAL_TOT
+IValor SH,        VAL_SH
+IValor SP,        VAL_SP
+IValor SADT,      VAL_SADT
+IValor Taxas,     VAL_TAXAS
+IValor MatMed,    VAL_MATMED
+IValor UTI,       VAL_UTI
+IValor Acomp,     VAL_ACOMP
+IValor RecNato,   VAL_RN
+IValor PermMaior, VAL_PM
+IValor ÓrtPrót,   VAL_ORTP
+IValor Sangue,    VAL_SANGUE
+TPermanência,     DIAS_PERM, 2,      PERM.CNV
+SPermanência,     DIAS_PERM, 2,      PERM.CNV
+IPermanência,     DIAS_PERM
+IDiárias de UTI,  UTI_TOTAL
+DNúm Processam,   NUM_PROC,  1,      NUMPROC.CNV
+SNúm Processam,   NUM_PROC,  1,      NUMPROC.CNV

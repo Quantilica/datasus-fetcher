@@ -4,6 +4,7 @@
 id = "resp"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_sequencial"
@@ -16,6 +17,8 @@ nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de preenchimento do formulário de notificação."
 
 [[coluna]]
@@ -28,6 +31,7 @@ descricao = "Ano da notificação (quatro dígitos)."
 nome = "tipo_notificacao"
 nome_na_fonte = ["TP_NOTIFIC"]
 tipo = "string"
+dominio = "dominio-resp/tp_notific"
 descricao = "Tipo de notificação (1 a 6 conforme classificação do RESP)."
 
 [[coluna]]
@@ -35,6 +39,8 @@ nome = "data_nascimento_mae"
 nome_na_fonte = ["DT_NASCMAE"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da gestante ou mãe."
 
 [[coluna]]
@@ -48,18 +54,22 @@ descricao = "Idade da gestante ou mãe em anos."
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACACOR"]
 tipo = "string"
+dominio = "dominio-resp/raca_cor"
 descricao = "Código de cor ou raça declarada (1 branca, 2 negra, 3 amarela, 4 parda, 5 indígena, 9 ignorado)."
 
 [[coluna]]
 nome = "codigo_regiao_residencia"
 nome_na_fonte = ["REGIAORES"]
 tipo = "string"
+dominio = "dominio-resp/regiao"
 descricao = "Código IBGE da macrorregião de residência (ou N quando não informado)."
 
 [[coluna]]
 nome = "codigo_uf_residencia"
 nome_na_fonte = ["UFRES"]
 tipo = "string"
+dominio = "dominio-resp/uf"
+dominios_agrupamento = ["dominio-resp/ufreg"]
 chave_cruzamento = true
 descricao = "Código IBGE da UF de residência da gestante ou mãe (ou NÃ quando não informado)."
 
@@ -67,6 +77,7 @@ descricao = "Código IBGE da UF de residência da gestante ou mãe (ou NÃ quand
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["CODMUNRES"]
 tipo = "string"
+dominio = "dominio-resp/municbr"
 chave_cruzamento = true
 descricao = "Código IBGE do município de residência da gestante ou mãe (ou NÃO INFO)."
 
@@ -86,7 +97,9 @@ descricao = "Sexo da criança, recém-nascido, feto ou natimorto (1 masculino, 2
 nome = "data_nascimento"
 nome_na_fonte = ["DT_NASC"]
 tipo = "date"
-formato = "ymd"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento da criança, recém-nascido ou feto."
 
 [[coluna]]
@@ -129,6 +142,7 @@ descricao = "Circunferência craniana intrauterina em centímetros."
 nome = "codigo_microcefalia"
 nome_na_fonte = ["MICROCEFAL"]
 tipo = "string"
+dominio = "dominio-resp/microcefal"
 descricao = "Tipo de alteração congênita detectada (1 a 4 ou 9)."
 
 [[coluna]]
@@ -172,12 +186,14 @@ descricao = "Idade gestacional em semanas na detecção da alteração congênit
 nome = "codigo_gravidez"
 nome_na_fonte = ["GRAVIDEZ"]
 tipo = "string"
+dominio = "dominio-resp/gravidez"
 descricao = "Tipo de gravidez (1 única, 2 dupla, 3 tripla ou mais, 9 ignorado)."
 
 [[coluna]]
 nome = "codigo_classificacao_feto"
 nome_na_fonte = ["CLASS_FETO"]
 tipo = "string"
+dominio = "dominio-resp/class_feto"
 descricao = "Classificação quanto ao período gestacional no parto (1 pré-termo, 2 a termo, 3 pós-termo)."
 
 [[coluna]]
@@ -185,18 +201,22 @@ nome = "data_sintoma"
 nome_na_fonte = ["DT_SINTOMA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data provável de início dos sintomas da gestante ou mãe."
 
 [[coluna]]
 nome = "codigo_febre_gestacao"
 nome_na_fonte = ["FEBRE_GES"]
 tipo = "string"
+dominio = "dominio-resp/sim_nao"
 descricao = "Ocorrência de febre na gestação (1 sim, 2 não, 9 ignorado)."
 
 [[coluna]]
 nome = "codigo_exantema_gestacao"
 nome_na_fonte = ["EXANT_GES"]
 tipo = "string"
+dominio = "dominio-resp/exant_ges"
 descricao = "Ocorrência de exantema na gestação (1 a 3 trimestre, 4 não lembra, 5 não apresentou, 9 não sabe)."
 
 [[coluna]]
@@ -267,6 +287,7 @@ descricao = "Indica se foi informado acometimento neurológico durante a gestaç
 nome = "codigo_exame_storch"
 nome_na_fonte = ["EXA_TORSCH"]
 tipo = "string"
+dominio = "dominio-resp/sim_nao"
 descricao = "Diagnóstico laboratorial materno para STORCH (1 sim, 2 não, 9 ignorado)."
 
 [[coluna]]
@@ -335,12 +356,14 @@ descricao = "Resultado materno de PCR para vírus Zika."
 nome = "codigo_historico_arbovirose"
 nome_na_fonte = ["HIST_ARBOV"]
 tipo = "string"
+dominio = "dominio-resp/hist_arbov"
 descricao = "Histórico de infecção recente por outros arbovírus (1 dengue, 2 chikungunya, 3 ambos, 4 sem histórico, 9 ignorado)."
 
 [[coluna]]
 nome = "codigo_historico_malformacao"
 nome_na_fonte = ["HIST_MALFO"]
 tipo = "string"
+dominio = "dominio-resp/sim_nao"
 descricao = "Histórico familiar de malformação congênita (1 sim, 2 não, 9 ignorado)."
 
 [[coluna]]
@@ -415,6 +438,7 @@ descricao = "Resultado do recém-nascido de PCR para vírus Zika."
 nome = "codigo_exame_ultrassom"
 nome_na_fonte = ["EXAME_USS"]
 tipo = "string"
+dominio = "dominio-resp/rexame"
 descricao = "Resultado da ultrassonografia na gestação."
 
 [[coluna]]
@@ -422,12 +446,15 @@ nome = "data_ultrassom"
 nome_na_fonte = ["DT_USS"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ultrassonografia realizada na gestação."
 
 [[coluna]]
 nome = "codigo_exame_transfontanela"
 nome_na_fonte = ["EXA_TRANSF"]
 tipo = "string"
+dominio = "dominio-resp/rexame"
 descricao = "Resultado da ultrassonografia transfontanela."
 
 [[coluna]]
@@ -435,12 +462,15 @@ nome = "data_transfontanela"
 nome_na_fonte = ["DT_TRANSF"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ultrassonografia transfontanela."
 
 [[coluna]]
 nome = "codigo_exame_tomografia"
 nome_na_fonte = ["EXAME_TC"]
 tipo = "string"
+dominio = "dominio-resp/rexame"
 descricao = "Resultado da tomografia computadorizada."
 
 [[coluna]]
@@ -448,12 +478,15 @@ nome = "data_tomografia"
 nome_na_fonte = ["DT_TC"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da tomografia computadorizada."
 
 [[coluna]]
 nome = "codigo_exame_ressonancia"
 nome_na_fonte = ["EXAME_RS"]
 tipo = "string"
+dominio = "dominio-resp/rexame"
 descricao = "Resultado da ressonância magnética."
 
 [[coluna]]
@@ -461,18 +494,23 @@ nome = "data_ressonancia"
 nome_na_fonte = ["DT_RS"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da ressonância magnética."
 
 [[coluna]]
 nome = "codigo_regiao_notificacao"
 nome_na_fonte = ["REGIAONOT"]
 tipo = "string"
+dominio = "dominio-resp/regiao"
 descricao = "Código IBGE da macrorregião do local de notificação (1 a 5)."
 
 [[coluna]]
 nome = "codigo_uf_notificacao"
 nome_na_fonte = ["UFNOT"]
 tipo = "string"
+dominio = "dominio-resp/uf"
+dominios_agrupamento = ["dominio-resp/ufreg"]
 chave_cruzamento = true
 descricao = "Código IBGE da UF do local de notificação."
 
@@ -480,6 +518,7 @@ descricao = "Código IBGE da UF do local de notificação."
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["CODMUNNOT"]
 tipo = "string"
+dominio = "dominio-resp/municbr"
 chave_cruzamento = true
 descricao = "Código IBGE do município do local de notificação."
 
@@ -487,19 +526,23 @@ descricao = "Código IBGE do município do local de notificação."
 nome = "codigo_obito"
 nome_na_fonte = ["ST_OBITO"]
 tipo = "string"
+dominio = "dominio-resp/sim_nao"
 descricao = "Evolução para óbito (1 sim, 2 não, 9 ignorado)."
 
 [[coluna]]
 nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
-formato = "ymd"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito."
 
 [[coluna]]
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSIFIN"]
 tipo = "string"
+dominio = "dominio-resp/classifin"
 descricao = "Classificação final do caso (1 confirmado a 6 excluído)."
 
 [[coluna]]
@@ -512,12 +555,14 @@ descricao = "Etiologia identificada (1 Zika, 2 STORCH, 3 coinfecção, 4 desconh
 nome = "criterio_classificacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-resp/criterio"
 descricao = "Vetor de indicadores (S/N) dos critérios utilizados na classificação final."
 
 [[coluna]]
 nome = "codigo_situacao_notificacao"
 nome_na_fonte = ["STATUS_NOT"]
 tipo = "string"
+dominio = "dominio-resp/status_not"
 descricao = "Situação do registro (1 ativo, 2 reativado, 3 inativo)."
 
 [[coluna]]
@@ -525,6 +570,8 @@ nome = "data_ultima_alteracao"
 nome_na_fonte = ["DT_ULT_ALT"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da última atualização do registro."
 
 [[coluna]]

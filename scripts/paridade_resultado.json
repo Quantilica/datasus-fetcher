@@ -1,0 +1,998 @@
+{
+ "arquivos": {
+  "pulado_base": 29,
+  "comparado": 1094,
+  "antes_recusado": 12
+ },
+ "eras": {
+  "era:sinan-2000-2006": 8,
+  "era:sih-1992-1997": 10,
+  "era:sim-cid09": 10,
+  "era:sia-1994-1999": 10
+ },
+ "uf_grande": 41,
+ "por_categoria": {
+  "coluna_nova": 2794,
+  "sentinela_deixou_de_anular": 1370608,
+  "coluna_renomeada": 3452,
+  "texto_promovido_a_data": 3428722,
+  "texto_nao_converte": 658320,
+  "arquivo_antes_recusado": 12,
+  "data_fora_da_faixa": 45597,
+  "texto_virou_derivada": 3320
+ },
+ "por_dataset": {
+  "base-populacional-ibge-pop": {
+   "arquivos": 9,
+   "linhas": 0
+  },
+  "base-populacional-ibge-pops": {
+   "arquivos": 9,
+   "linhas": 0
+  },
+  "base-populacional-ibge-popt": {
+   "arquivos": 9,
+   "linhas": 0
+  },
+  "base-territorial": {
+   "arquivos": 1,
+   "linhas": 0
+  },
+  "base-territorial-conversao": {
+   "arquivos": 1,
+   "linhas": 0
+  },
+  "cih-cr": {
+   "arquivos": 10,
+   "linhas": 119327,
+   "coluna_nova": 30,
+   "sentinela_deixou_de_anular": 6
+  },
+  "ciha": {
+   "arquivos": 10,
+   "linhas": 592425,
+   "coluna_nova": 30
+  },
+  "cnes-dc": {
+   "arquivos": 10,
+   "linhas": 1492,
+   "coluna_nova": 0
+  },
+  "cnes-ee": {
+   "arquivos": 10,
+   "linhas": 54,
+   "coluna_renomeada": 10,
+   "coluna_nova": 20
+  },
+  "cnes-ef": {
+   "arquivos": 10,
+   "linhas": 167,
+   "coluna_renomeada": 10,
+   "coluna_nova": 20,
+   "sentinela_deixou_de_anular": 1
+  },
+  "cnes-ep": {
+   "arquivos": 10,
+   "linhas": 10522,
+   "coluna_renomeada": 10,
+   "texto_promovido_a_data": 10509,
+   "coluna_nova": 10,
+   "sentinela_deixou_de_anular": 31,
+   "texto_nao_converte": 13
+  },
+  "cnes-eq": {
+   "arquivos": 10,
+   "linhas": 214081,
+   "coluna_nova": 0
+  },
+  "cnes-gm": {
+   "arquivos": 15,
+   "linhas": 108,
+   "coluna_renomeada": 15,
+   "coluna_nova": 30
+  },
+  "cnes-hb": {
+   "arquivos": 15,
+   "linhas": 6570,
+   "coluna_renomeada": 15,
+   "coluna_nova": 30,
+   "sentinela_deixou_de_anular": 90
+  },
+  "cnes-in": {
+   "arquivos": 10,
+   "linhas": 1159,
+   "sentinela_deixou_de_anular": 2,
+   "coluna_renomeada": 10,
+   "coluna_nova": 20
+  },
+  "cnes-lt": {
+   "arquivos": 10,
+   "linhas": 10896,
+   "coluna_nova": 0
+  },
+  "cnes-pf": {
+   "arquivos": 10,
+   "linhas": 639913,
+   "coluna_nova": 0,
+   "sentinela_deixou_de_anular": 30
+  },
+  "cnes-rc": {
+   "arquivos": 15,
+   "linhas": 2196,
+   "coluna_renomeada": 15,
+   "coluna_nova": 30,
+   "sentinela_deixou_de_anular": 14
+  },
+  "cnes-sr": {
+   "arquivos": 10,
+   "linhas": 155853,
+   "coluna_nova": 0
+  },
+  "cnes-st": {
+   "arquivos": 15,
+   "linhas": 92928,
+   "coluna_renomeada": 39,
+   "coluna_nova": 0,
+   "sentinela_deixou_de_anular": 606,
+   "texto_promovido_a_data": 124,
+   "arquivo_antes_recusado": 2,
+   "data_fora_da_faixa": 2
+  },
+  "pce": {
+   "arquivos": 10,
+   "linhas": 6942,
+   "coluna_nova": 0
+  },
+  "po": {
+   "arquivos": 9,
+   "linhas": 3682155,
+   "coluna_nova": 9
+  },
+  "resp": {
+   "arquivos": 10,
+   "linhas": 256,
+   "coluna_nova": 0
+  },
+  "sia-ab": {
+   "arquivos": 15,
+   "linhas": 925,
+   "coluna_renomeada": 30,
+   "texto_promovido_a_data": 767,
+   "coluna_nova": 45
+  },
+  "sia-abo": {
+   "arquivos": 15,
+   "linhas": 2061,
+   "coluna_renomeada": 30,
+   "texto_promovido_a_data": 1916,
+   "coluna_nova": 45,
+   "data_fora_da_faixa": 1
+  },
+  "sia-acf": {
+   "arquivos": 15,
+   "linhas": 874,
+   "coluna_renomeada": 15,
+   "texto_promovido_a_data": 866,
+   "coluna_nova": 45
+  },
+  "sia-ad": {
+   "arquivos": 15,
+   "linhas": 66901,
+   "sentinela_deixou_de_anular": 46,
+   "coluna_renomeada": 15,
+   "texto_promovido_a_data": 55920,
+   "texto_nao_converte": 18,
+   "data_fora_da_faixa": 14,
+   "coluna_nova": 45
+  },
+  "sia-am": {
+   "arquivos": 15,
+   "linhas": 827525,
+   "coluna_renomeada": 15,
+   "texto_promovido_a_data": 120391,
+   "texto_nao_converte": 12,
+   "data_fora_da_faixa": 2,
+   "coluna_nova": 45,
+   "sentinela_deixou_de_anular": 4
+  },
+  "sia-an": {
+   "arquivos": 15,
+   "linhas": 25774,
+   "arquivo_antes_recusado": 4,
+   "coluna_renomeada": 11,
+   "texto_promovido_a_data": 21588,
+   "coluna_nova": 33,
+   "texto_nao_converte": 2,
+   "data_fora_da_faixa": 11,
+   "sentinela_deixou_de_anular": 387
+  },
+  "sia-aq": {
+   "arquivos": 15,
+   "linhas": 84237,
+   "coluna_renomeada": 13,
+   "texto_promovido_a_data": 76020,
+   "data_fora_da_faixa": 43,
+   "coluna_nova": 39,
+   "arquivo_antes_recusado": 2,
+   "texto_nao_converte": 1
+  },
+  "sia-ar": {
+   "arquivos": 15,
+   "linhas": 6886,
+   "coluna_renomeada": 24,
+   "texto_promovido_a_data": 1645,
+   "coluna_nova": 36,
+   "texto_nao_converte": 1,
+   "arquivo_antes_recusado": 3,
+   "data_fora_da_faixa": 2,
+   "sentinela_deixou_de_anular": 16
+  },
+  "sia-atd": {
+   "arquivos": 15,
+   "linhas": 33966,
+   "coluna_renomeada": 15,
+   "texto_promovido_a_data": 32638,
+   "coluna_nova": 45,
+   "data_fora_da_faixa": 11
+  },
+  "sia-pa": {
+   "arquivos": 20,
+   "linhas": 2763580,
+   "coluna_renomeada": 28,
+   "texto_promovido_a_data": 489798,
+   "coluna_nova": 6,
+   "sentinela_deixou_de_anular": 1359338
+  },
+  "sia-ps": {
+   "arquivos": 15,
+   "linhas": 413434,
+   "coluna_renomeada": 15,
+   "coluna_nova": 60,
+   "data_fora_da_faixa": 294,
+   "texto_virou_derivada": 3305,
+   "sentinela_deixou_de_anular": 3922
+  },
+  "sia-sad": {
+   "arquivos": 15,
+   "linhas": 47321,
+   "coluna_renomeada": 14,
+   "coluna_nova": 56,
+   "data_fora_da_faixa": 10,
+   "texto_virou_derivada": 15,
+   "arquivo_antes_recusado": 1
+  },
+  "sih-er": {
+   "arquivos": 10,
+   "linhas": 16842,
+   "coluna_nova": 0
+  },
+  "sih-rd": {
+   "arquivos": 20,
+   "linhas": 907209,
+   "coluna_renomeada": 27,
+   "texto_promovido_a_data": 874073,
+   "texto_nao_converte": 33174,
+   "coluna_nova": 60,
+   "sentinela_deixou_de_anular": 5726
+  },
+  "sih-rj": {
+   "arquivos": 10,
+   "linhas": 18701,
+   "coluna_renomeada": 10,
+   "coluna_nova": 30
+  },
+  "sih-sp": {
+   "arquivos": 10,
+   "linhas": 2795688,
+   "coluna_nova": 0
+  },
+  "sim-do-cid09": {
+   "arquivos": 20,
+   "linhas": 666142,
+   "coluna_nova": 120
+  },
+  "sim-do-cid10": {
+   "arquivos": 10,
+   "linhas": 326916,
+   "coluna_nova": 50,
+   "coluna_renomeada": 8,
+   "texto_promovido_a_data": 312426,
+   "sentinela_deixou_de_anular": 1,
+   "texto_nao_converte": 10
+  },
+  "sim-doext-cid09": {
+   "arquivos": 9,
+   "linhas": 790531,
+   "coluna_nova": 54,
+   "sentinela_deixou_de_anular": 1
+  },
+  "sim-doext-cid10": {
+   "arquivos": 9,
+   "linhas": 1233304,
+   "coluna_nova": 45,
+   "sentinela_deixou_de_anular": 317,
+   "coluna_renomeada": 7,
+   "texto_promovido_a_data": 866940,
+   "texto_nao_converte": 24,
+   "data_fora_da_faixa": 7
+  },
+  "sim-dofet-cid09": {
+   "arquivos": 9,
+   "linhas": 461566,
+   "coluna_nova": 54
+  },
+  "sim-dofet-cid10": {
+   "arquivos": 9,
+   "linhas": 303194,
+   "coluna_nova": 45,
+   "sentinela_deixou_de_anular": 4,
+   "coluna_renomeada": 9,
+   "texto_promovido_a_data": 183284,
+   "texto_nao_converte": 4
+  },
+  "sim-doinf-cid09": {
+   "arquivos": 9,
+   "linhas": 1202464,
+   "coluna_nova": 54
+  },
+  "sim-doinf-cid10": {
+   "arquivos": 9,
+   "linhas": 437301,
+   "coluna_nova": 45,
+   "sentinela_deixou_de_anular": 36,
+   "coluna_renomeada": 7,
+   "texto_promovido_a_data": 231941,
+   "texto_nao_converte": 4,
+   "data_fora_da_faixa": 1
+  },
+  "sim-domat-cid10": {
+   "arquivos": 9,
+   "linhas": 14737,
+   "coluna_nova": 45,
+   "coluna_renomeada": 7,
+   "texto_promovido_a_data": 9673,
+   "sentinela_deixou_de_anular": 1
+  },
+  "sim-dorext-cid10": {
+   "arquivos": 9,
+   "linhas": 3992,
+   "coluna_renomeada": 9,
+   "texto_promovido_a_data": 3976,
+   "coluna_nova": 45
+  },
+  "sinan-acbi": {
+   "arquivos": 9,
+   "linhas": 443293,
+   "coluna_renomeada": 18,
+   "coluna_nova": 27,
+   "texto_nao_converte": 104
+  },
+  "sinan-acgr": {
+   "arquivos": 8,
+   "linhas": 824911,
+   "coluna_renomeada": 24,
+   "coluna_nova": 24,
+   "texto_nao_converte": 231
+  },
+  "sinan-aida": {
+   "arquivos": 9,
+   "linhas": 352886,
+   "coluna_renomeada": 27,
+   "texto_nao_converte": 90,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 6
+  },
+  "sinan-aidc": {
+   "arquivos": 9,
+   "linhas": 5074,
+   "coluna_renomeada": 45,
+   "coluna_nova": 27
+  },
+  "sinan-anim": {
+   "arquivos": 9,
+   "linhas": 1865366,
+   "coluna_renomeada": 9,
+   "data_fora_da_faixa": 53,
+   "coluna_nova": 27,
+   "sentinela_deixou_de_anular": 1
+  },
+  "sinan-antr": {
+   "arquivos": 5,
+   "linhas": 2331726,
+   "coluna_renomeada": 47,
+   "texto_nao_converte": 639,
+   "coluna_nova": 15,
+   "sentinela_deixou_de_anular": 1,
+   "data_fora_da_faixa": 183
+  },
+  "sinan-botu": {
+   "arquivos": 9,
+   "linhas": 276,
+   "coluna_renomeada": 75,
+   "coluna_nova": 27
+  },
+  "sinan-canc": {
+   "arquivos": 9,
+   "linhas": 5177,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27
+  },
+  "sinan-chag": {
+   "arquivos": 9,
+   "linhas": 28489,
+   "coluna_renomeada": 78,
+   "coluna_nova": 27,
+   "texto_nao_converte": 2303,
+   "data_fora_da_faixa": 1
+  },
+  "sinan-chik": {
+   "arquivos": 9,
+   "linhas": 1751297,
+   "coluna_renomeada": 99,
+   "coluna_nova": 27,
+   "texto_nao_converte": 135,
+   "data_fora_da_faixa": 2
+  },
+  "sinan-cole": {
+   "arquivos": 9,
+   "linhas": 1,
+   "coluna_renomeada": 75,
+   "coluna_nova": 27
+  },
+  "sinan-coqu": {
+   "arquivos": 9,
+   "linhas": 81118,
+   "coluna_renomeada": 108,
+   "coluna_nova": 27,
+   "texto_nao_converte": 1
+  },
+  "sinan-deng": {
+   "arquivos": 7,
+   "linhas": 2788403,
+   "coluna_renomeada": 82,
+   "texto_nao_converte": 373,
+   "coluna_nova": 21,
+   "data_fora_da_faixa": 17
+  },
+  "sinan-derm": {
+   "arquivos": 9,
+   "linhas": 5099,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-dift": {
+   "arquivos": 9,
+   "linhas": 510,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27
+  },
+  "sinan-espo": {
+   "arquivos": 9,
+   "linhas": 24877,
+   "coluna_renomeada": 18,
+   "coluna_nova": 0
+  },
+  "sinan-esqu": {
+   "arquivos": 9,
+   "linhas": 91651,
+   "coluna_renomeada": 72,
+   "data_fora_da_faixa": 2,
+   "coluna_nova": 27,
+   "texto_nao_converte": 6,
+   "sentinela_deixou_de_anular": 1
+  },
+  "sinan-exan": {
+   "arquivos": 9,
+   "linhas": 116879,
+   "coluna_renomeada": 144,
+   "data_fora_da_faixa": 52,
+   "texto_nao_converte": 456,
+   "coluna_nova": 27
+  },
+  "sinan-fmac": {
+   "arquivos": 9,
+   "linhas": 30844,
+   "coluna_renomeada": 38,
+   "coluna_nova": 27
+  },
+  "sinan-ftif": {
+   "arquivos": 9,
+   "linhas": 4838,
+   "coluna_renomeada": 207,
+   "coluna_nova": 27,
+   "sentinela_deixou_de_anular": 1
+  },
+  "sinan-hans": {
+   "arquivos": 10,
+   "linhas": 431572,
+   "coluna_renomeada": 80,
+   "texto_nao_converte": 25751,
+   "coluna_nova": 30,
+   "data_fora_da_faixa": 4
+  },
+  "sinan-hant": {
+   "arquivos": 11,
+   "linhas": 7887,
+   "coluna_renomeada": 102,
+   "texto_promovido_a_data": 2736,
+   "texto_nao_converte": 411,
+   "coluna_nova": 33
+  },
+  "sinan-hepa": {
+   "arquivos": 9,
+   "linhas": 343785,
+   "coluna_renomeada": 27,
+   "texto_nao_converte": 202,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 1
+  },
+  "sinan-hiva": {
+   "arquivos": 9,
+   "linhas": 275535,
+   "coluna_renomeada": 27,
+   "texto_nao_converte": 37,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 3
+  },
+  "sinan-hivc": {
+   "arquivos": 9,
+   "linhas": 1218,
+   "coluna_renomeada": 45,
+   "coluna_nova": 27
+  },
+  "sinan-hive": {
+   "arquivos": 9,
+   "linhas": 67051,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-hivg": {
+   "arquivos": 9,
+   "linhas": 68014,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-iexo": {
+   "arquivos": 9,
+   "linhas": 997400,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27,
+   "sentinela_deixou_de_anular": 8
+  },
+  "sinan-leiv": {
+   "arquivos": 9,
+   "linhas": 71218,
+   "coluna_renomeada": 36,
+   "texto_promovido_a_data": 613,
+   "texto_nao_converte": 9379,
+   "coluna_nova": 27
+  },
+  "sinan-lept": {
+   "arquivos": 9,
+   "linhas": 142435,
+   "coluna_renomeada": 93,
+   "texto_nao_converte": 50,
+   "coluna_nova": 27,
+   "sentinela_deixou_de_anular": 1,
+   "data_fora_da_faixa": 3
+  },
+  "sinan-lerd": {
+   "arquivos": 9,
+   "linhas": 63480,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-ltan": {
+   "arquivos": 9,
+   "linhas": 191095,
+   "coluna_renomeada": 81,
+   "texto_nao_converte": 54457,
+   "texto_promovido_a_data": 30377,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 6
+  },
+  "sinan-mala": {
+   "arquivos": 9,
+   "linhas": 26547,
+   "coluna_renomeada": 57,
+   "coluna_nova": 27
+  },
+  "sinan-meni": {
+   "arquivos": 9,
+   "linhas": 242066,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 1
+  },
+  "sinan-ment": {
+   "arquivos": 9,
+   "linhas": 13426,
+   "coluna_renomeada": 27,
+   "coluna_nova": 27
+  },
+  "sinan-ntra": {
+   "arquivos": 9,
+   "linhas": 19966,
+   "coluna_renomeada": 63,
+   "coluna_nova": 0
+  },
+  "sinan-pair": {
+   "arquivos": 9,
+   "linhas": 4801,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-pest": {
+   "arquivos": 9,
+   "linhas": 101,
+   "coluna_renomeada": 45,
+   "coluna_nova": 27
+  },
+  "sinan-pfan": {
+   "arquivos": 9,
+   "linhas": 4849,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 2
+  },
+  "sinan-pneu": {
+   "arquivos": 9,
+   "linhas": 3395,
+   "coluna_renomeada": 63,
+   "coluna_nova": 27
+  },
+  "sinan-raiv": {
+   "arquivos": 9,
+   "linhas": 738,
+   "coluna_renomeada": 126,
+   "coluna_nova": 27
+  },
+  "sinan-rota": {
+   "arquivos": 9,
+   "linhas": 11519,
+   "coluna_renomeada": 108,
+   "data_fora_da_faixa": 1,
+   "coluna_nova": 27
+  },
+  "sinan-sdta": {
+   "arquivos": 9,
+   "linhas": 6502,
+   "coluna_renomeada": 9,
+   "coluna_nova": 0,
+   "data_fora_da_faixa": 1
+  },
+  "sinan-sifa": {
+   "arquivos": 9,
+   "linhas": 1015232,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 2
+  },
+  "sinan-sifc": {
+   "arquivos": 9,
+   "linhas": 158445,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27
+  },
+  "sinan-sifg": {
+   "arquivos": 9,
+   "linhas": 356508,
+   "coluna_renomeada": 9,
+   "sentinela_deixou_de_anular": 13,
+   "coluna_nova": 27
+  },
+  "sinan-src": {
+   "arquivos": 9,
+   "linhas": 989,
+   "coluna_renomeada": 90,
+   "coluna_nova": 27
+  },
+  "sinan-teta": {
+   "arquivos": 9,
+   "linhas": 5286,
+   "coluna_renomeada": 71,
+   "coluna_nova": 27,
+   "texto_nao_converte": 7
+  },
+  "sinan-tetn": {
+   "arquivos": 9,
+   "linhas": 24,
+   "coluna_renomeada": 68,
+   "coluna_nova": 27
+  },
+  "sinan-toxc": {
+   "arquivos": 8,
+   "linhas": 36254,
+   "coluna_renomeada": 8,
+   "coluna_nova": 24,
+   "data_fora_da_faixa": 8178
+  },
+  "sinan-toxg": {
+   "arquivos": 8,
+   "linhas": 87469,
+   "coluna_renomeada": 8,
+   "coluna_nova": 24,
+   "data_fora_da_faixa": 23085
+  },
+  "sinan-trac": {
+   "arquivos": 9,
+   "linhas": 86703,
+   "coluna_renomeada": 63,
+   "texto_promovido_a_data": 4927,
+   "coluna_nova": 27
+  },
+  "sinan-tube": {
+   "arquivos": 9,
+   "linhas": 823359,
+   "coluna_renomeada": 90,
+   "texto_nao_converte": 530051,
+   "data_fora_da_faixa": 13531,
+   "coluna_nova": 27
+  },
+  "sinan-varc": {
+   "arquivos": 9,
+   "linhas": 704807,
+   "coluna_renomeada": 9,
+   "data_fora_da_faixa": 8,
+   "coluna_nova": 27
+  },
+  "sinan-viol": {
+   "arquivos": 7,
+   "linhas": 1389032,
+   "coluna_renomeada": 56,
+   "coluna_nova": 21,
+   "data_fora_da_faixa": 54,
+   "texto_nao_converte": 373,
+   "sentinela_deixou_de_anular": 3
+  },
+  "sinan-zika": {
+   "arquivos": 9,
+   "linhas": 537942,
+   "coluna_renomeada": 9,
+   "coluna_nova": 27,
+   "data_fora_da_faixa": 3
+  },
+  "sinasc-dn": {
+   "arquivos": 10,
+   "linhas": 823230,
+   "coluna_nova": 11,
+   "coluna_renomeada": 5,
+   "texto_promovido_a_data": 95574,
+   "texto_nao_converte": 1
+  },
+  "sinasc-dnex": {
+   "arquivos": 9,
+   "linhas": 8723,
+   "coluna_nova": 0
+  },
+  "siscolo-cc": {
+   "arquivos": 10,
+   "linhas": 224425,
+   "coluna_nova": 0
+  },
+  "siscolo-hc": {
+   "arquivos": 15,
+   "linhas": 2587,
+   "coluna_nova": 0
+  },
+  "sismama-cm": {
+   "arquivos": 10,
+   "linhas": 523,
+   "coluna_nova": 0
+  },
+  "sismama-hm": {
+   "arquivos": 10,
+   "linhas": 799,
+   "coluna_nova": 0
+  },
+  "sisprenatal-pn": {
+   "arquivos": 10,
+   "linhas": 39530,
+   "coluna_nova": 0
+  }
+ },
+ "maiores_fracoes_de_nulos": [
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_unidade",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_secretaria_municipal",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_secretaria_estadual",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_regional_saude",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_distrito_municipal",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-chag",
+   "coluna": "data_col_dir",
+   "fracao": 1.0
+  },
+  {
+   "dataset": "sinan-toxg",
+   "coluna": "data_digitacao",
+   "fracao": 0.9819
+  },
+  {
+   "dataset": "sinan-toxg",
+   "coluna": "data_digitacao",
+   "fracao": 0.9791
+  },
+  {
+   "dataset": "sinan-toxc",
+   "coluna": "data_digitacao",
+   "fracao": 0.9716
+  },
+  {
+   "dataset": "sinan-toxc",
+   "coluna": "data_digitacao",
+   "fracao": 0.9627
+  },
+  {
+   "dataset": "sinan-tube",
+   "coluna": "data_encerramento",
+   "fracao": 0.0987
+  },
+  {
+   "dataset": "sinan-lept",
+   "coluna": "data_obito_conclusao",
+   "fracao": 0.035
+  },
+  {
+   "dataset": "sia-sad",
+   "coluna": "data_inicio_atendimento",
+   "fracao": 0.0203
+  },
+  {
+   "dataset": "sia-aq",
+   "coluna": "data_inicio_tratamento_anterior_2",
+   "fracao": 0.0156
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_inicio_area_1",
+   "fracao": 0.0123
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_identificacao_patologica",
+   "fracao": 0.0123
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_unidade",
+   "fracao": 0.0122
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_solicitacao",
+   "fracao": 0.0118
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_secretaria_estadual",
+   "fracao": 0.0111
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_inicio_tratamento",
+   "fracao": 0.0109
+  },
+  {
+   "dataset": "sinan-teta",
+   "coluna": "data_interna",
+   "fracao": 0.0108
+  },
+  {
+   "dataset": "sia-an",
+   "coluna": "data_primeira_dialise",
+   "fracao": 0.0098
+  },
+  {
+   "dataset": "sinan-leiv",
+   "coluna": "data_deslc1",
+   "fracao": 0.0081
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_unidade",
+   "fracao": 0.0079
+  },
+  {
+   "dataset": "sia-an",
+   "coluna": "data_primeira_dialise",
+   "fracao": 0.0078
+  },
+  {
+   "dataset": "sia-an",
+   "coluna": "data_primeira_dialise",
+   "fracao": 0.0077
+  },
+  {
+   "dataset": "sim-doinf-cid10",
+   "coluna": "data_nascimento",
+   "fracao": 0.0076
+  },
+  {
+   "dataset": "sia-ad",
+   "coluna": "data_solicitacao",
+   "fracao": 0.007
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_fim_area_1",
+   "fracao": 0.0063
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_fim_area_1",
+   "fracao": 0.0061
+  },
+  {
+   "dataset": "sia-ad",
+   "coluna": "data_autorizacao",
+   "fracao": 0.0056
+  },
+  {
+   "dataset": "sinan-teta",
+   "coluna": "data_interna",
+   "fracao": 0.0056
+  },
+  {
+   "dataset": "sim-domat-cid10",
+   "coluna": "data_nascimento",
+   "fracao": 0.0049
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_inicio_area_1",
+   "fracao": 0.0049
+  },
+  {
+   "dataset": "sia-ar",
+   "coluna": "data_identificacao_patologica",
+   "fracao": 0.0049
+  },
+  {
+   "dataset": "sim-dofet-cid10",
+   "coluna": "data_nascimento",
+   "fracao": 0.0048
+  },
+  {
+   "dataset": "sinan-hepa",
+   "coluna": "data_coleta",
+   "fracao": 0.0048
+  },
+  {
+   "dataset": "sinan-hepa",
+   "coluna": "data_coleta",
+   "fracao": 0.0046
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_distrito_municipal",
+   "fracao": 0.0046
+  },
+  {
+   "dataset": "sinan-hans",
+   "coluna": "data_transferencia_regional_saude",
+   "fracao": 0.0045
+  }
+ ],
+ "sem_explicacao": 0,
+ "exemplos_sem_explicacao": []
+}

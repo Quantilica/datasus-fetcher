@@ -4,11 +4,15 @@
 id = "sinan-trac"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -41,6 +45,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -61,6 +66,7 @@ descricao = "Unidade de saúde ou outra fonte notificadora."
 nome = "codigo_inqueri"
 nome_na_fonte = ["CS_INQUERI"]
 tipo = "string"
+dominio = "dominio-sinan/inquerito"
 descricao = "Indica caso identificado em inquérito (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -80,54 +86,89 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "id_muni_re"
 nome_na_fonte = ["ID_MUNI_RE"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município. Código do."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "forma_tf"
 nome_na_fonte = ["FORMA_TF"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TF`)."
 
 [[coluna]]
 nome = "forma_ti"
 nome_na_fonte = ["FORMA_TI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TI`)."
 
 [[coluna]]
 nome = "forma_ts"
 nome_na_fonte = ["FORMA_TS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TS`)."
 
 [[coluna]]
 nome = "forma_tt"
 nome_na_fonte = ["FORMA_TT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_TT`)."
 
 [[coluna]]
 nome = "forma_co"
 nome_na_fonte = ["FORMA_CO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`FORMA_CO`)."
 
 [[coluna]]
 nome = "encaminha"
 nome_na_fonte = ["ENCAMINHA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dado do inquérito de tracoma (`ENCAMINHA`)."
 
 [[coluna]]
@@ -135,42 +176,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]

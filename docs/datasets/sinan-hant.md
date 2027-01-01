@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 173
+    colunas: 175
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -124,7 +124,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
 | `codigo_unidade_notificadora` | `ID_UNIDADE` | texto | Unidade de saúde ou outra fonte notificadora. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
 | `codigo_escolar` | `CS_ESCOLAR` | texto | Escolaridade do paciente (formato do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
@@ -140,7 +140,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_pais_residencia` | `ID_PAIS` | texto | País (se residente fora do Brasil). | — | — |
 | `id_dg_not` | `ID_DG_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Hantavirose (`ID_DG_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `id_ev_not` | `ID_EV_NOT` | texto | Código (tipo, identificação ou classificação) registrado na ficha de Hantavirose (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_investigacao_anterior` | `ANT_DT_INV` | texto | Data da investigação. | — | — |
+| `data_investigacao_anterior` | `ANT_DT_INV` | data | Data da investigação. | — | — |
 | `ant_ocupac` | `ANT_OCUPAC` | texto | Ocupação do paciente (antecedente epidemiológico). | — | — |
 | `ant_desmat` | `ANT_DESMAT` | inteiro | Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_DESMAT`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `ant_arrumo` | `ANT_ARRUMO` | inteiro | Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_ARRUMO`); o dicionário consultado não define o campo isoladamente. | — | — |
@@ -154,7 +154,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `ant_limpez` | `ANT_LIMPEZ` | inteiro | Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_LIMPEZ`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `ant_contat` | `ANT_CONTAT` | texto | Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_CONTAT`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `ant_exposi` | `ANT_EXPOSI` | inteiro | Antecedente epidemiológico ou exposição registrado na ficha de Hantavirose (`ANT_EXPOSI`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_atendimento_clinico` | `CLI_DT_ATE` | texto | Data do 1º atendimento. o_1. | — | — |
+| `data_atendimento_clinico` | `CLI_DT_ATE` | data | Data do 1º atendimento. o_1. | — | — |
 | `cli_munici` | `CLI_MUNICI` | texto | Manifestação clínica registrada na ficha de Hantavirose (`CLI_MUNICI`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `cli_rinorr` | `CLI_RINORR` | inteiro | Manifestação clínica registrada na ficha de Hantavirose (`CLI_RINORR`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `cli_vomito` | `CLI_VOMITO` | texto | Manifestações clínicas (sinais e sintomas) Náusea/vômito. ao_nausea. | — | — |
@@ -195,7 +195,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `lab_l_s_de` | `LAB_L_S_DE` | inteiro | Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_L_S_DE`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `lab_atipic` | `LAB_ATIPIC` | texto | Resultado A Linfócitos Atípicos. a_linfocito. | — | — |
 | `tra_hosp` | `TRA_HOSP` | texto | Ocorreu Hospitalização. | — | — |
-| `texto_data_internacao_tratamento` | `TRA_DT_INT` | texto | Data da internação. Dia, mês e ano da internação, caso tenha ocorrido. | — | — |
+| `data_internacao_tratamento` | `TRA_DT_INT` | data | Data da internação. Dia, mês e ano da internação, caso tenha ocorrido. | — | — |
 | `tra_dt_alt` | `TRA_DT_ALT` | texto | Dado do inquérito/tratamento de tracoma (`TRA_DT_ALT`). | — | — |
 | `tra_uf` | `TRA_UF` | texto | UF. l. | — | — |
 | `tra_munici` | `TRA_MUNICI` | texto | Município do hospital. | — | — |
@@ -212,10 +212,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `con_diag_d` | `CON_DIAG_D` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_DIAG_D`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_criter` | `CON_CRITER` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_CRITER`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_evoluc` | `CON_EVOLUC` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_obito_conclusao` | `CON_DT_OBI` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_obito_conclusao` | `CON_DT_OBI` | data | Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `con_autops` | `CON_AUTOPS` | texto | Se óbito, realizou autopsia. | — | — |
 | `con_doenca` | `CON_DOENCA` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_DOENCA`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
-| `texto_data_encerramento_conclusao` | `CON_DT_ENC` | texto | Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
+| `data_encerramento_conclusao` | `CON_DT_ENC` | data | Dado de conclusão do caso na ficha de Hantavirose (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução. | — | — |
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
 | `codigo_suspeit` | `CS_SUSPEIT` | texto | Suspeita do Agravo. a) Doenças Exantemáticas 1 – Sarampo 2 – Rubéola b) Meningite 1 – Doenças Meningocócicas 2 – Outras Meningites c) AIDS (banco genérico) 1- Criança (<13) 2- Adulto (≥ 13 anos) AIDS (banco DBF) C- Criança (<13) A- Adulto (≥ 13 anos). | — | — |
@@ -223,6 +223,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_mening` | `CS_MENING` | texto | Tipo de meningite (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `dtdiasinac` | `DTDIASINAC` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_escolaridade` | `CS_ESCOL_N` | texto | Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N... | — | — |
 | `codigo_municipio_residencia` | `ID_MN_RESI` | texto | Município de residência. | — | — |
@@ -261,9 +264,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `lab_local` | `LAB_LOCAL` | texto | Se sim, apresentou alguma. Se o exame radiológico. | — | — |
 | `lab_derram` | `LAB_DERRAM` | texto | Se sim, apresentou alguma destas alterações? Derrame Pleural. eracao_pleura l. | — | — |
 | `lab_colheu` | `LAB_COLHEU` | texto | Dado de exame laboratorial registrado na ficha de Hantavirose (`LAB_COLHEU`); o dicionário consultado não define o campo isoladamente. | — | — |
-| `texto_data_col_igm` | `DT_COL_IGM` | texto | Data da coleta do IgM. | — | — |
+| `data_col_igm` | `DT_COL_IGM` | data | Data da coleta do IgM. | — | — |
 | `lab_imuno` | `LAB_IMUNO` | texto | Resultado Imunohistoquimica. mica. | — | — |
-| `texto_data_rtpcr` | `DT_RTPCR` | texto | Data registrada na ficha de Hantavirose (`DT_RTPCR`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_rtpcr` | `DT_RTPCR` | data | Data registrada na ficha de Hantavirose (`DT_RTPCR`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `lab_rtpcr` | `LAB_RTPCR` | texto | Resultado RT-PCR. amostra_rt_pc r. | — | — |
 | `tra_cortic` | `TRA_CORTIC` | texto | Suporte Terapêutico Usou corticóide. _corticoide. | — | — |
 | `tra_cpap` | `TRA_CPAP` | texto | Suporte Terapêutico CPAP/BIPAP. _cpap. | — | — |
@@ -280,16 +283,16 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `con_locali` | `CON_LOCALI` | texto | Localização do LPI em relação à Sede do Município - Km. o_lpi. | — | — |
 | `con_local2` | `CON_LOCAL2` | texto | Localização do LPI em relação à Sede do Município - Direção. _lpi. | — | — |
 | `codigo_evolucao` | `EVOLUCAO` | texto | Evolução do caso. | — | — |
-| `texto_data_evoluc` | `DT_EVOLUC` | texto | Data do óbito ou da alta hospitalar. | — | — |
+| `data_evoluc` | `DT_EVOLUC` | data | Data do óbito ou da alta hospitalar. | — | — |
 | `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença relacionada ao Trabalho. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_trnasrs` | `DT_TRNASRS` | texto | Data de transmissão do registro (nome gravado com erro de grafia na fonte) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_trnasrs` | `DT_TRNASRS` | data | Data de transmissão do registro (nome gravado com erro de grafia na fonte) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `ano_primeiros_sintomas` | `ANO_DT_SIN` | texto | Campo ANO_DT_SIN do dataset sinan-hant. | — | — |
@@ -306,6 +309,11 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_pais_residencia`: de 2007 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 1999 a 2006.
+<!-- /gerado:epocas -->
+- **Autóctone (`codigo_autoctone`) sem rótulo:** "Não" comparáveis: 402, 30,6% com infecção na residência; "Sim" ou "Não" com municípios diferentes: 293, 95,2% deles "Não". O `rotular` só liga a coluna com as três condições: no máximo 30% dos "Não" comparáveis (municípios de residência e de infecção preenchidos) com infecção na residência; pelo menos 90% de "Não" quando os municípios diferem; e 100 ou mais "Não" comparáveis. Os códigos seguem no dado. Para decidir autoctonia, compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - grande proporção de notificações descartadas (o agravo exige exclusão de outras causas de insuficiência respiratória aguda); o campo do local provável de infecção (LPI) tem alto índice de incompletude, e as vigilâncias estaduais costumam reconstruir a LPI para assegurar a distinção entre residência e exposição; há três versões de ficha históricas (leiautes distintos por período) e os casos anuais em consolidações `BR` são poucos (total ~2,3 MB em 28 arquivos), exigindo cautela no cálculo de coeficientes. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Tipo que varia entre períodos:** `id_municip`, `id_unidade`, `dt_notific`, `cs_raca`, `nu_ano`, `sem_not`, `id_regiona`, `sem_pri`, `ano_nasc`, `id_pais`, `cli_dt_ate`, `cli_vomito`, `cli_renal`, `cli_dispne`, `cli_abdomi`, `cli_cefale`, `cli_tontur`, `cli_febre`, `cli_neurol`, `cli_tosse`, `cli_toraci`, `cli_outros`, `lab_igm_r`, `lab_trombo`, `lab_ureia` e outras aparecem com mais de um tipo nas amostras (por exemplo, inteiro em alguns períodos e texto em outros); leia a coluna `Tipo` do dicionário e converta explicitamente antes de empilhar períodos. Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Colunas que não existem em todo o período:** 128 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

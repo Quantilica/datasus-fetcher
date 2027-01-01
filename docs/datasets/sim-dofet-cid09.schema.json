@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sim-dofet-cid09",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -31,6 +31,12 @@
       ]
     },
     {
+      "nome": "data_registro_legado",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
       "nome": "codigo_tipo_obito",
       "tipos": [
         "string"
@@ -40,6 +46,12 @@
       "nome": "texto_data_obito_legado",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "data_obito_legado",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {
@@ -61,9 +73,33 @@
       ]
     },
     {
+      "nome": "data_nascimento_legado",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {

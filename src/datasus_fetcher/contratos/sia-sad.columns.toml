@@ -4,6 +4,7 @@
 id = "sia-sad"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes_executante"
@@ -17,11 +18,13 @@ nome = "codigo_municipio_gestao"
 nome_na_fonte = ["GESTAO"]
 tipo = "string"
 descricao = "Código da Unidade da Federação + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual."
+dominio = "dominio-sia/quantilica_gestao"
 
 [[coluna]]
 nome = "sigla_tipo_gestao"
 nome_na_fonte = ["CONDIC"]
 tipo = "string"
+dominio = "dominio-sia/tp_gestao"
 descricao = "Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado."
 
 [[coluna]]
@@ -41,6 +44,7 @@ descricao = "Tipo de do Estabelecimento."
 nome = "codigo_mantida_individual"
 nome_na_fonte = ["MN_IND"]
 tipo = "string"
+dominio = "dominio-sia/mant_ind"
 descricao = "Estabelecimento Mantido / Individual."
 
 [[coluna]]
@@ -62,6 +66,8 @@ nome = "competencia_processamento"
 nome_na_fonte = ["DT_PROCESS"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e mês de Processamento da produção (AAAAMM)."
 
 [[coluna]]
@@ -69,6 +75,8 @@ nome = "competencia_atendimento"
 nome_na_fonte = ["DT_ATEND"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e mês do Atendimento (AAAAMM)."
 
 [[coluna]]
@@ -82,6 +90,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento do paciente."
 
 [[coluna]]
@@ -97,6 +107,31 @@ tipo = "string"
 descricao = "Idade do paciente."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `TPIDADEPAC` e `IDADEPAC`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `TPIDADEPAC` e `IDADEPAC`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["TPIDADEPAC", "IDADEPAC"]
+descricao = "Anos completos, derivados de `TPIDADEPAC` e `IDADEPAC`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "codigo_nacionalidade_paciente"
 nome_na_fonte = ["NACION_PAC"]
 tipo = "string"
@@ -106,12 +141,14 @@ descricao = "Nacionalidade do paciente."
 nome = "sexo"
 nome_na_fonte = ["SEXOPAC"]
 tipo = "string"
+dominio = "dominio-sia/sexo"
 descricao = "Sexo do paciente."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACACOR"]
 tipo = "string"
+dominio = "dominio-sia/raca_cor"
 descricao = "Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação."
 
 [[coluna]]
@@ -131,25 +168,40 @@ descricao = "Código da Unidade da Federação + Código do Município de resid�
 nome = "codigo_motivo_saida"
 nome_na_fonte = ["MOT_COB"]
 tipo = "string"
+dominio = "dominio-sia/motsaipe"
 descricao = "Motivo de Saída/Permanência."
 
 [[coluna]]
-nome = "data_motivo_saida"
+nome = "texto_data_motivo_saida"
 nome_na_fonte = ["DT_MOTCOB"]
+tipo = "string"
+descricao = "Data da ocorrência no caso de alta, transferência ou óbito, como veio: AAAAMMDD, AAMMDD (arquivos recentes), data parcial e, em arquivos antigos, códigos digitados no campo errado (`F2`, `E145`). A data válida está em `data_motivo_saida`."
+
+[[coluna]]
+nome = "data_motivo_saida"
+nome_na_fonte = ["DT_MOTCOB_DATA"]
 tipo = "date"
-formato = "ymd"
-descricao = "Data da ocorrência no caso de alta, transferência ou óbito."
+formato = ["ymd", "aammdd"]
+pivo_ano = 50
+sentinelas = ["00000000", "99999999"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DT_MOTCOB"]
+descricao = "Data da ocorrência no caso de alta, transferência ou óbito, derivada de `texto_data_motivo_saida` (AAAAMMDD ou AAMMDD): nula quando o texto é um código ou não é data."
 
 [[coluna]]
 nome = "codigo_carater_atendimento"
 nome_na_fonte = ["CATEND"]
 tipo = "string"
+dominio = "dominio-sia/carat_at"
 descricao = "Caráter de Atendimento."
 
 [[coluna]]
 nome = "cid_principal"
 nome_na_fonte = ["CIDPRI"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Principal."
 
@@ -157,6 +209,7 @@ descricao = "CID Principal."
 nome = "cid_causas_associadas"
 nome_na_fonte = ["CIDASSOC"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID Causas Associadas."
 
@@ -164,6 +217,7 @@ descricao = "CID Causas Associadas."
 nome = "codigo_origem_paciente"
 nome_na_fonte = ["ORIGEM_PAC"]
 tipo = "string"
+dominio = "dominio-sia/origem"
 descricao = "Origem do paciente."
 
 [[coluna]]
@@ -171,6 +225,8 @@ nome = "data_inicio_atendimento"
 nome_na_fonte = ["DT_INICIO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Início do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -178,12 +234,14 @@ nome = "data_fim_atendimento"
 nome_na_fonte = ["DT_FIM"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de Fim do Atendimento (DDMMAAAA)."
 
 [[coluna]]
 nome = "indicador_cobertura_esf"
 nome_na_fonte = ["COB_ESF"]
 tipo = "string"
+dominio = "dominio-sia/cobertura"
 descricao = "Indica se a região de atendimento do paciente tem cobertura de Estratégia Saúde da Família."
 
 [[coluna]]
@@ -197,12 +255,14 @@ descricao = "Código do SCNES do Estabelecimento de Saúde Unidade da Saúde da 
 nome = "codigo_destino_paciente"
 nome_na_fonte = ["DESTINOPAC"]
 tipo = "string"
+dominio = "dominio-sia/destino"
 descricao = "Destino do paciente."
 
 [[coluna]]
 nome = "codigo_procedimento"
 nome_na_fonte = ["PA_PROC_ID"]
 tipo = "string"
+dominio = "dominio-comum/tb_sigtaw"
 chave_cruzamento = true
 descricao = "Código do Procedimento Ambulatorial."
 
@@ -240,12 +300,14 @@ descricao = "Código da Equipe (somente para o Instrumento de registro RAAS)."
 nome = "tipo_equipe"
 nome_na_fonte = ["PA_TP_EQP"]
 tipo = "string"
+dominio = "dominio-sia/equipe"
 descricao = "Tipo de Equipe (somente para o Instrumento de registro RAAS)."
 
 [[coluna]]
 nome = "cid_procedimento"
 nome_na_fonte = ["PA_CID"]
 tipo = "string"
+dominio = "dominio-sia/s_cid"
 chave_cruzamento = true
 descricao = "CID do Procedimento."
 
@@ -254,6 +316,8 @@ nome = "data_inicio_periodo"
 nome_na_fonte = ["INICIO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Início do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -261,6 +325,7 @@ nome = "data_fim_periodo"
 nome_na_fonte = ["FIM"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
 descricao = "Data de Fim do Atendimento (DDMMAAAA)."
 
 [[coluna]]
@@ -291,6 +356,8 @@ descricao = "Código INE (Identificador Nacional de Equipes) da equipe que prest
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-sia/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-sia/natjur", "dominio-comum/esferajur"]
 descricao = "Código da Natureza Jurídica."
 
 [[coluna]]

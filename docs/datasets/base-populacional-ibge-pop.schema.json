@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "base-populacional-ibge-pop",
-  "gerado_em": "2026-12-22T14:45:49+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -10,49 +10,43 @@
       "nome": "codigo_municipio_ibge",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
+    },
+    {
+      "nome": "ano",
+      "tipos": [
+        "int32"
+      ]
     },
     {
       "nome": "sexo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "codigo_situacao_domicilio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "codigo_faixa_etaria",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "quantidade_populacao",
       "tipos": [
         "int32"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "sigla_uf_arquivo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "1980",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "_origem",

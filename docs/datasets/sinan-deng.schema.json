@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinan-deng",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -19,9 +19,9 @@
       ]
     },
     {
-      "nome": "texto_data_notificacao",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -121,9 +121,9 @@
       ]
     },
     {
-      "nome": "texto_data_investigacao_anterior",
+      "nome": "data_investigacao_anterior",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -151,9 +151,9 @@
       ]
     },
     {
-      "nome": "texto_data_dose",
+      "nome": "data_dose",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -163,9 +163,9 @@
       ]
     },
     {
-      "nome": "texto_data_febre",
+      "nome": "data_febre",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -361,9 +361,9 @@
       ]
     },
     {
-      "nome": "texto_data_choque",
+      "nome": "data_choque",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -373,9 +373,9 @@
       ]
     },
     {
-      "nome": "texto_data_interna",
+      "nome": "data_interna",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -391,9 +391,9 @@
       ]
     },
     {
-      "nome": "texto_data_col_hem",
+      "nome": "data_col_hem",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -403,9 +403,9 @@
       ]
     },
     {
-      "nome": "texto_data_col_plq",
+      "nome": "data_col_plq",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -415,9 +415,9 @@
       ]
     },
     {
-      "nome": "texto_data_col_he2",
+      "nome": "data_col_he2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -427,9 +427,9 @@
       ]
     },
     {
-      "nome": "texto_data_col_pl2",
+      "nome": "data_col_pl2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -439,27 +439,27 @@
       ]
     },
     {
-      "nome": "texto_data_soro1",
+      "nome": "data_soro1",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_soro2",
+      "nome": "data_soro2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_soror1",
+      "nome": "data_soror1",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_soror2",
+      "nome": "data_soror2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -619,15 +619,15 @@
       ]
     },
     {
-      "nome": "texto_data_obito_conclusao",
+      "nome": "data_obito_conclusao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_encerramento_conclusao",
+      "nome": "data_encerramento_conclusao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -670,6 +670,24 @@
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -787,21 +805,21 @@
       ]
     },
     {
-      "nome": "texto_data_chik_s1",
+      "nome": "data_chik_s1",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_chik_s2",
+      "nome": "data_chik_s2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_prnt",
+      "nome": "data_prnt",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -823,9 +841,9 @@
       ]
     },
     {
-      "nome": "texto_data_soro",
+      "nome": "data_soro",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -835,9 +853,9 @@
       ]
     },
     {
-      "nome": "texto_data_ns1",
+      "nome": "data_ns1",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -847,9 +865,9 @@
       ]
     },
     {
-      "nome": "texto_data_viral",
+      "nome": "data_viral",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -859,9 +877,9 @@
       ]
     },
     {
-      "nome": "texto_data_pcr",
+      "nome": "data_pcr",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -1009,9 +1027,9 @@
       ]
     },
     {
-      "nome": "texto_data_alrm",
+      "nome": "data_alrm",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -1105,9 +1123,9 @@
       ]
     },
     {
-      "nome": "texto_data_grav",
+      "nome": "data_grav",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

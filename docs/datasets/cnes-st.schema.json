@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "cnes-st",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -170,9 +170,9 @@
       ]
     },
     {
-      "nome": "texto_competencia_publicacao_municipal",
+      "nome": "data_publicacao_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -182,9 +182,9 @@
       ]
     },
     {
-      "nome": "texto_competencia_publicacao_estadual",
+      "nome": "data_publicacao_estadual",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -218,9 +218,9 @@
       ]
     },
     {
-      "nome": "texto_competencia_acreditacao",
+      "nome": "competencia_acreditacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

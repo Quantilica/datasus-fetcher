@@ -4,11 +4,15 @@
 id = "sinan-mala"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -20,15 +24,19 @@ chave_cruzamento = true
 descricao = "Unidade de saúde ou outra fonte notificadora."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
@@ -67,6 +75,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -85,12 +95,16 @@ descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do c
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -106,6 +120,7 @@ nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
 descricao = "País (se residente fora do Brasil)."
+dominios_por_epoca = [{dominio = "dominio-sinan/paisnet", desde = "2007"}]
 
 [[coluna]]
 nome = "id_dg_not"
@@ -120,9 +135,12 @@ tipo = "string"
 descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Malária (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_investigacao_anterior"
+nome = "data_investigacao_anterior"
 nome_na_fonte = ["ANT_DT_INV"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação."
 
 [[coluna]]
@@ -267,12 +285,14 @@ descricao = "Parasitos por mm³. Densidade parasitária por plasmódio em mm3. P
 nome = "pcruz"
 nome_na_fonte = ["PCRUZ"]
 tipo = "string"
+dominio = "dominio-sinan/cruzes"
 descricao = "Parasitemia em cruzes. Densidade parasitária por plasmódio em cruzes. Permite avaliar o nível de gravidade da doença e atraso no tratamento."
 
 [[coluna]]
 nome = "result"
 nome_na_fonte = ["RESULT"]
 tipo = "string"
+dominio = "dominio-sinan/parasitmanet"
 descricao = "Resultado do exame. Resultado do exame identificando as espécies e formas parasitárias. Orienta o tratamento e permite a avaliação das espécies parasitárias existentes."
 
 [[coluna]]
@@ -414,15 +434,23 @@ tipo = "string"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_obito_conclusao"
+nome = "data_obito_conclusao"
 nome_na_fonte = ["CON_DT_OBI"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_encerramento_conclusao"
+nome = "data_encerramento_conclusao"
 nome_na_fonte = ["CON_DT_ENC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Malária (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
@@ -447,6 +475,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
@@ -461,18 +490,47 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -486,12 +544,15 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação. Informe a data do início da investigação."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação/ Ramo de Atividade Econômica. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas."
 
@@ -499,6 +560,7 @@ descricao = "Ocupação/ Ramo de Atividade Econômica. Informar a atividade exer
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classifi_mala"
 descricao = "Classificação final."
 
 [[coluna]]
@@ -523,12 +585,14 @@ descricao = "Sintomas. Identificar se o paciente está com ou sem sintomas carac
 nome = "codigo_autoctone"
 nome_na_fonte = ["TPAUTOCTO"]
 tipo = "string"
+dominio = "dominio-sinan/autoctone"
 descricao = "O caso é Autóctone de residência?."
 
 [[coluna]]
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufcsigla"
 chave_cruzamento = true
 descricao = "UF (provável da fonte de infecção)."
 
@@ -536,12 +600,14 @@ descricao = "UF (provável da fonte de infecção)."
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção)."
 
@@ -574,6 +640,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Encerramento. Data do encerramento da investigação."
 
 [[coluna]]
@@ -581,42 +649,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]

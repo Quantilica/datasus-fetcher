@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinan-esqu",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -19,9 +19,9 @@
       ]
     },
     {
-      "nome": "texto_data_notificacao",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -85,6 +85,24 @@
       ]
     },
     {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
       "nome": "sexo",
       "tipos": [
         "string"
@@ -145,9 +163,9 @@
       ]
     },
     {
-      "nome": "texto_data_copro",
+      "nome": "data_copro",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -259,33 +277,33 @@
       ]
     },
     {
-      "nome": "texto_data_transferencia_unidade",
+      "nome": "data_transferencia_unidade",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_distrito_municipal",
+      "nome": "data_transferencia_distrito_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_municipal",
+      "nome": "data_transferencia_secretaria_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_regional_saude",
+      "nome": "data_transferencia_regional_saude",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_estadual",
+      "nome": "data_transferencia_secretaria_estadual",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -313,9 +331,9 @@
       ]
     },
     {
-      "nome": "texto_data_resu3",
+      "nome": "data_resu3",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

@@ -25,7 +25,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 99
+    colunas: 101
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -135,7 +135,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
 | `codigo_municipio_notificacao` | `ID_MUNICIP` | texto | Município de Notificação. | — | — |
@@ -143,6 +143,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_diagnostico` | `DT_DIAG` | data | Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador. | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -154,12 +157,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_duplicidade` | `NDUPLIC_N` | texto | Não Listar/ Não Contar. 0 ou branco – Não identificado 1 – Não é duplicidade (não listar) 2 – Duplicidade (não contar). | — | — |
 | `in_vincula` | `IN_VINCULA` | texto | Vinculação. 0 ou branco – Não Vinculado 1 – Vinculado. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `codigo_flxret` | `CS_FLXRET` | texto | Fluxo de retorno. Identifica se o registro está habilitado ou foi enviado pelo fluxo de retorno para o município de residência. | — | — |
 | `flxrecebi` | `FLXRECEBI` | texto | Recebida por fluxo de retorno (campo interno). Colocar a estrutura do nº atribuído pelo sistema. | — | — |
 | `migrado_w` | `MIGRADO_W` | texto | Identifica migração (campo interno). Identifica se o registro é oriundo da rotina de migração da base Windows. | — | — |
@@ -185,7 +188,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cultura_ou` | `CULTURA_OU` | texto | Dado de exame laboratorial registrado na ficha de Tuberculose (`CULTURA_OU`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `hiv` | `HIV` | texto | HIV. Resultado da sorologia para o vírus da imunodeficiência adquirida, realizado anterior ou posteriormente a. | — | — |
 | `histopatol` | `HISTOPATOL` | texto | Histopatologia. Resultado do exame histopatólogico para diagnóstico de TB. | — | — |
-| `texto_data_inic_tr` | `DT_INIC_TR` | texto | Data de início do tratamento atual. Data em que o paciente iniciou o tratamento atual. Em situações de transferência essa data deverá ser igual a data de início do tratamento onde o paciente diagnosticou e iniciou o tratamento. | — | — |
+| `data_inic_tr` | `DT_INIC_TR` | data | Data de início do tratamento atual. Data em que o paciente iniciou o tratamento atual. Em situações de transferência essa data deverá ser igual a data de início do tratamento onde o paciente diagnosticou e iniciou o tratamento. | — | — |
 | `rifampicin` | `RIFAMPICIN` | texto | Medicamento do esquema: rifampicina (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `isoniazida` | `ISONIAZIDA` | texto | Medicamento do esquema: isoniazida (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `etambutol` | `ETAMBUTOL` | texto | Medicamento do esquema: etambutol (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -199,7 +202,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_doenca_trabalho` | `DOENCA_TRA` | texto | Doença relacionada ao trabalho. | — | — |
 | `sigla_uf_at` | `SG_UF_AT` | texto | UF do atendimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `id_munic_a` | `ID_MUNIC_A` | texto | Município de notificação atual. Código e nome dos municípios do cadastro do IBGE. | — | — |
-| `texto_data_noti_at` | `DT_NOTI_AT` | texto | Data de notificação atual. Data da Notificação Atual. | — | — |
+| `data_noti_at` | `DT_NOTI_AT` | data | Data de notificação atual. Data da Notificação Atual. | — | — |
 | `sigla_uf_2` | `SG_UF_2` | texto | UF de residência atual. Sigla da UF de residência atual. | — | — |
 | `id_munic_2` | `ID_MUNIC_2` | texto | Município de residência atual. Identificação do município de residência atual. | — | — |
 | `bacilosc_1` | `BACILOSC_1` | texto | Baciloscopia no 1º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 1º mês de tratamento. | — | — |
@@ -209,7 +212,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `bacilosc_5` | `BACILOSC_5` | texto | Baciloscopia no 5º mês. Resultado da baciloscopia de escarro para BAAR (Bacilo Alcóol- Resistentes) realizada em amostra colhida ao final do 5º mês de tratamento. | — | — |
 | `bacilosc_6` | `BACILOSC_6` | texto | Baciloscopia no 6º mês. Resultado das baciloscopias de escarro para BAAR (Bacilo Alcóol- Resistentes) realizadas em amostras colhidas no 6º mês de tratamento. | — | — |
 | `tratsup_at` | `TRATSUP_AT` | texto | Tratamento Diretamente Observado (TDO) realizado. | — | — |
-| `texto_data_mudanca` | `DT_MUDANCA` | texto | Data registrada na ficha de Tuberculose (`DT_MUDANCA`); o dicionário consultado não define o campo isoladamente. | — | — |
+| `data_mudanca` | `DT_MUDANCA` | data | Data registrada na ficha de Tuberculose (`DT_MUDANCA`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `numero_comu_ex` | `NU_COMU_EX` | inteiro | Número de comunicantes examinados (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `situa_9_m` | `SITUA_9_M` | texto | Situação de encerramento aos 9 meses de tratamento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `situa_12_m` | `SITUA_12_M` | texto | Situação de encerramento aos 12 meses de tratamento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -243,6 +246,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_escolaridade`: de 2018 em diante (`dominio-sinan/escolarnet`). Sem rótulo no dado em 2001 a 2017.
+  - `codigo_pais_residencia`: de 2019 em diante (`dominio-sinan/paisnet`). Sem rótulo no dado em 2001 a 2018.
+<!-- /gerado:epocas -->
+- **Situação aos 12 meses (`situa_12_m`), código `9`:** o rótulo, "Mudança de Esquema", é o da tabela oficial (`sit12mes.cnv`), mas o dado sugere que ele também foi usado como "ignorado": das 17.273 linhas com `9`, 9.777 (57%) já tinham "Cura" aos 9 meses; em 2001-2004 o `9` é de 59% a 68% dos informados, contra 5% a 7% em 2006-2012. Nenhum documento consultado (dicionário, ficha, instrucional e caderno de análise da tuberculose) define o código além da tabela. O campo saiu da ficha na versão 5.0 do Sinan.
 - as bases até 2019 estão em `FINAIS` e os anos 2020 a 2025 apenas em `PRELIM` (sujeitos a revisão); o leiaute da ficha foi atualizado ao longo do tempo (inclusão de `POP_*`, `TEST_MOLEC`, `TEST_SENSI`, `ANT_RETRO`), o que exige tratamento granular por ano e, em alguns registros, valores nulos em campos novos; `NU_IDADE_N` requer decomposição do primeiro dígito (unidade: dia/mês/ano) antes de comparações; os campos de identificação de transferência (`TRANSF`, `UF_TRANSF`, `MUN_TRANSF`, `MIGRADO_W`) indicam movimentação de casos entre unidades/territórios e persistem no DBF para acesso a detalhes de investigação. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 3 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

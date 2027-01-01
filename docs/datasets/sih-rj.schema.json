@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sih-rj",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -11,6 +11,18 @@
       "nome": "codigo_uf_gestao",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "ano",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "mes",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -296,6 +308,24 @@
       ]
     },
     {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
       "nome": "dias_permanencia",
       "tipos": [
         "int32"
@@ -428,9 +458,9 @@
       ]
     },
     {
-      "nome": "texto_data_autorizacao_gestor",
+      "nome": "data_autorizacao_gestor",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

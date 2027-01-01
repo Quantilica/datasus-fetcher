@@ -4,6 +4,7 @@
 id = "cnes-pf"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -47,12 +48,14 @@ descricao = "Código do distrito administrativo."
 nome = "tipo_gestao"
 nome_na_fonte = ["TPGESTAO"]
 tipo = "string"
+dominio = "dominio-cnes/tpgestao"
 descricao = "Gestão de saúde."
 
 [[coluna]]
 nome = "codigo_pessoa_fisica_juridica"
 nome_na_fonte = ["PF_PJ"]
 tipo = "string"
+dominio = "dominio-cnes/tp_pfpj"
 descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
 
 [[coluna]]
@@ -66,6 +69,7 @@ descricao = "CPF do Estabelecimento, caso pessoa física ou CNPJ, caso pessoa ju
 nome = "codigo_grau_dependencia"
 nome_na_fonte = ["NIV_DEP"]
 tipo = "string"
+dominio = "dominio-cnes/niveldep"
 descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
 
 [[coluna]]
@@ -85,48 +89,56 @@ descricao = "Código da esfera administrativa."
 nome = "codigo_atividade_ensino"
 nome_na_fonte = ["ATIVIDAD"]
 tipo = "string"
+dominio = "dominio-cnes/ativ_ens"
 descricao = "Código da atividade de ensino."
 
 [[coluna]]
 nome = "codigo_retencao_tributos"
 nome_na_fonte = ["RETENCAO"]
 tipo = "string"
+dominio = "dominio-cnes/retencao"
 descricao = "Código de retenção de tributos."
 
 [[coluna]]
 nome = "codigo_natureza_organizacao"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cnes/natureza"
 descricao = "Código da natureza da organização."
 
 [[coluna]]
 nome = "codigo_fluxo_clientela"
 nome_na_fonte = ["CLIENTEL"]
 tipo = "string"
+dominio = "dominio-cnes/flux_cli"
 descricao = "Código de fluxo da clientela."
 
 [[coluna]]
 nome = "tipo_unidade"
 nome_na_fonte = ["TP_UNID"]
 tipo = "string"
+dominio = "dominio-cnes/tp_estab"
 descricao = "Tipo de unidade (estabelecimento)."
 
 [[coluna]]
 nome = "codigo_turno_atendimento"
 nome_na_fonte = ["TURNO_AT"]
 tipo = "string"
+dominio = "dominio-cnes/turnosat"
 descricao = "Código de turno de atendimento."
 
 [[coluna]]
 nome = "codigo_nivel_hierarquia"
 nome_na_fonte = ["NIV_HIER"]
 tipo = "string"
+dominio = "dominio-cnes/niv_hier"
 descricao = "Código do nível de hierarquia."
 
 [[coluna]]
 nome = "codigo_estabelecimento_terceiro"
 nome_na_fonte = ["TERCEIRO"]
 tipo = "string"
+dominio = "dominio-cnes/terceiro"
 descricao = "O estabelecimento é terceiro: 1-Sim 0-Não 2-não."
 
 [[coluna]]
@@ -163,6 +175,7 @@ descricao = "CNS do profissional ou “999999999999999” caso não seja preench
 nome = "codigo_conselho_classe"
 nome_na_fonte = ["CONSELHO"]
 tipo = "string"
+dominio = "dominio-cnes/cr_consel"
 descricao = "Código do conselho de classe."
 
 [[coluna]]
@@ -218,6 +231,8 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]
@@ -249,6 +264,8 @@ descricao = "Código da UF + município de residência do profissional (sem díg
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-cnes/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-cnes/natjur", "dominio-comum/esferajur"]
 descricao = "Natureza Jurídica de Leitos - Nomenclatura (LT*.dbf)."
 
 [[coluna]]

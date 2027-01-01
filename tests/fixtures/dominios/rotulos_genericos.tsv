@@ -1,0 +1,404 @@
+dataset	coluna	dominio	codigo	bruto	registros	fracao	rotulo	dicionario
+po	codigo_tratamento	dominio-po/tp_tratamento	5		2445631	0.4296	SEM INFORMAÇÃO DE TRATAMENTO	
+po	codigo_estadiamento	dominio-po/estadiamento	5		933559	0.1757	Não se Aplica	
+resp	criterio_classificacao	dominio-resp/criterio	NNNNNNN		28547	0.6254	Não Informado / Ignorado	
+sia-ab	cid_causas_associadas	dominio-sia/s_cid	0000		206037	0.8918	CID NAO INFORMADO	
+sia-ab	cid_principal	dominio-sia/s_cid	0000		231034	1.0000	CID NAO INFORMADO	
+sia-ab	cid_secundario	dominio-sia/s_cid	0000		231034	1.0000	CID NAO INFORMADO	
+sia-abo	cid_causas_associadas	dominio-sia/s_cid	0000		509294	0.9064	CID NAO INFORMADO	
+sia-abo	cid_principal	dominio-sia/s_cid	0000		561884	1.0000	CID NAO INFORMADO	
+sia-abo	cid_secundario	dominio-sia/s_cid	0000		561884	1.0000	CID NAO INFORMADO	
+sia-acf	cid_causas_associadas	dominio-sia/s_cid	0000		372857	0.8924	CID NAO INFORMADO	
+sia-acf	cid_principal	dominio-sia/s_cid	0000		417821	1.0000	CID NAO INFORMADO	
+sia-acf	cid_secundario	dominio-sia/s_cid	0000		417821	1.0000	CID NAO INFORMADO	
+sia-ad	cid_causas_associadas	dominio-sia/s_cid	0000		57345663	0.9171	CID NAO INFORMADO	
+sia-ad	cid_secundario	dominio-sia/s_cid	0000		56215875	0.8991	CID NAO INFORMADO	
+sia-am	cid_causas_associadas	dominio-sia/s_cid	0000		399463028	1.0000	CID NAO INFORMADO	
+sia-am	cid_secundario	dominio-sia/s_cid	0000		394537015	0.9877	CID NAO INFORMADO	
+sia-an	cid_causas_associadas	dominio-sia/s_cid	0000		4995878	0.7646	CID NAO INFORMADO	
+sia-an	cid_secundario	dominio-sia/s_cid	0000		827947	0.1267	CID NAO INFORMADO	
+sia-aq	cid_causas_associadas	dominio-sia/s_cid	0000		62956910	0.9913	CID NAO INFORMADO	
+sia-aq	cid_secundario	dominio-sia/s_cid	0000		61424809	0.9672	CID NAO INFORMADO	
+sia-ar	cid_causas_associadas	dominio-sia/s_cid	0000		4088130	0.9936	CID NAO INFORMADO	
+sia-ar	cid_secundario	dominio-sia/s_cid	0000		3876828	0.9423	CID NAO INFORMADO	
+sia-atd	cid_causas_associadas	dominio-sia/s_cid	0000		14375189	0.8468	CID NAO INFORMADO	
+sia-atd	cid_principal	dominio-sia/s_cid	0000		16976510	1.0000	CID NAO INFORMADO	
+sia-atd	cid_secundario	dominio-sia/s_cid	0000		16976510	1.0000	CID NAO INFORMADO	
+sia-atd	dialise_indicador_mais_um_ano_nefro	dominio-sia/atd_maisne	I		2953777	0.4305	Ignorado	
+sia-atd	dialise_indicador_mais_um_ano_nefro	dominio-sia/atd_maisne	0		42778	0.0062	Não preenchido	
+sia-atd	dialise_codigo_situacao_inicial	dominio-sia/atd_sitini	I		2631476	0.3846	Ignorado	
+sia-atd	dialise_codigo_situacao_inicial	dominio-sia/atd_sitini	0		45929	0.0067	Não preenchido	
+sia-atd	dialise_codigo_apto_transplante	dominio-sia/atd_seapto	0		380496	0.0559	Não preenchido	
+sia-atd	dialise_indicador_intercorrencia	dominio-sia/atd_interc	I		4209280	0.2479	Ignorado	
+sia-pa	tipo_atendimento	dominio-sia/grupo_at	00		26658182	0.6386	Nao informado	
+sia-pa	cid_principal	dominio-sia/s_cid	0000		5232202815	0.6814	CID NAO INFORMADO	
+sia-pa	cid_secundario	dominio-sia/s_cid	0000		7263890297	0.9514	CID NAO INFORMADO	
+sia-pa	codigo_complexidade	dominio-sia/complex	0		156441377	0.0213	0-Não se Aplica	
+sia-pa	cid_causas_associadas	dominio-sia/s_cid	0000		7116534288	0.9896	CID NAO INFORMADO	
+sia-pa	codigo_carater_atendimento	dominio-sia/carat_at	00		66359120	0.0090	CARATER DE ATENDIMENTO NÃO INFORMADO	
+sia-pa	indicador_compatibilidade_idade	dominio-sia/fl_idade	3		485285863	0.0661	IDADE INEXISTENTE	
+sih-rd	codigo_identificacao_aih	dominio-sih/ident	8		104284	0.0002	Outras/ignorado	
+sih-rd	sexo	dominio-sih/sexo	0		3755214	0.0086	Ignorado	
+sih-rd	codigo_natureza	dominio-sih/natureza	00		138946064	0.3195	Ignorado	
+sih-rd	codigo_natureza	dominio-sih/regime	00		138946064	0.3195	Ignorado	
+sih-rd	cid_diagnostico_secundario	dominio-sih/cid10_3d	0	0	2095732	0.0119	Não preenchido	
+sih-rd	codigo_carater_internacao	dominio-sih/carint1d	0		340252	0.0138	Ignorado	
+sih-rd	codigo_carater_internacao	dominio-sih/carint	00		273443	0.0028	Ignorado	
+sih-rd	codigo_instrucao	dominio-sih/instru	0		332775241	0.9905	Ignorado/não se aplica	
+sih-rd	codigo_contraceptivo_1	dominio-sih/contrac	00		332805462	0.9906	Ignorado/não se aplica	
+sih-rd	codigo_contraceptivo_2	dominio-sih/contrac	00		333917942	0.9939	Ignorado/não se aplica	
+sih-rd	codigo_vinculo_previdenciario	dominio-sih/vincprev	0		272335474	0.9824	Não classificado	
+sih-rj	codigo_natureza	dominio-sih/natureza	00		8984535	0.5732	Ignorado	
+sih-rj	codigo_natureza	dominio-sih/regime	00		8984535	0.5732	Ignorado	
+sih-rj	codigo_instrucao	dominio-sih/instru	0		15518032	0.9900	Ignorado/não se aplica	
+sih-rj	codigo_contraceptivo_1	dominio-sih/contrac	00		15518055	0.9900	Ignorado/não se aplica	
+sih-rj	codigo_contraceptivo_2	dominio-sih/contrac	00		15581606	0.9941	Ignorado/não se aplica	
+sih-rj	codigo_cnae	dominio-sih/cnaeg	000		15673632	0.9999	Não classificado	
+sih-rj	codigo_vinculo_previdenciario	dominio-sih/vincprev	0		15673583	0.9999	Não classificado	
+sim-do-cid09	codigo_estado_civil_legado	dominio-sim/estciv	0		1261886	0.0463	Ignorado	
+sim-do-cid09	codigo_idade	dominio-sim/idade	000		253656	0.0093	Ignorado	
+sim-do-cid09	codigo_idade	dominio-sim/fxidad5	000		253656	0.0093	Ign	
+sim-do-cid09	codigo_idade	dominio-sim/fxidad9	000		253656	0.0093	Ign	
+sim-do-cid09	codigo_idade	dominio-sim/fxidadp	000		253656	0.0093	Ign	
+sim-do-cid09	codigo_idade	dominio-sim/fxidawho	000		253656	0.0093	Ign	
+sim-do-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		526512	0.0193	Ignorado	
+sim-do-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		3884956	0.1986	Ignorado	
+sim-do-cid09	codigo_naturalidade	dominio-sim/natural	000		627778	0.0230	Ignorado	
+sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		7036462	0.2974	Ignorado	
+sim-do-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		583240	0.3670	Ignorado	
+sim-do-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		3710788	0.6947	Ignorado	
+sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		4779658	0.7218	Ignorado	
+sim-do-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		69540	0.5241	Ignorado	
+sim-do-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		3397014	0.6330	Ignorado	
+sim-do-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		4645412	0.6690	Ignorado	
+sim-do-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		5537916	0.8010	Ignorado	
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		242212	0.6676	Ignorado	
+sim-do-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		1646474	0.8547	Ignorado	
+sim-do-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		21978800	0.8960	Ignorado	
+sim-do-cid10	codigo_naturalidade	dominio-sim/nat1213	800		1328920	0.0217	BRASIL - UF IGN	
+sim-do-cid10	codigo_naturalidade	dominio-sim/nat1213	varios		108608	0.0018	IGNORADO	
+sim-do-cid10	codigo_municipio_residencia	dominio-sim/municbr	330000	330000	101564	0.0014	330000 Município ignorado - RJ	
+sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	998999		18234	0.0090	Ignorada	
+sim-do-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	310000		121974	0.0036	310000 Município ignorado - MG	
+sim-do-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	330000		248280	0.0074	330000 Município ignorado - RJ	
+sim-do-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	09		50872	0.0676	Ignorado	
+sim-do-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	09		50872	0.0676	Ignorado	
+sim-do-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		3901118	0.1173	Ignorado	
+sim-do-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		3901118	0.1173	Ignorado	
+sim-doext-cid09	codigo_estado_civil_legado	dominio-sim/estciv	0		130668	0.0850	Ignorado	
+sim-doext-cid09	codigo_idade	dominio-sim/idade	000		35643	0.0231	Ignorado	
+sim-doext-cid09	codigo_idade	dominio-sim/fxidad5	000		35643	0.0231	Ign	
+sim-doext-cid09	codigo_idade	dominio-sim/fxidad9	000		35643	0.0231	Ign	
+sim-doext-cid09	codigo_idade	dominio-sim/fxidadp	000		35643	0.0231	Ign	
+sim-doext-cid09	codigo_idade	dominio-sim/fxidawho	000		35643	0.0231	Ign	
+sim-doext-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		39259	0.0255	Ignorado	
+sim-doext-cid09	codigo_ocupacao_legado	dominio-sim/quantilica_ocupacao	000		172181	0.1476	Ignorado	
+sim-doext-cid09	codigo_naturalidade	dominio-sim/natural	000		71673	0.0466	Ignorado	
+sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		490719	0.3730	Ignorado	
+sim-doext-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		40476	0.3972	Ignorado	
+sim-doext-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		194574	0.9657	Ignorado	
+sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		190966	0.9695	Ignorado	
+sim-doext-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		829	0.6533	Ignorado	
+sim-doext-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		193086	0.9580	Ignorado	
+sim-doext-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		193402	0.9603	Ignorado	
+sim-doext-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		196832	0.9782	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		685	0.7421	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	8		5	0.0054	Ignorado	
+sim-doext-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		90009	0.9854	Ignorado	
+sim-doext-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		265283	0.1721	Ignorado	
+sim-doext-cid10	codigo_naturalidade	dominio-sim/nat1213	800		68463	0.0198	BRASIL - UF IGN	
+sim-doext-cid10	codigo_municipio_residencia	dominio-sim/municbr	330000	3300000	24638	0.0059	330000 Município ignorado - RJ	
+sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	998999		443	0.0183	Ignorada	
+sim-doext-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	330000		13514	0.0078	330000 Município ignorado - RJ	
+sim-doext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	09		645	0.0669	Ignorado	
+sim-doext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	09		645	0.0669	Ignorado	
+sim-doext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		235494	0.1402	Ignorado	
+sim-doext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		235494	0.1402	Ignorado	
+sim-dofet-cid09	codigo_estado_civil_legado	dominio-sim/estciv	0		108748	0.9771	Ignorado	
+sim-dofet-cid09	sexo	dominio-sim/sexoc	0		54977	0.0657	Ignorado	
+sim-dofet-cid09	codigo_idade	dominio-sim/idade	000		145476	0.7841	Ignorado	
+sim-dofet-cid09	codigo_idade	dominio-sim/idade	400		40008	0.2156	menor de 1 ano ign	
+sim-dofet-cid09	codigo_idade	dominio-sim/fxidad5	000		145476	0.7841	Ign	
+sim-dofet-cid09	codigo_idade	dominio-sim/fxidad9	000		145476	0.7841	Ign	
+sim-dofet-cid09	codigo_idade	dominio-sim/fxidadp	000		145476	0.7841	Ign	
+sim-dofet-cid09	codigo_idade	dominio-sim/fxidawho	000		145476	0.7841	Ign	
+sim-dofet-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		24037	0.0288	Ignorado	
+sim-dofet-cid09	codigo_naturalidade	dominio-sim/natural	000		88926	0.5170	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		82619	0.9996	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		3179	1.0000	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		187334	0.3689	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		384348	0.5128	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		17238	0.5011	Ignorado	
+sim-dofet-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		88292	0.1708	Ignorado	
+sim-dofet-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		313376	0.3816	Ignorado	
+sim-dofet-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		170126	0.2062	Ignorado	
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		17985	0.2601	Ignorado	
+sim-dofet-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		30677	0.2135	Ignorado	
+sim-dofet-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		104975	0.9998	Ignorado	
+sim-dofet-cid10	codigo_estado_civil	dominio-sim/estciv	0		9435	0.1876	Ignorado	
+sim-dofet-cid10	codigo_idade	dominio-sim/idade	000		92396	0.9997	Ignorado	
+sim-dofet-cid10	codigo_idade	dominio-sim/fxidad5	000		92396	0.9997	Ign	
+sim-dofet-cid10	codigo_idade	dominio-sim/fxidad9	000		92396	0.9997	Ign	
+sim-dofet-cid10	codigo_idade	dominio-sim/fxidadp	000		92396	0.9997	Ign	
+sim-dofet-cid10	codigo_idade	dominio-sim/fxidadp5	000		92396	0.9997	Ign	
+sim-dofet-cid10	codigo_idade	dominio-sim/fxidawho	000		92396	0.9997	Ign	
+sim-dofet-cid10	codigo_municipio_residencia	dominio-sim/municbr	330000	3300000	5503	0.0056	330000 Município ignorado - RJ	
+sim-dofet-cid10	codigo_naturalidade	dominio-sim/nat1213	800		19407	0.0288	BRASIL - UF IGN	
+sim-dofet-cid10	codigo_naturalidade	dominio-sim/nat1213	000		23359	0.0347	IGNORADO	
+sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	998999		8852	0.0123	Ignorada	
+sim-dofet-cid10	codigo_ocupacao	dominio-sim/cbo2002	998999		10	0.0121	Ignorada	
+sim-dofet-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	290000		1890	0.0065	290000 Município ignorado - BA	
+sim-dofet-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	09		29049	0.0929	Ignorado	
+sim-dofet-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	09		29049	0.0929	Ignorado	
+sim-dofet-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		2	0.4000	Ignorado	
+sim-dofet-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		2	0.4000	Ignorado	
+sim-doinf-cid09	codigo_estado_civil_legado	dominio-sim/estciv	0		116423	0.0548	Ignorado	
+sim-doinf-cid09	codigo_idade	dominio-sim/idade	400		13813	0.0064	menor de 1 ano ign	
+sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan1	400		13813	0.0064	Ign <1	
+sim-doinf-cid09	codigo_idade	dominio-sim/fxinfan2	400		13813	0.0064	Ign <1	
+sim-doinf-cid09	codigo_local_ocorrencia	dominio-sim/lococor	0		49661	0.0232	Ignorado	
+sim-doinf-cid09	codigo_naturalidade	dominio-sim/natural	000		63183	0.0295	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		247041	0.1256	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_legado	dominio-sim/instruc	0		12290	0.1843	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_pai_legado	dominio-sim/quantilica_ocupacao	000		435555	0.3485	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		1030104	0.5280	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_pai_legado	dominio-sim/instruc	0		33627	0.5173	Ignorado	
+sim-doinf-cid09	codigo_ocupacao_mae	dominio-sim/quantilica_ocupacao	000		278853	0.2210	Ignorado	
+sim-doinf-cid09	codigo_escolaridade_mae_legado	dominio-sim/instruc	0		946738	0.4519	Ignorado	
+sim-doinf-cid09	semanas_gestacao_legado	dominio-sim/semanas	0		1392790	0.6695	Ignorado	
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		121106	0.6676	Ignorado	
+sim-doinf-cid09	codigo_tipo_parto_legado	dominio-sim/parto	0		142690	0.5054	Ignorado	
+sim-doinf-cid09	codigo_tipo_violencia_legado	dominio-sim/tipoviol	0		1965241	0.9931	Ignorado	
+sim-doinf-cid10	codigo_naturalidade	dominio-sim/nat1213	800		27337	0.0252	BRASIL - UF IGN	
+sim-doinf-cid10	codigo_idade	dominio-sim/idade	200		15441	0.0111	< 1 dia, horas ign	
+sim-doinf-cid10	codigo_ocupacao	dominio-sim/cbo2002	00000		19199	0.9163	Nao informada	
+sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	998999		7832	0.0083	Ignorada	
+sim-doinf-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	09		24359	0.0677	Ignorado	
+sim-doinf-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	09		24359	0.0677	Ignorado	
+sim-doinf-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		7	0.2800	Ignorado	
+sim-doinf-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		7	0.2800	Ignorado	
+sim-domat-cid10	codigo_naturalidade	dominio-sim/nat1213	800		799	0.0193	BRASIL - UF IGN	
+sim-domat-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	330000		107	0.0056	330000 Município ignorado - RJ	
+sim-domat-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		1654	0.0854	Ignorado	
+sim-domat-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		1654	0.0854	Ignorado	
+sim-dorext-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	310000		3	0.0060	310000 Município ignorado - MG	
+sim-dorext-cid10	codigo_municipio_naturalidade	dominio-sim/municbr	320000		3	0.0060	320000 Município ignorado - ES	
+sim-dorext-cid10	codigo_ocupacao	dominio-sim/cbo2002	998999		70	0.0164	Ignorada	
+sim-dorext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr1	09		30	0.1714	Ignorado	
+sim-dorext-cid10	codigo_escolaridade_mae_agregada	dominio-sim/escagr2	09		30	0.1714	Ignorado	
+sim-dorext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr1	09		242	0.1454	Ignorado	
+sim-dorext-cid10	codigo_escolaridade_falecido_agregada	dominio-sim/escagr2	09		242	0.1454	Ignorado	
+sinan-acbi	codigo_ocupacao	dominio-sinan/ocupanet	998999		17134	0.0149	IGNORADA	
+sinan-acgr	codigo_ocupacao	dominio-sinan/ocupanet	998999		99218	0.0263	IGNORADA	
+sinan-acgr	codigo_ocupacao	dominio-sinan/ocupanet	XXX		24906	0.0066	Não Informado	
+sinan-aida	codigo_ocupacao	dominio-sinan/ocupanet	998999		14073	0.0516	IGNORADA	
+sinan-aidc	id_ocup_ma	dominio-sinan/ocupanet	998999		172	0.0618	IGNORADA	
+sinan-anim	codigo_ocupacao	dominio-sinan/ocupanet	998999		54935	0.0247	IGNORADA	
+sinan-anim	codigo_ocupacao	dominio-sinan/ocupanet	XXX		18193	0.0082	Não Informado	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4001		212243	0.0166	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4002		246772	0.0193	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4003		246848	0.0193	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4004		250393	0.0196	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4005		257383	0.0201	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4006		267522	0.0209	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4007		277847	0.0217	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4008		283450	0.0222	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4009		283863	0.0222	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4010		273077	0.0214	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4011		250763	0.0196	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4012		218587	0.0171	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4013		185081	0.0145	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4014		163517	0.0128	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4015		153867	0.0120	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4016		156030	0.0122	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4017		165396	0.0129	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4018		180296	0.0141	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4019		187048	0.0146	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4020		187684	0.0147	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4021		187404	0.0147	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4022		187708	0.0147	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4023		186993	0.0146	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4024		184707	0.0145	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4025		183955	0.0144	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4026		181052	0.0142	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4027		177349	0.0139	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4028		175630	0.0137	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4029		172472	0.0135	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4030		171237	0.0134	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4031		166486	0.0130	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4032		164548	0.0129	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4033		163592	0.0128	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4034		162307	0.0127	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4035		162197	0.0127	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4036		162307	0.0127	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4037		160672	0.0126	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4038		160922	0.0126	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4039		160642	0.0126	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4040		161327	0.0126	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4041		159236	0.0125	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4042		159390	0.0125	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4043		159313	0.0125	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4044		158469	0.0124	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4045		157995	0.0124	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4046		157528	0.0123	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4047		155845	0.0122	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4048		155043	0.0121	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4049		154589	0.0121	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4050		154197	0.0121	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4051		151682	0.0119	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4052		149181	0.0117	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4053		147913	0.0116	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4054		146115	0.0114	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4055		143587	0.0112	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4056		139952	0.0110	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4057		136785	0.0107	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4058		132658	0.0104	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4059		128987	0.0101	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4060		126253	0.0099	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4061		120963	0.0095	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4062		116523	0.0091	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4063		111876	0.0088	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4064		107250	0.0084	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4065		103400	0.0081	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4066		98007	0.0077	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4067		93942	0.0074	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4068		89287	0.0070	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4069		84733	0.0066	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4070		80069	0.0063	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4071		75113	0.0059	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4072		70534	0.0055	Em branco/IGN/Outros	
+sinan-antr	codigo_idade	dominio-sinan/fxripsa3net	4073		65919	0.0052	Em branco/IGN/Outros	
+sinan-antr	codigo_gestante	dominio-sinan/gestante	7		339813	0.0266	Ign/Branco	
+sinan-antr	codigo_raca_cor	dominio-sinan/raca	6		568338	0.0454	Ign/Branco	
+sinan-antr	codigo_ocupacao	dominio-sinan/ocupanet	998999		147817	0.0260	IGNORADA	
+sinan-antr	codigo_ocupacao	dominio-sinan/ocupanet	XXX		59383	0.0105	Não Informado	
+sinan-antr	ant_outro	dominio-sinan/sim_nao	3		86501	0.0068	Ign/Branco	
+sinan-antr	ant_tronco	dominio-sinan/sim_nao	3		162858	0.0128	Ign/Branco	
+sinan-antr	ferimento	dominio-sinan/unicmultnet	4		68051	0.0054	Ign/Branco	
+sinan-antr	ant_dilace	dominio-sinan/sim_nao	3		67429	0.0056	Ign/Branco	
+sinan-antr	pre_expos	dominio-sinan/sim_nao	3		342539	0.0290	Ign/Branco	
+sinan-antr	pos_expos	dominio-sinan/sim_nao	3		345681	0.0294	Ign/Branco	
+sinan-antr	observacao	dominio-sinan/sim_nao	0		826168	0.0730	Ign/Branco	
+sinan-antr	reacao_vac	dominio-sinan/sim_nao	3		804552	0.0816	Ign/Branco	
+sinan-antr	tra_indi_n	dominio-sinan/sim_nao	3		91247	0.0105	Ign/Branco	
+sinan-antr	reacao_sor	dominio-sinan/sim_nao	3		23588	0.0214	Ign/Branco	
+sinan-botu	codigo_ocupacao	dominio-sinan/ocupanet	998999		7	0.0211	IGNORADA	
+sinan-botu	codigo_ocupacao	dominio-sinan/ocupanet	XXX		2	0.0060	Não Informado	
+sinan-canc	codigo_ocupacao	dominio-sinan/ocupanet	XXX		126	0.0091	Não Informado	
+sinan-chag	manipula	dominio-sinan/sim_naoap	3		8552	0.1190	Não se aplica	não se aplica; 9- ignorado
+sinan-chag	codigo_ocupacao	dominio-sinan/ocupanet	998999		244	0.0074	IGNORADA	
+sinan-chag	maechaga	dominio-sinan/sim_naoap	3		17416	0.2987	Não se aplica	não se aplica; 9- ignorado
+sinan-cole	codigo_ocupacao	dominio-sinan/ocupanet	998999		1	0.3333	IGNORADA	
+sinan-coqu	codigo_ocupacao	dominio-sinan/ocupanet	998999		3605	0.1018	IGNORADA	
+sinan-coqu	codigo_ocupacao	dominio-sinan/ocupanet	XXX		1030	0.0291	Não Informado	
+sinan-deng	codigo_ocupacao	dominio-sinan/ocupanet	998999		659232	0.1058	IGNORADA	
+sinan-deng	codigo_ocupacao	dominio-sinan/ocupanet	XXX		136067	0.0218	Não Informado	
+sinan-derm	codigo_ocupacao	dominio-sinan/ocupanet	998999		131	0.0098	IGNORADA	
+sinan-dift	codigo_ocupacao	dominio-sinan/ocupanet	998999		14	0.0264	IGNORADA	
+sinan-esqu	codigo_ocupacao	dominio-sinan/ocupanet	998999		922	0.0165	IGNORADA	
+sinan-exan	codigo_ocupacao	dominio-sinan/ocupanet	998999		4378	0.0559	IGNORADA	
+sinan-exan	codigo_ocupacao	dominio-sinan/ocupanet	XXX		688	0.0088	Não Informado	
+sinan-fmac	codigo_ocupacao	dominio-sinan/ocupanet	998999		1923	0.0624	IGNORADA	
+sinan-fmac	codigo_ocupacao	dominio-sinan/ocupanet	XXX		491	0.0159	Não Informado	
+sinan-ftif	codigo_ocupacao	dominio-sinan/ocupanet	998999		78	0.0156	IGNORADA	
+sinan-hans	codigo_ocupacao	dominio-sinan/ocupanet	998999		3358	0.0069	IGNORADA	
+sinan-hans	baciloscop	dominio-sinan/posneg	0		3209	0.0052	Ign/Branco	
+sinan-hepa	codigo_ocupacao	dominio-sinan/ocupanet	998999		15318	0.0430	IGNORADA	
+sinan-hiva	codigo_ocupacao	dominio-sinan/ocupanet	998999		13728	0.0462	IGNORADA	
+sinan-hiva	codigo_ocupacao	dominio-sinan/ocupanet	XXX		2186	0.0074	Não Informado	
+sinan-hivc	id_ocup_ma	dominio-sinan/ocupanet	998999		66	0.0646	IGNORADA	
+sinan-hivc	id_ocup_ma	dominio-sinan/ocupanet	XXX		6	0.0059	Não Informado	
+sinan-iexo	codigo_ocupacao	dominio-sinan/ocupanet	998999		91517	0.0763	IGNORADA	
+sinan-iexo	codigo_ocupacao	dominio-sinan/ocupanet	XXX		41757	0.0348	Não Informado	
+sinan-iexo	cat	dominio-sinan/sim_naoap	3		1144707	0.5024	Não se aplica	
+sinan-leiv	codigo_ocupacao	dominio-sinan/ocupanet	998999		914	0.0148	IGNORADA	
+sinan-leiv	codigo_ocupacao	dominio-sinan/ocupanet	XXX		629	0.0102	Não Informado	
+sinan-lept	codigo_ocupacao	dominio-sinan/ocupanet	998999		6722	0.0393	IGNORADA	
+sinan-lept	codigo_ocupacao	dominio-sinan/ocupanet	XXX		1582	0.0092	Não Informado	
+sinan-lerd	codigo_ocupacao	dominio-sinan/ocupanet	998999		3160	0.0188	IGNORADA	
+sinan-mala	codigo_ocupacao	dominio-sinan/ocupanet	998999		849	0.0353	IGNORADA	
+sinan-mala	codigo_municipio_infeccao	dominio-sinan/municbr	110000		149	0.0124	110000 Município ignorado - RO	
+sinan-mala	codigo_municipio_infeccao	dominio-sinan/municbr	130000		105	0.0087	130000 Município ignorado - AM	
+sinan-mala	codigo_municipio_infeccao	dominio-sinan/municbr	140000		88	0.0073	140000 Município ignorado - RR	
+sinan-mala	codigo_municipio_infeccao	dominio-sinan/municbr	150000		137	0.0114	150000 Município ignorado - PA	
+sinan-meni	codigo_ocupacao	dominio-sinan/ocupanet	998999		11234	0.0795	IGNORADA	
+sinan-meni	codigo_ocupacao	dominio-sinan/ocupanet	XXX		1653	0.0117	Não Informado	
+sinan-ment	codigo_ocupacao	dominio-sinan/ocupanet	998999		327	0.0082	IGNORADA	
+sinan-pair	codigo_ocupacao	dominio-sinan/ocupanet	998999		89	0.0076	IGNORADA	
+sinan-pneu	codigo_ocupacao	dominio-sinan/ocupanet	998999		138	0.0189	IGNORADA	
+sinan-sifg	codigo_ocupacao	dominio-sinan/ocupanet	998999		20495	0.0397	IGNORADA	
+sinan-sifg	codigo_ocupacao	dominio-sinan/ocupanet	XXX		4245	0.0082	Não Informado	
+sinan-teta	codigo_ocupacao	dominio-sinan/ocupanet	998999		100	0.0149	IGNORADA	
+sinan-tetn	codigo_ocupacao	dominio-sinan/ocupanet	998999		1	0.0455	IGNORADA	
+sinan-tube	institucio	dominio-sinan/institutb	0		869064	0.5815	Ign/Branco	
+sinan-tube	teste_tube	dominio-sinan/naoreato	0		564803	0.3779	Ign/Branco	
+sinan-tube	extrapu2_n	dominio-sinan/extrapulnet	0		1371274	0.9715	IGN	
+sinan-tube	bacilosc_o	dominio-sinan/posnegnr	0		335918	0.2000	Ign/Branco	
+sinan-tube	cultura_ou	dominio-sinan/posnegem	0		345299	0.2101	Ign/Branco	
+sinan-tube	rifampicin	dominio-sinan/sim_nao	0		327722	0.2194	Ign/Branco	
+sinan-tube	isoniazida	dominio-sinan/sim_nao	0		327985	0.2196	Ign/Branco	
+sinan-tube	etambutol	dominio-sinan/sim_nao	0		371925	0.2508	Ign/Branco	
+sinan-tube	estreptomi	dominio-sinan/sim_nao	0		388813	0.2623	Ign/Branco	
+sinan-tube	pirazinami	dominio-sinan/sim_nao	0		329324	0.2205	Ign/Branco	
+sinan-tube	etionamida	dominio-sinan/sim_nao	0		389536	0.2628	Ign/Branco	
+sinan-tube	outras	dominio-sinan/sim_nao	0		470108	0.3186	Ign/Branco	
+sinan-tube	trat_super	dominio-sinan/sim_nao	0		217858	0.1290	Ign/Branco	
+sinan-tube	test_molec	dominio-sinan/tmr_tb	0		1199276	0.5181	Ign/Branco	
+sinan-tube	test_sensi	dominio-sinan/sensibil	0		1260254	0.6441	Ign/Branco	
+sinan-tube	ant_retro	dominio-sinan/sim_nao	0		1420834	0.8338	Ign/Branco	
+sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	0		1334146	0.7678	Ign/Branco	
+sinan-tube	bac_apos_6	dominio-sinan/posnegnrna	4		126688	0.0729	Não se aplica	
+sinan-viol	codigo_ocupacao	dominio-sinan/ocupanet	998999		153396	0.0645	IGNORADA	
+sinan-viol	codigo_ocupacao	dominio-sinan/ocupanet	XXX		52246	0.0220	Não Informado	
+sinan-viol	tran_comp	dominio-sinan/sim_nao_viol	8		4585845	0.8692	Não se aplica	
+sinan-viol	id_mn_ocor	dominio-sinan/municbr	330000		41602	0.0080	330000 Município ignorado - RJ	
+sinan-viol	sex_pudor	dominio-sinan/sim_nao_viol	8		860659	0.8279	Não se aplica	
+sinan-viol	pen_oral	dominio-sinan/sim_nao_viol	8		652368	0.8633	Não se aplica	
+sinan-viol	pen_anal	dominio-sinan/sim_nao_viol	8		652350	0.8628	Não se aplica	
+sinan-viol	pen_vagina	dominio-sinan/sim_nao_viol	8		672682	0.8826	Não se aplica	
+sinan-viol	proc_vagin	dominio-sinan/sim_nao_viol	8		4452068	0.8800	Não se aplica	
+sinan-viol	cons_abort	dominio-sinan/sim_nao_viol	8		448477	0.6474	Não se aplica	
+sinan-viol	cons_grav	dominio-sinan/sim_nao_viol	8		450033	0.6492	Não se aplica	
+sinan-viol	cons_dst	dominio-sinan/sim_nao_viol	8		217058	0.3648	Não se aplica	
+sinan-viol	cons_suic	dominio-sinan/sim_nao_viol	8		190717	0.3181	Não se aplica	
+sinan-viol	cons_ment	dominio-sinan/sim_nao_viol	8		181064	0.3045	Não se aplica	
+sinan-viol	cons_comp	dominio-sinan/sim_nao_viol	8		179177	0.3010	Não se aplica	
+sinan-viol	cons_estre	dominio-sinan/sim_nao_viol	8		175260	0.2931	Não se aplica	
+sinan-viol	cons_outr	dominio-sinan/sim_nao_viol	8		174174	0.2982	Não se aplica	
+sinan-viol	lesao_nat	dominio-sinan/nat_les_viol	88		119259	0.1745	Não se aplica	
+sinan-viol	lesao_corp	dominio-sinan/les_corp_viol	88		154026	0.2241	Não se aplica	
+sinan-zika	codigo_evolucao	dominio-sinan/curaobit	0		2904	0.0067	Ign/Branco	
+sinasc-dn	codigo_pre_natal_legado	dominio-sinasc/prenatal	4		18210	0.0097	Ignorado	
+sinasc-dn	codigo_municipio_naturalidade_mae	dominio-sinasc/municbr	330000		636064	0.0078	330000 Município ignorado - RJ	
+sinasc-dn	codigo_cesarea_antes_trabalho_parto	dominio-sinasc/stparto	3		31848776	0.4075	Nao se aplica	
+sinasc-dn	codigo_escolaridade_mae_agregada	dominio-sinasc/escagr1	09		371768	0.0050	Ignorado	
+sinasc-dnex	codigo_cesarea_antes_trabalho_parto	dominio-sinasc/stparto	3		3802	0.3813	Nao se aplica	
+sinasc-dnex	codigo_escolaridade_mae_agregada	dominio-sinasc/escagr1	09		80	0.0072	Ignorado	
+siscolo-cc	codigo_escolaridade_paciente	dominio-siscolo/escolaridade	0		62992931	0.7624	Ignorado/em branco	
+siscolo-cc	codigo_atipia_escamosa	dominio-siscolo/atipindesc	0		81339851	0.9845	Não Classificados	
+siscolo-cc	codigo_atipia_glandular	dominio-siscolo/atipindgla	0		82475661	0.9982	Não Classificados	
+siscolo-cc	codigo_atipia_indefinida	dominio-siscolo/atipindind	0		82592120	0.9999	Não Classificados	
+siscolo-cc	codigo_celulas_glandulares	dominio-siscolo/aticelglan	0		82593726	0.9997	Não Classificados	
+siscolo-cc	codigo_anamnese_citologia_previa	dominio-siscolo/citoant	4		5829537	0.0706	Não informado	
+siscolo-cc	codigo_tempo_citologia_anterior	dominio-siscolo/tempo	0		6189644	0.1061	Ignorado/Branco	
+siscolo-hc	codigo_escolaridade_paciente	dominio-siscolo/escolaridade	0		522959	0.8572	Ignorado/em branco	
+siscolo-hc	codigo_citologia_escamosa	dominio-siscolo/atipindesc	0		463223	0.7593	Não Classificados	
+siscolo-hc	codigo_citologia_glandular	dominio-siscolo/atipindgla	0		590976	0.9687	Não Classificados	
+siscolo-hc	codigo_citologia_indeterminada	dominio-siscolo/atipindind	0		560961	0.9677	Não Classificados	
+siscolo-hc	codigo_citologia_escamosa_outros	dominio-siscolo/aticelesc	0		429179	0.7035	Não Classificados	
+siscolo-hc	codigo_citologia_glandular_outros	dominio-siscolo/aticelglan	0		605195	0.9920	Não Classificados	
+siscolo-hc	codigo_resultado_localizacao	dominio-siscolo/localizacao	0		566625	0.9299	Não se aplica	
+siscolo-hc	codigo_grau_diferenciacao	dominio-siscolo/difgrau	5		65502	0.1075	Não Classificados	
+siscolo-hc	codigo_grau_diferenciacao	dominio-siscolo/difgrau	0		527735	0.8660	Não se aplica	
+siscolo-hc	codigo_margem_cirurgica	dominio-siscolo/margem	0		495579	0.8133	Não Classificados	
+sismama-cm	codigo_escolaridade_paciente	dominio-sismama/escolaridade	0		96605	0.8171	Ignorado/em branco	
+sismama-hm	codigo_escolaridade_paciente	dominio-sismama/escolaridade	0		109120	0.8052	Ignorado/em branco	
+sismama-hm	codigo_clinico_antecedente	dominio-sismama/cclitant	0		4284	0.0316	Não Classificados.......	
+sismama-hm	codigo_clinico_diagnostico_imagem	dominio-sismama/cclidiagim	0		66787	0.4928	Não Classificados	
+sismama-hm	codigo_clinico_localizacao	dominio-sismama/ccliloca	00		8480	0.0626	Não Classificados	
+sismama-hm	codigo_histologia_receptor_estrogeno	dominio-sismama/chisreces	0		118433	0.8739	Não Classificados	
+sismama-hm	codigo_histologia_receptor_progesterona	dominio-sismama/chisrecpr	0		118524	0.8746	Não Classificados	
+sismama-hm	codigo_clinico_deteccao	dominio-sismama/cclidetec	0		4372	0.0323	Sem Informação	
+sismama-hm	codigo_clinico_tamanho	dominio-sismama/cclitam	0		4740	0.0350	Sem Informação	
+sismama-hm	codigo_tamanho_tumor	dominio-sismama/ctamtum	0		72779	0.5371	Sem Informação	
+sisprenatal-pn	codigo_tipo_gravidez	dominio-sisprenatal/co_tpo_gra	4		1335024	0.2388	Ignorado	

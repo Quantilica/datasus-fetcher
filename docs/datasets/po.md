@@ -131,6 +131,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_tratamento` | `TRATAMENTO` | texto | Código do primeiro tratamento registrado (1 cirurgia, 2 quimioterapia, 3 radioterapia, 4 quimio+radio, 5 sem informação). | — | — |
 | `codigo_diagnostico` | `DIAGNOSTIC` | texto | Código de agrupamento diagnóstico (01 a 04; sem definição detalhada na documentação consultada). | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do paciente no diagnóstico (000 a 999, onde 999 indica idade ignorada). | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `SEXO` | texto | Sexo do paciente (F feminino, M masculino). | — | — |
 | `codigo_estadiamento` | `ESTADIAM` | texto | Estadiamento da doença (0 a 4, 5 não se aplica, 9 ignorado). | — | — |
 | `codigo_cnes_diagnostico` | `CNES_DIAG` | texto | Código CNES do estabelecimento onde foi registrado o diagnóstico. | — | — |

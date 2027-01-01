@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "cnes-gm",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -170,15 +170,27 @@
       ]
     },
     {
+      "nome": "data_portaria",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
       "nome": "texto_portaria",
       "tipos": [
         "string"
       ]
     },
     {
-      "nome": "texto_mes_ano_portaria",
+      "nome": "texto_competencia_portaria",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "competencia_portaria",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {

@@ -21,6 +21,8 @@ pytest.importorskip("dbfread")
 from datasus_fetcher import reader  # noqa: E402
 from datasus_fetcher.wrangling import convert_file  # noqa: E402
 
+from ._conformar import conformar  # noqa: E402
+
 FIXTURES = Path(__file__).parent / "fixtures"
 DENG_DBF = FIXTURES / "dbf" / "DENGBR24_head.dbf"
 BOTU_DBC = FIXTURES / "BOTUBR22.dbc"
@@ -79,29 +81,42 @@ def test_read_dbc_wrangles_sinan_dates(tmp_path):
     assert pl.read_parquet(out).schema["dt_sin_pri"] == pl.Date
 
 
-def test_wrangle_accepts_date_datetime_and_null_columns():
+def test_wrangle_deixa_data_nativa_e_texto_como_chegam():
     raw = pl.DataFrame(
         {
             "DT_SIN_PRI": [dt.date(2024, 3, 2), None],
             "DT_OBITO": pl.Series([None, None], dtype=pl.Null),
-            "DT_NOTIF": [dt.datetime(2024, 3, 4, 13, 5), None],
             "DT_INTER": ["20240304", ""],
         }
     )
     df = reader.wrangle_datasus(raw)
     assert df.schema == {
         "dt_sin_pri": pl.Date,
-        "dt_obito": pl.Date,
-        "dt_notif": pl.Date,
-        "dt_inter": pl.Date,
+        "dt_obito": pl.Null,
+        "dt_inter": pl.String,
     }
-    assert df["dt_sin_pri"].to_list() == [dt.date(2024, 3, 2), None]
-    assert df["dt_notif"].to_list() == [dt.date(2024, 3, 4), None]
-    assert df["dt_inter"].to_list() == [dt.date(2024, 3, 4), None]
+    assert df["dt_inter"].to_list() == ["20240304", None]
+
+
+def test_contrato_aceita_data_nativa_nula_e_texto():
+    raw = pl.DataFrame(
+        {
+            "DT_SIN_PRI": [dt.date(2024, 3, 2), None],
+            "DT_OBITO": pl.Series([None, None], dtype=pl.Null),
+        }
+    )
+    out, nulos = conformar(raw, "sinan-deng")
+    assert out["data_primeiros_sintomas"].to_list() == [dt.date(2024, 3, 2), None]
+    assert out.schema["data_obito"] == pl.Date
+    assert nulos == {}
 
 
 @pytest.mark.parametrize("invalid", ["2024-03-02", "02032024", "20240231", "2024"])
-def test_wrangle_still_rejects_invalid_date_text(invalid):
+def test_texto_de_data_invalido_vira_nulo_e_nao_recusa(invalid):
     raw = pl.DataFrame({"DT_SIN_PRI": ["20240302", invalid]})
-    with pytest.raises(ValueError, match="DT_SIN_PRI: 1 valor"):
-        reader.wrangle_datasus(raw, dataset="sinan-deng")
+    out, nulos = conformar(raw, "sinan-deng")
+    values = out["data_primeiros_sintomas"].to_list()
+    assert values[0] == dt.date(2024, 3, 2)
+    # ``2024-03-02`` é ISO: o ``ymd`` do contrato aceita
+    assert values[1] == (dt.date(2024, 3, 2) if invalid == "2024-03-02" else None)
+    assert nulos == ({} if invalid == "2024-03-02" else {"data_primeiros_sintomas": 1})

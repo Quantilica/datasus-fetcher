@@ -149,7 +149,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `sigla_tipo_gestao` | `PA_CONDIC` | texto | Sigla do Tipo de Gestão no qual o Estado ou Município está habilitado. | — | — |
 | `codigo_municipio_gestao` | `PA_GESTAO` | texto | Código da Unidade da Federação7 (IBGE) + Código do Município (IBGE) do Gestor, ou UF0000 se o estabelecimento estiver sob Gestão Estadual. | — | — |
 | `codigo_cnes_executante` | `PA_CODUNI` | texto | Código do Estabelecimento no CNES (Cadastro Nacional de Estabelecimentos de Saúde)6. | — | — |
-| `texto_competencia_referencia` | `PA_DATREF` | texto | Data de referência da produção (competência) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia_referencia` | `PA_DATREF` | data | Data de referência da produção (competência; AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_procedimento_legado` | `PA_CODPRO` | texto | Código do procedimento (tabela de procedimentos do leiaute antigo, anterior à SIGTAP) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_especialidade` | `PA_CODESP` | texto | Código da especialidade (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `tipo_procedimento` | `PA_TIPPRO` | texto | Tipo de procedimento (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -158,7 +158,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `quantidade_aprovada` | `PA_QTDAPR` | inteiro | Quantidade Aprovada do procedimento. | — | — |
 | `codigo_situacao_producao` | `PA_INDICA` | texto | Indicativo de situação da produção produzida: 0 = não aprovado; 5 = aprovado total; 6 = aprovado parcial. | — | — |
 | `codigo_tipo_prestador` | `PA_TIPPRE` | texto | Tipo de Prestador. | — | — |
-| `texto_competencia_processamento` | `PA_DATPR` | texto | Data de processamento da produção (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `competencia_processamento` | `PA_DATPR` | data | Data de processamento da produção (AAAAMM, e AAMM de 4 dígitos nos arquivos de 1994 a 1999) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `valor_produzido` | `PA_VALPRO` | decimal | Valor Produzido (APRESENTADO). | R$ | — |
 | `valor_aprovado` | `PA_VALAPR` | decimal | Valor Aprovado do procedimento. | R$ | — |
 | `codigo_municipio_estabelecimento` | `PA_UFMUN` | texto | Unidade da Federação + Código do Município onde está localizado o estabelecimento. | — | — |
@@ -199,6 +199,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cid_causas_associadas` | `PA_CIDCAS` | texto | CID Causas Associadas (APAC). | — | — |
 | `codigo_carater_atendimento` | `PA_CATEND` | texto | Caráter de Atendimento (APAC ou BPA-I). | — | — |
 | `idade_paciente_texto` | `PA_IDADE` | texto | Idade do paciente em anos. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `PA_IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `idade_minima_texto` | `IDADEMIN` | texto | Idade mínima do paciente para realização do procedimento. | — | — |
 | `idade_maxima_texto` | `IDADEMAX` | texto | Idade máxima do paciente para realização do procedimento. | — | — |
 | `indicador_compatibilidade_idade` | `PA_FLIDADE` | texto | Compatibilidade com a faixa de idade do procedimento (SIGTAP – Sistema de Gerenciamento da Tabela de Procedimentos do SUS): 0 = Idade não exigida; 1 = Idade compatível com o SIGTAP; 2 = Idade fora da faixa do SIGTAP; 3 = Idade inexistente; 4 = Idade EM BRANCO. | — | — |
@@ -233,6 +234,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_municipio_gestao`: de 2008 em diante (`dominio-sia/quantilica_gestao`). Sem rótulo no dado em 1994 a 2007.
+  - `tipo_atendimento`: 01/1998 a 10/1999 (`dominio-sia/grupo_at`); 11/1999 a 12/2007 (`dominio-sia/grup1199`). Sem rótulo no dado em 1994 a 1997.
+  - `codigo_instrumento_registro`: 1994 a 01/2005 (`dominio-sia/doc_orig`); 04/2005 a 06/2005 (`dominio-sia/doc_orig`); 08/2005 a 12/2005 (`dominio-sia/doc_orig`); 12/2006 a 2007 (`dominio-sia/doc_orig`); de 2008 em diante (`dominio-sia/do_origc`).
+<!-- /gerado:epocas -->
+- **Tipo de atendimento antes de 1998 sem rótulo:** de 1994 a 1997 há UF que grava um código só em quase tudo. No PI, o `15` ("prevenção ao câncer") é 98% dos preenchidos em 1994, e as linhas `01` ("gestante") de 1996-1997 são vacinas infantis (também na BA em 1997).
+- **`codigo_instrumento_registro` sem rótulo em parte de 2005 e 2006:** em 02, 03 e 07/2005 e de 01 a 11/2006 há cerca de 30 milhões de linhas com o código `A` (APAC) e sem número de APAC; o rótulo não é confiável nesses meses.
+- **`tipo_atendimento` em 1994 e 1995:** os códigos 19 a 26 saem "Nao informado", que é o que a tabela oficial diz, embora haja produção lançada neles.
 - (i) use **aprovado** (`PA_QTDAPR`/`PA_VALAPR`), não produzido, para estimar o que foi pago; linhas com `PA_INDICA`/`PA_FLER` indicando glosa devem ser analisadas à parte; (ii) para atendimentos individualizados não há CNS do paciente; os campos `PA_CNSMED` (CNS do profissional) são codificados; (iii) UF do arquivo = UF do estabelecimento/gestor, não do paciente — use `PA_MUNPCN` para a residência; (iv) as partes `a`, `b`, … de um mesmo mês devem ser concatenadas sem deduplicar; (v) o dataset é enorme (~218 GB): sempre filtre por UF e período e use leitura em pedaços/Parquet; (vi) o 'PA' pré-2008 usa tabela de procedimentos de 8 dígitos (confira `TAB_SIA_199407-199910.zip` etc.) — não misture com a SIGTAP sem crosswalk. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Tipo que varia entre períodos:** `pa_qtdpro`, `pa_qtdapr`, `pa_valpro`, `pa_valapr` aparecem com mais de um tipo nas amostras (por exemplo, inteiro em alguns períodos e texto em outros); leia a coluna `Tipo` do dicionário e converta explicitamente antes de empilhar períodos. Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Colunas que não existem em todo o período:** 63 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.

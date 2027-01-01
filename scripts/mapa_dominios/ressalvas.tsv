@@ -1,0 +1,169 @@
+# Ligações aplicadas em que menos de 99% dos registros preenchidos têm rótulo na vigência
+# corrente (o padrão do `quantilica lake rotular`), medidas no lake inteiro por
+# scripts/cobertura_dominios.py. `historico` vale com qualquer vigência; `sem_zeros`, sem os
+# valores só de zeros.
+dataset	coluna	dominio	vigente	historico	sem_zeros	sem_rotulo
+cih-cr	codigo_cobranca	dominio-cih/saidaperm	0.9876	0.9876	0.9876	61:86736 62:8152 63:182 64:117 32:10
+cnes-dc	codigo_esfera_administrativa	dominio-cnes/esferadm	0.9823	0.9823	0.9823	M:29094 E:11144 D:2262
+cnes-sr	codigo_estabelecimento_terceiro	dominio-cnes/terceiro	0.8744	0.8744	1.0000	0:5369670
+cnes-sr	codigo_servico_unico	dominio-cnes/srn_ord_a	0.9279	0.9279	0.9279	032:796333 031:623243 016:543946 013:465507 024:463849
+po	codigo_cnes_diagnostico	dominio-po/cnes_diagnostico	0.9854	0.9854	0.9854	2048205:3191 3211614:2811 2881063:2800 2950332:2635 0220027:2463
+sia-ab	codigo_tipo_prestador	dominio-sia/tipopres	0.6458	0.6458	1.0000	00:81823
+sia-acf	codigo_tipo_prestador	dominio-sia/tipopres	0.0947	0.0947	1.0000	00:378253
+sia-ad	codigo_tipo_prestador	dominio-sia/tipopres	0.4430	0.4430	1.0000	00:34827460 36:26
+sia-am	codigo_nacionalidade	dominio-sia/ufnacio	0.9879	0.9879	0.9879	10:4842350 01:72 050:50 020:45 000:43
+sia-am	codigo_tipo_prestador	dominio-sia/tipopres	0.2532	0.2532	1.0000	00:298315300
+sia-am	medicamento_altura_cm_texto	dominio-sia/altura	0.9797	0.9797	0.9990	0:7512231 00:214501 1:117315 516:32642 16:8576
+sia-an	nefrologia_altura_cm_texto	dominio-sia/altura	0.8888	0.8888	0.9903	0:558824 00:18547 999:10765 1:6681 1,6:4909
+sia-aq	codigo_tipo_prestador	dominio-sia/tipopres	0.3060	0.3060	1.0000	00:44070884
+sia-aq	quimio_codigo_medicamento_10	dominio-sia/med_onc	0.9773	0.9773	1.0000	000:485
+sia-aq	quimio_codigo_medicamento_7	dominio-sia/med_onc	0.9888	0.9888	0.9999	000:485 239:3
+sia-aq	quimio_codigo_medicamento_8	dominio-sia/med_onc	0.9850	0.9850	1.0000	000:485
+sia-aq	quimio_codigo_medicamento_9	dominio-sia/med_onc	0.9810	0.9810	1.0000	000:485
+sia-aq	quimio_indicador_tratamento_anterior	dominio-sia/tra_ante	0.6086	0.6086	1.0000	0:24858030
+sia-ar	codigo_tipo_prestador	dominio-sia/tipopres	0.4752	0.4752	1.0000	00:2159020
+sia-atd	codigo_tipo_prestador	dominio-sia/tipopres	0.0867	0.0867	1.0000	00:15504834
+sia-pa	cid_principal	dominio-sia/s_cid	0.9788	0.9788	0.9978	0:157734010 C610:2196253 U099:835188 N185:823621 C200:284795
+sia-pa	cid_secundario	dominio-sia/s_cid	0.9718	0.9718	0.9901	0:213751870 C610:780251 M807:238593 C200:80753 M986:60638
+sia-pa	codigo_tipo_prestador	dominio-sia/tipopres	0.2559	0.2894	1.0000	00:5642783662 99:1938 10:261 36:26 70:4
+sia-sad	codigo_mantida_individual	dominio-sia/mant_ind	0.9740	0.9740	0.9740	U:91755
+sih-rd	cid_associado	dominio-sih/cid10_3d	0.0064	0.0064	0.9718	0000:164105440 0I10:9714 0I64:2095 0A09:1447 0E86:1192
+sih-rd	cid_diagnostico_secundario	dominio-sih/cid10_3d	0.1469	0.1469	1.0000	0000:149639446 0 0:1 500:1
+sih-rd	cid_notificacao	dominio-sih/cid10_3d	0.0385	0.0385	0.9999	0000:77468644 z302:225 302:6 0500:5 2302:5
+sih-rd	cid_obito	dominio-sih/cid10_3d	0.0198	0.0198	0.9777	0000:163797820 0I64:23856 0C80:4744 0I46:4313 0E46:3760
+sih-rd	cnpj_hospital	dominio-sih/tchbr	0.8301	1.0000	1.0000	07084679000193:518 57571275004270:196 67290911000171:195 15194004001016:167 83791848000960:50
+sih-rd	codigo_ano_competencia	dominio-sih/anomes	0.8054	0.8054	0.8054	93:15617080 92:15485522 94:15367326 95:13275064 96:12530882
+sih-rd	codigo_etnia	dominio-comum/etnia	0.0026	0.0026	0.9922	0000:197309453 0327:267 X306:264 X290:225 0302:174
+sih-rd	codigo_gestor	dominio-sih/libgestor	0.0546	0.0546	0.9753	00000:163785448 00:43502419 000:24754967 99:340066 0:15242
+sih-rd	codigo_nacionalidade	dominio-sih/nacion3d	0.6547	0.6547	0.6704	10:112596053 00:8241731 20:22387 50:16154 45:15661
+sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	0.5273	0.5273	0.5273	35001011:18698506 35009012:6748509 77500113:6345488 35021012:6255202 63001403:5344238
+sih-rd	codigo_procedimento_solicitado	dominio-comum/tb_sigtaw	0.9175	0.9175	0.9175	35001011:1862471 35009012:739995 35025018:621089 76500063:615315 77500113:537343
+sih-rd	tipo_diagnostico_secundario_1	dominio-sih/tp_diagsec	0.2101	0.2101	1.0000	0:117469933
+sih-rd	tipo_diagnostico_secundario_2	dominio-sih/tp_diagsec	0.0242	0.0242	1.0000	0:145106002
+sih-rd	tipo_diagnostico_secundario_3	dominio-sih/tp_diagsec	0.0098	0.0098	1.0000	0:147251633
+sih-rd	tipo_diagnostico_secundario_4	dominio-sih/tp_diagsec	0.0042	0.0042	1.0000	0:148084969
+sih-rd	tipo_diagnostico_secundario_5	dominio-sih/tp_diagsec	0.0017	0.0017	1.0000	0:148453115
+sih-rd	tipo_diagnostico_secundario_6	dominio-sih/tp_diagsec	0.0007	0.0007	1.0000	0:148606272
+sih-rd	tipo_diagnostico_secundario_7	dominio-sih/tp_diagsec	0.0003	0.0003	1.0000	0:148663478
+sih-rd	tipo_diagnostico_secundario_8	dominio-sih/tp_diagsec	0.0001	0.0001	1.0000	0:148698375
+sih-rd	tipo_diagnostico_secundario_9	dominio-sih/tp_diagsec	0.0000	0.0000	1.0000	0:148703474
+sih-rj	cid_associado	dominio-sih/cid10_3d	0.0100	0.0100	1.0000	0000:9600994
+sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	0.0946	0.0946	1.0000	0000:9600994
+sih-rj	cid_obito	dominio-sih/cid10_3d	0.0353	0.0353	1.0000	0000:9600994
+sih-rj	codigo_cbo	dominio-comum/cbo	0.0001	0.0001	1.0000	000000:15673598
+sih-rj	codigo_tipo_faec	dominio-comum/tp_finan	0.9878	0.9878	1.0000	000000:4934
+sih-sp	cid_diagnostico_secundario	dominio-sih/cid10_3d	0.0615	0.0615	1.0000	0000:1911760370
+sih-sp	codigo_ato_profissional	dominio-comum/tb_sigtaw	0.8024	0.8024	0.8024	25001019:93169237 17018030:43859541 17042046:21521694 17023041:19011294 17064040:16925972
+sih-sp	codigo_cbo_profissional	dominio-comum/cbo	0.3213	0.3213	1.0000	000000:1783402169
+sih-sp	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	0.8024	0.8024	0.8024	35001011:48003230 35009012:26009075 77500113:25385524 35025018:15860329 76500063:15858072
+sih-sp	codigo_servico_classificacao	dominio-comum/s_classen	0.1056	0.1056	0.9965	000000:1957434353 126000:495719 132000:90181 120000:29340 135000:28871
+sim-do-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.0286	1.0000	1.0000	j:2
+sim-do-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6971	1.0000	1.0000
+sim-do-cid09	codigo_atestante	dominio-sim/atestant	0.6682	1.0000	1.0000
+sim-do-cid09	codigo_exame	dominio-sim/exame	0.4607	1.0000	1.0000
+sim-do-cid09	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.2120	1.0000	1.0000
+sim-do-cid09	codigo_local_acidente_legado	dominio-sim/locacid	0.0503	1.0000	1.0000	?:2
+sim-do-cid09	codigo_necropsia	dominio-sim/necrops	0.4625	1.0000	1.0000
+sim-do-cid09	codigo_obito_fetal_1_legado	dominio-sim/obitofe1	0.2164	1.0000	1.0000
+sim-do-cid09	codigo_obito_fetal_2_legado	dominio-sim/obitofe2	0.1615	1.0000	1.0000
+sim-do-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.7138	1.0000	1.0000
+sim-do-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.2219	1.0000	1.0000
+sim-do-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.6069	0.6069	0.6069	00800:546482 00600:41188 61200:39070 62100:27676 54000:24112
+sim-doext-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.2320	1.0000	1.0000
+sim-doext-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6386	1.0000	1.0000
+sim-doext-cid09	codigo_atestante	dominio-sim/atestant	0.8324	1.0000	1.0000
+sim-doext-cid09	codigo_exame	dominio-sim/exame	0.3021	1.0000	1.0000
+sim-doext-cid09	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.4053	1.0000	1.0000
+sim-doext-cid09	codigo_local_acidente_legado	dominio-sim/locacid	0.4238	1.0000	1.0000
+sim-doext-cid09	codigo_necropsia	dominio-sim/necrops	0.7705	1.0000	1.0000
+sim-doext-cid09	codigo_obito_fetal_1_legado	dominio-sim/obitofe1	0.2269	1.0000	1.0000
+sim-doext-cid09	codigo_obito_fetal_2_legado	dominio-sim/obitofe2	0.1381	1.0000	1.0000
+sim-doext-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.7143	1.0000	1.0000
+sim-doext-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.0248	1.0000	1.0000
+sim-doext-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.7308	0.7308	0.7306	00800:4941 54000:240 00600:177 61200:166 62100:145
+sim-dofet-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.0001	1.0000	1.0000
+sim-dofet-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6086	1.0000	1.0000
+sim-dofet-cid09	codigo_atestante	dominio-sim/atestant	0.6068	1.0000	1.0000
+sim-dofet-cid09	codigo_exame	dominio-sim/exame	0.3389	1.0000	1.0000
+sim-dofet-cid09	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.0022	1.0000	1.0000
+sim-dofet-cid09	codigo_local_acidente_legado	dominio-sim/locacid	0.0001	1.0000	1.0000
+sim-dofet-cid09	codigo_necropsia	dominio-sim/necrops	0.4089	1.0000	1.0000
+sim-dofet-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.7363	1.0000	1.0000
+sim-dofet-cid10	codigo_acidente_trabalho	dominio-sim/acidtrab	0.9659	1.0000	1.0000
+sim-dofet-cid10	codigo_assistencia_medica	dominio-sim/assmedic	0.9880	1.0000	1.0000
+sim-dofet-cid10	codigo_atestante	dominio-sim/atestant	0.9877	1.0000	1.0000
+sim-dofet-cid10	codigo_exame	dominio-sim/exame	0.9450	1.0000	1.0000
+sim-dofet-cid10	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.4007	1.0000	1.0000
+sim-dofet-cid10	codigo_local_acidente_legado	dominio-sim/locacid	0.3891	1.0000	1.0000
+sim-dofet-cid10	codigo_necropsia	dominio-sim/necrops	0.9810	1.0000	1.0000	Q:1
+sim-dofet-cid10	codigo_obito_parto	dominio-sim/oparto	0.9821	0.9821	0.9996	0:15016 4:336
+sim-dofet-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.6187	0.6187	0.6274	00800:138198 008:44114 00600:10588 000:10072 61200:9751
+sim-dofet-cid10	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3052	1.0000	1.0000
+sim-dofet-cid10	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.8669	1.0000	1.0000
+sim-doinf-cid09	codigo_acidente_trabalho	dominio-sim/acidtrab	0.0019	1.0000	1.0000
+sim-doinf-cid09	codigo_assistencia_medica	dominio-sim/assmedic	0.6499	1.0000	1.0000
+sim-doinf-cid09	codigo_atestante	dominio-sim/atestant	0.5955	1.0000	1.0000
+sim-doinf-cid09	codigo_exame	dominio-sim/exame	0.3723	1.0000	1.0000
+sim-doinf-cid09	codigo_fonte_informacao_legado	dominio-sim/fontinfo	0.0219	1.0000	1.0000
+sim-doinf-cid09	codigo_local_acidente_legado	dominio-sim/locacid	0.0028	1.0000	1.0000
+sim-doinf-cid09	codigo_necropsia	dominio-sim/necrops	0.3736	1.0000	1.0000
+sim-doinf-cid09	codigo_tipo_acidente_legado	dominio-sim/tipoacid	0.3713	1.0000	1.0000
+sim-doinf-cid09	codigo_tipo_gravidez_legado	dominio-sim/gravidez	0.3682	1.0000	1.0000
+sim-doinf-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.5791	0.5791	0.5791	00800:272036 00600:20555 61200:19397 62100:13699 54000:11994
+sim-domat-cid10	codigo_ocupacao_mae	dominio-sim/cbo2002	0.9359	0.9359	0.9359	00800:3 39400:1 62100:1
+sim-dorext-cid10	codigo_pais_residencia	dominio-sim/pais	0.9895	0.9895	0.9982	0:52 999:4 208:2 215:1 218:1
+sinan-acgr	nutempo	dominio-sinan/tempotrab	0.6945	0.6945	1.0000	0:1152076
+sinan-antr	tra_antigo	dominio-sinan/at90ap90	0.4626	0.4626	1.0000	0:577806
+sinan-botu	codigo_ocupacao	dominio-sinan/ocupanet	0.9849	0.9849	0.9847	9999.9:3 100.01:1 5211.3:1
+sinan-chag	codigo_municipio_infeccao	dominio-sinan/municbr	0.6807	0.6807	1.0000	0:3752
+sinan-chag	codigo_pais_infeccao	dominio-sinan/paisnet	0.1243	0.1243	1.0000	0:56913
+sinan-chik	campo_municipio	dominio-sinan/municbr	0.5107	0.5107	1.0000	0:64693 ???-*[:1 ?h???:1 ??+J?n:1
+sinan-chik	codigo_municipio_infeccao	dominio-sinan/municbr	0.9281	0.9281	1.0000	0:66583 510183:4 Z!???:1 o??Y??:1 ?N????:1
+sinan-chik	codigo_pais_infeccao	dominio-sinan/paisnet	0.7915	0.7915	1.0000	0:230405 /N:9 G?'?:1 {??F:1 ???2:1
+sinan-chik	codigo_uf_infeccao	dominio-sinan/ufccodig	0.9284	0.9284	1.0000	0:66583 f:1 ??:1 ?n:1
+sinan-deng	campo_municipio	dominio-sinan/municbr	0.6932	0.6932	1.0000	0:368037 %:4 281800:3 ,:1 132460:1
+sinan-deng	codigo_classificacao_final	dominio-sinan/classdeng	0.8273	0.8273	0.8278	1:4070867 2:63835 3:17281 0:13849 4:727
+sinan-deng	codigo_municipio_infeccao	dominio-sinan/municbr	0.9765	0.9765	1.0000	0:376896 510183:28 310692:1 31520:1 47:1
+sinan-deng	codigo_ocupacao	dominio-sinan/ocupanet	0.9522	0.9522	0.9767	0:158691 10001:121050 999990:8589 100:4049 9999:1618
+sinan-deng	codigo_pais_infeccao	dominio-sinan/paisnet	0.9586	0.9586	0.9993	0:669774 BRAS:11196 /N:33
+sinan-deng	codigo_uf_infeccao	dominio-sinan/ufccodig	0.9773	0.9773	1.0000	0:365734 ES:40 BA:4 MG:4 GO:2
+sinan-esqu	codigo_pais_infeccao	dominio-sinan/paisnet	0.7602	0.7602	1.0000	0:39990
+sinan-exan	codigo_pais_infeccao	dominio-sinan/paisnet	0.1723	0.1723	1.0000	0:213033
+sinan-fmac	codigo_ocupacao	dominio-sinan/ocupanet	0.9843	0.9843	0.9842	10001:311 999990:138 000105:11 21205:7 000905:5
+sinan-fmac	codigo_pais_infeccao	dominio-sinan/paisnet	0.1160	0.1160	1.0000	0:72857
+sinan-ftif	codigo_pais_infeccao	dominio-sinan/paisnet	0.2323	0.2323	0.9995	0:7261 0105:1
+sinan-hans	codigo_ocupacao	dominio-sinan/ocupanet	0.9561	0.9561	0.9986	0:20725 999990:447 10001:81 21210:28 205:26
+sinan-hans	epis_racio	dominio-sinan/reacional	0.9676	0.9676	1.0000	0:19104
+sinan-hans	id_unid_at	dominio-sinan/unidinvest	0.9802	0.9802	0.9804	4002814:872 5428:404 2985381:354 9613323:326 12092:314
+sinan-hant	codigo_pais_infeccao	dominio-sinan/paisnet	0.1235	0.1235	1.0000	0:21178
+sinan-leiv	codigo_ocupacao	dominio-sinan/ocupanet	0.8973	0.8973	0.8970	2424:2261 2425:913 1368:571 2426:410 1552:222
+sinan-leiv	codigo_pais_infeccao	dominio-sinan/paisnet	0.3069	0.3069	1.0000	0:122578
+sinan-lept	codigo_pais_infeccao	dominio-sinan/paisnet	0.2149	0.2149	1.0000	0:269493
+sinan-ltan	codigo_pais_infeccao	dominio-sinan/paisnet	0.9289	0.9289	1.0000	0:26187 GUIA:1
+sinan-mala	codigo_pais_infeccao	dominio-sinan/paisnet	0.2898	0.2898	1.0000	0:41996
+sinan-pest	codigo_pais_infeccao	dominio-sinan/paisnet	0.1646	0.1646	1.0000	0:132
+sinan-raiv	codigo_pais_infeccao	dominio-sinan/paisnet	0.0792	0.0792	1.0000	0:1592
+sinan-sdta	codigo_criterio_confirmacao	dominio-sinan/confdescsurto	0.9613	0.9613	0.9613	C:204 L:169 I:165
+sinan-sifa	codigo_pais_residencia	dominio-sinan/paisnet	0.9810	0.9810	0.9810	BRAS:36057
+sinan-teta	codigo_pais_infeccao	dominio-sinan/paisnet	0.3894	0.3894	1.0000	0:7142
+sinan-tetn	codigo_pais_infeccao	dominio-sinan/paisnet	0.6346	0.6346	1.0000	0:19
+sinan-toxc	codigo_pais_infeccao	dominio-sinan/paisnet	0.4105	0.4105	1.0000	0:21234
+sinan-toxg	codigo_pais_infeccao	dominio-sinan/paisnet	0.5888	0.5888	1.0000	0:35796
+sinan-tube	situa_12_m	dominio-sinan/sit12mes	0.6344	0.6344	1.0000	0:86210
+sinan-tube	situa_9_m	dominio-sinan/cuabobt9net	0.6879	0.6879	1.0000	0:461903
+sinan-tube	situa_ence	dominio-sinan/encerra	0.9784	0.9784	1.0000	0:49069
+sinan-tube	transf	dominio-sinan/tp_transf	0.0680	0.0680	1.0000	0:1453937 5:1
+sinan-tube	uf_transf	dominio-sinan/ufcodigo	0.7861	0.7861	0.7861	9:16784
+sinan-varc	codigo_pais_infeccao	dominio-sinan/paisnet	0.5160	0.5160	1.0000	0:727372
+sinan-zika	codigo_agravo	dominio-sinan/listcompnet4	0.9676	0.9676	0.9676	A92.:19779
+sinan-zika	codigo_municipio_infeccao	dominio-sinan/municbr	0.8773	0.8773	1.0000	0:22957
+sinasc-dn	consultas_pre_natal_codigo	dominio-sinasc/semadum	0.9883	0.9883	0.9942	00:494188 99:469114 60:84 80:82 70:70
+siscolo-cc	codigo_anamnese_citologia_previa	dominio-siscolo/citoant	0.9890	0.9890	1.0000	0:911982
+siscolo-cc	codigo_monitoramento_externo	dominio-siscolo/monext	0.1199	0.1199	1.0000	0:72711586 4:1
+siscolo-hc	codigo_colposcopia	dominio-siscolo/colposco	0.6816	0.6816	1.0000	0:194232
+sismama-cm	codigo_descarga_papilar	dominio-sismama/cclidesc	0.3117	0.3117	0.9971	0:81271 9:106
+sismama-cm	codigo_nodulo_palpavel	dominio-sismama/cclinodu	0.6630	0.6630	1.0000	0:39847
+sismama-cm	codigo_resultado_benigno	dominio-sismama/cresbenig	0.4332	0.4332	0.9979	0:66901 9:106
+sismama-cm	codigo_resultado_derrame_papilar	dominio-sismama/cresderpap	0.3697	0.3697	1.0000	0:74522
+sismama-cm	codigo_resultado_paaf	dominio-sismama/presulpaaf	0.4933	0.4933	1.0000	0:59911
+sismama-hm	codigo_neoplasia_maligna	dominio-sismama/cneomalig	0.9733	0.9733	0.9657	000:1734 006:1567 007:79 008:74 003:67

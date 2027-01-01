@@ -4,11 +4,15 @@
 id = "sinan-deng"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -20,15 +24,19 @@ chave_cruzamento = true
 descricao = "Unidade de saúde ou outra fonte notificadora."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
@@ -67,6 +75,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -85,12 +95,16 @@ descricao = "Idade do paciente (formato do SINAN-Windows) (inferido do nome do c
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -112,6 +126,7 @@ nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
 descricao = "País (se residente fora do Brasil)."
+dominios_por_epoca = [{dominio = "dominio-sinan/paisnet", desde = "2007"}]
 
 [[coluna]]
 nome = "id_dg_not"
@@ -126,9 +141,12 @@ tipo = "string"
 descricao = "Código (tipo, identificação ou classificação) registrado na ficha de Dengue (`ID_EV_NOT`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_investigacao_anterior"
+nome = "data_investigacao_anterior"
 nome_na_fonte = ["ANT_DT_INV"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação."
 
 [[coluna]]
@@ -156,21 +174,28 @@ tipo = "string"
 descricao = "Vacinado contra Febre Amarela. re_amarela."
 
 [[coluna]]
-nome = "texto_data_dose"
+nome = "data_dose"
 nome_na_fonte = ["DT_DOSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Registro de vacinação (`DT_DOSE`)."
 
 [[coluna]]
 nome = "febre"
 nome_na_fonte = ["FEBRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Febre). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
-nome = "texto_data_febre"
+nome = "data_febre"
 nome_na_fonte = ["DT_FEBRE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do inicio da febre. Data do início da febre."
 
 [[coluna]]
@@ -189,12 +214,14 @@ descricao = "Sinais clínicos (Prova do laço). Informar qual sinal clínico ou 
 nome = "cefaleia"
 nome_na_fonte = ["CEFALEIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Cefaleia). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "exantema"
 nome_na_fonte = ["EXANTEMA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Exantema). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
@@ -213,6 +240,7 @@ descricao = "Sinais e Sintomas Prostração. Informar se o paciente teve sinais/
 nome = "mialgia"
 nome_na_fonte = ["MIALGIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Mialgia). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
@@ -225,6 +253,7 @@ descricao = "Sinais e sintomas Náuseas. a."
 nome = "artralgia"
 nome_na_fonte = ["ARTRALGIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Artralgia intensa). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
@@ -366,9 +395,12 @@ tipo = "string"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
-nome = "texto_data_choque"
+nome = "data_choque"
 nome_na_fonte = ["DT_CHOQUE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data registrada na ficha de Dengue (`DT_CHOQUE`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -378,9 +410,12 @@ tipo = "string"
 descricao = "Ocorreu Hospitalização?."
 
 [[coluna]]
-nome = "texto_data_interna"
+nome = "data_interna"
 nome_na_fonte = ["DT_INTERNA"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Da Internação. Informar a data de internação do paciente."
 
 [[coluna]]
@@ -393,12 +428,18 @@ descricao = "UF do hospital de internação (coluna `UF` da fonte, renomeada pel
 nome = "campo_municipio"
 nome_na_fonte = ["MUNICIPIO"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
+dominio_posicao = 1
+dominio_tamanho = 6
 descricao = "Municipio Do Hospital. VARCHAR (6)."
 
 [[coluna]]
-nome = "texto_data_col_hem"
+nome = "data_col_hem"
 nome_na_fonte = ["DT_COL_HEM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HEM`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -408,9 +449,12 @@ tipo = "string"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
-nome = "texto_data_col_plq"
+nome = "data_col_plq"
 nome_na_fonte = ["DT_COL_PLQ"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PLQ`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -420,9 +464,12 @@ tipo = "string"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
-nome = "texto_data_col_he2"
+nome = "data_col_he2"
 nome_na_fonte = ["DT_COL_HE2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_HE2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -432,9 +479,12 @@ tipo = "string"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
-nome = "texto_data_col_pl2"
+nome = "data_col_pl2"
 nome_na_fonte = ["DT_COL_PL2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_COL_PL2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -444,27 +494,39 @@ tipo = "string"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
-nome = "texto_data_soro1"
+nome = "data_soro1"
 nome_na_fonte = ["DT_SORO1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO1`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_soro2"
+nome = "data_soro2"
 nome_na_fonte = ["DT_SORO2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_SORO2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_soror1"
+nome = "data_soror1"
 nome_na_fonte = ["DT_SOROR1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR1`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
-nome = "texto_data_soror2"
+nome = "data_soror2"
 nome_na_fonte = ["DT_SOROR2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de exame laboratorial registrado na ficha de Dengue (`DT_SOROR2`); o dicionário consultado não define o campo isoladamente."
 
 [[coluna]]
@@ -624,15 +686,23 @@ tipo = "string"
 descricao = "Dado de conclusão do caso na ficha de Dengue (`CON_EVOLUC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_obito_conclusao"
+nome = "data_obito_conclusao"
 nome_na_fonte = ["CON_DT_OBI"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Dengue (`CON_DT_OBI`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
-nome = "texto_data_encerramento_conclusao"
+nome = "data_encerramento_conclusao"
 nome_na_fonte = ["CON_DT_ENC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+sentinelas = ["********"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dado de conclusão do caso na ficha de Dengue (`CON_DT_ENC`): classificação, critério de confirmação, local provável de infecção ou evolução."
 
 [[coluna]]
@@ -663,6 +733,7 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo/doença. Especifica a suspeição do agravo."
 
@@ -680,15 +751,42 @@ tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos); com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N", "NU_IDADE"]
+descricao = "Anos completos, derivados de `NU_IDADE_N` (ou `NU_IDADE`, nos arquivos antigos): a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -696,12 +794,15 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Investigação. Informar a data da investigação."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação/ramo de atividade econômica. Informar a atividade exercida pelo paciente no setor formal, informal ou autônomo ou sua última atividade exercida quando paciente for desempregado. O ramo de atividade econômica do paciente refere-se as atividades econômicas desenvolvidas nos processos de produção do setor primário (agricultura e extrativismo); secundário (indústria) ou terciário (serviços e comércio)."
 
@@ -709,108 +810,132 @@ descricao = "Ocupação/ramo de atividade econômica. Informar a atividade exerc
 nome = "vomito"
 nome_na_fonte = ["VOMITO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Vômito). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "nausea"
 nome_na_fonte = ["NAUSEA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Náusea). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "dor_costas"
 nome_na_fonte = ["DOR_COSTAS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Dor nas costas). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "conjuntvit"
 nome_na_fonte = ["CONJUNTVIT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Conjuntivite). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "artrite"
 nome_na_fonte = ["ARTRITE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Artrite). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "petequia_n"
 nome_na_fonte = ["PETEQUIA_N"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
 nome = "leucopenia"
 nome_na_fonte = ["LEUCOPENIA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Leucopenia). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "dor_retro"
 nome_na_fonte = ["DOR_RETRO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais clínicos (Dor retroorbital). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "diabetes"
 nome_na_fonte = ["DIABETES"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Diabetes). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "hematolog"
 nome_na_fonte = ["HEMATOLOG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Doenças hematológicas). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "hepatopat"
 nome_na_fonte = ["HEPATOPAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Hepatopatias). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "renal"
 nome_na_fonte = ["RENAL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Doença renal crônica). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "hipertensa"
 nome_na_fonte = ["HIPERTENSA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Hipertensão arterial). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
 nome = "acido_pept"
 nome_na_fonte = ["ACIDO_PEPT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem."
 
 [[coluna]]
 nome = "auto_imune"
 nome_na_fonte = ["AUTO_IMUNE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Doenças pré- existentes (Doenças auto-imunes). Informar qual sinal clínico ou achados laboratoriais inespecíficos."
 
 [[coluna]]
-nome = "texto_data_chik_s1"
+nome = "data_chik_s1"
 nome_na_fonte = ["DT_CHIK_S1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1."
 
 [[coluna]]
-nome = "texto_data_chik_s2"
+nome = "data_chik_s2"
 nome_na_fonte = ["DT_CHIK_S2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2."
 
 [[coluna]]
-nome = "texto_data_prnt"
+nome = "data_prnt"
 nome_na_fonte = ["DT_PRNT"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame PRNT Data da Coleta. Data da Coleta Exame PRNT."
 
 [[coluna]]
@@ -832,21 +957,28 @@ tipo = "string"
 descricao = "Exame PRNT Resultado. Resultado do Exame Sorológico (IgM) PRNT."
 
 [[coluna]]
-nome = "texto_data_soro"
+nome = "data_soro"
 nome_na_fonte = ["DT_SORO"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue."
 
 [[coluna]]
 nome = "resul_soro"
 nome_na_fonte = ["RESUL_SORO"]
 tipo = "string"
+dominio = "dominio-sinan/resultado"
 descricao = "Exame sorológico (IgM) Dengue Resultado. Resultado do Exame Sorológico (IgM) Dengue."
 
 [[coluna]]
-nome = "texto_data_ns1"
+nome = "data_ns1"
 nome_na_fonte = ["DT_NS1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Exame NS1 Data da Coleta. dt_coleta_NS1."
 
 [[coluna]]
@@ -856,9 +988,12 @@ tipo = "string"
 descricao = "Exame NS1 Resultado. Tp_result_NS1."
 
 [[coluna]]
-nome = "texto_data_viral"
+nome = "data_viral"
 nome_na_fonte = ["DT_VIRAL"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral."
 
 [[coluna]]
@@ -868,9 +1003,12 @@ tipo = "string"
 descricao = "Isolamento Viral Resultado. Resultado Exame de Isolamento Viral."
 
 [[coluna]]
-nome = "texto_data_pcr"
+nome = "data_pcr"
 nome_na_fonte = ["DT_PCR"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR."
 
 [[coluna]]
@@ -907,6 +1045,8 @@ descricao = "O caso é Autóctone de residência?."
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 chave_cruzamento = true
 descricao = "UF (provável da fonte de infecção). Sigla da unidade federada onde o paciente foi provavelmente infectado."
 
@@ -914,12 +1054,14 @@ descricao = "UF (provável da fonte de infecção). Sigla da unidade federada on
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção). o."
 
@@ -927,12 +1069,14 @@ descricao = "Município (provável da fonte de infecção). o."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classdeng"
 descricao = "Classificação. VARCHAR (1)."
 
 [[coluna]]
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdescdeng2011"
 descricao = "Critério De Confirmação/Descarte. o."
 
 [[coluna]]
@@ -951,6 +1095,7 @@ descricao = "Manifestação clínica registrada na ficha de Dengue (`CLINC_CHIK`
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/evodeng"
 descricao = "Evolução Do Caso. VARCHAR (1)."
 
 [[coluna]]
@@ -958,6 +1103,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do Óbito. Informar a data do óbito."
 
 [[coluna]]
@@ -965,162 +1112,194 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data Do Encerramento. Informar a data do encerramento do caso."
 
 [[coluna]]
 nome = "alrm_hipot"
 nome_na_fonte = ["ALRM_HIPOT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Hipotensão). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_plaq"
 nome_na_fonte = ["ALRM_PLAQ"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Queda abrupta de plaquetas). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_vom"
 nome_na_fonte = ["ALRM_VOM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Vômitos persistentes). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_sang"
 nome_na_fonte = ["ALRM_SANG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Sangramento de mucosa/outras hemorragias). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_hemat"
 nome_na_fonte = ["ALRM_HEMAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Aumento hematócrito). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_abdom"
 nome_na_fonte = ["ALRM_ABDOM"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme. Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_letar"
 nome_na_fonte = ["ALRM_LETAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Letargia ou irritabilidade). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_hepat"
 nome_na_fonte = ["ALRM_HEPAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Hepatomegalia). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
 nome = "alrm_liq"
 nome_na_fonte = ["ALRM_LIQ"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue com sinais de alarme (Acúmulo de líquidos). Informar qual sinal de alarme foi encontrado."
 
 [[coluna]]
-nome = "texto_data_alrm"
+nome = "data_alrm"
 nome_na_fonte = ["DT_ALRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado."
 
 [[coluna]]
 nome = "grav_pulso"
 nome_na_fonte = ["GRAV_PULSO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Pulso débil ou indectável). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_conv"
 nome_na_fonte = ["GRAV_CONV"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (PA convergente). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_ench"
 nome_na_fonte = ["GRAV_ENCH"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Tempo de enchimento capilar). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_insuf"
 nome_na_fonte = ["GRAV_INSUF"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Acúmulo de líquidos com insuficiência respiratória). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_taqui"
 nome_na_fonte = ["GRAV_TAQUI"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Taquicardia). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_extre"
 nome_na_fonte = ["GRAV_EXTRE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Extremidade frias). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_hipot"
 nome_na_fonte = ["GRAV_HIPOT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Hipotensão arterial em fase tardia). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_hemat"
 nome_na_fonte = ["GRAV_HEMAT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Hematêmese). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_melen"
 nome_na_fonte = ["GRAV_MELEN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Melena). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_metro"
 nome_na_fonte = ["GRAV_METRO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Metrorragia volumosa). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_sang"
 nome_na_fonte = ["GRAV_SANG"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Sangramento do SNC). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_ast"
 nome_na_fonte = ["GRAV_AST"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (AST/ALT >1.000). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_mioc"
 nome_na_fonte = ["GRAV_MIOC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Miocardite). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_consc"
 nome_na_fonte = ["GRAV_CONSC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Alteração da consciência). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
 nome = "grav_orgao"
 nome_na_fonte = ["GRAV_ORGAO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Dengue grave (Outros órgãos). Informar qual sinal de gravidade foi encontrado."
 
 [[coluna]]
-nome = "texto_data_grav"
+nome = "data_grav"
 nome_na_fonte = ["DT_GRAV"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado."
 
 [[coluna]]
@@ -1170,6 +1349,8 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]

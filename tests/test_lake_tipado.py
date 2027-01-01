@@ -19,6 +19,7 @@ from quantilica.analytics.lake_nomes import verificar_nome  # noqa: E402
 from quantilica.analytics.schema import DataContract  # noqa: E402
 from quantilica.core.lake import SCHEMA_VERSION  # noqa: E402
 
+from datasus_fetcher import lake_dominios  # noqa: E402
 from datasus_fetcher.lake import SOURCE_ID, contrato, converter  # noqa: E402
 from tests.test_reader_strict import make_dbf  # noqa: E402
 
@@ -36,12 +37,16 @@ def _zip(path: Path, members: dict[str, bytes]) -> Path:
     return path
 
 
+# 133 datasets de coleta/base + os de `lake_dominios` (dominio-*).
+ESPERADOS = 133 + len(lake_dominios.DATASETS)
+
+
 def test_contratos_empacotados_validos_e_sem_orfaos() -> None:
     arquivos = _contratos_empacotados()
     assert arquivos, "nenhum contrato encontrado em datasus_fetcher/contratos"
     conhecidos = set(converter.datasets())
-    assert len(arquivos) == 133 == len(conhecidos), (
-        f"esperava 133 contratos e datasets; "
+    assert len(arquivos) == ESPERADOS == len(conhecidos), (
+        f"esperava {ESPERADOS} contratos e datasets; "
         f"contratos={len(arquivos)}, datasets={len(conhecidos)}"
     )
     for caminho in arquivos:

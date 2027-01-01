@@ -4,6 +4,7 @@
 id = "sinan-sdta"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_agravo"
@@ -13,15 +14,19 @@ chave_cruzamento = true
 descricao = "Agravo."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação."
 
 [[coluna]]
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -68,6 +73,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos 1ºs sintomas do 1º caso suspeito."
 
 [[coluna]]
@@ -86,6 +93,7 @@ descricao = "N° de casos Suspeitos / Expostos até a data de notificação. o."
 nome = "codigo_local"
 nome_na_fonte = ["CS_LOCAL"]
 tipo = "string"
+dominio = "dominio-sinan/ocorrencia"
 descricao = "Local inicial de Ocorrência do Surto."
 
 [[coluna]]
@@ -99,6 +107,7 @@ descricao = "UF de Ocorrência. co_uf_residênci a."
 nome = "id_muni_re"
 nome_na_fonte = ["ID_MUNI_RE"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município. Código do."
 
 [[coluna]]
@@ -111,6 +120,7 @@ descricao = "Campo com código da regional de saúde da tabela de município do 
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil."
 
 [[coluna]]
@@ -118,6 +128,8 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
@@ -161,6 +173,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação."
 
 [[coluna]]
@@ -575,6 +589,7 @@ descricao = "Sem descrição na documentação oficial consultada; o nome é o d
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdescsurto"
 descricao = "Critério confirmação."
 
 [[coluna]]
@@ -582,6 +597,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de encerramento do surto DTA. Data do encerramento."
 
 [[coluna]]

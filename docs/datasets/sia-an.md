@@ -29,7 +29,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 63
+    colunas: 65
   unidades_de_medida:
     valor_apac_aprovado: R$
   dados_pessoais:
@@ -159,6 +159,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cns_paciente` | `AP_CNSPCN` | texto | Número do CNS (Cartão Nacional de Saúde) do paciente. | — | — |
 | `codigo_unidade_idade` | `AP_COIDADE` | texto | Código da Idade do paciente. | — | — |
 | `idade_valor_texto` | `AP_NUIDADE` | texto | Número da Idade. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `AP_COIDADE` e `AP_NUIDADE`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `AP_COIDADE` e `AP_NUIDADE`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `AP_COIDADE` e `AP_NUIDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `AP_SEXO` | texto | Sexo do paciente. | — | — |
 | `codigo_raca_cor` | `AP_RACACOR` | texto | Raça/Cor do paciente: 01 - Branca, 02 - Preta, 03 - Parda, 04 - Amarela, 05 - Indígena, 99 - Sem informação. | — | — |
 | `codigo_municipio_residencia_paciente` | `AP_MUNPCN` | texto | Código da Unidade de Federação + Código Município de Residência do paciente. | — | — |
@@ -181,7 +184,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_carater_atendimento` | `AP_CATEND` | texto | Caráter do Atendimento. | — | — |
 | `numero_apac_anterior` | `AP_APACANT` | texto | Número APAC Anterior. | — | — |
 | `codigo_cnes_solicitante` | `AP_UNISOL` | texto | Código do Estabelecimento solicitante no CNES (Cadastro Nacional de Estabelecimentos de Saúde). | — | — |
-| `texto_data_solicitacao` | `AP_DTSOLIC` | texto | Data da Solicitação (AAAAMMDD). | — | — |
+| `data_solicitacao` | `AP_DTSOLIC` | data | Data da Solicitação (AAAAMMDD). | — | — |
 | `data_autorizacao` | `AP_DTAUT` | data | Data da Autorização (AAAAMMDD). | — | — |
 | `cid_causas_associadas` | `AP_CIDCAS` | texto | CID Causas Associadas. | — | — |
 | `cid_principal` | `AP_CIDPRI` | texto | CID Principal. | — | — |

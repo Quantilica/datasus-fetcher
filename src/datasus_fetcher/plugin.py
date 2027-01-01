@@ -663,6 +663,21 @@ def cmd_list(
         raise typer.Exit(1)
 
 
+def _sistemas_de_apoio(targets: list[str], *, docs: bool, aux: bool) -> list[str]:
+    """Sistemas dos datasets escolhidos cujos arquivos de apoio foram pedidos.
+
+    Documentação e tabelas auxiliares são publicadas por sistema (``sia``,
+    ``sim``...), não por dataset. Sistema com o nome do próprio dataset
+    (``ciha``, ``po``...) já é listado junto com os dados e fica de fora.
+    """
+    sistemas = {meta.datasets[target]["group"] for target in targets}
+    return sorted(
+        sistema
+        for sistema in sistemas - meta.datasets.keys()
+        if (aux and sistema in meta.auxiliary_tables) or (docs and sistema in meta.docs)
+    )
+
+
 # Mesmo contrato do ``sync`` do ``FetcherApp`` (quantilica-cli >= 0.19.0,
 # ``EXIT_SYNC_PARTIAL``): 3 = parte dos arquivos baixou e parte falhou; 1 = nada
 # baixou; 0 = sem erros. Definido aqui para não exigir a versão nova do host.
@@ -796,7 +811,8 @@ def cmd_sync(
                 _get_ftp()
 
             entries = []
-            for dataset in sorted(targets):
+            apoio = _sistemas_de_apoio(targets, docs=docs, aux=aux)
+            for dataset in [*sorted(targets), *apoio]:
                 try:
                     dataset_entries = datasus_list_datasets(dataset, docs=docs, aux=aux)
                 except fetcher.ListingError as exc:

@@ -4,6 +4,7 @@
 id = "sim-dorext-cid10"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_origem_registro"
@@ -15,13 +16,25 @@ descricao = "Origem do registro: 01 Oracle; 02 banco estadual disponibilizado vi
 nome = "codigo_tipo_obito"
 nome_na_fonte = ["TIPOBITO"]
 tipo = "string"
+dominio = "dominio-sim/tipobito"
 descricao = "Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária."
 
 [[coluna]]
 nome = "texto_data_obito"
 nome_na_fonte = ["DTOBITO"]
 tipo = "string"
-descricao = "Data em que occoreu o óbito."
+descricao = "Data em que occoreu o óbito. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito`."
+
+[[coluna]]
+nome = "data_obito"
+nome_na_fonte = ["DTOBITO_DATA"]
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTOBITO"]
+descricao = "Data derivada de `texto_data_obito`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "texto_hora_obito"
@@ -33,12 +46,14 @@ descricao = "Horário do óbito."
 nome = "codigo_naturalidade"
 nome_na_fonte = ["NATURAL"]
 tipo = "string"
+dominio = "dominio-sim/nat1213"
 descricao = "Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País."
 
 [[coluna]]
 nome = "codigo_municipio_naturalidade"
 nome_na_fonte = ["CODMUNNATU"]
 tipo = "string"
+dominio = "dominio-sim/municbr"
 chave_cruzamento = true
 descricao = "Código do município de naturalidade do falecido."
 
@@ -46,36 +61,78 @@ descricao = "Código do município de naturalidade do falecido."
 nome = "texto_data_nascimento"
 nome_na_fonte = ["DTNASC"]
 tipo = "string"
-descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais."
+descricao = "Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["DTNASC_DATA"]
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTNASC"]
+descricao = "Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida."
 
 [[coluna]]
 nome = "codigo_idade"
 nome_na_fonte = ["IDADE"]
 tipo = "string"
+dominio = "dominio-sim/idade"
+dominios_agrupamento = ["dominio-sim/fxidad5", "dominio-sim/fxidad9", "dominio-sim/fxidadp", "dominio-sim/fxidadp5", "dominio-sim/fxidawho"]
 descricao = "Idade do falecido em minutos, horas, dias, meses ou anos."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["IDADE"]
+descricao = "Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["SEXO"]
 tipo = "string"
+dominio = "dominio-sim/sexo"
 descricao = "Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["RACACOR"]
 tipo = "string"
+dominio = "dominio-sim/racacor"
 descricao = "Cor informada pelo responsável pelas informações do falecido."
 
 [[coluna]]
 nome = "codigo_estado_civil"
 nome_na_fonte = ["ESTCIV"]
 tipo = "string"
+dominio = "dominio-sim/estciv"
 descricao = "Situação conjugal do falecido informada pelos familiares."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["ESC"]
 tipo = "string"
+dominio = "dominio-sim/instruc"
 descricao = "Escolaridade em anos."
 
 [[coluna]]
@@ -94,6 +151,7 @@ descricao = "Última série escolar concluída pelo falecido."
 nome = "codigo_ocupacao"
 nome_na_fonte = ["OCUP"]
 tipo = "string"
+dominio = "dominio-sim/cbo2002"
 descricao = "Tipo de trabalho que o falecido desenvolveu na maior parte de sua vida produtiva. Preenchimento de acordo com Classificação Brasileira de Ocupações – CBO 2002."
 
 [[coluna]]
@@ -107,12 +165,15 @@ descricao = "Código do município de residência. Em caso de óbito fetal, cons
 nome = "codigo_local_ocorrencia"
 nome_na_fonte = ["LOCOCOR"]
 tipo = "string"
+dominio = "dominio-sim/lococor"
 descricao = "Local de ocorrência do óbito."
 
 [[coluna]]
 nome = "codigo_estabelecimento"
 nome_na_fonte = ["CODESTAB"]
 tipo = "string"
+dominio = "dominio-comum/cnes26"
+dominios_agrupamento = ["dominio-comum/esfera24", "dominio-comum/esfera26", "dominio-sim/esfera25"]
 chave_cruzamento = true
 descricao = "Código do estabelecimento de saúde constante do Cadastro Nacional de Estabelecimento de Saúde."
 
@@ -126,6 +187,7 @@ descricao = "Descrição do estabelecimento de ocorrência do óbito (inferido d
 nome = "codigo_municipio_ocorrencia"
 nome_na_fonte = ["CODMUNOCOR"]
 tipo = "string"
+dominio = "dominio-sim/municbr"
 chave_cruzamento = true
 descricao = "Código relativo ao município onde ocorreu o óbito."
 
@@ -139,6 +201,7 @@ descricao = "Idade da mãe."
 nome = "codigo_escolaridade_mae"
 nome_na_fonte = ["ESCMAE"]
 tipo = "string"
+dominio = "dominio-sim/instruc"
 descricao = "Escolaridade da mãe em anos."
 
 [[coluna]]
@@ -157,6 +220,7 @@ descricao = "Última série escolar concluída pela mãe."
 nome = "codigo_ocupacao_mae"
 nome_na_fonte = ["OCUPMAE"]
 tipo = "string"
+dominio = "dominio-sim/cbo2002"
 descricao = "Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior."
 
 [[coluna]]
@@ -164,23 +228,27 @@ nome = "filhos_vivos_codigo"
 nome_na_fonte = ["QTDFILVIVO"]
 tipo = "string"
 descricao = "Número de filhos vivos."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "filhos_mortos_codigo"
 nome_na_fonte = ["QTDFILMORT"]
 tipo = "string"
 descricao = "Número de filhos mortos. Não incluir a criança cujo óbito se notifica na respectiva DO."
+dominios_por_epoca = [{dominio = "dominio-sim/quantilica_numfilh", desde = "1997", ate = "1997"}, {dominio = "dominio-sim/quantilica_numfilh", desde = "1999"}]
 
 [[coluna]]
 nome = "codigo_tipo_gravidez"
 nome_na_fonte = ["GRAVIDEZ"]
 tipo = "string"
+dominio = "dominio-sim/gravidez"
 descricao = "Tipo de gravidez."
 
 [[coluna]]
 nome = "semanas_gestacao_codigo"
 nome_na_fonte = ["SEMAGESTAC"]
 tipo = "string"
+dominio = "dominio-sim/sgestac"
 descricao = "Semanas de gestação com dois algarismos."
 
 [[coluna]]
@@ -188,17 +256,20 @@ nome = "codigo_semanas_gestacao_faixa"
 nome_na_fonte = ["GESTACAO"]
 tipo = "string"
 descricao = "Faixas de semanas de gestação."
+dominios_por_epoca = [{dominio = "dominio-sim/semanas", desde = "2000"}]
 
 [[coluna]]
 nome = "codigo_tipo_parto"
 nome_na_fonte = ["PARTO"]
 tipo = "string"
+dominio = "dominio-sim/parto"
 descricao = "Tipo de parto."
 
 [[coluna]]
 nome = "codigo_obito_parto"
 nome_na_fonte = ["OBITOPARTO"]
 tipo = "string"
+dominio = "dominio-sim/oparto"
 descricao = "Momento do óbito em relação ao parto."
 
 [[coluna]]
@@ -211,30 +282,35 @@ descricao = "Peso ao nascer em gramas."
 nome = "tipo_morte_ocorrencia"
 nome_na_fonte = ["TPMORTEOCO"]
 tipo = "string"
+dominio = "dominio-sim/omufer"
 descricao = "Situação gestacional ou pósgestacional em que ocorreu o óbito."
 
 [[coluna]]
 nome = "codigo_obito_gravidez"
 nome_na_fonte = ["OBITOGRAV"]
 tipo = "string"
+dominio = "dominio-sim/obitogra"
 descricao = "Óbito na gravidez."
 
 [[coluna]]
 nome = "codigo_obito_puerperio"
 nome_na_fonte = ["OBITOPUERP"]
 tipo = "string"
+dominio = "dominio-sim/obitopue"
 descricao = "Óbito no puerpério."
 
 [[coluna]]
 nome = "codigo_assistencia_medica"
 nome_na_fonte = ["ASSISTMED"]
 tipo = "string"
+dominio = "dominio-sim/assmedic"
 descricao = "Se refere ao atendimento médico continuado que o paciente recebeu, ou não, durante a enfermidade que ocasionou o óbito."
 
 [[coluna]]
 nome = "codigo_exame"
 nome_na_fonte = ["EXAME"]
 tipo = "string"
+dominio = "dominio-sim/exame"
 descricao = "Realização de exame."
 
 [[coluna]]
@@ -247,6 +323,7 @@ descricao = "Realização de cirurgia."
 nome = "codigo_necropsia"
 nome_na_fonte = ["NECROPSIA"]
 tipo = "string"
+dominio = "dominio-sim/necrops"
 descricao = "Refere-se a execução ou não de necropsia para confirmação do diagnóstico."
 
 [[coluna]]
@@ -288,6 +365,10 @@ descricao = "CIDs informados na Parte II da DO."
 nome = "cid_causa_basica"
 nome_na_fonte = ["CAUSABAS"]
 tipo = "string"
+dominio = "dominio-sim/cid10_3dn"
+dominio_posicao = 1
+dominio_tamanho = 3
+dominios_agrupamento = ["dominio-sim/cid10cap", "dominio-sim/cid10-lista-02", "dominio-sim/cid10-lista-04", "dominio-sim/dpremat1"]
 chave_cruzamento = true
 descricao = "Causa básica da DO."
 
@@ -306,27 +387,33 @@ chave_cruzamento = true
 descricao = "Código do município do SVO ou do IML."
 
 [[coluna]]
-nome = "texto_data_atestado"
+nome = "data_atestado"
 nome_na_fonte = ["DTATESTADO"]
-tipo = "string"
+tipo = "date"
+formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data em que o atestado foi assinado."
 
 [[coluna]]
 nome = "codigo_circunstancia_obito"
 nome_na_fonte = ["CIRCOBITO"]
 tipo = "string"
+dominio = "dominio-sim/tipoviol"
 descricao = "Tipo de morte violenta ou circunstâncias em que se deu a morte não natural."
 
 [[coluna]]
 nome = "codigo_acidente_trabalho"
 nome_na_fonte = ["ACIDTRAB"]
 tipo = "string"
+dominio = "dominio-sim/acidtrab"
 descricao = "Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho."
 
 [[coluna]]
 nome = "codigo_fonte_informacao"
 nome_na_fonte = ["FONTE"]
 tipo = "string"
+dominio = "dominio-sim/fontinfo"
 descricao = "fonte de informação utilizada para o preenchimento dos campos 48 e 49."
 
 [[coluna]]
@@ -339,6 +426,7 @@ descricao = "Número do lote."
 nome = "indicador_obito_investigado"
 nome_na_fonte = ["TPPOS"]
 tipo = "string"
+dominio = "dominio-sim/investig"
 descricao = "Óbito investigado."
 
 [[coluna]]
@@ -346,6 +434,8 @@ nome = "data_investigacao"
 nome_na_fonte = ["DTINVESTIG"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da investigação do óbito."
 
 [[coluna]]
@@ -359,25 +449,30 @@ descricao = "Causa básica informada antes da resseleção."
 nome = "data_cadastro"
 nome_na_fonte = ["DTCADASTRO"]
 tipo = "date"
-formato = "ddmmaaaa"
+formato = ["ddmmaaaa", "dmmaaaa"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro do óbito."
 
 [[coluna]]
 nome = "codigo_atestante"
 nome_na_fonte = ["ATESTANTE"]
 tipo = "string"
+dominio = "dominio-sim/atestant"
 descricao = "Condição do médico atestante."
 
 [[coluna]]
 nome = "codigo_status_codificacao"
 nome_na_fonte = ["STCODIFICA"]
 tipo = "string"
+dominio = "dominio-sim/codifica1"
 descricao = "Status de instalação."
 
 [[coluna]]
 nome = "indicador_codificado"
 nome_na_fonte = ["CODIFICADO"]
 tipo = "string"
+dominio = "dominio-sim/codificado"
 descricao = "Informa se formulario foi codificado."
 
 [[coluna]]
@@ -390,12 +485,14 @@ descricao = "Versão do sistema."
 nome = "versao_seletor_causa_basica"
 nome_na_fonte = ["VERSAOSCB"]
 tipo = "string"
+dominio = "dominio-sim/verscb"
 descricao = "Versão do seletor de causa básica."
 
 [[coluna]]
 nome = "codigo_fonte_investigacao"
 nome_na_fonte = ["FONTEINV"]
 tipo = "string"
+dominio = "dominio-sim/fonteinv"
 descricao = "Fonte de investigação."
 
 [[coluna]]
@@ -403,6 +500,8 @@ nome = "data_recebimento"
 nome_na_fonte = ["DTRECEBIM"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do recebimento."
 
 [[coluna]]
@@ -417,6 +516,8 @@ nome = "data_recebimento_original"
 nome_na_fonte = ["DTRECORIGA"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Campo Criado no Tratamento para Data do recebimento original."
 
 [[coluna]]
@@ -430,24 +531,30 @@ descricao = "CID da causa externa associada a uma causa materna."
 nome = "codigo_escolaridade_mae_agregada"
 nome_na_fonte = ["ESCMAEAGR1"]
 tipo = "string"
+dominio = "dominio-sim/escagr1"
+dominios_agrupamento = ["dominio-sim/escagr2"]
 descricao = "Escolaridade da mãe agregada (ormulário a partir de 2010)."
 
 [[coluna]]
 nome = "codigo_escolaridade_falecido_agregada"
 nome_na_fonte = ["ESCFALAGR1"]
 tipo = "string"
+dominio = "dominio-sim/escagr1"
+dominios_agrupamento = ["dominio-sim/escagr2"]
 descricao = "Escolaridade do falecido agregada (formulário a partir de 2010)."
 
 [[coluna]]
 nome = "indicador_do_epidemiologica"
 nome_na_fonte = ["STDOEPIDEM"]
 tipo = "string"
+dominio = "dominio-sim/donova"
 descricao = "Status de DO Epidemiológica."
 
 [[coluna]]
 nome = "indicador_do_nova"
 nome_na_fonte = ["STDONOVA"]
 tipo = "string"
+dominio = "dominio-sim/donova"
 descricao = "Status de DO Nova."
 
 [[coluna]]
@@ -469,6 +576,8 @@ nome = "data_cadastro_investigacao"
 nome_na_fonte = ["DTCADINV"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do cadastro de investigação."
 
 [[coluna]]
@@ -476,12 +585,15 @@ nome = "tipo_obito_ocorrencia"
 nome_na_fonte = ["TPOBITOCOR"]
 tipo = "string"
 descricao = "Momento do óbito em relação à gestação, parto ou puerpério (inferido do nome do campo; sem definição na documentação oficial consultada)."
+dominio = "dominio-sim/quantilica_momento_obito"
 
 [[coluna]]
 nome = "data_conclusao_investigacao"
 nome_na_fonte = ["DTCONINV"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da conclusão da investigação."
 
 [[coluna]]
@@ -494,12 +606,14 @@ descricao = "Combinado de caracteres conforme o preenchimento dos campos de font
 nome = "tipo_resgate_informacao"
 nome_na_fonte = ["TPRESGINFO"]
 tipo = "string"
+dominio = "dominio-sim/tpresgin"
 descricao = "Informa se a investigação permitiu o resgate de alguma causa de óbito não informado, ou a correção de alguma antes informada."
 
 [[coluna]]
 nome = "tipo_nivel_investigador"
 nome_na_fonte = ["TPNIVELINV"]
 tipo = "string"
+dominio = "dominio-sim/nivel_inv"
 descricao = "Tipo de nível investigador."
 
 [[coluna]]
@@ -514,6 +628,8 @@ nome = "data_cadastro_investigacao_infantil"
 nome_na_fonte = ["DTCADINF"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Quando preenchido indica se a investigação foi realizada."
 
 [[coluna]]
@@ -527,6 +643,8 @@ nome = "data_conclusao_caso"
 nome_na_fonte = ["DTCONCASO"]
 tipo = "date"
 formato = "ddmmaaaa"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de conclusão do caso."
 
 [[coluna]]
@@ -539,6 +657,7 @@ descricao = "Fontes de informação usadas na investigação do óbito (inferido
 nome = "codigo_alteracao_causa"
 nome_na_fonte = ["ALTCAUSA"]
 tipo = "string"
+dominio = "dominio-sim/simnao1"
 descricao = "Indica se houve correção ou alteração da causa do óbito após investigação."
 
 [[coluna]]
@@ -551,6 +670,7 @@ descricao = "Contador: número sequencial do registro no arquivo (campo interno)
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["CODPAISRES"]
 tipo = "string"
+dominio = "dominio-sim/pais"
 descricao = "Código do país de residência (óbitos de residentes no exterior) (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]
@@ -564,6 +684,9 @@ descricao = "Causa básica alternativa após revisão ou alteração do registro
 nome = "codigo_instituicao"
 nome_na_fonte = ["CODINST"]
 tipo = "string"
+dominio = "dominio-sim/municbr"
+dominio_posicao = 4
+dominio_tamanho = 6
 descricao = "Código da instituição de saúde ou registro no leiaute histórico."
 
 [[coluna]]

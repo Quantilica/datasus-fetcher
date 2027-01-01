@@ -4,6 +4,7 @@
 id = "sinan-espo"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "id_notific"
@@ -18,9 +19,12 @@ tipo = "int32"
 descricao = "(campo interno). Ano da notificação."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -28,6 +32,8 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
@@ -41,6 +47,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -57,9 +64,12 @@ tipo = "string"
 descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
 
 [[coluna]]
-nome = "texto_data_ini_epi"
+nome = "data_ini_epi"
 nome_na_fonte = ["DT_INI_EPI"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de início da epizootia (inferido do nome do campo; sem definição na documentação oficial consultada)."
 
 [[coluna]]

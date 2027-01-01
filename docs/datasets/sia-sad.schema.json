@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sia-sad",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -92,6 +92,24 @@
       ]
     },
     {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
       "nome": "codigo_nacionalidade_paciente",
       "tipos": [
         "string"
@@ -123,6 +141,12 @@
     },
     {
       "nome": "codigo_motivo_saida",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "texto_data_motivo_saida",
       "tipos": [
         "string"
       ]

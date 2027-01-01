@@ -29,7 +29,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 129
+    colunas: 132
   unidades_de_medida:
     dias_uti_total_legado: dias
     valor_servicos_hospitalares: R$
@@ -183,7 +183,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cnpj_hospital` | `CGC_HOSP` | texto | CNPJ do Estabelecimento. | — | — |
 | `numero_aih` | `N_AIH` | texto | Número da AIH. | — | — |
 | `codigo_identificacao_aih` | `IDENT` | texto | Identificação do tipo da AIH. | — | — |
-| `texto_data_nascimento` | `NASC` | texto | Data de nascimento do paciente (aaaammdd). | — | — |
+| `texto_data_nascimento` | `NASC` | texto | Data de nascimento do paciente como veio: AAAAMMDD, ou AAMMDD nos arquivos de 1992 a 1997. Pode ser parcial (dia `00`, comum em 1998) ou só zeros (não informada). A data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `NASC_DATA` | data | Data de nascimento do paciente, derivada de `texto_data_nascimento`; nula quando o texto é parcial ou não é data. Nos arquivos de 1992 a 1997 (AAMMDD) o ano é 19AA; se o nascimento cair depois da saída, é 18AA quando a idade informada confirma e nulo quando não confirma. | — | — |
 | `sexo` | `SEXO` | texto | Sexo do paciente. | — | — |
 | `dias_uti_total_legado` | `UTI_TOTAL` | inteiro | Total de dias de UTI (leiaute antigo, anterior à separação por tipo de UTI) (inferido do nome do campo; sem definição na documentação oficial consultada). | dias | — |
 | `codigo_procedimento_realizado` | `PROC_REA` | texto | Procedimento realizado. | — | — |
@@ -206,7 +207,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_natureza` | `NATUREZA` | texto | Natureza jurídica do hospital (com conteúdo até maio/12). Era utilizada a classificação de Regime e Natureza. | — | — |
 | `codigo_municipio_movimento` | `MUNIC_MOV` | texto | Município do Estabelecimento. | — | — |
 | `codigo_unidade_idade` | `COD_IDADE` | texto | Unidade de medida da idade. | — | — |
-| `idade_valor` | `IDADE` | inteiro | Idade. | — | — |
+| `idade_valor` | `IDADE` | inteiro | Valor do campo IDADE, na unidade de `codigo_unidade_idade` (com a unidade 5, 100 anos ou mais, é o que passa de 100: 15 são 115 anos). Original; `idade_quantidade` traz o valor já somado. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `COD_IDADE` e `IDADE`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `COD_IDADE` e `IDADE` (100 anos ou mais já somado: unidade 5 e IDADE 5 dão 105). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `COD_IDADE` e `IDADE`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `dias_permanencia` | `DIAS_PERM` | inteiro | Dias de Permanência. | dias | — |
 | `obito` | `MORTE` | lógico | Indica Óbito. | — | — |
 | `codigo_arquivo` | `COD_ARQ` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
@@ -256,7 +260,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_gestor` | `GESTOR_COD` | texto | Motivo de autorização da AIH pelo Gestor. | — | — |
 | `tipo_gestor` | `GESTOR_TP` | texto | Tipo de gestor. | — | — |
 | `cpf_gestor` | `GESTOR_CPF` | texto | Número do CPF do Gestor. | — | — |
-| `texto_data_autorizacao_gestor` | `GESTOR_DT` | texto | Data da autorização dada pelo Gestor (aaaammdd). | — | — |
+| `data_autorizacao_gestor` | `GESTOR_DT` | data | Data da autorização dada pelo Gestor (AAAAMMDD; em parte dos arquivos de 2004, DDMMAAAA). | — | — |
 | `codigo_cnes` | `CNES` | texto | Código CNES do hospital. | — | — |
 | `cnpj_mantenedora` | `CNPJ_MANT` | texto | CNPJ da mantenedora. | — | — |
 | `indicador_infeccao_hospitalar` | `INFEHOSP` | texto | Status de infecção hospitalar. | — | — |
@@ -316,6 +320,19 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `especialidade`: 1992 a 1999 (`dominio-sih/especial1d`); 2000 a 2007 (`dominio-sih/especial`); de 2008 em diante (`dominio-sih/leitos`).
+  - `codigo_cobranca`: 1992 a 2007 (`dominio-sih/cobrdet`); de 2011 em diante (`dominio-comum/saidaperm`). Sem rótulo no dado em 2008 a 2010.
+  - `codigo_marca_uti`: 1998 a 2007 (`dominio-sih/marcauti`); de 2008 em diante (`dominio-sih/marcauti`).
+  - `codigo_carater_internacao`: 1998 a 1999 (`dominio-sih/carint1d`); 2000 a 2007 (`dominio-sih/carint`); de 2008 em diante (`dominio-sih/caratend`).
+<!-- /gerado:epocas -->
+- **Caráter da internação `05` em 2008:** de janeiro a setembro, parte dos hospitais de RS, PE e SC ainda grava o `05` antigo (urgência com AIH pós-emitida), que a tabela de 2008 em diante rotula como acidente de trânsito (no RS, só 33% das linhas têm CID de lesão). De outubro de 2008 em diante o CID confirma o rótulo.
+- **Motivo de cobrança `17` e `18` em RR, 1998-2005:** as linhas são de parturientes (84% a 99% de gravidez e parto), que o rótulo chama de alta por indisciplina e por evasão. No resto do país o perfil não é esse.
+- **Motivo de cobrança `25` em TO, 2025-2026:** o CID confirma doação (Z52), mas o dado não confirma que o doador seja falecido, como diz o rótulo.
+- **Motivo de cobrança de 1992 a 2007 (`codigo_cobranca`):** os códigos 41 e 51, 43 e 53, 44 e 54 saem com o mesmo rótulo, que não diz que houve óbito. `quantilica lake rotular --niveis` traz também o nível pai ("Óbito com necrópsia" nos 4x, "Óbito sem necrópsia" nos 5x).
+- **Motivo de saída de 2008 a 2010 (`codigo_cobranca`):** fica sem rótulo. Nesses anos os códigos 24 e 25 ainda trazem o sentido antigo (no 24, permanência longa por doença crônica), e não o de doação de órgãos da tabela atual.
+- **Nacionalidade 055 suspeita na fonte:** `codigo_nacionalidade` = `055` ("República Dominicana" na tabela oficial) aparece em cerca de 77 mil linhas, concentradas nas competências de 2015 a 2018. O rótulo é o da tabela, mas o volume indica erro de preenchimento na origem: não leia como internação de dominicanos sem conferir.
 - (i) o RD contém apenas AIH **aprovadas**; AIH rejeitadas estão em `sih-rj`/`sih-er` e podem ser reapresentadas e aprovadas em competência posterior, portanto não some RD+RJ sem deduplicar `N_AIH`; (ii) AIH tipo 5 (`IDENT = 5`) repete-se por competência — exclua-as ao contar admissões; (iii) `MUNIC_RES` `999999`/ignorado vira `null`; (iv) UF do arquivo = UF de gestão (`UF_ZI`), não necessariamente a UF de residência — pacientes de outras UFs aparecem em `MUNIC_RES`; (v) valores monetários são nominais da época (não deflacionados) e mudam de regra com a SIGTAP. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 95 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

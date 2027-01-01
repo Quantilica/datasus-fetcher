@@ -5,10 +5,35 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
-## [Unreleased]
+## [Não lançado]
+
+### Adicionado
+
+- Rótulos para as colunas codificadas: os contratos ligam 2.875 colunas à sua tabela de domínio, publicada em `dominio-colunas`.
+- `dominio-epocas`: nas colunas cujo código muda de sentido com o tempo (115 colunas em 25 conjuntos), a tabela de cada período. Período sem entrada fica sem rótulo. Pede um `quantilica-cli` que leia `dominio-epocas`; um anterior deixa essas colunas sem rótulo.
+- Tabelas próprias, com prefixo `quantilica_` e a fonte de cada rótulo em `arquivo_origem`, onde não há tabela oficial correta: ocupação dos óbitos da CID-9 (1984 a 1995), número de filhos e momento do óbito no SIM e gestor do SIA.
+- Avisos nas páginas dos conjuntos em que o rótulo é o oficial, mas o dado pede cautela.
+
+### Sem rótulo
+
+O código continua no dado; a página de cada conjunto explica o motivo.
+
+- SIM CID-9: número de filhos vivos (todos os anos); ocupação antes de 1984 e os códigos `001`, `540`, `634`, `703` e `971`; escolaridade do falecido e do pai em 1994; tipo de parto de 1980 a 1991.
+- SIM CID-10: número de filhos antes de 1997 e em 1998.
+- SINAN, autóctone: chag, chik, cole, deng, ftif, hant, leiv, lept, pest, raiv, teta, tetn, toxc, toxg, varc, zika e, até 2018, exan.
+- SIA: tipo de atendimento do `sia-pa` antes de 1998; gestor antes de 2008.
+- SIH: motivo de cobrança de 2008 a 2010.
+
+### Alterado
+
+- Pisos: `quantilica-core>=0.45.0` e, no extra `analysis`, `quantilica-analytics>=0.31.0`.
 
 ### Corrigido
 
+- Tabela de domínio com acento ou espaço no nome do arquivo ganha nome ASCII (`Raça.cnv` vira `raca`): o nome com acento não era aceito como `dominio` no contrato.
+- `dominio-comum` perde a tabela `versao`, que é diferente no SIM e no SINASC; cada um passa a tê-la no seu `dominio-<sistema>` (revisão 2 do conversor dos `dominio-*`).
+- No `s_cid` do SIA, o "CID NÇO IDENTIFICADO" sai dos códigos em formato de CID que a tabela não nomeia (C61, N18.5, C56 e outros) e do "0" que o SIA-PA grava onde não há CID, que ficam sem rótulo (revisão 3 do conversor dos `dominio-*`).
+- `sync --aux` e `sync --docs` voltam a trazer as tabelas auxiliares e a documentação dos sistemas (`sia`, `sih`, `sim`, `sinasc`, `cnes`, `sinan`...): elas são publicadas por sistema, e desde a validação dos ids de dataset só `ciha`, `pce`, `po` e `resp` (sistema com o nome do dataset) eram listados. `sync sih-rd --aux` passa a baixar também o `TAB_SIH.zip`.
 - A leitura de `.dbf` pelo dbfread funciona no Python 3.15, que deixou de normalizar o nome do codec: dava `unknown encoding: dbf-auto-latin1`.
 
 ## [0.27.0] - 2026-12-28
@@ -16,6 +41,38 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 ### Removido
 
 - `sync`: as opções `--convert` e `--parquet-dir` (conversão para Parquet avulso logo após o download; `--parquet-dir` já estava depreciada). Para converter o que foi baixado, use `datasus-fetcher convert` (Lake Hive Parquet) ou `datasus-fetcher pipeline` (download e conversão em lote). A função `convert_directory` e o comando `decompress` de pasta não mudam.
+
+### Adicionado
+
+- `idade.py`: derivação única da idade (SIM, SINAN, SIH-RD/RJ, CIH-CR, CIHA, SIA APAC, SIA-PS/SAD, SIA-PA e PO) em `idade_unidade`, `idade_quantidade` e `idade_anos` (`derivada = true`; `sia-pa` e `po` só `idade_anos`). Código inválido vira nulo.
+- Contratos: `data_minima`/`data_maxima` (`1850-01-01` para nascimento, `1975-01-01` para eventos; máximo `"geracao"`, a data do `@AAAAMMDD` do bruto, via `contrato_do_arquivo`), `sentinelas` por coluna e `max_invalid_frac = 1.0` nos 133 contratos. Exige o `quantilica-analytics` que traz essas chaves (ainda não lançado; o piso da dependência não foi alterado aqui).
+- Colunas de data derivadas nas datas parciais do SIM e do SINASC e em `data_motivo_saida` do SIA-PS/SAD.
+- `scripts/paridade_conversao.py` e `scripts/paridade_diferencas.json`: paridade da conversão contra `origin/main`.
+- README: seções "Datas" e "Idade".
+- `scripts/coerencia_idade.py`: confere a idade de um lake convertido contra nascimento e evento, e a fração de idade zero por mês do `sia-pa`; a paridade repete a regra do leitor e não via esses erros.
+- `dominio-colunas` declara no rodapé que foi gerado dos contratos (`quantilica.generated_from`), o que a auditoria do lake exige de um Parquet sem arquivo bruto.
+
+### Corrigido
+
+- O arquivo preliminar não entra mais no lake quando há o definitivo do mesmo período e UF, e sai do Parquet em que os dois já estavam (`sinasc-dn`, `sim-do-cid10`, `sinan-hant` e `sinan-botu` de 2025 e `sinan-tetn` de 2022 contavam em dobro). Se o definitivo não abre, o preliminar fica.
+- Páginas de `sinasc-dn`, `sim-do-cid10`, `sim-do-cid09`, `pce` e `resp`: aviso de contagem em dobro (arquivo nacional junto com os estaduais) e o filtro que a evita.
+- Leitor de `.cnv` (`dominio-*`): a sequência repetida com outra descrição é outra categoria (antes o código levava o rótulo da primeira, como escolaridade 3 em "Fundamental II"); a coluna dos códigos não se desloca com espaços na lista (`1 ,01, 1`), o que esvaziava `pais` e cortava `encerra` e `imgvp`; CP850 e Windows-1252 decididos linha a linha, também em maiúsculas e nos rótulos de `.dbf`; tabela com categorias e nenhuma linha vira aviso (`sem_linhas`); fim do custo quadrático em categorias de muitos códigos.
+- `dominio-comum`: o início de vigência é o menor entre os sistemas que trazem a tabela (`[inicio]` de `comum.toml`).
+- `dominio-*` declaram revisão do conversor (`REVISAO_DOS_DOMINIOS`): sem ela, mudar o leitor ou as listas não regravava nada.
+
+### Alterado
+
+- Camada única de conversão: `wrangle_datasus` deixa de converter datas, decimais e inteiros (`DATE_COLUMNS`, `FLOAT_COLUMNS`, `INTEGER_COLUMNS`) e de anular a lista global `SENTINEL_NULLS`; quem converte é o contrato.
+- Colunas `texto_*` de data rebaixadas por sujeira voltam a `date` e perdem o prefixo (470 colunas renomeadas; lista em `scripts/paridade_diferencas.json`, campo `renomeadas`). `sih-rd` e `sih-rj` mantêm o `IDADE` bruto em `idade_valor` e ganham `idade_quantidade` como coluna derivada nova (igual aos demais sistemas: `COD_IDADE` 5 e `IDADE` 5 dão 105).
+- Formatos por era corrigidos (`data_cadastro`, nascimento e autorização do gestor do SIH-RD, datas do SIM CID-09, encerramento e transferências do SINAN, competências do `sia-pa`).
+- `sinan-*`: idades de 100 a 130 anos (`4100` a `4130`) valem; `400` (SIM) e `4000` (SINAN) dão `idade_anos = 0`.
+- `sih-rd`: o nascimento de seis dígitos (arquivos de 1992 a 1997) é lido como 19AA; se cair depois da saída, como 18AA quando a idade informada confirma e nulo quando não confirma. O texto original fica em `texto_data_nascimento` e `data_nascimento` passa a ser derivada dele (as datas parciais de 1998, como `19770900`, não se perdem).
+- `cih-cr` e `ciha`: `idade_quantidade` nula em dias, meses e a partir de 100 anos, e `idade_anos` nula a partir de 100 anos, porque a fonte trunca o campo. Revisão 1 do conversor nos dois, para o build regravar o que já estava no lake.
+- `sia-pa`, janeiro a julho de 2008: idade `000` é "não informada" e dá `idade_anos` nula, salvo no registro individualizado (`I`). Revisão 3 do conversor só nesses sete períodos.
+- `data_minima = 1900-01-01` nas datas de vida do paciente anteriores ao sistema (vacina, tratamento e cirurgia anteriores, diálise, diagnóstico, primeiros sintomas, alvará, portaria e publicação).
+- `cnes-*`: `competencia_desativacao` (`cnes-ep`), `data_portaria` e `competencia_portaria` ficam texto (`texto_*`) e ganham a derivada com o nome anterior, nula para `900001` e ano 9000. `sim-*-cid09`: `data_registro_legado` idem (`texto_data_registro_legado`).
+- `faixa_consultas_pre_natal` (`sinasc-dn`, `sinasc-dnex`): `int32` para `string`.
+- Sentinelas como `999999` ou `99999999` deixam de ser nulas onde o bruto as usa como código (por exemplo CEP e `sia-pa`).
 
 ## [0.26.3] - 2026-12-23
 

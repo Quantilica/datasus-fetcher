@@ -4,6 +4,7 @@
 id = "sinan-ftif"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -15,13 +16,17 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -47,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -68,6 +74,8 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
@@ -87,30 +95,61 @@ descricao = "Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do
 nome = "codigo_idade"
 nome_na_fonte = ["NU_IDADE_N"]
 tipo = "string"
+dominio = "dominio-sinan/idadedetnet"
+dominios_agrupamento = ["dominio-sinan/fxripsa6net", "dominio-sinan/fxidad5net", "dominio-sinan/fxidad9net", "dominio-sinan/fxidad10net", "dominio-sinan/fxidad13net"]
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
+
+[[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
 
 [[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -124,6 +163,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -137,6 +177,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -144,12 +185,15 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Investigação. dt_investigaçao."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação/ Ramo de atividade. o."
 
@@ -259,18 +303,21 @@ descricao = "Sinais e sintomas Dissociação pulso/temperatura."
 nome = "entero"
 nome_na_fonte = ["ENTERO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Enterorragia."
 
 [[coluna]]
 nome = "perfura"
 nome_na_fonte = ["PERFURA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Perfurações intestinais."
 
 [[coluna]]
 nome = "comp_out"
 nome_na_fonte = ["COMP_OUT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Complicações Outras."
 
 [[coluna]]
@@ -283,12 +330,16 @@ descricao = "Complicações Se Outras, especificar. _outro."
 nome = "atendiment"
 nome_na_fonte = ["ATENDIMENT"]
 tipo = "string"
+dominio = "dominio-sinan/hospamb"
 descricao = "Tipo de atendimento. Tipo de atendimento recebido pelo paciente em decorrência da suspeita de febre tifóide."
 
 [[coluna]]
-nome = "texto_data_atende"
+nome = "data_atende"
 nome_na_fonte = ["DT_ATENDE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do atendimento."
 
 [[coluna]]
@@ -301,18 +352,21 @@ descricao = "UF do hospital de internação (coluna `UF` da fonte, renomeada pel
 nome = "campo_municipio"
 nome_na_fonte = ["MUNICIPIO"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do hospital."
 
 [[coluna]]
 nome = "sangue"
 nome_na_fonte = ["SANGUE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Material coletado Sangue. ado_sangue."
 
 [[coluna]]
 nome = "fezes"
 nome_na_fonte = ["FEZES"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Material coletado Fezes. ado_fezes."
 
 [[coluna]]
@@ -325,18 +379,23 @@ descricao = "Material coletado Urina. ado_medular."
 nome = "antibiotic"
 nome_na_fonte = ["ANTIBIOTIC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Uso de antibiótico antes da coleta do material. o."
 
 [[coluna]]
-nome = "texto_data_hemo1"
+nome = "data_hemo1"
 nome_na_fonte = ["DT_HEMO1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Hemocultura Data da 1ª Coleta. coleta_1."
 
 [[coluna]]
 nome = "hemo_r1"
 nome_na_fonte = ["HEMO_R1"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Hemocultura Resultado da 1° coleta. resultado_1."
 
 [[coluna]]
@@ -346,9 +405,12 @@ tipo = "string"
 descricao = "Hemocultura Resultado da 1° coleta Especificar. resultado_1."
 
 [[coluna]]
-nome = "texto_data_hemo2"
+nome = "data_hemo2"
 nome_na_fonte = ["DT_HEMO2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Hemocultura Data da 2ª Coleta. coleta_2."
 
 [[coluna]]
@@ -364,9 +426,12 @@ tipo = "string"
 descricao = "Hemocultura Resultado da 2° coleta Especificar. resultado_2."
 
 [[coluna]]
-nome = "texto_data_hemo3"
+nome = "data_hemo3"
 nome_na_fonte = ["DT_HEMO3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Hemocultura Data da 3ª Coleta. coleta_3."
 
 [[coluna]]
@@ -382,15 +447,19 @@ tipo = "string"
 descricao = "Hemocultura Resultado da 3° coleta Especificar. resultado_3."
 
 [[coluna]]
-nome = "texto_data_uro"
+nome = "data_uro"
 nome_na_fonte = ["DT_URO"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Urocultura Data da 1ª Coleta. coleta_1."
 
 [[coluna]]
 nome = "uro_r1"
 nome_na_fonte = ["URO_R1"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Urocultura Resultado da 1°coleta. esultado_1."
 
 [[coluna]]
@@ -400,15 +469,19 @@ tipo = "string"
 descricao = "Urocultura Resultado da 1°coleta Especificar. Ds_mielocultura _resultado_1."
 
 [[coluna]]
-nome = "texto_data_uro2"
+nome = "data_uro2"
 nome_na_fonte = ["DT_URO2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Urocultura Data da 2ª Coleta. Dt_mielocultura _coleta_2."
 
 [[coluna]]
 nome = "uro_r2"
 nome_na_fonte = ["URO_R2"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Urocultura Resultado da 2° coleta. tp_ mielocultura_res ultado_2."
 
 [[coluna]]
@@ -418,15 +491,19 @@ tipo = "string"
 descricao = "Urocultura Resultado da 2° coleta Especificar. ds_ mielocultura_res ultado_2."
 
 [[coluna]]
-nome = "texto_data_uro3"
+nome = "data_uro3"
 nome_na_fonte = ["DT_URO3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Urocultura Data da 3ª Coleta. _coleta_3."
 
 [[coluna]]
 nome = "uro_r3"
 nome_na_fonte = ["URO_R3"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Urocultura Resultado da 3° coleta. tp_ mielocultura_res ultado_3."
 
 [[coluna]]
@@ -436,15 +513,19 @@ tipo = "string"
 descricao = "Urocultura Resultado da 3° coleta Especificar. resultado_3."
 
 [[coluna]]
-nome = "texto_data_copro1"
+nome = "data_copro1"
 nome_na_fonte = ["DT_COPRO1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Coprocultura data da 1° coleta. coleta_1."
 
 [[coluna]]
 nome = "copro_r1"
 nome_na_fonte = ["COPRO_R1"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Coprocultura Resultado da 1° coleta. resultado_1."
 
 [[coluna]]
@@ -454,15 +535,19 @@ tipo = "string"
 descricao = "Coprocultura Resultado da 1° coleta Especificar. resultado_1."
 
 [[coluna]]
-nome = "texto_data_copro2"
+nome = "data_copro2"
 nome_na_fonte = ["DT_COPRO2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Coprocultura data da 2° coleta. coleta_2."
 
 [[coluna]]
 nome = "copro_r2"
 nome_na_fonte = ["COPRO_R2"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Coprocultura Resultado da 2° coleta. resultado_2."
 
 [[coluna]]
@@ -472,15 +557,19 @@ tipo = "string"
 descricao = "Coprocultura Resultado da 2° coleta Especificar. resultado_2."
 
 [[coluna]]
-nome = "texto_data_copro3"
+nome = "data_copro3"
 nome_na_fonte = ["DT_COPRO3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Coprocultura Data da 3ª Coleta. coleta_3."
 
 [[coluna]]
 nome = "copro_r3"
 nome_na_fonte = ["COPRO_R3"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Coprocultura Resultado da 3° coleta. resultado_3."
 
 [[coluna]]
@@ -490,15 +579,19 @@ tipo = "string"
 descricao = "Coprocultura Resultado da 3° coleta Especificar. resultado_3."
 
 [[coluna]]
-nome = "texto_data_outr1"
+nome = "data_outr1"
 nome_na_fonte = ["DT_OUTR1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Outro exame Data da 1ª Coleta. 1."
 
 [[coluna]]
 nome = "outr_r1"
 nome_na_fonte = ["OUTR_R1"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Outro exame Resultado. do_1."
 
 [[coluna]]
@@ -508,15 +601,19 @@ tipo = "string"
 descricao = "Outro exame Resultado Especificar. do_1."
 
 [[coluna]]
-nome = "texto_data_outr2"
+nome = "data_outr2"
 nome_na_fonte = ["DT_OUTR2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Outro exame Data da 2ª Coleta. 2."
 
 [[coluna]]
 nome = "outr_r2"
 nome_na_fonte = ["OUTR_R2"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Outro exame Resultado. do_2."
 
 [[coluna]]
@@ -526,15 +623,19 @@ tipo = "string"
 descricao = "Outro exame Resultado Especificar. do_2."
 
 [[coluna]]
-nome = "texto_data_outr3"
+nome = "data_outr3"
 nome_na_fonte = ["DT_OUTR3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Outro exame Data da 3ª Coleta. 3."
 
 [[coluna]]
 nome = "outr_r3"
 nome_na_fonte = ["OUTR_R3"]
 tipo = "string"
+dominio = "dominio-sinan/salmonela"
 descricao = "Outro exame Resultado. do_3."
 
 [[coluna]]
@@ -595,6 +696,7 @@ descricao = "Classificação final."
 nome = "codigo_criterio_confirmacao"
 nome_na_fonte = ["CRITERIO"]
 tipo = "string"
+dominio = "dominio-sinan/confdesca"
 descricao = "Critério de confirmação/Descarte."
 
 [[coluna]]
@@ -614,6 +716,7 @@ descricao = "UF (provável da fonte de infecção). Sigla da unidade federada on
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). o."
 
 [[coluna]]
@@ -633,6 +736,7 @@ descricao = "Doença relacionada ao trabalho."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução do caso. o."
 
 [[coluna]]
@@ -640,6 +744,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito."
 
 [[coluna]]
@@ -647,6 +753,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do encerramento. Data do encerramento da investigação."
 
 [[coluna]]
@@ -654,42 +762,68 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]
@@ -711,21 +845,30 @@ tipo = "string"
 descricao = "Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote."
 
 [[coluna]]
-nome = "texto_data_desc1"
+nome = "data_desc1"
 nome_na_fonte = ["DT_DESC1"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1."
 
 [[coluna]]
-nome = "texto_data_desc2"
+nome = "data_desc2"
 nome_na_fonte = ["DT_DESC2"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2."
 
 [[coluna]]
-nome = "texto_data_desc3"
+nome = "data_desc3"
 nome_na_fonte = ["DT_DESC3"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3."
 
 [[coluna]]

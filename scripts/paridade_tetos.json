@@ -1,0 +1,50 @@
+{
+ "padrao": 0.02,
+ "descricao": "Teto da fração de valores preenchidos que viram nulos por coluna e por arquivo. Fora do padrão só com motivo medido. Textos sem informação (zeros, noves, asteriscos, 1899-12-30 e afins) e datas parciais das colunas derivadas não entram na conta (nota de medições da Fase 0, 4.2 (planning/notes/2026-12-25-datasus-fase0-medicoes.md)).",
+ "colunas": {
+  "sia-sad:data_inicio_atendimento": {
+   "teto": 0.05,
+   "motivo": "anos 1971 e 1944 no campo (fora da faixa 1975); 2,03% em sia-sad_201408-pa; Fase 0 4.2: fora da faixa em até 0,1% na média dos datasets"
+  },
+  "sinan-chag:data_col_dir": {
+   "teto": 1.0,
+   "motivo": "arquivo de 2017 só com datas de 1900 a 1909 (lixo na fonte, fora da faixa 1975); medido neste script"
+  },
+  "sinan-hans:data_transferencia_unidade": {
+   "teto": 1.0,
+   "motivo": "arquivo de 2021 só com datas de 1961 a 1963 (lixo na fonte); Fase 0 4.2 lista data_transferencia_* com fora da faixa"
+  },
+  "sinan-hans:data_transferencia_distrito_municipal": {
+   "teto": 1.0,
+   "motivo": "idem, arquivo de 2021"
+  },
+  "sinan-hans:data_transferencia_secretaria_municipal": {
+   "teto": 1.0,
+   "motivo": "idem, arquivo de 2021"
+  },
+  "sinan-hans:data_transferencia_regional_saude": {
+   "teto": 1.0,
+   "motivo": "idem, arquivo de 2021"
+  },
+  "sinan-hans:data_transferencia_secretaria_estadual": {
+   "teto": 1.0,
+   "motivo": "idem, arquivo de 2021"
+  },
+  "sinan-lept:data_obito_conclusao": {
+   "teto": 0.05,
+   "motivo": "Fase 0 4.2: 0,06% fora da faixa na amostra; no arquivo de 2000 chega a 3,5% (ano 1900)"
+  },
+  "sinan-toxc:data_digitacao": {
+   "teto": 1.0,
+   "motivo": "arquivos de 2021 com 97% de datas de 1951 (lixo na fonte)"
+  },
+  "sinan-toxg:data_digitacao": {
+   "teto": 1.0,
+   "motivo": "arquivos de 2021 com 98% de datas de 1951 (lixo na fonte)"
+  },
+  "sinan-tube:data_encerramento": {
+   "teto": 0.15,
+   "motivo": "arquivo de 2001 com 7% a 10% de datas de 1930 e 2028 (ano digitado errado)"
+  }
+ }
+}

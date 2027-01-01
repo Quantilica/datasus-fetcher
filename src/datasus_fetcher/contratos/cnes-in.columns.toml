@@ -4,6 +4,7 @@
 id = "cnes-in"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -47,12 +48,14 @@ descricao = "Código do distrito administrativo."
 nome = "tipo_gestao"
 nome_na_fonte = ["TPGESTAO"]
 tipo = "string"
+dominio = "dominio-cnes/tpgestao"
 descricao = "Gestão de saúde."
 
 [[coluna]]
 nome = "codigo_pessoa_fisica_juridica"
 nome_na_fonte = ["PF_PJ"]
 tipo = "string"
+dominio = "dominio-cnes/tp_pfpj"
 descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
 
 [[coluna]]
@@ -66,6 +69,7 @@ descricao = "CPF do Estabelecimento, caso pessoa física OU CNPJ, caso pessoa ju
 nome = "codigo_grau_dependencia"
 nome_na_fonte = ["NIV_DEP"]
 tipo = "string"
+dominio = "dominio-cnes/niveldep"
 descricao = "Grau de dependência: 1-Individual 3-Mantida."
 
 [[coluna]]
@@ -85,48 +89,56 @@ descricao = "Código da esfera administrativa."
 nome = "codigo_retencao_tributos"
 nome_na_fonte = ["RETENCAO"]
 tipo = "string"
+dominio = "dominio-cnes/retencao"
 descricao = "Código de retenção de tributos."
 
 [[coluna]]
 nome = "codigo_atividade_ensino"
 nome_na_fonte = ["ATIVIDAD"]
 tipo = "string"
+dominio = "dominio-cnes/ativ_ens"
 descricao = "Código da atividade de ensino."
 
 [[coluna]]
 nome = "codigo_natureza_organizacao"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cnes/natureza"
 descricao = "Código da natureza da organização."
 
 [[coluna]]
 nome = "codigo_fluxo_clientela"
 nome_na_fonte = ["CLIENTEL"]
 tipo = "string"
+dominio = "dominio-cnes/flux_cli"
 descricao = "Código de fluxo da clientela."
 
 [[coluna]]
 nome = "tipo_unidade"
 nome_na_fonte = ["TP_UNID"]
 tipo = "string"
+dominio = "dominio-cnes/tp_estab"
 descricao = "Tipo de unidade (Estabelecimento)."
 
 [[coluna]]
 nome = "codigo_turno_atendimento"
 nome_na_fonte = ["TURNO_AT"]
 tipo = "string"
+dominio = "dominio-cnes/turnosat"
 descricao = "Código de turno de atendimento."
 
 [[coluna]]
 nome = "codigo_nivel_hierarquia"
 nome_na_fonte = ["NIV_HIER"]
 tipo = "string"
+dominio = "dominio-cnes/niv_hier"
 descricao = "Código do nível de hierarquia."
 
 [[coluna]]
 nome = "codigo_estabelecimento_terceiro"
 nome_na_fonte = ["TERCEIRO"]
 tipo = "string"
+dominio = "dominio-cnes/terceiro"
 descricao = "O estabelecimento é terceiro: 1-Sim 0-Não 2-não."
 
 [[coluna]]
@@ -139,6 +151,7 @@ descricao = "CEP do estabelecimento."
 nome = "codigo_vinculo_sus"
 nome_na_fonte = ["VINC_SUS"]
 tipo = "string"
+dominio = "dominio-cnes/vinc_sus"
 descricao = "Vínculo com SUS: 1-Sim 0-Não."
 
 [[coluna]]
@@ -151,6 +164,7 @@ descricao = "Tipo de Prestador."
 nome = "codigo_habilitacao"
 nome_na_fonte = ["SGRUPHAB"]
 tipo = "string"
+dominio = "dominio-cnes/incentivos"
 descricao = "Código da habilitação."
 
 [[coluna]]
@@ -158,6 +172,8 @@ nome = "competencia_inicial"
 nome_na_fonte = ["CMPT_INI"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência inicial."
 
 [[coluna]]
@@ -165,13 +181,27 @@ nome = "competencia_final"
 nome_na_fonte = ["CMPT_FIM"]
 tipo = "date"
 formato = "aaaamm"
+sentinelas = ["999999"]
+data_minima = "1975-01-01"
 descricao = "Competência final."
 
 [[coluna]]
 nome = "texto_data_portaria"
 nome_na_fonte = ["DTPORTAR"]
 tipo = "string"
-descricao = "Data da portaria."
+descricao = "Data da portaria, como veio (DD/MM/AAAA). O ano 9000 (`01/01/9000`) é código de \"sem portaria\"; a data válida está em `data_portaria`."
+
+[[coluna]]
+nome = "data_portaria"
+nome_na_fonte = ["DTPORTAR_DATA"]
+tipo = "date"
+formato = "dmy"
+sentinelas = ["01/01/9000"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["DTPORTAR"]
+descricao = "Data da portaria, derivada de `texto_data_portaria` (DD/MM/AAAA): nula quando o texto é o código de ano 9000 ou não é data."
 
 [[coluna]]
 nome = "texto_portaria"
@@ -180,22 +210,38 @@ tipo = "string"
 descricao = "Portaria."
 
 [[coluna]]
-nome = "texto_mes_ano_portaria"
+nome = "texto_competencia_portaria"
 nome_na_fonte = ["MAPORTAR"]
 tipo = "string"
-descricao = "Campo DT_PORTARIA formatado como AAAAMM."
+descricao = "Campo DT_PORTARIA formatado como AAAAMM, como veio. `900001` é código de \"sem portaria\"; a competência válida está em `competencia_portaria`."
+
+[[coluna]]
+nome = "competencia_portaria"
+nome_na_fonte = ["MAPORTAR_DATA"]
+tipo = "date"
+formato = "aaaamm"
+sentinelas = ["900001"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
+derivada = true
+derivada_de = ["MAPORTAR"]
+descricao = "Competência da portaria, derivada de `texto_competencia_portaria` (AAAAMM): nula quando o texto é o código `900001` ou não é data."
 
 [[coluna]]
 nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-cnes/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-cnes/natjur", "dominio-comum/esferajur"]
 descricao = "Natureza Jurídica."
 
 [[coluna]]

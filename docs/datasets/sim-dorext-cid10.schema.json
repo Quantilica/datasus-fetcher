@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sim-dorext-cid10",
-  "gerado_em": "2026-11-16T18:27:30+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -22,6 +22,12 @@
       "nome": "texto_data_obito",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "data_obito",
+      "tipos": [
+        "date32[day]"
       ]
     },
     {
@@ -49,9 +55,33 @@
       ]
     },
     {
+      "nome": "data_nascimento",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -295,9 +325,9 @@
       ]
     },
     {
-      "nome": "texto_data_atestado",
+      "nome": "data_atestado",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

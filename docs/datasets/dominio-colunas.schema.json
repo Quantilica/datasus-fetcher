@@ -1,0 +1,63 @@
+{
+  "fonte": "datasus",
+  "dataset": "dominio-colunas",
+  "gerado_em": "2026-12-31T20:08:25+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "dataset",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "coluna",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nome_na_fonte",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dominio_dataset",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dominio_tabela",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_tabela",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "posicao",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "tamanho",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "principal",
+      "tipos": [
+        "bool"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

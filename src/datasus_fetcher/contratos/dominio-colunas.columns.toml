@@ -1,0 +1,63 @@
+# Contrato de colunas do dataset datasus/dominio-colunas.
+
+[dataset]
+id = "dominio-colunas"
+contract_version = 1
+colunas_extras = "erro"
+max_invalid_frac = 1.0
+
+[[coluna]]
+nome = "dataset"
+nome_na_fonte = ["dataset"]
+tipo = "string"
+descricao = "Dataset de dados que tem a coluna codificada."
+
+[[coluna]]
+nome = "coluna"
+nome_na_fonte = ["coluna"]
+tipo = "string"
+descricao = "Nome da coluna no lake (contrato de colunas do dataset)."
+
+[[coluna]]
+nome = "nome_na_fonte"
+nome_na_fonte = ["nome_na_fonte"]
+tipo = "string"
+descricao = "Nome da coluna na fonte (primeiro `nome_na_fonte` do contrato)."
+
+[[coluna]]
+nome = "dominio_dataset"
+nome_na_fonte = ["dominio_dataset"]
+tipo = "string"
+descricao = "Dataset da tabela de domínio (`dominio-<sistema>` ou `dominio-comum`). Só datasets no esquema de domínio: município/território (`base-territorial-conversao`) e outras fontes (`sigtap`, `ibge-referencia`) têm esquema próprio e ficam fora."
+
+[[coluna]]
+nome = "dominio_tabela"
+nome_na_fonte = ["dominio_tabela"]
+tipo = "string"
+descricao = "Tabela dentro do dataset de domínio (coluna `tabela`)."
+
+[[coluna]]
+nome = "tipo_tabela"
+nome_na_fonte = ["tipo_tabela"]
+tipo = "string"
+descricao = "`tipo_tabela` REAL da tabela de destino no dataset de domínio (`rotulo` ou `agrupamento`: uma tabela de `dominio` pode ser `agrupamento`); nulo se a tabela não existe no lake."
+
+[[coluna]]
+nome = "posicao"
+nome_na_fonte = ["posicao"]
+tipo = "int32"
+descricao = "Posição (base 1) do código dentro do valor da coluna, quando só parte dele é o código; nulo se o valor inteiro é o código."
+
+[[coluna]]
+nome = "tamanho"
+nome_na_fonte = ["tamanho"]
+tipo = "int32"
+descricao = "Tamanho dessa parte; nulo se o valor inteiro é o código."
+
+[[coluna]]
+nome = "principal"
+nome_na_fonte = ["principal"]
+tipo = "bool"
+verdadeiro = ["true"]
+falso = ["false"]
+descricao = "Verdadeiro na tabela que decodifica a coluna (`dominio`); falso nas de agrupamento."

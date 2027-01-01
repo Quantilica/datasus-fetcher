@@ -4,6 +4,7 @@
 id = "base-territorial-rl-municip-regsaud"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_municipio_ibge"

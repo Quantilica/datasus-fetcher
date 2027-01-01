@@ -107,13 +107,13 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `codigo_municipio_ibge` | `MUNIC_RES` | texto | Código IBGE do município de residência, com 6 dígitos (sem o dígito verificador). | — | 1980 a 2012 |
+| `codigo_municipio_ibge` | `MUNIC_RES` | texto | Código IBGE do município de residência, com 6 dígitos (sem o dígito verificador). | — | — |
 | `ano` | `ANO` | inteiro | Ano de referência da população; coincide com a partição ano e não é gravado dentro do arquivo. | — | — |
-| `sexo` | `SEXO` | texto | Sexo da população residente (1 masculino; 2 feminino). | — | 1980 a 2012 |
-| `codigo_situacao_domicilio` | `SITUACAO` | texto | Situação de domicílio (1 urbano; 2 rural; 3 não levantado). | — | 1980 a 2012 |
-| `codigo_faixa_etaria` | `FXETARIA` | texto | Faixa etária em 4 dígitos (0000 menor de 1 ano, 0101 a 1919 idades simples, grupos quinquenais até 7579, 8099 para 80 anos e mais, I000 ignorada). | — | 1980 a 2012 |
-| `quantidade_populacao` | `POPULACAO` | inteiro | População residente estimada ou recenseada para a combinação de município, ano, sexo, situação e faixa etária. | pessoas | 1980 a 2012 |
-| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | 1980 a 2012 |
+| `sexo` | `SEXO` | texto | Sexo da população residente (1 masculino; 2 feminino). | — | — |
+| `codigo_situacao_domicilio` | `SITUACAO` | texto | Situação de domicílio (1 urbano; 2 rural; 3 não levantado). | — | — |
+| `codigo_faixa_etaria` | `FXETARIA` | texto | Faixa etária em 4 dígitos (0000 menor de 1 ano, 0101 a 1919 idades simples, grupos quinquenais até 7579, 8099 para 80 anos e mais, I000 ignorada). | — | — |
+| `quantidade_populacao` | `POPULACAO` | inteiro | População residente estimada ou recenseada para a combinação de município, ano, sexo, situação e faixa etária. | pessoas | — |
+| `sigla_uf_arquivo` | `sigla_uf_arquivo` | texto | UF do arquivo de origem no FTP (sigla em minúsculas, ou br para arquivos nacionais), gravada pelo conversor. | — | — |
 
 ## No lake
 

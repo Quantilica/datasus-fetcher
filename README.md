@@ -617,6 +617,176 @@ Estatísticas geradas em **18 de fevereiro de 2025**.
 - **SISPRENATAL** — Sistema de Monitoramento e Avaliação do Pré-Natal, Parto, Puerpério e Criança
   - [`sisprenatal-pn`](docs/datasets/sisprenatal-pn.md): Pré-Natal
 
+- **Domínios** — tabelas que dão o rótulo dos códigos (ver [Domínios](#domínios-rótulos-dos-códigos))
+  - [`dominio-cih`](docs/datasets/dominio-cih.md)
+  - [`dominio-ciha`](docs/datasets/dominio-ciha.md)
+  - [`dominio-cmd`](docs/datasets/dominio-cmd.md)
+  - [`dominio-cnes`](docs/datasets/dominio-cnes.md)
+  - [`dominio-colunas`](docs/datasets/dominio-colunas.md)
+  - [`dominio-epocas`](docs/datasets/dominio-epocas.md)
+  - [`dominio-comum`](docs/datasets/dominio-comum.md)
+  - [`dominio-pce`](docs/datasets/dominio-pce.md)
+  - [`dominio-po`](docs/datasets/dominio-po.md)
+  - [`dominio-resp`](docs/datasets/dominio-resp.md)
+  - [`dominio-sia`](docs/datasets/dominio-sia.md)
+  - [`dominio-sih`](docs/datasets/dominio-sih.md)
+  - [`dominio-sim`](docs/datasets/dominio-sim.md)
+  - [`dominio-sinan`](docs/datasets/dominio-sinan.md)
+  - [`dominio-sinasc`](docs/datasets/dominio-sinasc.md)
+  - [`dominio-siscolo`](docs/datasets/dominio-siscolo.md)
+  - [`dominio-sismama`](docs/datasets/dominio-sismama.md)
+  - [`dominio-sisprenatal`](docs/datasets/dominio-sisprenatal.md)
+
+## Datas
+
+O leitor não converte datas: entrega o texto do DBF (ou o `Date` nativo, quando o DBF
+o traz) e o contrato do dataset (`contratos/*.columns.toml`) faz a conversão, numa
+camada só. Os critérios:
+
+- **Formato por era.** Cada coluna declara `formato` (um ou uma lista, tentados em
+  ordem; o que não é data válida passa ao próximo): `ymd`, `ddmmaaaa`, `dmmaaaa` (dia
+  sem o zero), `aammdd`, `aaaamm`, `aamm`, `dmy`, `dmy2`. Anos de dois dígitos usam
+  `pivo_ano` (abaixo do pivô, 20aa; senão, 19aa; nascimento do SIH-RD usa pivô 1).
+- **Faixa.** `data_minima` é `1850-01-01` para nascimento, `1900-01-01` para eventos da
+  vida do paciente anteriores ao sistema (doses de vacina, início de tratamento ou
+  cirurgia anterior, primeira diálise, diagnóstico, primeiros sintomas, emissão de
+  alvará, portaria e publicação) e `1975-01-01` para os eventos do próprio sistema.
+  `data_maxima = "geracao"` é a data do carimbo `@AAAAMMDD` do arquivo bruto (o
+  conversor chama `com_geracao`). Atenção: esse carimbo é a data em que o arquivo foi
+  publicado no FTP, não a data de geração do dado; um arquivo antigo republicado
+  recentemente (os de SIH, SIA e SIM de 1990 a 2000 foram republicados em 2013 a 2020)
+  fica, na prática, sem limite superior. Colunas de fim, vencimento, validade e previsão
+  não têm máximo. Data fora da faixa vira nula; nada é "corrigido" (ano `02`, `01` ou
+  `00` não é recuperado).
+- **Ano de dois dígitos.** `pivo_ano` manda o ano abaixo dele para 20aa e os demais para
+  19aa. Eventos usam 50. O nascimento do SIH-RD (`AAMMDD` nos arquivos de 1992 a 1997)
+  não cabe num pivô, que não consegue mandar o ano `00` para 1900: o leitor antepõe
+  `19` ao valor de seis dígitos e o contrato lê `AAAAMMDD`.
+- **Sentinelas por coluna** (`sentinelas`), medidas no bruto: valores como `99999999`
+  ou `00000000` só são nulos nas colunas em que o bruto os usa como "ignorado". Vazio e
+  branco são nulos em toda parte.
+- **Nunca recusar o arquivo.** `max_invalid_frac = 1.0` em todos os contratos: o que não
+  converte vira nulo e é contado em `cast_nulls`.
+- **Exceções que ficam texto.** Datas parciais do SIM e do SINASC (`texto_data_*`, com
+  a coluna derivada `data_*` ao lado), o `DATAREG` do SIM CID-09 (AAMMDD ou AAMM), a
+  competência de desativação e a data e a competência de portaria do CNES (`900001` e
+  ano 9000 querem dizer "não desativado" ou "sem portaria": o texto fica, a derivada é nula), `data_motivo_saida` do SIA-PS e SIA-SAD (texto
+  `texto_data_motivo_saida` mais a data derivada, que aceita 8 e 6 dígitos) e as doses
+  `DT_DOSE_*` do `sinan-antr`.
+
+## Idade
+
+A idade é derivada pelo leitor (`idade.py`), uma função só, antes do contrato, seguindo
+os dados e os `.cnv` oficiais. As colunas originais continuam. Saem três colunas
+`derivada = true`: `idade_unidade` (`minutos`, `horas`, `dias`, `meses`, `anos`),
+`idade_quantidade` (quantidade na unidade, int32) e `idade_anos` (anos completos, int32;
+0 para menores de um ano). O `sia-pa` e o `po` só têm `idade_anos`.
+
+- **SIM:** três dígitos; prefixo 0 minutos (1 a 59), 1 horas (0 a 23), 2 dias (0 a 30),
+  3 meses (0 a 11), 4 anos (1 a 99), 5 cem anos mais o valor (0 a 30).
+- **SINAN:** `NU_IDADE_N` (quatro dígitos, unidade 1 a 4; os centenários são `4100` a
+  `4130`, o SINAN não tem o prefixo 5) tem prioridade; `NU_IDADE`
+  (letra A, M, D ou H mais três dígitos) preenche onde a primeira não vale.
+- **SIH-RD/RJ, SIA APAC e SIA-PS/SAD:** código de unidade mais valor; unidade
+  0, 9 ou nula é ignorada. A unidade 5 soma cem (`COD_IDADE` 5 e `IDADE` 5 são 105 anos); 12 meses vale
+  (`IDADEDET.CNV`, `312`). O `IDADE` bruto do SIH fica em `idade_valor`.
+- **CIH-CR e CIHA:** `IDADE` tem dois dígitos e perde informação. Em dias e meses a fonte não diz
+  quantos: `idade_quantidade` nula, `idade_anos = 0`. Na unidade 5 sobra só a dezena (`10` = 100 a
+  109 anos): `idade_quantidade` e `idade_anos` nulas; a idade exata sai de `data_nascimento` e da
+  data do atendimento.
+- **SIA-PA, janeiro a julho de 2008:** `000` é "não informada" (a fonte passou a usar `999` em
+  agosto) e dá `idade_anos` nula, salvo no registro individualizado
+  (`codigo_instrumento_registro = I`). Parte dos menores de um ano desses meses fica nula junto;
+  o original está em `idade_paciente_texto`.
+- `400` (SIM) e `4000` (SINAN), "menor de 1 ano, unidade ignorada": `idade_anos = 0`, unidade e
+  quantidade nulas.
+- Código inválido (`000`, `999`, valor fora da faixa, total acima de 130 anos)
+  dá nulo; nunca se corrige.
+
+## Domínios (rótulos dos códigos)
+
+As colunas de código ficam como a fonte as publica. Os rótulos são dado do lake: os
+conjuntos `dominio-comum` e `dominio-<sistema>`, convertidos das tabelas do TabWin
+(`.cnv` e `.dbf` dos pacotes que `sync --aux` baixa), e `dominio-colunas`, que diz qual
+tabela vale para cada coluna de cada conjunto. Onde o código muda de sentido com o tempo, a
+tabela de cada período está em `dominio-epocas`, e a linha de um ano sem tabela conferida
+fica sem rótulo. As tabelas com prefixo `quantilica_` são nossas, não do DATASUS. Para
+juntar os rótulos:
+
+```bash
+quantilica lake rotular datasus sim-do-cid10 -p ano=2022 -c sexo,cid_causa_basica -o do.csv
+```
+
+O mapa vive nos contratos, nas chaves `dominio`, `dominio_posicao`, `dominio_tamanho` e
+`dominios_agrupamento`, que não entram na assinatura do contrato. Uma ligação só é
+declarada quando o `.def` do conjunto aponta a tabela e os valores do lake a confirmam.
+Como o `rotular` usa por padrão a vigência corrente, a ligação também sai quando essa
+vigência daria rótulo errado a anos antigos do dado ou quando a tabela é de outro
+agravo: rótulo errado é pior que coluna sem rótulo.
+As demais colunas de texto estão em
+[`scripts/mapa_dominios/sem_dominio.tsv`](scripts/mapa_dominios/sem_dominio.tsv), cada
+uma com o motivo:
+
+| Motivo | Quer dizer |
+|---|---|
+| `sem_def` | nenhum `.def` do conjunto traz o campo (a coluna `sugestao` aponta o candidato, quando há) |
+| `duvidosa_cobertura_baixa`, `duvidosa_cobertura_parcial` | o `.def` aponta uma tabela que deixa códigos demais sem rótulo |
+| `duvidosa_so_agrupa` | a tabela do `.def` só agrupa (muitos códigos por rótulo) |
+| `tabela_ausente` | o `.def` aponta tabela que os pacotes não trazem |
+| `codificacao_por_epoca` | o mesmo código muda de sentido entre épocas do dado; a `sugestao` diz o que falta para rotular |
+| `tabela_de_outro_agravo` | a linha do `.def` é de outro agravo do SINAN e não há linha própria |
+| `tabela_nao_confere` | a tabela apontada não descreve o que o dado traz |
+| `tabela_de_referencia` | o conjunto é ele mesmo uma tabela de referência (`base-territorial-*`) |
+| `outra_fonte` | o domínio está em outro conjunto (território, em `base-territorial-*`) |
+| `componente_de_codigo` | a tabela decodifica o código junto com a coluna vizinha |
+| `multivalor` | a coluna traz uma lista de códigos |
+| `identificador`, `texto_livre`, `quantidade`, `data_em_texto`, `do_nome_do_arquivo` | não é código |
+| `coluna_vazia` | a coluna está vazia em todo o lake |
+
+As ligações declaradas em que menos de 99% dos registros preenchidos têm rótulo (valor
+zerado sem rótulo, codificação diferente nos anos antigos, códigos que a tabela não
+traz) estão em [`ressalvas.tsv`](scripts/mapa_dominios/ressalvas.tsv), com a fração
+medida e os valores sem rótulo mais frequentes.
+
+Ao atualizar os pacotes ou os contratos:
+
+```bash
+# proposta do mapa a partir dos .def (não altera contrato)
+python scripts/propor_mapa_dominios.py <pasta _auxiliar>
+# retrato dos .def que o teste usa para conferir os contratos
+python scripts/propor_mapa_dominios.py <pasta _auxiliar> --formato campos > tests/fixtures/dominios/def_campos.tsv
+# cobertura por coluna num lake
+python scripts/cobertura_dominios.py <lake>
+# categorias dos dicionários do SINAN (só quando o dicionário mudar)
+uv run --with pdfplumber python scripts/extrair_categorias_sinan.py <Docs_TAB_SINAN.zip>
+# rótulo errado: cada ligação contra as demais tabelas dos pacotes, sobre o dado
+python scripts/conferir_dominios.py <pasta _auxiliar> <lake dos dominio-*> <contagens>
+```
+
+Cobertura de código não prova que o rótulo está certo. O último comando compara cada
+ligação com as tabelas que outra época, outro agravo ou outro `.def` dão ao mesmo campo
+e olha a distribuição dos códigos ano a ano. O que ele aponta e foi lido e aceito fica
+em [`conflitos_aceitos.tsv`](scripts/mapa_dominios/conflitos_aceitos.tsv), com o motivo;
+os testes falham para ligação ainda não conferida e para divergência sem aceite. Os
+aceites marcados como "resíduo" ou "não verificado" são o que sabidamente resta.
+
+Comparar tabelas não acusa a tabela que já nasce errada. Por isso o mesmo comando lista
+em `rotulos_genericos.tsv` o código frequente que sai como "Ign/Branco", "Ignorado" ou
+"não se aplica" sem que o dicionário oficial do SINAN o confirme, e os testes exigem o
+motivo de cada um em
+[`genericos_aceitos.tsv`](scripts/mapa_dominios/genericos_aceitos.tsv). Essa conferência
+tem limites: só o SINAN tem os dicionários lidos (e não para todos os campos), e rótulo
+errado que não é genérico (duas categorias trocadas, por exemplo) não aparece nela.
+
+O recorte (`dominio_posicao`/`dominio_tamanho`) pode comer o código, como `06` lido como
+`0`. `recortes.tsv` traz toda ligação em que ele descarta parte do valor, com os valores
+brutos ao lado do rótulo; os testes exigem o motivo de cada uma em
+[`recortes_aceitos.tsv`](scripts/mapa_dominios/recortes_aceitos.tsv) e reprovam, sem
+aceite possível, a que transforma um código diferente de zero em zeros.
+
+A `<pasta _auxiliar>` precisa ter os pacotes de todos os sistemas: sem eles não há tabela
+candidata, e o script para.
+
 ## Fontes de Dados
 
 - Consultas online (TabNet): https://datasus.saude.gov.br/informacoes-de-saude-tabnet/

@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 52
+    colunas: 57
   dados_pessoais:
   - coluna: datanasc
     categoria: data de nascimento
@@ -137,13 +137,19 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_cartorio` | `CARTORIO` | texto | Cartório de registro civil onde o óbito foi registrado (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `numero_registro_legado` | `REGISTRO` | texto | Número do registro do óbito (leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_registro_legado` | `DATAREG` | texto | Data do registro do óbito (DDMMAAAA, leiaute antigo) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `texto_data_registro_legado` | `DATAREG` | texto | Data do registro do óbito como veio: AAMMDD (leiaute antigo) ou AAMM (4 dígitos, parcial) (inferido do nome do campo; sem definição na documentação oficial consultada). A data completa está em `data_registro_legado`. | — | — |
+| `data_registro_legado` | `DATAREG_DATA` | data | Data do registro do óbito, derivada de `texto_data_registro_legado` (AAMMDD): nula quando o texto é parcial (AAMM) ou não é data. | — | — |
 | `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
-| `texto_data_obito_legado` | `DATAOBITO` | texto | Data do óbito (DDMMAAAA, leiaute antigo; equivale a `DTOBITO`). | — | — |
+| `texto_data_obito_legado` | `DATAOBITO` | texto | Data do óbito (AAMMDD, leiaute antigo). Texto original (AAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito_legado`. | — | — |
+| `data_obito_legado` | `DATAOBITO_DATA` | data | Data derivada de `texto_data_obito_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_estado_civil_legado` | `ESTCIVIL` | texto | Estado civil do falecido (leiaute antigo; equivale a `ESTCIV`). | — | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
-| `texto_data_nascimento_legado` | `DATANASC` | texto | Data de nascimento do falecido (DDMMAAAA, leiaute antigo; equivale a `DTNASC`). | — | — |
+| `texto_data_nascimento_legado` | `DATANASC` | texto | Data de nascimento do falecido (AAAAMMDD, leiaute antigo). Texto original (AAAAMMDD): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento_legado`. | — | — |
+| `data_nascimento_legado` | `DATANASC_DATA` | data | Data derivada de `texto_data_nascimento_legado`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_local_ocorrencia` | `LOCOCOR` | texto | Local de ocorrência do óbito. | — | — |
 | `codigo_registro_legado` | `CODIGO` | texto | Código do leiaute antigo do SIM sem definição na documentação consultada. | — | — |
 | `codigo_municipio_ocorrencia_legado` | `MUNIOCOR` | texto | Município de ocorrência do óbito (leiaute antigo; equivale a `CODMUNOCOR`). | — | — |
@@ -155,7 +161,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_escolaridade_legado` | `INSTRUCAO` | texto | Escolaridade do falecido (leiaute antigo; equivale a `ESC`). | — | — |
 | `codigo_ocupacao_pai_legado` | `OCUPPAI` | texto | Ocupação do pai (leiaute antigo). | — | — |
 | `codigo_escolaridade_pai_legado` | `INSTRPAI` | texto | Escolaridade do pai (leiaute antigo). | — | — |
-| `codigo_ocupacao_mae` | `OCUPMAE` | texto | Tipo de trabalho exercido habitualmente pela Mãe, de acordo com Classificação Brasileira de Ocupações – CBO 2002. No caso da mãe do falecido(a) ser “aposentada”, preencher com a ocupação habitual anterior. | — | — |
+| `codigo_ocupacao_mae` | `OCUPMAE` | texto | Ocupação da mãe (leiaute antigo, códigos de 3 dígitos da CID-9). | — | — |
 | `idade_mae_anos` | `IDADEMAE` | texto | Idade da mãe. | — | — |
 | `codigo_escolaridade_mae_legado` | `INSTRMAE` | texto | Escolaridade da mãe (leiaute antigo; equivale a `ESCMAE`). | — | — |
 | `filhos_vivos_legado` | `FILHVIVOS` | texto | Número de filhos tidos vivos pela mãe (leiaute antigo; equivale a `QTDFILVIVO`). | — | — |
@@ -196,6 +202,28 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_estado_civil_legado`: 1979 a 1995 (`dominio-sim/estciv`).
+  - `codigo_local_ocorrencia`: 1979 a 1995 (`dominio-sim/lococor`).
+  - `codigo_ocupacao_legado`: 1984 a 1995 (`dominio-sim/quantilica_ocupacao`). Sem rótulo no dado em 1979 a 1983.
+  - `codigo_escolaridade_legado`: 1979 a 1993 (`dominio-sim/instruc`); 1995 (`dominio-sim/instruc`). Sem rótulo no dado em 1994.
+  - `codigo_ocupacao_pai_legado`: 1984 a 1995 (`dominio-sim/quantilica_ocupacao`). Sem rótulo no dado em 1979 a 1983.
+  - `codigo_escolaridade_pai_legado`: 1979 a 1993 (`dominio-sim/instruc`); 1995 (`dominio-sim/instruc`). Sem rótulo no dado em 1994.
+  - `codigo_ocupacao_mae`: 1984 a 1995 (`dominio-sim/quantilica_ocupacao`). Sem rótulo no dado em 1979 a 1983.
+  - `codigo_escolaridade_mae_legado`: 1979 a 1995 (`dominio-sim/instruc`).
+  - `semanas_gestacao_legado`: 1979 a 1995 (`dominio-sim/semanas`).
+  - `codigo_tipo_parto_legado`: 1979 (`dominio-sim/parto`); 1992 a 1995 (`dominio-sim/parto`). Sem rótulo no dado em 1980 a 1991.
+  - `codigo_tipo_violencia_legado`: 1979 a 1995 (`dominio-sim/tipoviol`).
+<!-- /gerado:epocas -->
+- **Ocupação (`codigo_ocupacao_legado`, `codigo_ocupacao_pai_legado`, `codigo_ocupacao_mae`): a tabela de rótulo é nossa, não é oficial, e só vale de 1984 a 1995.** `dominio-sim/quantilica_ocupacao` é montada pela Quantilica só com nomes que o DATASUS publica: os do `OCUPACAO.CNV` (pacote `OBITOS_CID9_TAB.zip`) e, nos códigos que esse arquivo junta em "Ignorado", um nome da `TABOCUP.DBF` (`Docs-Tabs-CID9.zip`), com " e afins" quando a TABOCUP dá mais de um nome ao código. `000` é "Ignorado".
+  - **1979 a 1983 ficam sem rótulo:** os códigos agropecuários mudaram de sentido (o `664`, "aquicultura", é lavrador: 7% das ocupações do país em 1979 e perto de zero em 1984; `600`, `631`, `639`, `649` e `659` igual), o `540` recebia dona de casa, o `003` no RS de 1979-1980 parece ser aposentado e o `005` no RJ de 1980 são crianças.
+  - **Códigos sem rótulo:** `001` ("procura primeiro emprego" em falecidos com idade mediana de 55 a 76 anos); `540` (empregada doméstica, ainda misturado com dona de casa depois de 1984: MS, MT, PI, BA, PB, onde chega a 59% das mães, CE, de 61% a 80% das mães em 1984-1995, e MA, de 46% a 87%); `634` (floricultura: só no RS, 1985-1989, até 1,3% dos falecidos); `703` (mestre de luz, água e gás: 112 idosos na BA só em 1993); `971` (estivador/carregador: no PA até 1986 recebe o braçal, `999`, que sobe quando ele cai).
+  - **Leia com cuidado:** o `313` sai "Agente policia" (nome do `OCUPACAO.CNV`), mas a TABOCUP põe nele delegado, inspetor de polícia e perito criminal. O `612` ("Prod agropec espec") é onde a TABOCUP põe agricultor e criador; o lavrador é o `621`. Cada UF prefere uma das palavras (PE, CE, RN e AL usam mais o `612`; SP, MG e BA, o `621`), então para medir agricultura some os dois.
+  - Códigos fora da TABOCUP ficam sem rótulo. A lista dos 33 códigos em que ela diverge da oficial, com o volume de linhas, está em [`sim-do-cid09`](sim-do-cid09.md).
+- **Filhos vivos (`filhos_vivos_legado`) sem rótulo, em todos os anos:** em várias UFs o `01` parece preenchimento padrão. Entre mães de 35 a 45 anos nos óbitos infantis de 1980 a 1984, `01` é 40% a 54% dos informados em MG, RJ, AL, BA e SC, contra 5% a 8% em SP, PE, CE e ES. A estimativa é de 410 mil a 460 mil dos 633 mil registros com `01` do `sim-do-cid09` (estimativa, não contagem: o dado não diz qual `01` é verdadeiro).
+- **Outros períodos sem rótulo:** escolaridade do falecido e do pai em 1994 (na BA o `4`, "Superior", aparece no lugar de "Nenhuma": 33% dos pais); tipo de parto de 1980 a 1991 (na PB o `1`, "Espontâneo", é preenchimento padrão: está em 78,6% dos óbitos infantis, contra 12% a 21% em CE, PE e RN, e a cesárea fica entre 0,1% e 3,3% dos informados, contra 10,1% em 1979 e 19,7% em 1992; em 1986 e 1988 há ainda fórceps em 6,6% no RJ e 14% na SC, contra menos de 2% nos outros anos).
+- **Semanas de gestação (`semanas_gestacao_legado`):** o código 4 sai "Menos 22" e se sobrepõe ao 1 ("Menos 20"); o limite exato da faixa (menos de 21 ou de 22 semanas) não está confirmado.
 - **Colunas que não existem em todo o período:** 2 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

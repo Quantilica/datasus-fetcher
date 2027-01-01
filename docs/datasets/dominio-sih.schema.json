@@ -1,0 +1,69 @@
+{
+  "fonte": "datasus",
+  "dataset": "dominio-sih",
+  "gerado_em": "2026-12-31T20:08:27+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "tabela",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_tabela",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "rotulo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sequencia",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "nivel",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "ignorado",
+      "tipos": [
+        "bool"
+      ]
+    },
+    {
+      "nome": "data_inicio_vigencia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "data_fim_vigencia",
+      "tipos": [
+        "date32[day]"
+      ]
+    },
+    {
+      "nome": "arquivo_origem",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 4
+}

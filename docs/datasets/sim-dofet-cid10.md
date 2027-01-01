@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 128
+    colunas: 132
   dados_pessoais:
   - coluna: dtnasc
     categoria: data de nascimento
@@ -146,13 +146,18 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
 | `numero_sequencial_registro` | `CONTADOR` | texto | Contador: número sequencial do registro no arquivo (campo interno) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. | — | — |
+| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito`. | — | — |
+| `data_obito` | `DTOBITO_DATA` | data | Data derivada de `texto_data_obito`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
 | `codigo_estado_civil` | `ESTCIV` | texto | Situação conjugal do falecido informada pelos familiares. | — | — |
 | `codigo_escolaridade` | `ESC` | texto | Escolaridade em anos. | — | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
-| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `DTNASC_DATA` | data | Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `codigo_local_ocorrencia` | `LOCOCOR` | texto | Local de ocorrência do óbito. | — | — |
 | `codigo_registro_legado` | `CODIGO` | texto | Código do leiaute antigo do SIM sem definição na documentação consultada. | — | — |
 | `codigo_municipio_ocorrencia` | `CODMUNOCOR` | texto | Código relativo ao município onde ocorreu o óbito. | — | — |
@@ -214,7 +219,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_origem_registro` | `ORIGEM` | texto | Origem do registro: 01 Oracle; 02 banco estadual disponibilizado via FTP; 03 banco SEADE; 9 ignorado. | — | — |
 | `texto_hora_obito` | `HORAOBITO` | texto | Horário do óbito. | — | — |
 | `codigo_municipio_svo_iml` | `COMUNSVOIM` | texto | Código do município do SVO ou do IML. | — | — |
-| `texto_data_atestado` | `DTATESTADO` | texto | Data em que o atestado foi assinado. | — | — |
+| `data_atestado` | `DTATESTADO` | data | Data em que o atestado foi assinado. | — | — |
 | `indicador_obito_investigado` | `TPPOS` | texto | Óbito investigado. | — | — |
 | `data_investigacao` | `DTINVESTIG` | data | Data da investigação do óbito. | — | — |
 | `cid_causa_basica_original` | `CAUSABAS_O` | texto | Causa básica informada antes da resseleção. | — | — |
@@ -235,7 +240,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_municipio_cartorio` | `CODMUNCART` | texto | Código do município do cartório de registro (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `numero_registro_cartorio` | `NUMREGCART` | texto | Número do registro do óbito no cartório (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_cartorio_registro` | `CODCART` | texto | Código do cartório de registro do óbito (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
-| `texto_data_registro_cartorio` | `DTREGCART` | texto | Data do registro do óbito no cartório (DDMMAAAA) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
+| `data_registro_cartorio` | `DTREGCART` | data | Data do registro do óbito no cartório (DDMMAAAA) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_municipio_naturalidade` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | — | — |
 | `serie_escolaridade_falecido` | `SERIESCFAL` | texto | Última série escolar concluída pelo falecido. | — | — |
 | `descricao_estabelecimento_ocorrencia` | `ESTABDESCR` | texto | Descrição do estabelecimento de ocorrência do óbito (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -283,6 +288,21 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `codigo_escolaridade`: de 2002 em diante (`dominio-sim/instruc`). Sem rótulo no dado em 1996 a 1997, 1999 a 2001.
+  - `codigo_escolaridade_mae`: de 2002 em diante (`dominio-sim/instruc`). Sem rótulo no dado em 1996 a 2001.
+  - `filhos_vivos_legado`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996, 1998.
+  - `filhos_vivos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996, 1998.
+  - `filhos_mortos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996, 1998.
+  - `filhos_mortos_legado`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`). Sem rótulo no dado em 1996, 1998.
+  - `codigo_semanas_gestacao_faixa`: de 2000 em diante (`dominio-sim/semanas`). Sem rótulo no dado em 1996 a 1999.
+  - `codigo_obito_puerperio`: de 2000 em diante (`dominio-sim/obitopue`). Sem rótulo no dado em 1998 a 1999.
+  - `codigo_estabelecimento`: de 2006 em diante (`dominio-comum/cnes26`). Sem rótulo no dado em 1999 a 2005.
+<!-- /gerado:epocas -->
+- **Número de filhos:** 1998 fica sem rótulo (em MG o `00`, "Nenhum filho", absorve os ignorados: dobra de um ano para o outro enquanto o `99` some). Nos demais anos o preenchimento varia por UF: há anos em que quase tudo vem `99` (SP 1997-1998 e 2002-2005; RJ, MG e RS em 2002) e, até 2006, UFs que contam o próprio falecido entre os filhos mortos.
+- **Filhos mortos de 1999 a cerca de 2010 (`filhos_mortos_codigo`):** a contagem parece incluir o próprio óbito fetal. De 1999 a 2005 quase nenhum registro traz zero e 85% a 90% trazem 1; de 2006 a 2010 a fração de zeros sobe de 30% a 44% e se estabiliza em torno de 55% depois.
+- **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem. Em 2011, 23% a 30% também vêm como `0`, contra 5% ou menos em 2012 e 2013: trate a série 2011-2014 com cautela.
 - **Colunas que não existem em todo o período:** 92 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

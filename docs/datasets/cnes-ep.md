@@ -209,8 +209,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_segmento` | `ID_SEGM` | texto | Código do Segmento. | — | — |
 | `descricao_segmento` | `DESCSEGM` | texto | Descrição do Segmento. | — | — |
 | `tipo_segmento` | `TIPOSEGM` | texto | Tipo do Segmento: 1–Urbano 2–Rural. | — | — |
-| `texto_competencia_ativacao` | `DT_ATIVA` | texto | Ano e Mês da Data de ATIVAÇÃO da Equipe. | — | — |
-| `texto_competencia_desativacao` | `DT_DESAT` | texto | Ano e Mês da Data de DESATIVAÇÃO da Equipe. | — | — |
+| `competencia_ativacao` | `DT_ATIVA` | data | Ano e Mês da Data de ATIVAÇÃO da Equipe. | — | — |
+| `texto_competencia_desativacao` | `DT_DESAT` | texto | Ano e mês da data de desativação da equipe, como veio (AAAAMM). `900001` quer dizer equipe não desativada; a competência válida está em `competencia_desativacao`. | — | — |
+| `competencia_desativacao` | `DT_DESAT_DATA` | data | Ano e mês da data de desativação da equipe, derivada de `texto_competencia_desativacao` (AAAAMM): nula quando a equipe não foi desativada (`900001`). | — | — |
 | `indicador_atende_quilombolas` | `QUILOMBO` | texto | Atende População Assistida Quilombolas: 1-Sim 0-Não. | — | — |
 | `indicador_atende_assentados` | `ASSENTAD` | texto | Atende População Assistida Assentados: 1– Sim 0-Não. | — | — |
 | `indicador_atende_populacao_geral` | `POPGERAL` | texto | Atende População Assistida Geral: 1-Sim 0-Não. | — | — |

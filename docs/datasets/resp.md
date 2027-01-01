@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 82
+    colunas: 81
   dados_pessoais:
   - coluna: dt_nasc
     categoria: data de nascimento
@@ -220,6 +220,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Contagem em dobro:** a fonte publica um arquivo nacional e também os estaduais, e o lake guarda os dois. De 2015 a 2023 as linhas `br` somam o mesmo que as das 27 UFs, e em 2024 a diferença é de uma linha (539 contra 538), então somar tudo dobra o total. Use só um dos lados, de preferência o nacional: `dados.filter(pl.col("sigla_uf_arquivo") == "br")`.
 - a notificação é **individual**, mas sujeita a subnotificação e a alterações retroativas; o sistema surgiu em 2015 para a emergência do Zika, portanto a série começa abruptamente; `NU_IDADE_N` codifica unidade (hora/dia/mês/ano) e valor; a cobertura varia por UF; e a base é pequena em volume mas deve ser analisada com atenção às definições de caso vigentes em cada período. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

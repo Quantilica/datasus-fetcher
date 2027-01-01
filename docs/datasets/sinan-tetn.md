@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 87
+    colunas: 89
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -150,7 +150,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -161,6 +161,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -173,10 +176,10 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_ocupacao` | `ID_OCUPA_N` | texto | Ocupação/ Ramo de Atividade Econômica. Informar a atividade exercida pela mãe do recém nascido no setor formal, informal ou autônomo ou sua última atividade exercida quando a mãe do recém. | — | — |
 | `num_con_n` | `NUM_CON_N` | texto | Número de consultas de pré-natal. Informar número de consultas de pré-natal realizadas durante a última gestação. | — | — |
 | `codigo_vacteta` | `CS_VACTETA` | texto | Antecedentes vacinais contra tétano (mãe). | — | — |
-| `texto_data_1_dose` | `DT_1_DOSE` | texto | Data da 1ª dose. Data da 1ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
-| `texto_data_2_dose` | `DT_2_DOSE` | texto | Data da 2ª dose. Data da 2ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
-| `texto_data_3_dose` | `DT_3_DOSE` | texto | Data da 3ª dose. Data da 3ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
-| `texto_data_reforco` | `DT_REFORCO` | texto | Data do último reforço. Data do último reforço da vacina contra tétano (DPT, DT, dT ou TT). | — | — |
+| `data_1_dose` | `DT_1_DOSE` | data | Data da 1ª dose. Data da 1ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
+| `data_2_dose` | `DT_2_DOSE` | data | Data da 2ª dose. Data da 2ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
+| `data_3_dose` | `DT_3_DOSE` | data | Data da 3ª dose. Data da 3ª dose de vacina contra tétano (DPT, DT, dT ou TT). | — | — |
+| `data_reforco` | `DT_REFORCO` | data | Data do último reforço. Data do último reforço da vacina contra tétano (DPT, DT, dT ou TT). | — | — |
 | `idade_mae` | `IDADE_MAE` | inteiro | Idade da mãe. Idade da mãe por ocasião do nascimento do último recém-nascido. | — | — |
 | `numero_gesta` | `NU_GESTA` | texto | Número de gestações (incluindo a atual). Informar o número de gestações ocorridas inclusive aborto caso tenha ocorrido. | — | — |
 | `escolmae_n` | `ESCOLMAE_N` | texto | Escolaridade da mãe do recém-nascido (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
@@ -197,7 +200,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_crise` | `CS_CRISE` | texto | Sinais e sintomas Crises de contraturas. Se o recém-nascido apresentou crises de contraturas musculares generalizadas inicialmente pelo simples toque, ou estímulos sonoros ou luminosos e, posteriormente espontaneamente. | — | — |
 | `codigo_outros` | `CS_OUTROS` | texto | Sinais e sintomas outros. Se outros sinais e sintomas apresentados pelo recém-nascido, além dos mencionados acima. | — | — |
 | `nome_out_sin` | `NM_OUT_SIN` | texto | Se outros, especificar. Se o recém-nascido apresentou outros sinais e sintomas além dos mencionados acima cite- os. | — | — |
-| `texto_data_trismo` | `DT_TRISMO` | texto | Data do trismo. Data da ocorrência do início do trismo. | — | — |
+| `data_trismo` | `DT_TRISMO` | data | Data do trismo. Data da ocorrência do início do trismo. | — | — |
 | `codigo_origem` | `CS_ORIGEM` | texto | Origem do caso. Origem da fonte de identificação do caso. | — | — |
 | `codigo_hospita` | `CS_HOSPITA` | texto | Ocorreu hospitalização?. | — | — |
 | `codigo_cobertu` | `CS_COBERTU` | texto | Local de residência coberto pelo:. Se o local de residência da mãe está coberto pelo Programa da Atenção Básica. | — | — |
@@ -223,12 +226,12 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
 | `data_nascimento` | `DT_NASC` | data | Data de nascimento. Data de nascimento do paciente. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
@@ -246,6 +249,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** "Não" comparáveis: 1, 0,0% com infecção na residência; "Sim" ou "Não" com municípios diferentes: 2, 50,0% deles "Não". O `rotular` só liga a coluna com as três condições: no máximo 30% dos "Não" comparáveis (municípios de residência e de infecção preenchidos) com infecção na residência; pelo menos 90% de "Não" quando os municípios diferem; e 100 ou mais "Não" comparáveis. Os códigos seguem no dado. Para decidir autoctonia, compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - Volumes ínfimos: cada linha tem alto valor epidemiológico, e a análise é em geral caso a caso. Filtrar por `CLASSI_FIN` para separar casos confirmados de descartados. Dados do ano corrente são preliminares. Os arquivos `BR` reúnem todas as UFs; use `SG_UF_NOT` (UF de notificação) ou `SG_UF`/`ID_MN_RESI` (residência) conforme a pergunta, pois os dois podem diferir. Arquivos do diretório PRELIM são preliminares e substituídos pelos finais; prefira sempre os arquivos finais quando o mesmo ano existir nas duas fontes, evitando somar PRELIM e FINAIS. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Colunas que não existem em todo o período:** 10 colunas aparecem só em parte das amostras (a coluna `Período` do dicionário dá o intervalo amostrado); consultas sobre vários períodos devem tolerar colunas ausentes (ex.: `pl.scan_parquet(..., missing_columns="insert")` ou `diagonal_relaxed`). Evidência: conversão local de amostras em 2026-11-16, `datasus-fetcher` 0.19.0.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.

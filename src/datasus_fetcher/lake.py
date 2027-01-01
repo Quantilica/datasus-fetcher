@@ -52,10 +52,15 @@ from datasus_fetcher import (
     __version__,
     _decode_pool,
     lake_bases,
+    lake_dominios,
     meta,
     reader,  # noqa: F401  (``lake.reader`` is part of what the tests patch)
 )
-from datasus_fetcher.lake_contratos import conform_staged_parquet, contrato
+from datasus_fetcher.lake_contratos import (
+    conform_staged_parquet,
+    contrato,
+    contrato_do_arquivo,
+)
 from datasus_fetcher.wrangling import parse_filename_metadata
 
 if TYPE_CHECKING:
@@ -94,6 +99,18 @@ SOURCE_ID = "datasus"
 #      propósito (reconverter o dataset inteiro leva de 2 h a 34 h para consertar poucos
 #      períodos): os períodos deles com o defeito estão em ``REVISAO_POR_PERIODO``.
 #
+#   1 de ``DATASETS_REVISAO_IDADE`` (``cih-cr`` e ``ciha``): a quantidade em dias ou
+#      meses e a idade a partir de 100 anos, que a fonte trunca, passaram a nulas
+#      (``idade._IDADE_TRUNCADA``). A assinatura do contrato não mudou, e sem a revisão
+#      o build dava os dois por em dia, com a idade errada.
+#
+#   ``REVISAO_DOS_DOMINIOS``, dos ``dominio-*``: o ZIP e o contrato não mudam quando
+#      mudam o leitor de ``.cnv`` ou as listas de ``dominios/``; suba-a junto
+#      (``tests/test_lake_dominios.py`` confere o hash das listas). 2: ``versao`` saiu
+#      do ``dominio-comum`` (SIM e SINASC têm tabelas diferentes). 3: saiu do
+#      ``s_cid`` do SIA o "CID NÇO IDENTIFICADO" dos códigos em formato de CID e do "0".
+#      4: tabelas próprias ``quantilica_*`` (``dominios/proprias.toml``).
+#
 # Atenção: subir a revisão de um dataset reconverte tudo dele no build seguinte.
 DATASETS_REVISAO_1: frozenset[str] = frozenset(
     {
@@ -125,8 +142,12 @@ DATASETS_REVISAO_2: frozenset[str] = frozenset(
         "sismama-hm",
     }
 )
+DATASETS_REVISAO_IDADE: frozenset[str] = frozenset({"cih-cr", "ciha"})
+REVISAO_DOS_DOMINIOS = 4
 REVISAO_DO_CONVERSOR: dict[str, int] = {
+    **dict.fromkeys(lake_dominios.DATASETS_DE_PACOTE, REVISAO_DOS_DOMINIOS),
     **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_1)},
+    **{dataset: 1 for dataset in sorted(DATASETS_REVISAO_IDADE)},
     # depois da 1: o dataset que está nas duas fica com a 2
     **{dataset: 2 for dataset in sorted(DATASETS_REVISAO_2)},
 }
@@ -147,6 +168,8 @@ REVISAO_DO_CONVERSOR: dict[str, int] = {
 #   2: a UF sem registros (a revisão 2 acima) em quinze períodos publicados com o
 #      defeito: ``sih-sp`` 2007/10 (membro vazio ``ap``) e 2009/09 (``ac``), ``sia-pa``
 #      2004/09 (``ma``) e doze de ``siscolo-cc``.
+#   3: ``sia-pa`` de janeiro a julho de 2008, em que a idade ``000`` é "não informada" e
+#      saía como zero ano (``idade._PA_ZERO_IGNORADO``).
 REVISAO_POR_PERIODO: dict[str, dict[str, int]] = {
     "sih-sp": {
         "sih-sp_200710": 2,
@@ -154,6 +177,13 @@ REVISAO_POR_PERIODO: dict[str, dict[str, int]] = {
     },
     "sia-pa": {
         "sia-pa_200409": 2,
+        "sia-pa_200801": 3,
+        "sia-pa_200802": 3,
+        "sia-pa_200803": 3,
+        "sia-pa_200804": 3,
+        "sia-pa_200805": 3,
+        "sia-pa_200806": 3,
+        "sia-pa_200807": 3,
     },
     "siscolo-cc": {
         "siscolo-cc_200703": 2,
@@ -247,6 +277,30 @@ def route_file(path: Path) -> tuple[str | None, dict[str, Any]]:
     """
     meta_dict = parse_filename_metadata(path)
     return resolve_dataset_id(path, meta_dict), meta_dict
+
+
+_PRELIMINAR = "_preliminar"
+
+
+def _vigentes(tabulares: list[Path]) -> set[Path]:
+    """Os brutos que valem: a versão mais nova de cada um, e o definitivo.
+
+    O preliminar (``X_2025-ac_preliminar@d.dbc``) sai quando há o definitivo do mesmo
+    período e UF na mesma pasta (``X_2025-ac@d.dbc``), qualquer que seja a data dos
+    dois: são os mesmos registros, e guardar ambos conta cada um duas vezes.
+    """
+
+    def chave(path: Path) -> tuple[Path, str]:
+        return path.parent, path.name.partition(".")[0].partition("@")[0].lower()
+
+    atuais = set(select_current(tabulares))
+    chaves = {chave(p) for p in atuais}
+    return {
+        p
+        for p in atuais
+        if not (nome := chave(p)[1]).endswith(_PRELIMINAR)
+        or (p.parent, nome.removesuffix(_PRELIMINAR)) not in chaves
+    }
 
 
 def _is_sidecar(path: Path) -> bool:
@@ -354,9 +408,13 @@ class LakeConverter:
         Os ids coletados que não são gravados com o próprio nome ficam de fora:
         ``base-territorial`` é uma coleção (entra pelas 22 tabelas,
         ``base-territorial-<tabela>``) e ``base-territorial-mapas`` só existe no bruto.
+        Os ``dominio-*`` (tabelas auxiliares do TabWin e o vínculo coluna → domínio)
+        não vêm de ``meta.datasets``: são declarados por ``lake_dominios``.
         """
         written = set(meta.datasets) - lake_bases.NOT_WRITTEN
-        return sorted(written | set(lake_bases.TERRITORIAL_DATASETS))
+        return sorted(
+            written | set(lake_bases.TERRITORIAL_DATASETS) | set(lake_dominios.DATASETS)
+        )
 
     def convert(
         self,
@@ -393,11 +451,12 @@ class LakeConverter:
             return result
 
         # Duas versões do mesmo bruto na pasta (``X@d1.dbc`` e ``X@d2.dbc``) têm a
-        # mesma chave de membro: vale a mais nova e a antiga nem é decodificada.
+        # mesma chave de membro: vale a mais nova e a antiga nem é decodificada. O
+        # preliminar que já tem definitivo também fica de fora.
         superadas: list[Path] = []
         if input_dir.is_dir():
             tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
-            current = set(select_current(tabular))
+            current = _vigentes(tabular)
             # Conjunto, não lista: a pasta tem centenas de milhares de brutos e a
             # busca linear fazia esta linha custar O(n²) (uma hora por dataset).
             tabulares = set(tabular)
@@ -416,8 +475,12 @@ class LakeConverter:
         bases: dict[str, LakeWriter] = {}
         groups: dict[tuple, _Group] = {}
         base_zips: list[tuple[Path, str, dict[str, Any]]] = []
+        dominio_zips: list[Path] = []
 
         for path in files:
+            if lake_dominios.is_dominio_zip(path):
+                dominio_zips.append(path)
+                continue
             dataset_id, meta_dict = route_file(path)
             if path.suffix.lower() == ".zip":
                 # Só as bases auxiliares vêm em ZIP; os demais (mapas) ficam fora.
@@ -510,7 +573,41 @@ class LakeConverter:
                 result,
                 territorial_only=lake_bases.territorial_request(allowed),
             )
+            self._convert_dominios(
+                dominio_zips, writer_for, result, allowed, input_dir.is_dir()
+            )
         return result
+
+    @staticmethod
+    def _convert_dominios(
+        dominio_zips: list[Path],
+        writer_for: Callable[[str, list[str]], LakeWriter],
+        result: ConvertResult,
+        allowed: set[str] | None,
+        varredura: bool,
+    ) -> None:
+        """Converte as tabelas auxiliares (``dominio-*``) e gera ``dominio-colunas``.
+
+        Só vale a versão mais nova de cada ZIP (``select_current``). O
+        ``dominio-colunas`` vem dos contratos, não do bruto: sai quando a pasta
+        traz ZIPs de domínio (ou quando pedido), e só é regravado se mudou.
+        """
+        converter = f"datasus-fetcher {__version__}"
+        vigentes = list(select_current(dominio_zips))
+        result.skipped += len(dominio_zips) - len(vigentes)
+        lake_dominios.convert_dominio_zips(
+            vigentes, writer_for, result, converter, contrato, allowed
+        )
+        pedido = allowed is not None and bool(
+            allowed.intersection(lake_dominios.GERADOS)
+        )
+        gerar = any(
+            lake_dominios.wants_dominio(d, allowed) for d in lake_dominios.GERADOS
+        )
+        if varredura and (dominio_zips or pedido) and gerar:
+            lake_dominios.convert_colunas(
+                writer_for, result, converter, contrato, meta.datasets
+            )
 
     @staticmethod
     def _write_group(item: _Group, result: ConvertResult) -> None:
@@ -527,7 +624,8 @@ class LakeConverter:
         52 million rows by 62 columns in a month).
 
         The rows a file had in the Parquet stay if it is left out
-        (``prune=False``), as do members whose raw file is gone. A period the
+        (``prune=False``), as do members whose raw file is gone; only a preliminary
+        member whose final version is in the period leaves it. A period the
         writer refuses because the members' columns or types differ is written
         again, still in one pass and still from temporary Parquet files, with
         ``schema`` declaring for each column the type DuckDB gives it when the
@@ -569,7 +667,9 @@ class LakeConverter:
                     _write_member(path, item.dataset_id, out)
                     if contract is not None:
                         member_meta[path] = conform_staged_parquet(
-                            out, contract, partition_keys=conform_keys
+                            out,
+                            contrato_do_arquivo(item.dataset_id, path),
+                            partition_keys=conform_keys,
                         )
                 except Exception as exc:
                     out.unlink(missing_ok=True)
@@ -667,7 +767,9 @@ class LakeConverter:
                         members,
                         partitions=item.partitions,
                         converter=converter_tag,
-                        prune=False,
+                        prune=LakeConverter._so_sobram_preliminares(
+                            item, [p for p, _m in remaining]
+                        ),
                         sort_by=[*remaining[0][1], ORIGIN_COLUMN],
                         schema=declared,
                     )
@@ -855,6 +957,27 @@ class LakeConverter:
         shape the union (a file from an older converter has other names, a
         ``_deleted`` column and other types).
         """
+        members = LakeConverter._existing_members(item)
+        return bool(members - {file_key(path) for path in writing})
+
+    @staticmethod
+    def _so_sobram_preliminares(item: _Group, paths: list[Path]) -> bool:
+        """Se o Parquet do período só tem a mais preliminares já com definitivo.
+
+        É o único caso em que o membro fora desta rodada sai do Parquet: as linhas dele
+        são as do definitivo (:func:`_vigentes`), que está em ``paths``. Havendo
+        qualquer outro membro a mais (o bruto sumiu ou não abriu), nada sai.
+        """
+        chaves = {file_key(path) for path in paths}
+        sobra = LakeConverter._existing_members(item) - chaves
+        return bool(sobra) and all(
+            k.endswith(_PRELIMINAR) and k.removesuffix(_PRELIMINAR) in chaves
+            for k in sobra
+        )
+
+    @staticmethod
+    def _existing_members(item: _Group) -> set[str]:
+        """The members the footer of the period's file lists (none if unreadable)."""
         import pyarrow as pa
         import pyarrow.parquet as pq
 
@@ -863,15 +986,13 @@ class LakeConverter:
             / f"{item.group}.parquet"
         )
         if not existing.is_file():
-            return False
+            return set()
         try:
             footer = pq.read_schema(existing).metadata or {}
             members = json.loads(footer[b"quantilica.members"])
         except (OSError, KeyError, ValueError, pa.ArrowException):
-            return False
-        if not isinstance(members, dict):
-            return False
-        return bool(set(members) - {file_key(path) for path in writing})
+            return set()
+        return set(members) if isinstance(members, dict) else set()
 
     @staticmethod
     def _united_schema(
@@ -949,8 +1070,8 @@ class LakeConverter:
         - ``.dbc``/``.dbf``: o dataset de ``route_file`` (sem dataset
           identificável, o item fica sem destino nem motivo, como o erro de
           ``convert``); as versões anteriores de um mesmo bruto
-          (``X@20260906.dbc`` ao lado de ``X@20261016.dbc``) vêm como
-          ``"superado"``;
+          (``X@20260906.dbc`` ao lado de ``X@20261016.dbc``) e o preliminar que já
+          tem definitivo vêm como ``"superado"``;
         - ``.zip`` de base auxiliar (população do IBGE, base territorial,
           conversão do TabWin): o dataset da pasta; as versões anteriores do mesmo
           ZIP (população e conversão) e os ZIPs de ``base-territorial`` anteriores
@@ -980,10 +1101,13 @@ class LakeConverter:
             return []
 
         planned: list[Planned | None] = []
+        dominio_zips: list[Path] = []
+        zip_dominio: dict[Path, str] = {}
+        dominio_slots: dict[Path, int] = {}
         base_zips: list[tuple[Path, str, None]] = []
         zip_slots: dict[Path, int] = {}
         tabular = [p for p in files if p.suffix.lower() in {".dbc", ".dbf"}]
-        vigentes = set(select_current(tabular)) if not input_dir.is_file() else None
+        vigentes = _vigentes(tabular) if not input_dir.is_file() else None
         for path in files:
             suffix = path.suffix.lower()
             if suffix in {".dbc", ".dbf"}:
@@ -992,6 +1116,11 @@ class LakeConverter:
                     continue
                 dataset_id, _ = route_file(path)
                 planned.append(Planned(path, dataset=dataset_id))
+            elif suffix == ".zip" and (pacote := lake_dominios.pacote_de(path)):
+                dominio_zips.append(path)
+                zip_dominio[path] = f"{lake_dominios.PREFIXO}{pacote.sistema}"
+                planned.append(None)
+                dominio_slots[path] = len(planned) - 1
             elif suffix == ".zip" and not input_dir.is_file():
                 dataset_id, _ = route_file(path)
                 if dataset_id and lake_bases.is_base_zip(dataset_id):
@@ -1003,6 +1132,13 @@ class LakeConverter:
             else:
                 planned.append(Planned(path, skip_reason="nao_tabular"))
 
+        dominio_vigentes = set(select_current(dominio_zips))
+        for path, slot in dominio_slots.items():
+            planned[slot] = (
+                Planned(path, dataset=zip_dominio[path])
+                if path in dominio_vigentes
+                else Planned(path, skip_reason="superado")
+            )
         vigentes_bases = lake_bases.current_zips(base_zips)
         for path, dataset_id, _ in base_zips:
             superseded = path not in vigentes_bases

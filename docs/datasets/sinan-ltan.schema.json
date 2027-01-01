@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "sinan-ltan",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano"
   ],
@@ -19,9 +19,9 @@
       ]
     },
     {
-      "nome": "texto_data_notificacao",
+      "nome": "data_notificacao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -121,9 +121,9 @@
       ]
     },
     {
-      "nome": "texto_data_investigacao_anterior",
+      "nome": "data_investigacao_anterior",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -187,9 +187,9 @@
       ]
     },
     {
-      "nome": "texto_data_inic_tr",
+      "nome": "data_inic_tr",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -391,15 +391,15 @@
       ]
     },
     {
-      "nome": "texto_data_obito_conclusao",
+      "nome": "data_obito_conclusao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_encerramento_conclusao",
+      "nome": "data_encerramento_conclusao",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -424,6 +424,24 @@
       "nome": "codigo_idade",
       "tipos": [
         "string"
+      ]
+    },
+    {
+      "nome": "idade_unidade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_quantidade",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
       ]
     },
     {
@@ -457,39 +475,39 @@
       ]
     },
     {
-      "nome": "texto_data_transferencia_unidade",
+      "nome": "data_transferencia_unidade",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_distrito_municipal",
+      "nome": "data_transferencia_distrito_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_municipal",
+      "nome": "data_transferencia_secretaria_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_regional_municipal",
+      "nome": "data_transferencia_regional_municipal",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_regional_saude",
+      "nome": "data_transferencia_regional_saude",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_transferencia_secretaria_estadual",
+      "nome": "data_transferencia_secretaria_estadual",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
@@ -619,21 +637,21 @@
       ]
     },
     {
-      "nome": "texto_data_desc1",
+      "nome": "data_desc1",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_desc2",
+      "nome": "data_desc2",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {
-      "nome": "texto_data_desc3",
+      "nome": "data_desc3",
       "tipos": [
-        "string"
+        "date32[day]"
       ]
     },
     {

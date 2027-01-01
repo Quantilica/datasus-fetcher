@@ -27,7 +27,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 94
+    colunas: 98
   dados_pessoais:
   - coluna: dtnasc
     categoria: data de nascimento
@@ -146,12 +146,17 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `codigo_origem_registro` | `ORIGEM` | texto | Origem do registro: 01 Oracle; 02 banco estadual disponibilizado via FTP; 03 banco SEADE; 9 ignorado. | — | — |
 | `codigo_tipo_obito` | `TIPOBITO` | texto | Tipo do óbito Óbito fetal: morte antes da expulsão ou da extração completa do corpo da Mãe, independentemente da duração da gravidez. Indica o óbito o fato de o feto, depois da expulsão do corpo materno, não respirar nem apresentar nenhum outro sinal de vida, como batimentos do coração, pulsações do cordão umbilical ou movimentos efetivos dos músculos de contração voluntária. | — | — |
-| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. | — | — |
+| `texto_data_obito` | `DTOBITO` | texto | Data em que occoreu o óbito. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_obito`. | — | — |
+| `data_obito` | `DTOBITO_DATA` | data | Data derivada de `texto_data_obito`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `texto_hora_obito` | `HORAOBITO` | texto | Horário do óbito. | — | — |
 | `codigo_naturalidade` | `NATURAL` | texto | Município e Unidade da Federação onde o falecido nasceu. Se estrangeiro informar País. | — | — |
 | `codigo_municipio_naturalidade` | `CODMUNNATU` | texto | Código do município de naturalidade do falecido. | — | — |
-| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. | — | — |
+| `texto_data_nascimento` | `DTNASC` | texto | Data do nascimento do falecido. Em caso de óbito fetal as datas de óbito e nascimento deverão ser iguais. Texto original (DDMMAAAA): pode ser parcial (dia ou mês zerado, só o ano ou mês e ano); a data completa está em `data_nascimento`. | — | — |
+| `data_nascimento` | `DTNASC_DATA` | data | Data derivada de `texto_data_nascimento`: nula quando o texto é parcial (dia ou mês zerado, só o ano) ou não é uma data válida. | — | — |
 | `codigo_idade` | `IDADE` | texto | Idade do falecido em minutos, horas, dias, meses ou anos. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de IDADE; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de IDADE; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de IDADE: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `SEXO` | texto | Sexo do falecido. “Ignorado” selecionada em casos especiais como cadáveres mutilados, em estado avançado de decomposição, genitália indefinida ou hermafroditismo. | — | — |
 | `codigo_raca_cor` | `RACACOR` | texto | Cor informada pelo responsável pelas informações do falecido. | — | — |
 | `codigo_estado_civil` | `ESTCIV` | texto | Situação conjugal do falecido informada pelos familiares. | — | — |
@@ -192,7 +197,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `cid_causa_basica` | `CAUSABAS` | texto | Causa básica da DO. | — | — |
 | `cid_causa_basica_pre_investigacao` | `CB_PRE` | texto | Causa básica (CID-10) antes da investigação do óbito (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_municipio_svo_iml` | `COMUNSVOIM` | texto | Código do município do SVO ou do IML. | — | — |
-| `texto_data_atestado` | `DTATESTADO` | texto | Data em que o atestado foi assinado. | — | — |
+| `data_atestado` | `DTATESTADO` | data | Data em que o atestado foi assinado. | — | — |
 | `codigo_circunstancia_obito` | `CIRCOBITO` | texto | Tipo de morte violenta ou circunstâncias em que se deu a morte não natural. | — | — |
 | `codigo_acidente_trabalho` | `ACIDTRAB` | texto | Indica se o evento que desencadeou o óbito está relacionado ao processo de trabalho. | — | — |
 | `codigo_fonte_informacao` | `FONTE` | texto | fonte de informação utilizada para o preenchimento dos campos 48 e 49. | — | — |
@@ -248,6 +253,14 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+<!-- gerado:epocas -->
+- **Rótulo por época:** nestas colunas o código muda de sentido com o tempo, e a tabela de cada período está em [`dominio-epocas`](dominio-epocas.md). Fora dos períodos abaixo a linha fica sem rótulo, de propósito.
+  - `filhos_vivos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`).
+  - `filhos_mortos_codigo`: 1997 (`dominio-sim/quantilica_numfilh`); de 1999 em diante (`dominio-sim/quantilica_numfilh`).
+  - `codigo_semanas_gestacao_faixa`: de 2000 em diante (`dominio-sim/semanas`).
+<!-- /gerado:epocas -->
+- **Número de filhos:** 1998 fica sem rótulo (em MG o `00`, "Nenhum filho", absorve os ignorados: dobra de um ano para o outro enquanto o `99` some). Nos demais anos o preenchimento varia por UF: há anos em que quase tudo vem `99` (SP 1997-1998 e 2002-2005; RJ, MG e RS em 2002) e, até 2006, UFs que contam o próprio falecido entre os filhos mortos.
+- **`indicador_do_nova` em 2014 suspeito na fonte:** em 2014 cerca de 99% dos registros vêm com `0` (Não), contra cerca de 98% ou mais de `1` (Sim) em 2013 e 2015. O rótulo é o oficial, mas o valor daquele ano parece invertido na origem.
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 
 ## Exemplos

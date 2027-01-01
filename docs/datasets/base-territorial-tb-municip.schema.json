@@ -139,13 +139,13 @@
     {
       "nome": "latitude",
       "tipos": [
-        "double"
+        "float64"
       ]
     },
     {
       "nome": "longitude",
       "tipos": [
-        "double"
+        "float64"
       ]
     },
     {
@@ -157,7 +157,7 @@
     {
       "nome": "area_km2",
       "tipos": [
-        "double"
+        "float64"
       ]
     }
   ],

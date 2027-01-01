@@ -26,7 +26,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 38
+    colunas: 37
   unidades_de_medida:
     quantidade_consultas_num: consultas
     idade_gestante: anos

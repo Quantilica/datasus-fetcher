@@ -579,6 +579,85 @@ def test_duas_versoes_do_mesmo_bruto_valem_a_mais_nova(
     assert df["_origem"].unique().sort().to_list() == ["DOAC1996", "DORO1996"]
 
 
+def _publicar(raw: Path, *nomes: str) -> None:
+    if not FIXTURE_DBC.exists():
+        pytest.fail("Fixture DOAC1996.dbc não encontrada")
+    pasta = raw / "sim-do-cid10" / "1996"
+    pasta.mkdir(parents=True, exist_ok=True)
+    for nome in nomes:
+        (pasta / f"sim-do-cid10_1996-{nome}.dbc").write_bytes(FIXTURE_DBC.read_bytes())
+
+
+def _origens(lake: Path) -> list[str]:
+    df = scan_dataset(lake / SOURCE_ID / "sim-do-cid10").collect()
+    assert df.height == 2263 * df["_origem"].n_unique()
+    return [o.removeprefix("sim-do-cid10_1996-") for o in df["_origem"].unique().sort()]
+
+
+def test_preliminar_com_definitivo_fica_fora_mesmo_mais_novo(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _publicar(raw, "ac@20261201", "ac_preliminar@20261215", "ro_preliminar@20260101")
+    res = converter.convert(raw, lake)
+    assert not res.errors, res.errors
+    assert (res.converted, res.skipped) == (2, 1)
+    # RO só tem o preliminar, que continua valendo
+    assert _origens(lake) == ["ac", "ro_preliminar"]
+    motivos = {i.path.name: i.skip_reason for i in converter.inventory(raw)}
+    assert motivos == {
+        "sim-do-cid10_1996-ac@20261201.dbc": None,
+        "sim-do-cid10_1996-ac_preliminar@20261215.dbc": "superado",
+        "sim-do-cid10_1996-ro_preliminar@20260101.dbc": None,
+    }
+
+
+def test_preliminar_sai_do_parquet_quando_chega_o_definitivo(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _publicar(raw, "ac_preliminar@20260101", "ro_preliminar@20260101")
+    assert converter.convert(raw, lake).converted == 2
+    _publicar(raw, "ac@20261201")
+    res = converter.convert(raw, lake)
+    assert not res.errors, res.errors
+    assert _origens(lake) == ["ac", "ro_preliminar"]
+    res = converter.convert(raw, lake)
+    assert (res.converted, res.errors) == (0, [])
+
+
+def test_preliminar_ja_gravado_com_o_definitivo_sai_sem_redecodificar(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _publicar(raw, "ac@20261201", "ac_preliminar@20260101")
+    with monkeypatch.context() as antes:
+        antes.setattr(lake_module, "_vigentes", set)
+        assert converter.convert(raw, lake).converted == 2
+    assert _origens(lake) == ["ac", "ac_preliminar"]
+    monkeypatch.setattr(lake_module, "_write_member", pytest.fail)
+    res = converter.convert(raw, lake)
+    assert not res.errors, res.errors
+    assert _origens(lake) == ["ac"]
+
+
+def test_preliminar_fica_enquanto_o_definitivo_nao_abre(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _publicar(raw, "ac_preliminar@20260101", "ro@20260101")
+    assert converter.convert(raw, lake).converted == 2
+    ruim = raw / "sim-do-cid10" / "1996" / "sim-do-cid10_1996-ac@20261201.dbc"
+    ruim.write_bytes(b"ilegivel")
+    res = converter.convert(raw, lake)
+    assert len(res.errors) == 1
+    assert _origens(lake) == ["ac_preliminar", "ro"]
+
+
+def test_membro_sem_bruto_continua_no_parquet(tmp_path: Path) -> None:
+    raw, lake = tmp_path / "raw", tmp_path / "lake"
+    _publicar(raw, "ac@20260101", "ro@20260101")
+    converter.convert(raw, lake)
+    (raw / "sim-do-cid10" / "1996" / "sim-do-cid10_1996-ro@20260101.dbc").unlink()
+    _publicar(raw, "ac@20261201")
+    assert converter.convert(raw, lake).errors == []
+    assert _origens(lake) == ["ac", "ro"]
+
+
 def test_grupo_cada_bruto_e_decodificado_uma_vez_mesmo_com_um_ruim(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

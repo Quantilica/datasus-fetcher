@@ -4,6 +4,7 @@
 id = "cnes-st"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "codigo_cnes"
@@ -36,12 +37,14 @@ descricao = "CPF do estabelecimento, caso pessoa física ou CNPJ, caso pessoa ju
 nome = "codigo_pessoa_fisica_juridica"
 nome_na_fonte = ["PF_PJ"]
 tipo = "string"
+dominio = "dominio-cnes/tp_pfpj"
 descricao = "Indicador de pessoa: 1-Física 3-Jurídica."
 
 [[coluna]]
 nome = "codigo_grau_dependencia"
 nome_na_fonte = ["NIV_DEP"]
 tipo = "string"
+dominio = "dominio-cnes/niveldep"
 descricao = "Grau de dependência, onde: 1-Individual 3-Mantida."
 
 [[coluna]]
@@ -55,6 +58,7 @@ descricao = "CNPJ da mantenedora do estabelecimento."
 nome = "codigo_retencao_tributos_mantenedora"
 nome_na_fonte = ["COD_IR"]
 tipo = "string"
+dominio = "dominio-cnes/retenman"
 descricao = "Indica o tipo de retenção de tributos da mantenedora."
 
 [[coluna]]
@@ -85,12 +89,14 @@ descricao = "Inicialmente chamado Distrito Administrativo, atualmente Código do
 nome = "codigo_vinculo_sus"
 nome_na_fonte = ["VINC_SUS"]
 tipo = "string"
+dominio = "dominio-cnes/vinc_sus"
 descricao = "Vínculo com SUS: 1-Sim 0-Não."
 
 [[coluna]]
 nome = "tipo_gestao"
 nome_na_fonte = ["TPGESTAO"]
 tipo = "string"
+dominio = "dominio-cnes/tpgestao"
 descricao = "Gestão de saúde."
 
 [[coluna]]
@@ -103,42 +109,49 @@ descricao = "Código da esfera administrativa."
 nome = "codigo_retencao_tributos"
 nome_na_fonte = ["RETENCAO"]
 tipo = "string"
+dominio = "dominio-cnes/retencao"
 descricao = "Código de retenção de tributos."
 
 [[coluna]]
 nome = "codigo_atividade_ensino"
 nome_na_fonte = ["ATIVIDAD"]
 tipo = "string"
+dominio = "dominio-cnes/ativ_ens"
 descricao = "Código da atividade de ensino/pesquisa."
 
 [[coluna]]
 nome = "codigo_natureza_organizacao"
 nome_na_fonte = ["NATUREZA"]
 tipo = "string"
+dominio = "dominio-cnes/natureza"
 descricao = "Código da natureza da organização."
 
 [[coluna]]
 nome = "codigo_fluxo_clientela"
 nome_na_fonte = ["CLIENTEL"]
 tipo = "string"
+dominio = "dominio-cnes/flux_cli"
 descricao = "Código de FLUXO da clientela."
 
 [[coluna]]
 nome = "tipo_unidade"
 nome_na_fonte = ["TP_UNID"]
 tipo = "string"
+dominio = "dominio-cnes/tp_estab"
 descricao = "Tipo de unidade (estabelecimento)."
 
 [[coluna]]
 nome = "codigo_turno_atendimento"
 nome_na_fonte = ["TURNO_AT"]
 tipo = "string"
+dominio = "dominio-cnes/turnosat"
 descricao = "Código de turno de atendimento."
 
 [[coluna]]
 nome = "codigo_nivel_hierarquia"
 nome_na_fonte = ["NIV_HIER"]
 tipo = "string"
+dominio = "dominio-cnes/niv_hier"
 descricao = "Código do nível de hierarquia."
 
 [[coluna]]
@@ -172,9 +185,12 @@ tipo = "string"
 descricao = "Número do contrato/convênio MUNICIPAL do vínculo com o SUS."
 
 [[coluna]]
-nome = "texto_competencia_publicacao_municipal"
+nome = "data_publicacao_municipal"
 nome_na_fonte = ["DT_PUBLM"]
-tipo = "string"
+tipo = "date"
+formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM)."
 
 [[coluna]]
@@ -184,9 +200,12 @@ tipo = "string"
 descricao = "Número do contrato/convênio ESTADUAL do vínculo com o SUS."
 
 [[coluna]]
-nome = "texto_competencia_publicacao_estadual"
+nome = "data_publicacao_estadual"
 nome_na_fonte = ["DT_PUBLE"]
-tipo = "string"
+tipo = "date"
+formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM)."
 
 [[coluna]]
@@ -200,30 +219,38 @@ nome = "data_expedicao_alvara"
 nome_na_fonte = ["DT_EXPED"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de da expedição do alvará (AAAAMM)."
 
 [[coluna]]
 nome = "codigo_orgao_expedidor_alvara"
 nome_na_fonte = ["ORGEXPED"]
 tipo = "string"
+dominio = "dominio-cnes/orgexped"
 descricao = "Órgão expedidor do alvará, onde: 1-SES 2-SMS."
 
 [[coluna]]
 nome = "indicador_avaliado_acreditacao"
 nome_na_fonte = ["AV_ACRED"]
 tipo = "string"
+dominio = "dominio-cnes/avaliado"
 descricao = "Indica se o estabelecimento foi avaliado segundo o Manual de Acreditação Hospitalar do MS, onde: 1-Sim 2-Não."
 
 [[coluna]]
 nome = "codigo_classificacao_avaliacao"
 nome_na_fonte = ["CLASAVAL"]
 tipo = "string"
+dominio = "dominio-cnes/clasaval"
 descricao = "Classificação da avaliação do estabelecimento segundo o Manual de Acreditação Hospitalar do MS."
 
 [[coluna]]
-nome = "texto_competencia_acreditacao"
+nome = "competencia_acreditacao"
 nome_na_fonte = ["DT_ACRED"]
-tipo = "string"
+tipo = "date"
+formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Acreditação (AAAAMM)."
 
 [[coluna]]
@@ -237,6 +264,8 @@ nome = "competencia_avaliacao_pnass"
 nome_na_fonte = ["DT_PNASS"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês da Avaliação PNASS (AAAAMM)."
 
 [[coluna]]
@@ -837,24 +866,28 @@ descricao = "Indica a existência de algum serviço de apoio para este CNES, ond
 nome = "indicador_residuo_biologico"
 nome_na_fonte = ["RES_BIOL"]
 tipo = "string"
+dominio = "dominio-cnes/res_biol"
 descricao = "Existe coleta de resíduo biológico, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_residuo_quimico"
 nome_na_fonte = ["RES_QUIM"]
 tipo = "string"
+dominio = "dominio-cnes/res_quim"
 descricao = "Existe coleta de resíduo químico, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_residuo_radioativo"
 nome_na_fonte = ["RES_RADI"]
 tipo = "string"
+dominio = "dominio-cnes/res_radi"
 descricao = "Existe coleta de rejeitos radioativos, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_residuo_comum"
 nome_na_fonte = ["RES_COMU"]
 tipo = "string"
+dominio = "dominio-cnes/res_comu"
 descricao = "Existe coleta de resíduos comuns, onde: 1-sim 0-não."
 
 [[coluna]]
@@ -867,72 +900,84 @@ descricao = "Indica a existência de alguma coleta de resíduo para este CNES, o
 nome = "indicador_comissao_01"
 nome_na_fonte = ["COMISS01"]
 tipo = "string"
+dominio = "dominio-cnes/com_etmd"
 descricao = "Existe comissão de ETICA MEDICA, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_02"
 nome_na_fonte = ["COMISS02"]
 tipo = "string"
+dominio = "dominio-cnes/com_etef"
 descricao = "Existe comissão de ETICA DE ENFERMAGEM, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_03"
 nome_na_fonte = ["COMISS03"]
 tipo = "string"
+dominio = "dominio-cnes/com_fmtr"
 descricao = "Existe comissão de FARMÁCIA E TERAPÊUTICA, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_04"
 nome_na_fonte = ["COMISS04"]
 tipo = "string"
+dominio = "dominio-cnes/com_ctih"
 descricao = "Existe comissão de CONTROLE DE INFECÇÃO HOSPITALAR, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_05"
 nome_na_fonte = ["COMISS05"]
 tipo = "string"
+dominio = "dominio-cnes/com_apct"
 descricao = "Existe comissão de APROPRIAÇÃO DE CUSTOS, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_06"
 nome_na_fonte = ["COMISS06"]
 tipo = "string"
+dominio = "dominio-cnes/com_cipa"
 descricao = "Existe comissão de CIPA, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_07"
 nome_na_fonte = ["COMISS07"]
 tipo = "string"
+dominio = "dominio-cnes/com_rvpr"
 descricao = "Existe comissão de REVISÃO DE PRONTUÁRIOS, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_08"
 nome_na_fonte = ["COMISS08"]
 tipo = "string"
+dominio = "dominio-cnes/com_rdme"
 descricao = "Existe comissão de REVISAO DE DOCUMENTACAO MEDICA E ESTATISTICA, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_09"
 nome_na_fonte = ["COMISS09"]
 tipo = "string"
+dominio = "dominio-cnes/com_anob"
 descricao = "Existe comissão de ANALISE DE OBITOS E BIOPISIAS, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_10"
 nome_na_fonte = ["COMISS10"]
 tipo = "string"
+dominio = "dominio-cnes/com_ivep"
 descricao = "Existe comissão de INVESTIGACAO EPIDEMIOLOGICA, onde: 1-sim 0-não."
 
 [[coluna]]
 nome = "indicador_comissao_11"
 nome_na_fonte = ["COMISS11"]
 tipo = "string"
+dominio = "dominio-cnes/com_ntfd"
 descricao = "Existe comissão de NOTIFICACAO DE DOENCAS, onde:."
 
 [[coluna]]
 nome = "indicador_comissao_12"
 nome_na_fonte = ["COMISS12"]
 tipo = "string"
+dominio = "dominio-cnes/com_ctzv"
 descricao = "1-sim 0-não Existe comissão de CONTROLE DE ZOONOSES E VETORES, onde: 1-sim 0-não."
 
 [[coluna]]
@@ -1204,6 +1249,8 @@ nome = "competencia_ultima_atualizacao"
 nome_na_fonte = ["DT_ATUAL"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Competência da última atualização informada pelo estabelecimento (AAAAMM)."
 
 [[coluna]]
@@ -1211,12 +1258,16 @@ nome = "competencia"
 nome_na_fonte = ["COMPETEN"]
 tipo = "date"
 formato = "aaaamm"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Ano e Mês de competência da informação (AAAAMM)."
 
 [[coluna]]
 nome = "codigo_natureza_juridica"
 nome_na_fonte = ["NAT_JUR"]
 tipo = "string"
+dominio = "dominio-cnes/natjurc"
+dominios_agrupamento = ["dominio-comum/esferajurc", "dominio-cnes/natjur", "dominio-comum/esferajur"]
 descricao = "Natureza Jurídica."
 
 [[coluna]]

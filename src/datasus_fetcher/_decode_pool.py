@@ -561,11 +561,16 @@ def decode_to_parquet_typed(
     error, records = decode_to_parquet(path, dataset_id, out, memory=memory)
     if error is not None:
         return error, records, {}
-    from datasus_fetcher.lake_contratos import conform_staged_parquet, contrato
+    from datasus_fetcher.lake_contratos import (
+        conform_staged_parquet,
+        contrato,
+        contrato_do_arquivo,
+    )
 
     contract = contrato(dataset_id)
     if contract is None:
         return None, records, {}
+    contract = contrato_do_arquivo(dataset_id, path)
     try:
         cast_nulls, cast_report, missing_columns = conform_staged_parquet(
             Path(out), contract, partition_keys=partition_keys

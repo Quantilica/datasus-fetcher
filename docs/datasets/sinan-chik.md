@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 124
+    colunas: 126
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -130,7 +130,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo/doença. Especifica a suspeição do agravo. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -141,6 +141,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -172,25 +175,25 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `hipertensa` | `HIPERTENSA` | texto | Doenças pré- existentes (Hipertensão arterial). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
 | `acido_pept` | `ACIDO_PEPT` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `auto_imune` | `AUTO_IMUNE` | texto | Doenças pré- existentes (Doenças auto-imunes). Informar qual sinal clínico ou achados laboratoriais inespecíficos. | — | — |
-| `texto_data_chik_s1` | `DT_CHIK_S1` | texto | Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1. | — | — |
-| `texto_data_chik_s2` | `DT_CHIK_S2` | texto | Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2. | — | — |
-| `texto_data_prnt` | `DT_PRNT` | texto | Exame PRNT Data da Coleta. Data da Coleta Exame PRNT. | — | — |
+| `data_chik_s1` | `DT_CHIK_S1` | data | Exame sorológico (IgM) Chikungunya Soro 1 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 1. | — | — |
+| `data_chik_s2` | `DT_CHIK_S2` | data | Exame sorológico (IgM) Chikungunya Soro 2 Data da Coleta. Data da Coleta Exame Sorológico (IgM) Chikungunya soro 2. | — | — |
+| `data_prnt` | `DT_PRNT` | data | Exame PRNT Data da Coleta. Data da Coleta Exame PRNT. | — | — |
 | `res_chiks1` | `RES_CHIKS1` | texto | Exame sorológico (IgM) Chikungunya Soro 1 Resultado. Resultado do Exame Sorológico (IgM) soro 1 para Chikunugnya. | — | — |
 | `res_chiks2` | `RES_CHIKS2` | texto | Exame sorológico (IgM) Chikungunya Soro 2 Resultado. Resultado do Exame Sorológico (IgM) soro 2 para Chikunugnya. | — | — |
 | `resul_prnt` | `RESUL_PRNT` | texto | Exame PRNT Resultado. Resultado do Exame Sorológico (IgM) PRNT. | — | — |
-| `texto_data_soro` | `DT_SORO` | texto | Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue. | — | — |
+| `data_soro` | `DT_SORO` | data | Exame sorológico (IgM) Dengue Data da Coleta. Data da Coleta Exame Sorológico (IgM) Dengue. | — | — |
 | `resul_soro` | `RESUL_SORO` | texto | Exame sorológico (IgM) Dengue Resultado. Resultado do Exame Sorológico (IgM) Dengue. | — | — |
-| `texto_data_ns1` | `DT_NS1` | texto | Exame NS1 Data da Coleta. dt_coleta_NS1. | — | — |
+| `data_ns1` | `DT_NS1` | data | Exame NS1 Data da Coleta. dt_coleta_NS1. | — | — |
 | `resul_ns1` | `RESUL_NS1` | texto | Exame NS1 Resultado. Tp_result_NS1. | — | — |
-| `texto_data_viral` | `DT_VIRAL` | texto | Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral. | — | — |
+| `data_viral` | `DT_VIRAL` | data | Isolamento Viral Data da Coleta. Data da Coleta Isolamento Viral. | — | — |
 | `resul_vi_n` | `RESUL_VI_N` | texto | Isolamento Viral Resultado. Resultado Exame de Isolamento Viral. | — | — |
-| `texto_data_pcr` | `DT_PCR` | texto | RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR. | — | — |
+| `data_pcr` | `DT_PCR` | data | RT-PCR Data da Coleta. Data de Coleta do Exame de RT-PCR. | — | — |
 | `resul_pcr` | `RESUL_PCR_` | texto | RT-PCR Resultado. Resultado do Exame de RT-PCR. | — | — |
 | `sorotipo` | `SOROTIPO` | texto | Sorotipo. | — | — |
 | `histopa_n` | `HISTOPA_N` | texto | Histopatologia Resultado. | — | — |
 | `imunoh_n` | `IMUNOH_N` | texto | Imunohistoquímica Resultado. | — | — |
 | `hospitaliz` | `HOSPITALIZ` | texto | Ocorreu Hospitalização?. | — | — |
-| `texto_data_interna` | `DT_INTERNA` | texto | Data Da Internação. Informar a data de internação do paciente. | — | — |
+| `data_interna` | `DT_INTERNA` | data | Data Da Internação. Informar a data de internação do paciente. | — | — |
 | `codigo_uf_hospital` | `UF_HOSPITAL` | texto | UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake). | — | — |
 | `campo_municipio` | `MUNICIPIO` | texto | Municipio Do Hospital. VARCHAR (6). | — | — |
 | `codigo_autoctone` | `TPAUTOCTO` | texto | O caso é Autóctone de residência?. | — | — |
@@ -213,7 +216,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `alrm_letar` | `ALRM_LETAR` | texto | Dengue com sinais de alarme (Letargia ou irritabilidade). Informar qual sinal de alarme foi encontrado. | — | — |
 | `alrm_hepat` | `ALRM_HEPAT` | texto | Dengue com sinais de alarme (Hepatomegalia). Informar qual sinal de alarme foi encontrado. | — | — |
 | `alrm_liq` | `ALRM_LIQ` | texto | Dengue com sinais de alarme (Acúmulo de líquidos). Informar qual sinal de alarme foi encontrado. | — | — |
-| `texto_data_alrm` | `DT_ALRM` | texto | Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
+| `data_alrm` | `DT_ALRM` | data | Dengue com sinais de alarme Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
 | `grav_pulso` | `GRAV_PULSO` | texto | Dengue grave (Pulso débil ou indectável). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_conv` | `GRAV_CONV` | texto | Dengue grave (PA convergente). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_ench` | `GRAV_ENCH` | texto | Dengue grave (Tempo de enchimento capilar). Informar qual sinal de gravidade foi encontrado. | — | — |
@@ -229,7 +232,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `grav_mioc` | `GRAV_MIOC` | texto | Dengue grave (Miocardite). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_consc` | `GRAV_CONSC` | texto | Dengue grave (Alteração da consciência). Informar qual sinal de gravidade foi encontrado. | — | — |
 | `grav_orgao` | `GRAV_ORGAO` | texto | Dengue grave (Outros órgãos). Informar qual sinal de gravidade foi encontrado. | — | — |
-| `texto_data_grav` | `DT_GRAV` | texto | Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
+| `data_grav` | `DT_GRAV` | data | Dengue grave Data de início dos sintomas. Informar data de início dos sinais de alarme. Considerar a data do primeiro sinal de alarme manifestado. | — | — |
 | `mani_hemor` | `MANI_HEMOR` | texto | Manifestação clínica registrada na ficha de Febre de Chikungunya (`MANI_HEMOR`); o dicionário consultado não define o campo isoladamente. | — | — |
 | `epistaxe` | `EPISTAXE` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
 | `gengivo` | `GENGIVO` | texto | Sem descrição na documentação oficial consultada; o nome é o do campo no arquivo de origem. | — | — |
@@ -263,6 +266,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** "Não" comparáveis: 12.460, 39,5% com infecção na residência; "Sim" ou "Não" com municípios diferentes: 73.224, 10,3% deles "Não". O `rotular` só liga a coluna com as três condições: no máximo 30% dos "Não" comparáveis (municípios de residência e de infecção preenchidos) com infecção na residência; pelo menos 90% de "Não" quando os municípios diferem; e 100 ou mais "Não" comparáveis. Os códigos seguem no dado. Para decidir autoctonia, compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - há transição de leiaute de ficha — entre 2014 e 2015 a notificação usa a ficha específica de chikungunya e, a partir de 2016, a ficha unificada Dengue/Chikungunya (casos notificados pelo instrumento antigo têm os campos novos de investigação preenchidos com categorias padrão, como 2 - Não); o volume é alto e concentrado em 13 consolidações `BR` anuais, com o arquivo do ano corrente em `PRELIM` ainda sujeito a revisão; a filtragem por `ID_AGRAVO`/`CLASSI_FIN` é obrigatória para separar chikungunya de dengue no mesmo leiaute. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

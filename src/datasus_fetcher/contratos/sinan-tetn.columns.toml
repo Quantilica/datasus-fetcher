@@ -4,6 +4,7 @@
 id = "sinan-tetn"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -15,19 +16,26 @@ descricao = "Tipo de Notificação. Identifica o tipo da notificação."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
 nome = "semana_epidemiologica_notificacao"
 nome_na_fonte = ["SEM_NOT"]
 tipo = "string"
+dominio = "dominio-sinan/semanaep"
+dominio_posicao = 5
+dominio_tamanho = 2
 descricao = "Semana epidemiológic a da notificação (campo interno)."
 
 [[coluna]]
@@ -47,6 +55,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -68,12 +77,17 @@ nome = "data_primeiros_sintomas"
 nome_na_fonte = ["DT_SIN_PRI"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico."
 
 [[coluna]]
 nome = "semana_epidemiologica_primeiros_sintomas"
 nome_na_fonte = ["SEM_PRI"]
 tipo = "string"
+dominio = "dominio-sinan/anos"
+dominio_posicao = 1
+dominio_tamanho = 4
 descricao = "Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno)."
 
 [[coluna]]
@@ -90,27 +104,56 @@ tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -124,6 +167,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -137,6 +181,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -144,12 +189,15 @@ nome = "data_investigacao"
 nome_na_fonte = ["DT_INVEST"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de Investigação. Data completa do início da investigação (data da primeira ação desenvolvida após o conhecimento do caso) dd/mm/aaaa."
 
 [[coluna]]
 nome = "codigo_ocupacao"
 nome_na_fonte = ["ID_OCUPA_N"]
 tipo = "string"
+dominio = "dominio-sinan/ocupanet"
 chave_cruzamento = true
 descricao = "Ocupação/ Ramo de Atividade Econômica. Informar a atividade exercida pela mãe do recém nascido no setor formal, informal ou autônomo ou sua última atividade exercida quando a mãe do recém."
 
@@ -166,27 +214,39 @@ tipo = "string"
 descricao = "Antecedentes vacinais contra tétano (mãe)."
 
 [[coluna]]
-nome = "texto_data_1_dose"
+nome = "data_1_dose"
 nome_na_fonte = ["DT_1_DOSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da 1ª dose. Data da 1ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
 [[coluna]]
-nome = "texto_data_2_dose"
+nome = "data_2_dose"
 nome_na_fonte = ["DT_2_DOSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da 2ª dose. Data da 2ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
 [[coluna]]
-nome = "texto_data_3_dose"
+nome = "data_3_dose"
 nome_na_fonte = ["DT_3_DOSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data da 3ª dose. Data da 3ª dose de vacina contra tétano (DPT, DT, dT ou TT)."
 
 [[coluna]]
-nome = "texto_data_reforco"
+nome = "data_reforco"
 nome_na_fonte = ["DT_REFORCO"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data do último reforço. Data do último reforço da vacina contra tétano (DPT, DT, dT ou TT)."
 
 [[coluna]]
@@ -223,6 +283,7 @@ descricao = "Local de ocorrência do parto Se outro, especificar."
 nome = "codigo_atend_n"
 nome_na_fonte = ["CS_ATEND_N"]
 tipo = "string"
+dominio = "dominio-sinan/rhsaudenet"
 descricao = "Parto atendido por. quem realizou o parto."
 
 [[coluna]]
@@ -241,66 +302,77 @@ descricao = "Sugou normalmente após o nascimento. se o recém nascido sugou (ma
 nome = "codigo_mamar"
 nome_na_fonte = ["CS_MAMAR"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Dificuldade de mamar. Se o recém-nascido apresentou dificuldade para mamar igual a um."
 
 [[coluna]]
 nome = "codigo_trismo"
 nome_na_fonte = ["CS_TRISMO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Trismo. Se o recém-nascido apresentou dificuldade em abrir a boca."
 
 [[coluna]]
 nome = "codigo_nuca"
 nome_na_fonte = ["CS_NUCA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Rigidez de nuca. Se o recém-nascido apresentou dificuldade em movimentar o pescoço."
 
 [[coluna]]
 nome = "codigo_choro"
 nome_na_fonte = ["CS_CHORO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Choro excessivo. Se o recém-nascido apresentou choro imotivado além do normal."
 
 [[coluna]]
 nome = "codigo_riso"
 nome_na_fonte = ["CS_RISO"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Contratura labial. Se o recém-nascido apresentou contratura muscular labial."
 
 [[coluna]]
 nome = "codigo_abdomen"
 nome_na_fonte = ["CS_ABDOMEN"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Rigidez abdominal. Se o recém-nascido apresentou endurecimento da."
 
 [[coluna]]
 nome = "codigo_inf_cot"
 nome_na_fonte = ["CS_INF_COT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Processo inflamatório no coto umbilical. Se a ferida umbilical apresentou anormalidade Presença de pus mal cheiro, vermelhidão ou outros sinais."
 
 [[coluna]]
 nome = "codigo_opistot"
 nome_na_fonte = ["CS_OPISTOT"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Opistótono. Se o recém-nascido apresentou contratura da musculatura dorsal em formato de um arco."
 
 [[coluna]]
 nome = "codigo_membros"
 nome_na_fonte = ["CS_MEMBROS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Rigidez de membros. Se o recém-nascido apresentou contratura da musculatura das pernas e/ou braços."
 
 [[coluna]]
 nome = "codigo_crise"
 nome_na_fonte = ["CS_CRISE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas Crises de contraturas. Se o recém-nascido apresentou crises de contraturas musculares generalizadas inicialmente pelo simples toque, ou estímulos sonoros ou luminosos e, posteriormente espontaneamente."
 
 [[coluna]]
 nome = "codigo_outros"
 nome_na_fonte = ["CS_OUTROS"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Sinais e sintomas outros. Se outros sinais e sintomas apresentados pelo recém-nascido, além dos mencionados acima."
 
 [[coluna]]
@@ -310,21 +382,26 @@ tipo = "string"
 descricao = "Se outros, especificar. Se o recém-nascido apresentou outros sinais e sintomas além dos mencionados acima cite- os."
 
 [[coluna]]
-nome = "texto_data_trismo"
+nome = "data_trismo"
 nome_na_fonte = ["DT_TRISMO"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do trismo. Data da ocorrência do início do trismo."
 
 [[coluna]]
 nome = "codigo_origem"
 nome_na_fonte = ["CS_ORIGEM"]
 tipo = "string"
+dominio = "dominio-sinan/origtet"
 descricao = "Origem do caso. Origem da fonte de identificação do caso."
 
 [[coluna]]
 nome = "codigo_hospita"
 nome_na_fonte = ["CS_HOSPITA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Ocorreu hospitalização?."
 
 [[coluna]]
@@ -343,6 +420,7 @@ descricao = "Local de residência coberto pelo: Se Outros especificar. Se o loca
 nome = "codigo_vacinac"
 nome_na_fonte = ["CS_VACINAC"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Medidas adotadas (Atualização do Esquema Vacinal da Mãe). o."
 
 [[coluna]]
@@ -391,6 +469,7 @@ descricao = "Medidas adotadas Se Outras, especificar."
 nome = "codigo_classificacao_final"
 nome_na_fonte = ["CLASSI_FIN"]
 tipo = "string"
+dominio = "dominio-sinan/classifi"
 descricao = "Classificação final. Conclusão do caso."
 
 [[coluna]]
@@ -415,6 +494,8 @@ descricao = "O caso é Autóctone de residência?."
 nome = "codigo_uf_infeccao"
 nome_na_fonte = ["COUFINF"]
 tipo = "string"
+dominio = "dominio-sinan/ufccodig"
+dominios_agrupamento = ["dominio-sinan/ufcodigo"]
 chave_cruzamento = true
 descricao = "UF (provável da. Sigla da unidade."
 
@@ -422,12 +503,14 @@ descricao = "UF (provável da. Sigla da unidade."
 nome = "codigo_pais_infeccao"
 nome_na_fonte = ["COPAISINF"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (provável da fonte de infecção). País onde o paciente foi provavelmente infectado."
 
 [[coluna]]
 nome = "codigo_municipio_infeccao"
 nome_na_fonte = ["COMUNINF"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município (provável da fonte de infecção). o."
 
@@ -441,6 +524,7 @@ descricao = "Unidade. Unidade de Saúde onde provalvel mente ocorreu a."
 nome = "codigo_evolucao"
 nome_na_fonte = ["EVOLUCAO"]
 tipo = "string"
+dominio = "dominio-sinan/curaobit"
 descricao = "Evolução do caso."
 
 [[coluna]]
@@ -448,6 +532,8 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito. Data por ocasião do óbito."
 
 [[coluna]]
@@ -455,6 +541,8 @@ nome = "data_encerramento"
 nome_na_fonte = ["DT_ENCERRA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do encerramento. Data do encerramento da investigação."
 
 [[coluna]]
@@ -462,6 +550,8 @@ nome = "data_digitacao"
 nome_na_fonte = ["DT_DIGITA"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema."
 
 [[coluna]]
@@ -469,42 +559,68 @@ nome = "data_nascimento"
 nome_na_fonte = ["DT_NASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Data de nascimento. Data de nascimento do paciente."
 
 [[coluna]]
-nome = "texto_data_transferencia_distrito_municipal"
+nome = "data_transferencia_distrito_municipal"
 nome_na_fonte = ["DT_TRANSDM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_unidade"
+nome = "data_transferencia_unidade"
 nome_na_fonte = ["DT_TRANSUS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_municipal"
+nome = "data_transferencia_secretaria_municipal"
 nome_na_fonte = ["DT_TRANSSM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_municipal"
+nome = "data_transferencia_regional_municipal"
 nome_na_fonte = ["DT_TRANSRM"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_regional_saude"
+nome = "data_transferencia_regional_saude"
 nome_na_fonte = ["DT_TRANSRS"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema."
 
 [[coluna]]
-nome = "texto_data_transferencia_secretaria_estadual"
+nome = "data_transferencia_secretaria_estadual"
 nome_na_fonte = ["DT_TRANSSE"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy", "dmy2"]
+pivo_ano = 50
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema."
 
 [[coluna]]

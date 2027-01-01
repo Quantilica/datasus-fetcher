@@ -1,7 +1,7 @@
 {
   "fonte": "datasus",
   "dataset": "siscolo-hc",
-  "gerado_em": "2026-11-16T18:27:31+00:00",
+  "gerado_em": "2026-12-26T14:53:40+00:00",
   "particoes": [
     "ano",
     "mes"
@@ -101,6 +101,12 @@
       "nome": "competencia",
       "tipos": [
         "date32[day]"
+      ]
+    },
+    {
+      "nome": "ano",
+      "tipos": [
+        "int32"
       ]
     },
     {

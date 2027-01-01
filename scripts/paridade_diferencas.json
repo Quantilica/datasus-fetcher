@@ -1,0 +1,7396 @@
+{
+ "sentinelas_antigas": [
+  "",
+  " ",
+  "  ",
+  "   ",
+  "00000000",
+  "999999",
+  "99999999",
+  "NA",
+  "NULL",
+  "None",
+  "none",
+  "null"
+ ],
+ "categorias": {
+  "sentinela_deixou_de_anular": "valor da lista global antiga que voltou como código",
+  "data_fora_da_faixa": "data válida fora de [data_minima, data_maxima] virou nula",
+  "texto_promovido_a_data": "coluna texto_* promovida a date, valor conferido",
+  "texto_nao_converte": "coluna promovida a date: texto que não é data, nulo",
+  "formato_por_era": "data que o contrato antigo não lia (AAMMDD, dia sem zero...)",
+  "tipo_alterado": "coluna de tipo alterado (CONSULTAS: int32 para string)",
+  "coluna_renomeada": "mesma coluna com nome novo (texto_* promovidas)",
+  "coluna_nova": "coluna derivada nova (idade, data_*), conferida por recálculo",
+  "texto_virou_derivada": "data rebaixada a texto com a data derivada ao lado",
+  "arquivo_antes_recusado": "recusado pelo código antigo e convertido pelo novo"
+ },
+ "datasets": {
+  "base-populacional-ibge-pop": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-populacional-ibge-pops": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-populacional-ibge-popt": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-conversao": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-divadm": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-dsei": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-macsaud": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-micibge": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-pndr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-regmetr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-regsaud": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-municip-terrcid": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-rl-regsaud-macsaud": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-divadm": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-divadmant": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-dsei": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-macsaud": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-micibge": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-mis": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-municip": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-pndr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-regiao": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-regmetr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-regsaud": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-terrcid": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "base-territorial-tb-uf": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {},
+   "removidas": []
+  },
+  "cih-cr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_internacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "ciha": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-dc": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-ee": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-ef": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-ep": {
+   "renomeadas": {
+    "texto_competencia_ativacao": "competencia_ativacao"
+   },
+   "tipo": {
+    "competencia_ativacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "competencia_desativacao"
+   ],
+   "faixa": {
+    "competencia_ativacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-eq": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-gm": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-hb": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-in": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-lt": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-pf": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-rc": {
+   "renomeadas": {
+    "texto_mes_ano_portaria": "texto_competencia_portaria"
+   },
+   "tipo": {},
+   "novas": [
+    "data_portaria",
+    "competencia_portaria"
+   ],
+   "faixa": {
+    "competencia_inicial": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_final": [
+     "1975-01-01",
+     null
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-sr": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "cnes-st": {
+   "renomeadas": {
+    "texto_competencia_publicacao_municipal": "data_publicacao_municipal",
+    "texto_competencia_publicacao_estadual": "data_publicacao_estadual",
+    "texto_competencia_acreditacao": "competencia_acreditacao"
+   },
+   "tipo": {
+    "data_publicacao_municipal": [
+     "string",
+     "date"
+    ],
+    "data_publicacao_estadual": [
+     "string",
+     "date"
+    ],
+    "competencia_acreditacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [],
+   "faixa": {
+    "data_publicacao_municipal": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_publicacao_estadual": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_expedicao_alvara": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "competencia_acreditacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_avaliacao_pnass": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_ultima_atualizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "pce": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "po": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "competencia_tratamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_tratamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "resp": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento_mae": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_sintoma": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ultrassom": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transfontanela": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_tomografia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ressonancia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ultima_alteracao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-ab": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao",
+    "bariatrica_texto_data_cirurgia_2": "bariatrica_data_cirurgia_2"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ],
+    "bariatrica_data_cirurgia_2": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cirurgia": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "bariatrica_data_cirurgia_2": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-abo": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao",
+    "bariatrica_texto_data_cirurgia_2": "bariatrica_data_cirurgia_2"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ],
+    "bariatrica_data_cirurgia_2": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia_apac": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cirurgia": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "bariatrica_data_cirurgia_2": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-acf": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-ad": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-am": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-an": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeira_dialise": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-aq": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_identificacao_patologica": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento_anterior_1": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento_anterior_2": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento_anterior_3": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-ar": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao",
+    "radio_texto_data_inicio_tratamento_anterior_1": "radio_data_inicio_tratamento_anterior_1"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ],
+    "radio_data_inicio_tratamento_anterior_1": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_identificacao_patologica": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "radio_data_inicio_tratamento_anterior_1": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento_anterior_2": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento_anterior_3": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_tratamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_area_1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_area_2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_area_3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_fim_area_1": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_area_2": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_area_3": [
+     "1975-01-01",
+     null
+    ]
+   },
+   "removidas": []
+  },
+  "sia-atd": {
+   "renomeadas": {
+    "texto_data_solicitacao": "data_solicitacao"
+   },
+   "tipo": {
+    "data_solicitacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inicio_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_fim_validade": [
+     "1975-01-01",
+     null
+    ],
+    "data_ocorrencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_solicitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeira_dialise": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio_dialise_clinica": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-pa": {
+   "renomeadas": {
+    "texto_competencia_referencia": "competencia_referencia",
+    "texto_competencia_processamento": "competencia_processamento"
+   },
+   "tipo": {
+    "competencia_referencia": [
+     "string",
+     "date"
+    ],
+    "competencia_processamento": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_anos"
+   ],
+   "faixa": {
+    "competencia_referencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_processamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_movimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_realizacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sia-ps": {
+   "renomeadas": {
+    "data_motivo_saida": "texto_data_motivo_saida"
+   },
+   "tipo": {
+    "texto_data_motivo_saida": [
+     "date",
+     "string"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos",
+    "data_motivo_saida"
+   ],
+   "faixa": {
+    "competencia_processamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_inicio_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_fim_atendimento": [
+     "1975-01-01",
+     null
+    ],
+    "data_inicio_periodo": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_fim_periodo": [
+     "1975-01-01",
+     null
+    ]
+   },
+   "removidas": []
+  },
+  "sia-sad": {
+   "renomeadas": {
+    "data_motivo_saida": "texto_data_motivo_saida"
+   },
+   "tipo": {
+    "texto_data_motivo_saida": [
+     "date",
+     "string"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos",
+    "data_motivo_saida"
+   ],
+   "faixa": {
+    "competencia_processamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "competencia_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_inicio_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_fim_atendimento": [
+     "1975-01-01",
+     null
+    ],
+    "data_inicio_periodo": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_fim_periodo": [
+     "1975-01-01",
+     null
+    ]
+   },
+   "removidas": []
+  },
+  "sih-er": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "data_internacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sih-rd": {
+   "renomeadas": {
+    "texto_data_autorizacao_gestor": "data_autorizacao_gestor"
+   },
+   "tipo": {
+    "data_autorizacao_gestor": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_internacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao_gestor": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sih-rj": {
+   "renomeadas": {
+    "texto_data_autorizacao_gestor": "data_autorizacao_gestor"
+   },
+   "tipo": {
+    "data_autorizacao_gestor": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_internacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_autorizacao_gestor": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sih-sp": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "data_internacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_saida": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-do-cid09": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "data_registro_legado",
+    "data_obito_legado",
+    "data_nascimento_legado",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {},
+   "removidas": []
+  },
+  "sim-do-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado",
+    "texto_data_registro_cartorio": "data_registro_cartorio"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ],
+    "data_registro_cartorio": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-doext-cid09": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "data_registro_legado",
+    "data_obito_legado",
+    "data_nascimento_legado",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {},
+   "removidas": []
+  },
+  "sim-doext-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado",
+    "texto_data_registro_cartorio": "data_registro_cartorio"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ],
+    "data_registro_cartorio": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-dofet-cid09": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "data_registro_legado",
+    "data_obito_legado",
+    "data_nascimento_legado",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {},
+   "removidas": []
+  },
+  "sim-dofet-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado",
+    "texto_data_registro_cartorio": "data_registro_cartorio"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ],
+    "data_registro_cartorio": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-doinf-cid09": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [
+    "data_registro_legado",
+    "data_obito_legado",
+    "data_nascimento_legado",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {},
+   "removidas": []
+  },
+  "sim-doinf-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado",
+    "texto_data_registro_cartorio": "data_registro_cartorio"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ],
+    "data_registro_cartorio": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-domat-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado",
+    "texto_data_registro_cartorio": "data_registro_cartorio"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ],
+    "data_registro_cartorio": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sim-dorext-cid10": {
+   "renomeadas": {
+    "texto_data_atestado": "data_atestado"
+   },
+   "tipo": {
+    "data_atestado": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_obito",
+    "data_nascimento",
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_atestado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro_investigacao_infantil": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_conclusao_caso": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-acbi": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_acid": "data_acid"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_acid": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_acid": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-acgr": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_acid": "data_acid",
+    "texto_data_atende": "data_atende"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_acid": [
+     "string",
+     "date"
+    ],
+    "data_atende": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_acid": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_atende": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-aida": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_confirm": "data_confirm",
+    "texto_data_rapido": "data_rapido"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_confirm": [
+     "string",
+     "date"
+    ],
+    "data_rapido": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_confirm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_rapido": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-aidc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_tria_11": "data_tria_11",
+    "texto_data_pcr_1": "data_pcr_1",
+    "texto_data_pcr_2": "data_pcr_2",
+    "texto_data_pcr_3": "data_pcr_3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_tria_11": [
+     "string",
+     "date"
+    ],
+    "data_pcr_1": [
+     "string",
+     "date"
+    ],
+    "data_pcr_2": [
+     "string",
+     "date"
+    ],
+    "data_pcr_3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_tria_11": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-anim": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-antr": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_vencim": "data_vencim",
+    "texto_data_vac_1": "data_vac_1",
+    "texto_data_vac_2": "data_vac_2",
+    "texto_data_vac_3": "data_vac_3",
+    "texto_data_vac_4": "data_vac_4",
+    "texto_data_vac_5": "data_vac_5",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_vencim": [
+     "string",
+     "date"
+    ],
+    "data_vac_1": [
+     "string",
+     "date"
+    ],
+    "data_vac_2": [
+     "string",
+     "date"
+    ],
+    "data_vac_3": [
+     "string",
+     "date"
+    ],
+    "data_vac_4": [
+     "string",
+     "date"
+    ],
+    "data_vac_5": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vencim": [
+     "1975-01-01",
+     null
+    ],
+    "data_vac_1": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vac_2": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vac_3": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vac_4": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vac_5": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-botu": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_ali1col": "data_ali1col",
+    "texto_data_ali2col": "data_ali2col",
+    "texto_data_colout": "data_colout",
+    "texto_data_liquor": "data_liquor",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_trnasrm": "data_trnasrm",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_ali1col": [
+     "string",
+     "date"
+    ],
+    "data_ali2col": [
+     "string",
+     "date"
+    ],
+    "data_colout": [
+     "string",
+     "date"
+    ],
+    "data_liquor": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_trnasrm": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ali1col": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ali2col": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_colout": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_liquor": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_trnasrm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-canc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_trnasrm": "data_trnasrm",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_trnasrm": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_trnasrm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-chag": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_col_dir": "data_col_dir",
+    "texto_data_col_ind": "data_col_ind",
+    "texto_data_col_s1": "data_col_s1",
+    "texto_data_col_s2": "data_col_s2",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_col_dir": [
+     "string",
+     "date"
+    ],
+    "data_col_ind": [
+     "string",
+     "date"
+    ],
+    "data_col_s1": [
+     "string",
+     "date"
+    ],
+    "data_col_s2": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_dir": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_ind": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_s1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_s2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-chik": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_chik_s1": "data_chik_s1",
+    "texto_data_chik_s2": "data_chik_s2",
+    "texto_data_prnt": "data_prnt",
+    "texto_data_soro": "data_soro",
+    "texto_data_ns1": "data_ns1",
+    "texto_data_viral": "data_viral",
+    "texto_data_pcr": "data_pcr",
+    "texto_data_interna": "data_interna",
+    "texto_data_alrm": "data_alrm",
+    "texto_data_grav": "data_grav"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_chik_s1": [
+     "string",
+     "date"
+    ],
+    "data_chik_s2": [
+     "string",
+     "date"
+    ],
+    "data_prnt": [
+     "string",
+     "date"
+    ],
+    "data_soro": [
+     "string",
+     "date"
+    ],
+    "data_ns1": [
+     "string",
+     "date"
+    ],
+    "data_viral": [
+     "string",
+     "date"
+    ],
+    "data_pcr": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_alrm": [
+     "string",
+     "date"
+    ],
+    "data_grav": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_chik_s1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_chik_s2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_prnt": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ns1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_viral": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_alrm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_grav": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-cole": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_atendim": "data_atendim",
+    "texto_data_interna": "data_interna",
+    "texto_data_coleta": "data_coleta",
+    "texto_data_desc1": "data_desc1",
+    "texto_data_desc2": "data_desc2",
+    "texto_data_desc3": "data_desc3",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_atendim": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_coleta": [
+     "string",
+     "date"
+    ],
+    "data_desc1": [
+     "string",
+     "date"
+    ],
+    "data_desc2": [
+     "string",
+     "date"
+    ],
+    "data_desc3": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_atendim": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_coleta": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-coqu": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_ult_dos": "data_ult_dos",
+    "texto_data_catarra": "data_catarra",
+    "texto_data_interna": "data_interna",
+    "texto_data_adm_ant": "data_adm_ant",
+    "texto_data_coleta": "data_coleta"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_ult_dos": [
+     "string",
+     "date"
+    ],
+    "data_catarra": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_adm_ant": [
+     "string",
+     "date"
+    ],
+    "data_coleta": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ult_dos": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_catarra": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_adm_ant": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_coleta": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-deng": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_dose": "data_dose",
+    "texto_data_febre": "data_febre",
+    "texto_data_choque": "data_choque",
+    "texto_data_interna": "data_interna",
+    "texto_data_col_hem": "data_col_hem",
+    "texto_data_col_plq": "data_col_plq",
+    "texto_data_col_he2": "data_col_he2",
+    "texto_data_col_pl2": "data_col_pl2",
+    "texto_data_soro1": "data_soro1",
+    "texto_data_soro2": "data_soro2",
+    "texto_data_soror1": "data_soror1",
+    "texto_data_soror2": "data_soror2",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_chik_s1": "data_chik_s1",
+    "texto_data_chik_s2": "data_chik_s2",
+    "texto_data_prnt": "data_prnt",
+    "texto_data_soro": "data_soro",
+    "texto_data_ns1": "data_ns1",
+    "texto_data_viral": "data_viral",
+    "texto_data_pcr": "data_pcr",
+    "texto_data_alrm": "data_alrm",
+    "texto_data_grav": "data_grav"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_dose": [
+     "string",
+     "date"
+    ],
+    "data_febre": [
+     "string",
+     "date"
+    ],
+    "data_choque": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_col_hem": [
+     "string",
+     "date"
+    ],
+    "data_col_plq": [
+     "string",
+     "date"
+    ],
+    "data_col_he2": [
+     "string",
+     "date"
+    ],
+    "data_col_pl2": [
+     "string",
+     "date"
+    ],
+    "data_soro1": [
+     "string",
+     "date"
+    ],
+    "data_soro2": [
+     "string",
+     "date"
+    ],
+    "data_soror1": [
+     "string",
+     "date"
+    ],
+    "data_soror2": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_chik_s1": [
+     "string",
+     "date"
+    ],
+    "data_chik_s2": [
+     "string",
+     "date"
+    ],
+    "data_prnt": [
+     "string",
+     "date"
+    ],
+    "data_soro": [
+     "string",
+     "date"
+    ],
+    "data_ns1": [
+     "string",
+     "date"
+    ],
+    "data_viral": [
+     "string",
+     "date"
+    ],
+    "data_pcr": [
+     "string",
+     "date"
+    ],
+    "data_alrm": [
+     "string",
+     "date"
+    ],
+    "data_grav": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_dose": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_febre": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_choque": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_hem": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_plq": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_he2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_pl2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soro1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soro2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soror1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soror2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_chik_s1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_chik_s2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_prnt": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_soro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ns1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_viral": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_alrm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_grav": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-derm": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-dift": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-espo": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_ini_epi": "data_ini_epi"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_ini_epi": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ini_epi": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-esqu": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_copro": "data_copro",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_resu3": "data_resu3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_copro": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_resu3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_copro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_resu3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-exan": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_dose_n": "data_dose_n",
+    "texto_data_inicio": "data_inicio",
+    "texto_data_febre": "data_febre",
+    "texto_data_interna": "data_interna",
+    "texto_data_col_1": "data_col_1",
+    "texto_data_col_2": "data_col_2",
+    "texto_data_desc1": "data_desc1",
+    "texto_data_desc2": "data_desc2",
+    "texto_data_desc3": "data_desc3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_dose_n": [
+     "string",
+     "date"
+    ],
+    "data_inicio": [
+     "string",
+     "date"
+    ],
+    "data_febre": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_col_1": [
+     "string",
+     "date"
+    ],
+    "data_col_2": [
+     "string",
+     "date"
+    ],
+    "data_desc1": [
+     "string",
+     "date"
+    ],
+    "data_desc2": [
+     "string",
+     "date"
+    ],
+    "data_desc3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_dose_n": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inicio": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_febre": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-fmac": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_coleta": "data_coleta",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_coleta": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_coleta": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-ftif": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_atende": "data_atende",
+    "texto_data_hemo1": "data_hemo1",
+    "texto_data_hemo2": "data_hemo2",
+    "texto_data_hemo3": "data_hemo3",
+    "texto_data_uro": "data_uro",
+    "texto_data_uro2": "data_uro2",
+    "texto_data_uro3": "data_uro3",
+    "texto_data_copro1": "data_copro1",
+    "texto_data_copro2": "data_copro2",
+    "texto_data_copro3": "data_copro3",
+    "texto_data_outr1": "data_outr1",
+    "texto_data_outr2": "data_outr2",
+    "texto_data_outr3": "data_outr3",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_desc1": "data_desc1",
+    "texto_data_desc2": "data_desc2",
+    "texto_data_desc3": "data_desc3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_atende": [
+     "string",
+     "date"
+    ],
+    "data_hemo1": [
+     "string",
+     "date"
+    ],
+    "data_hemo2": [
+     "string",
+     "date"
+    ],
+    "data_hemo3": [
+     "string",
+     "date"
+    ],
+    "data_uro": [
+     "string",
+     "date"
+    ],
+    "data_uro2": [
+     "string",
+     "date"
+    ],
+    "data_uro3": [
+     "string",
+     "date"
+    ],
+    "data_copro1": [
+     "string",
+     "date"
+    ],
+    "data_copro2": [
+     "string",
+     "date"
+    ],
+    "data_copro3": [
+     "string",
+     "date"
+    ],
+    "data_outr1": [
+     "string",
+     "date"
+    ],
+    "data_outr2": [
+     "string",
+     "date"
+    ],
+    "data_outr3": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_desc1": [
+     "string",
+     "date"
+    ],
+    "data_desc2": [
+     "string",
+     "date"
+    ],
+    "data_desc3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_atende": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_hemo1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_hemo2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_hemo3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_uro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_uro2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_uro3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_copro1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_copro2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_copro3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_outr1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_outr2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_outr3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hans": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_noti_at": "data_noti_at"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_noti_at": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_noti_at": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hant": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_atendimento_clinico": "data_atendimento_clinico",
+    "texto_data_internacao_tratamento": "data_internacao_tratamento",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_col_igm": "data_col_igm",
+    "texto_data_rtpcr": "data_rtpcr",
+    "texto_data_evoluc": "data_evoluc",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_trnasrs": "data_trnasrs",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_atendimento_clinico": [
+     "string",
+     "date"
+    ],
+    "data_internacao_tratamento": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_col_igm": [
+     "string",
+     "date"
+    ],
+    "data_rtpcr": [
+     "string",
+     "date"
+    ],
+    "data_evoluc": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_trnasrs": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_atendimento_clinico": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_internacao_tratamento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col_igm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_rtpcr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_evoluc": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_trnasrs": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hepa": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_acident": "data_acident",
+    "texto_data_coleta": "data_coleta"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_acident": [
+     "string",
+     "date"
+    ],
+    "data_coleta": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_acident": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_coleta": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hiva": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_confirm": "data_confirm",
+    "texto_data_rapido": "data_rapido"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_confirm": [
+     "string",
+     "date"
+    ],
+    "data_rapido": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_confirm": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_rapido": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hivc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_tria_11": "data_tria_11",
+    "texto_data_pcr_1": "data_pcr_1",
+    "texto_data_pcr_2": "data_pcr_2",
+    "texto_data_pcr_3": "data_pcr_3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_tria_11": [
+     "string",
+     "date"
+    ],
+    "data_pcr_1": [
+     "string",
+     "date"
+    ],
+    "data_pcr_2": [
+     "string",
+     "date"
+    ],
+    "data_pcr_3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_tria_11": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr_3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hive": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-hivg": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-iexo": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-leiv": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_deslc1": "data_deslc1",
+    "texto_data_deslc2": "data_deslc2",
+    "texto_data_deslc3": "data_deslc3",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_deslc1": [
+     "string",
+     "date"
+    ],
+    "data_deslc2": [
+     "string",
+     "date"
+    ],
+    "data_deslc3": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_deslc1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_deslc2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_deslc3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-lept": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_atendimento_clinico": "data_atendimento_clinico",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_pcr": "data_pcr",
+    "texto_data_risco1": "data_risco1",
+    "texto_data_risco2": "data_risco2",
+    "texto_data_risco3": "data_risco3",
+    "texto_data_risco4": "data_risco4"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_atendimento_clinico": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_pcr": [
+     "string",
+     "date"
+    ],
+    "data_risco1": [
+     "string",
+     "date"
+    ],
+    "data_risco2": [
+     "string",
+     "date"
+    ],
+    "data_risco3": [
+     "string",
+     "date"
+    ],
+    "data_risco4": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_atendimento_clinico": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_pcr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_risco1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_risco2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_risco3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_risco4": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-lerd": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-ltan": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_inic_tr": "data_inic_tr",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_desc1": "data_desc1",
+    "texto_data_desc2": "data_desc2",
+    "texto_data_desc3": "data_desc3"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_inic_tr": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_desc1": [
+     "string",
+     "date"
+    ],
+    "data_desc2": [
+     "string",
+     "date"
+    ],
+    "data_desc3": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_inic_tr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_desc3": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-mala": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_investigacao_anterior": "data_investigacao_anterior",
+    "texto_data_obito_conclusao": "data_obito_conclusao",
+    "texto_data_encerramento_conclusao": "data_encerramento_conclusao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_investigacao_anterior": [
+     "string",
+     "date"
+    ],
+    "data_obito_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_encerramento_conclusao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao_anterior": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento_conclusao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-meni": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-ment": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-ntra": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-pair": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-pest": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_s1": "data_s1",
+    "texto_data_s2": "data_s2",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_s1": [
+     "string",
+     "date"
+    ],
+    "data_s2": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_s1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_s2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-pfan": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-pneu": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-raiv": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_expo": "data_expo",
+    "texto_data_tr_rab": "data_tr_rab",
+    "texto_data_interna": "data_interna",
+    "texto_data_r_tra": "data_r_tra",
+    "texto_data_vac1": "data_vac1",
+    "texto_data_vac_ult": "data_vac_ult",
+    "texto_data_apli_so": "data_apli_so",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_expo": [
+     "string",
+     "date"
+    ],
+    "data_tr_rab": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_r_tra": [
+     "string",
+     "date"
+    ],
+    "data_vac1": [
+     "string",
+     "date"
+    ],
+    "data_vac_ult": [
+     "string",
+     "date"
+    ],
+    "data_apli_so": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_expo": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_tr_rab": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_r_tra": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_vac1": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vac_ult": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_apli_so": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-rota": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_1vac": "data_1vac",
+    "texto_data_2vac": "data_2vac",
+    "texto_data_vop": "data_vop",
+    "texto_data_fezes": "data_fezes",
+    "texto_data_envio": "data_envio",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_1vac": [
+     "string",
+     "date"
+    ],
+    "data_2vac": [
+     "string",
+     "date"
+    ],
+    "data_vop": [
+     "string",
+     "date"
+    ],
+    "data_fezes": [
+     "string",
+     "date"
+    ],
+    "data_envio": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_1vac": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_2vac": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_vop": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_fezes": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_envio": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-sdta": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-sifa": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-sifc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-sifg": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-src": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_col1": "data_col1",
+    "texto_data_col2": "data_col2",
+    "texto_data_col3": "data_col3",
+    "texto_data_vacina": "data_vacina",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_col1": [
+     "string",
+     "date"
+    ],
+    "data_col2": [
+     "string",
+     "date"
+    ],
+    "data_col3": [
+     "string",
+     "date"
+    ],
+    "data_vacina": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col1": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col2": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_col3": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_vacina": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-teta": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_ult_dos": "data_ult_dos",
+    "texto_data_interna": "data_interna",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_ult_dos": [
+     "string",
+     "date"
+    ],
+    "data_interna": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ult_dos": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_interna": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-tetn": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_1_dose": "data_1_dose",
+    "texto_data_2_dose": "data_2_dose",
+    "texto_data_3_dose": "data_3_dose",
+    "texto_data_reforco": "data_reforco",
+    "texto_data_trismo": "data_trismo",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_1_dose": [
+     "string",
+     "date"
+    ],
+    "data_2_dose": [
+     "string",
+     "date"
+    ],
+    "data_3_dose": [
+     "string",
+     "date"
+    ],
+    "data_reforco": [
+     "string",
+     "date"
+    ],
+    "data_trismo": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_1_dose": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_2_dose": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_3_dose": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_reforco": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_trismo": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-toxc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-toxg": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-trac": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-tube": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual",
+    "texto_data_inic_tr": "data_inic_tr",
+    "texto_data_noti_at": "data_noti_at",
+    "texto_data_mudanca": "data_mudanca"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ],
+    "data_inic_tr": [
+     "string",
+     "date"
+    ],
+    "data_noti_at": [
+     "string",
+     "date"
+    ],
+    "data_mudanca": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_diagnostico": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_inic_tr": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_noti_at": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_mudanca": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-varc": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-viol": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao",
+    "texto_data_ocor": "data_ocor",
+    "texto_data_transferencia_unidade": "data_transferencia_unidade",
+    "texto_data_transferencia_distrito_municipal": "data_transferencia_distrito_municipal",
+    "texto_data_transferencia_secretaria_municipal": "data_transferencia_secretaria_municipal",
+    "texto_data_transferencia_regional_municipal": "data_transferencia_regional_municipal",
+    "texto_data_transferencia_regional_saude": "data_transferencia_regional_saude",
+    "texto_data_transferencia_secretaria_estadual": "data_transferencia_secretaria_estadual"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ],
+    "data_ocor": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_unidade": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_municipal": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_regional_saude": [
+     "string",
+     "date"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ocor": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_unidade": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_distrito_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_municipal": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_regional_saude": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_transferencia_secretaria_estadual": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinan-zika": {
+   "renomeadas": {
+    "texto_data_notificacao": "data_notificacao"
+   },
+   "tipo": {
+    "data_notificacao": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "idade_unidade",
+    "idade_quantidade",
+    "idade_anos"
+   ],
+   "faixa": {
+    "data_notificacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_primeiros_sintomas": [
+     "1900-01-01",
+     "geracao"
+    ],
+    "data_investigacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_obito": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_encerramento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_digitacao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinasc-dn": {
+   "renomeadas": {
+    "texto_data_nascimento_mae": "data_nascimento_mae"
+   },
+   "tipo": {
+    "faixa_consultas_pre_natal": [
+     "int32",
+     "string"
+    ],
+    "data_nascimento_mae": [
+     "string",
+     "date"
+    ]
+   },
+   "novas": [
+    "data_registro_cartorio_legado",
+    "data_nascimento_legado",
+    "data_nascimento"
+   ],
+   "faixa": {
+    "data_registro_cartorio": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original_legado": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento_mae": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_ultima_menstruacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_declaracao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sinasc-dnex": {
+   "renomeadas": {},
+   "tipo": {
+    "faixa_consultas_pre_natal": [
+     "int32",
+     "string"
+    ]
+   },
+   "novas": [],
+   "faixa": {
+    "data_nascimento": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_cadastro": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_original": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_nascimento_mae": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "data_ultima_menstruacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_declaracao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "siscolo-cc": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "siscolo-hc": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "data_nascimento_paciente": [
+     "1850-01-01",
+     "geracao"
+    ],
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_exame_histopatologico": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_recebimento_histopatologico": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sismama-cm": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sismama-hm": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "competencia": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  },
+  "sisprenatal-pn": {
+   "renomeadas": {},
+   "tipo": {},
+   "novas": [],
+   "faixa": {
+    "data_atendimento": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_ultima_menstruacao": [
+     "1975-01-01",
+     "geracao"
+    ],
+    "data_provavel_parto": [
+     "1975-01-01",
+     null
+    ],
+    "data_inclusao": [
+     "1975-01-01",
+     "geracao"
+    ]
+   },
+   "removidas": []
+  }
+ }
+}

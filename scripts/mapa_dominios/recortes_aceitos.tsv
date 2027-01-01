@@ -1,0 +1,13 @@
+# Recortes (``dominio_posicao``/``dominio_tamanho``) que descartam parte do valor e foram
+# conferidos. Saída examinada: tests/fixtures/dominios/recortes.tsv, com os valores brutos
+# ao lado do rótulo (ver scripts/conferir_dominios.py). Padrões no estilo do fnmatch.
+dataset	coluna	dominio	recorte	motivo
+*	cid_*	dominio-*/cid*	1:3	a tabela numera a categoria (três caracteres) e o dado traz a subcategoria: o rótulo é o da categoria; 0000 vira 000, sem rótulo
+sim-*	cid_causa_basica	dominio-sim/dpremat1	1:3	lista de causas por categoria da CID: o quarto caractere não muda a lista
+cih*	cid_diagnostico_principal	dominio-cih/idb_d14_cid10	1:3	lista de causas por categoria da CID
+*	*municipio*	dominio-*/municbr	1:6	o sétimo dígito é o verificador do IBGE, que a tabela não traz
+sim-dorext-cid10	codigo_instituicao	dominio-sim/municbr	4:6	o código da instituição leva o município do 4º ao 9º caractere
+sinan-*	*	dominio-sinan/anos	1:4	ano da data ou da semana epidemiológica
+sinan-*	semana_epidemiologica_*	dominio-sinan/semanaep	5:2	semana dentro de AAAASS
+sinan-cole	nome_munic_h	dominio-sinan/uf*	1:2	UF pelos dois primeiros dígitos do código do município (3 linhas)
+sinan-hepa	forma	dominio-sinan/hepagcrnet	2:1	o dado traz o código com zero à esquerda (01 a 04; 99 é ignorado) e a tabela o numera com um dígito

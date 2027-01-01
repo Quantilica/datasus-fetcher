@@ -26,7 +26,7 @@ dataset:
     particoes:
     - ano
     chave: []
-    colunas: 132
+    colunas: 134
   unidades_de_medida: null
   dados_pessoais:
   - coluna: ano_nasc
@@ -131,7 +131,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 |---|---|---|---|---|---|
 | `tipo_notificacao` | `TP_NOT` | texto | Tipo de Notificação. Identifica o tipo da notificação. | — | — |
 | `codigo_agravo` | `ID_AGRAVO` | texto | Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;. | — | — |
-| `texto_data_notificacao` | `DT_NOTIFIC` | texto | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
+| `data_notificacao` | `DT_NOTIFIC` | data | Data da Notificação. Data de preenchimento da ficha de notificação. | — | — |
 | `semana_epidemiologica_notificacao` | `SEM_NOT` | texto | Semana epidemiológic a da notificação (campo interno). | — | — |
 | `ano_notificacao` | `NU_ANO` | inteiro | (campo interno). Ano da notificação. | — | — |
 | `codigo_uf_notificacao` | `SG_UF_NOT` | texto | UF de Notificação. Sigla da Unidade Federativa onde está localizada a unidade de saúde (ou outra fonte notificadora) que realizou a notificação. A sigla é uma variável que está associada ao código na tabela. | — | — |
@@ -142,6 +142,9 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `semana_epidemiologica_primeiros_sintomas` | `SEM_PRI` | texto | Semana epidemiológic a dos primeiros sintomas/ diagnósticos. (campo interno). | — | — |
 | `ano_nascimento` | `ANO_NASC` | inteiro | Ano de nascimento do paciente (campo do SINAN-Windows) (inferido do nome do campo; sem definição na documentação oficial consultada). | — | — |
 | `codigo_idade` | `NU_IDADE_N` | texto | Idade. A composição da variável obedece o seguinte critério: 1o. | — | — |
+| `idade_unidade` | `IDADE_UNIDADE` | texto | Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível. | — | — |
+| `idade_quantidade` | `IDADE_QUANTIDADE` | inteiro | Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível. | — | — |
+| `idade_anos` | `IDADE_ANOS` | inteiro | Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível. | anos | — |
 | `sexo` | `CS_SEXO` | texto | Sexo. M- Masculino F- Feminino I- Ignorado. | — | — |
 | `codigo_gestante` | `CS_GESTANT` | texto | Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado. | — | — |
 | `codigo_raca_cor` | `CS_RACA` | texto | Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia). | — | — |
@@ -174,47 +177,47 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `comp_out` | `COMP_OUT` | texto | Complicações Outras. | — | — |
 | `comp_out_d` | `COMP_OUT_D` | texto | Complicações Se Outras, especificar. _outro. | — | — |
 | `atendiment` | `ATENDIMENT` | texto | Tipo de atendimento. Tipo de atendimento recebido pelo paciente em decorrência da suspeita de febre tifóide. | — | — |
-| `texto_data_atende` | `DT_ATENDE` | texto | Data do atendimento. | — | — |
+| `data_atende` | `DT_ATENDE` | data | Data do atendimento. | — | — |
 | `codigo_uf_hospital` | `UF_HOSPITAL` | texto | UF do hospital de internação (coluna `UF` da fonte, renomeada pelo conversor porque `uf` é coluna do lake). | — | — |
 | `campo_municipio` | `MUNICIPIO` | texto | Município do hospital. | — | — |
 | `sangue` | `SANGUE` | texto | Material coletado Sangue. ado_sangue. | — | — |
 | `fezes` | `FEZES` | texto | Material coletado Fezes. ado_fezes. | — | — |
 | `urina` | `URINA` | texto | Material coletado Urina. ado_medular. | — | — |
 | `antibiotic` | `ANTIBIOTIC` | texto | Uso de antibiótico antes da coleta do material. o. | — | — |
-| `texto_data_hemo1` | `DT_HEMO1` | texto | Hemocultura Data da 1ª Coleta. coleta_1. | — | — |
+| `data_hemo1` | `DT_HEMO1` | data | Hemocultura Data da 1ª Coleta. coleta_1. | — | — |
 | `hemo_r1` | `HEMO_R1` | texto | Hemocultura Resultado da 1° coleta. resultado_1. | — | — |
 | `hemo_d_1` | `HEMO_D_1` | texto | Hemocultura Resultado da 1° coleta Especificar. resultado_1. | — | — |
-| `texto_data_hemo2` | `DT_HEMO2` | texto | Hemocultura Data da 2ª Coleta. coleta_2. | — | — |
+| `data_hemo2` | `DT_HEMO2` | data | Hemocultura Data da 2ª Coleta. coleta_2. | — | — |
 | `hemo_r2` | `HEMO_R2` | texto | Hemocultura Resultado da 2° coleta. resultado_2. | — | — |
 | `hemo_d_2` | `HEMO_D_2` | texto | Hemocultura Resultado da 2° coleta Especificar. resultado_2. | — | — |
-| `texto_data_hemo3` | `DT_HEMO3` | texto | Hemocultura Data da 3ª Coleta. coleta_3. | — | — |
+| `data_hemo3` | `DT_HEMO3` | data | Hemocultura Data da 3ª Coleta. coleta_3. | — | — |
 | `hemo_r3` | `HEMO_R3` | texto | Hemocultura Resultado da 3° coleta. resultado_3. | — | — |
 | `hemo_d_3` | `HEMO_D_3` | texto | Hemocultura Resultado da 3° coleta Especificar. resultado_3. | — | — |
-| `texto_data_uro` | `DT_URO` | texto | Urocultura Data da 1ª Coleta. coleta_1. | — | — |
+| `data_uro` | `DT_URO` | data | Urocultura Data da 1ª Coleta. coleta_1. | — | — |
 | `uro_r1` | `URO_R1` | texto | Urocultura Resultado da 1°coleta. esultado_1. | — | — |
 | `uro_d` | `URO_D` | texto | Urocultura Resultado da 1°coleta Especificar. Ds_mielocultura _resultado_1. | — | — |
-| `texto_data_uro2` | `DT_URO2` | texto | Urocultura Data da 2ª Coleta. Dt_mielocultura _coleta_2. | — | — |
+| `data_uro2` | `DT_URO2` | data | Urocultura Data da 2ª Coleta. Dt_mielocultura _coleta_2. | — | — |
 | `uro_r2` | `URO_R2` | texto | Urocultura Resultado da 2° coleta. tp_ mielocultura_res ultado_2. | — | — |
 | `uro_d_2` | `URO_D_2` | texto | Urocultura Resultado da 2° coleta Especificar. ds_ mielocultura_res ultado_2. | — | — |
-| `texto_data_uro3` | `DT_URO3` | texto | Urocultura Data da 3ª Coleta. _coleta_3. | — | — |
+| `data_uro3` | `DT_URO3` | data | Urocultura Data da 3ª Coleta. _coleta_3. | — | — |
 | `uro_r3` | `URO_R3` | texto | Urocultura Resultado da 3° coleta. tp_ mielocultura_res ultado_3. | — | — |
 | `uro_d_3` | `URO_D_3` | texto | Urocultura Resultado da 3° coleta Especificar. resultado_3. | — | — |
-| `texto_data_copro1` | `DT_COPRO1` | texto | Coprocultura data da 1° coleta. coleta_1. | — | — |
+| `data_copro1` | `DT_COPRO1` | data | Coprocultura data da 1° coleta. coleta_1. | — | — |
 | `copro_r1` | `COPRO_R1` | texto | Coprocultura Resultado da 1° coleta. resultado_1. | — | — |
 | `copro_d_1` | `COPRO_D_1` | texto | Coprocultura Resultado da 1° coleta Especificar. resultado_1. | — | — |
-| `texto_data_copro2` | `DT_COPRO2` | texto | Coprocultura data da 2° coleta. coleta_2. | — | — |
+| `data_copro2` | `DT_COPRO2` | data | Coprocultura data da 2° coleta. coleta_2. | — | — |
 | `copro_r2` | `COPRO_R2` | texto | Coprocultura Resultado da 2° coleta. resultado_2. | — | — |
 | `copro_d_2` | `COPRO_D_2` | texto | Coprocultura Resultado da 2° coleta Especificar. resultado_2. | — | — |
-| `texto_data_copro3` | `DT_COPRO3` | texto | Coprocultura Data da 3ª Coleta. coleta_3. | — | — |
+| `data_copro3` | `DT_COPRO3` | data | Coprocultura Data da 3ª Coleta. coleta_3. | — | — |
 | `copro_r3` | `COPRO_R3` | texto | Coprocultura Resultado da 3° coleta. resultado_3. | — | — |
 | `copro_d_3` | `COPRO_D_3` | texto | Coprocultura Resultado da 3° coleta Especificar. resultado_3. | — | — |
-| `texto_data_outr1` | `DT_OUTR1` | texto | Outro exame Data da 1ª Coleta. 1. | — | — |
+| `data_outr1` | `DT_OUTR1` | data | Outro exame Data da 1ª Coleta. 1. | — | — |
 | `outr_r1` | `OUTR_R1` | texto | Outro exame Resultado. do_1. | — | — |
 | `outr_d1` | `OUTR_D1` | texto | Outro exame Resultado Especificar. do_1. | — | — |
-| `texto_data_outr2` | `DT_OUTR2` | texto | Outro exame Data da 2ª Coleta. 2. | — | — |
+| `data_outr2` | `DT_OUTR2` | data | Outro exame Data da 2ª Coleta. 2. | — | — |
 | `outr_r2` | `OUTR_R2` | texto | Outro exame Resultado. do_2. | — | — |
 | `outr_d2` | `OUTR_D2` | texto | Outro exame Resultado Especificar. do_2. | — | — |
-| `texto_data_outr3` | `DT_OUTR3` | texto | Outro exame Data da 3ª Coleta. 3. | — | — |
+| `data_outr3` | `DT_OUTR3` | data | Outro exame Data da 3ª Coleta. 3. | — | — |
 | `outr_r3` | `OUTR_R3` | texto | Outro exame Resultado. do_3. | — | — |
 | `outr_d3` | `OUTR_D3` | texto | Outro exame Resultado Especificar. ds- outro_resultado_ 3. | — | — |
 | `clorafen` | `CLORAFEN` | texto | Antibióticos utilizados no tratamento Cloranfenicol. cloranfenicol. | — | — |
@@ -235,18 +238,18 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `data_obito` | `DT_OBITO` | data | Data do óbito. | — | — |
 | `data_encerramento` | `DT_ENCERRA` | data | Data do encerramento. Data do encerramento da investigação. | — | — |
 | `data_digitacao` | `DT_DIGITA` | data | Data de digitação. Data de Digitação da primeira inclusão da notificação no sistema. | — | — |
-| `texto_data_transferencia_unidade` | `DT_TRANSUS` | texto | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_distrito_municipal` | `DT_TRANSDM` | texto | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_municipal` | `DT_TRANSSM` | texto | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_municipal` | `DT_TRANSRM` | texto | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_regional_saude` | `DT_TRANSRS` | texto | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
-| `texto_data_transferencia_secretaria_estadual` | `DT_TRANSSE` | texto | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
+| `data_transferencia_unidade` | `DT_TRANSUS` | data | Data de transferência da unidade de saúde. Data de Transferência do registro da Unidade de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_distrito_municipal` | `DT_TRANSDM` | data | Data de transferência do distrito municipal. Data de Transferência do registro do Distrito Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_municipal` | `DT_TRANSSM` | data | Data de transferência da secretaria municipal de saúde. Data de Transferência do registro da secretaria municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_municipal` | `DT_TRANSRM` | data | Data de transferência da regional municipal. Data de Transferência do registro da Regional Municipal para do nível superior do sistema. | — | — |
+| `data_transferencia_regional_saude` | `DT_TRANSRS` | data | Data de transferência da regional de saúde. Data de Transferência do registro da Regional de Saúde para do nível superior do sistema. | — | — |
+| `data_transferencia_secretaria_estadual` | `DT_TRANSSE` | data | Data de transferência da secretaria estadual de saúde. Data de Transferência do registro da Secretaria Estadual para do nível superior do sistema. | — | — |
 | `numero_lote_vertical` | `NU_LOTE_V` | texto | Número do lote vertical. Descrever aqui a estrutura da composição do número do lote. | — | — |
 | `numero_lote_horizontal` | `NU_LOTE_H` | texto | Número do lote horizontal. | — | — |
 | `numero_lote_i` | `NU_LOTE_I` | texto | Transferência vertical da investigação. Descrever aqui a estrutura da composição do número do lote. | — | — |
-| `texto_data_desc1` | `DT_DESC1` | texto | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
-| `texto_data_desc2` | `DT_DESC2` | texto | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
-| `texto_data_desc3` | `DT_DESC3` | texto | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
+| `data_desc1` | `DT_DESC1` | data | Informações complementares e observações Data de deslocamento 1. informar data de deslocamento 1. | — | — |
+| `data_desc2` | `DT_DESC2` | data | Informações complementares e observações Data de deslocamento 2. informar data de deslocamento 2. | — | — |
+| `data_desc3` | `DT_DESC3` | data | Informações complementares e observações Data de deslocamento 3. informar data de deslocamento 3. | — | — |
 | `codigo_uf_des1` | `CO_UF_DES1` | texto | Informações complementares e observações UF deslocamento 1. 1. | — | — |
 | `codigo_uf_des2` | `CO_UF_DES2` | texto | Informações complementares e observações UF deslocamento 2. 2. | — | — |
 | `codigo_uf_des3` | `CO_UF_DES3` | texto | Informações complementares e. 3. | — | — |
@@ -272,6 +275,7 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Autóctone (`codigo_autoctone`) sem rótulo:** "Não" comparáveis: 201, 37,3% com infecção na residência; "Sim" ou "Não" com municípios diferentes: 277, 45,5% deles "Não". O `rotular` só liga a coluna com as três condições: no máximo 30% dos "Não" comparáveis (municípios de residência e de infecção preenchidos) com infecção na residência; pelo menos 90% de "Não" quando os municípios diferem; e 100 ou mais "Não" comparáveis. Os códigos seguem no dado. Para decidir autoctonia, compare `codigo_municipio_infeccao` com `codigo_municipio_residencia`.
 - o bloco laboratorial é organizado em 3 exames por material (hemocultura, urocultura, coprocultura e outros), que devem ser processados mediante "explodir" colunas por coluna de resultado; a validação do dicionário impede descartar casos com qualquer resultado *S. typhi* positivo — essa consistência deve ser preservada em pipelines; o histórico de contatos e portadores (`COPRO_R*`) é peça-chave para estudos de portador crônico; e o campo `ASSINTOMAT` marca portadores assintomáticos, que não devem ser contabilizados como casos de doença. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

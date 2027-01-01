@@ -26,7 +26,7 @@ dataset:
     - ano
     - mes
     chave: []
-    colunas: 210
+    colunas: 209
   unidades_de_medida: null
   dados_pessoais:
   - coluna: cod_cep
@@ -152,15 +152,15 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 | `codigo_agencia` | `CO_AGENC` | texto | Código da Agência do Estabelecimento. | — | — |
 | `numero_conta_corrente` | `C_CORREN` | texto | Código da Conta Corrente do Estabelecimento. | — | — |
 | `numero_contrato_municipal` | `CONTRATM` | texto | Número do contrato/convênio MUNICIPAL do vínculo com o SUS. | — | — |
-| `texto_competencia_publicacao_municipal` | `DT_PUBLM` | texto | Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM). | — | — |
+| `data_publicacao_municipal` | `DT_PUBLM` | data | Ano e Mês de publicação do contrato /convênio MUNICIPAL (AAAAMM). | — | — |
 | `numero_contrato_estadual` | `CONTRATE` | texto | Número do contrato/convênio ESTADUAL do vínculo com o SUS. | — | — |
-| `texto_competencia_publicacao_estadual` | `DT_PUBLE` | texto | Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM). | — | — |
+| `data_publicacao_estadual` | `DT_PUBLE` | data | Ano e Mês de publicação do contrato /convênio ESTADUAL (AAAAMM). | — | — |
 | `numero_alvara` | `ALVARA` | texto | Número do alvará. | — | — |
 | `data_expedicao_alvara` | `DT_EXPED` | data | Ano e Mês de da expedição do alvará (AAAAMM). | — | — |
 | `codigo_orgao_expedidor_alvara` | `ORGEXPED` | texto | Órgão expedidor do alvará, onde: 1-SES 2-SMS. | — | — |
 | `indicador_avaliado_acreditacao` | `AV_ACRED` | texto | Indica se o estabelecimento foi avaliado segundo o Manual de Acreditação Hospitalar do MS, onde: 1-Sim 2-Não. | — | — |
 | `codigo_classificacao_avaliacao` | `CLASAVAL` | texto | Classificação da avaliação do estabelecimento segundo o Manual de Acreditação Hospitalar do MS. | — | — |
-| `texto_competencia_acreditacao` | `DT_ACRED` | texto | Ano e Mês da Acreditação (AAAAMM). | — | — |
+| `competencia_acreditacao` | `DT_ACRED` | data | Ano e Mês da Acreditação (AAAAMM). | — | — |
 | `indicador_avaliado_pnass` | `AV_PNASS` | texto | Indica se o estabelecimento foi avaliado segundo o Programa Nacional de Serviços de Saúde - PNASS, onde: 1-Sim 2-Não. | — | — |
 | `competencia_avaliacao_pnass` | `DT_PNASS` | data | Ano e Mês da Avaliação PNASS (AAAAMM). | — | — |
 | `indicador_gestao_programa_1_estadual` | `GESPRG1E` | texto | Indicador se a gestão da atividade ATENÇÃO BÁSICA do Nível de Atenção AMBULATORIAL é ESTADUAL, onde: 1-sim 0-não. | — | — |

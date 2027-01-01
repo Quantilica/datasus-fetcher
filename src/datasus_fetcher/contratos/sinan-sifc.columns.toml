@@ -4,6 +4,7 @@
 id = "sinan-sifc"
 contract_version = 2
 colunas_extras = "erro"
+max_invalid_frac = 1.0
 
 [[coluna]]
 nome = "tipo_notificacao"
@@ -21,13 +22,17 @@ descricao = "Semana epidemiológic a da notificação (campo interno)."
 nome = "codigo_agravo"
 nome_na_fonte = ["ID_AGRAVO"]
 tipo = "string"
+dominio = "dominio-sinan/listcompnet4"
 chave_cruzamento = true
 descricao = "Agravo. Tabela de agravos do sistema com códigos (classificação internacional de doenças –CID 10) e nomes dos agravos classificados como notificação compulsória ( nacional, estadual ou municipal) e as síndromes ( febre hemorragia aguda;respiratória aguda; diarréia aguda; sanguinolenta;."
 
 [[coluna]]
-nome = "texto_data_notificacao"
+nome = "data_notificacao"
 nome_na_fonte = ["DT_NOTIFIC"]
-tipo = "string"
+tipo = "date"
+formato = ["ymd", "dmy"]
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data da Notificação. Data de preenchimento da ficha de notificação."
 
 [[coluna]]
@@ -47,6 +52,7 @@ descricao = "UF de Notificação. Sigla da Unidade Federativa onde está localiz
 nome = "codigo_municipio_notificacao"
 nome_na_fonte = ["ID_MUNICIP"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de Notificação."
 
@@ -61,6 +67,8 @@ nome = "data_diagnostico"
 nome_na_fonte = ["DT_DIAG"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1900-01-01"
+data_maxima = "geracao"
 descricao = "Data dos primeiros sintomas / Diagnóstico. Data dos primeiros sintomas do caso de agravo agudo. Data do diagnóstico do caso de agravo crônico e DRTs Data do acidente nos acidentes da saúde do trabalhador."
 
 [[coluna]]
@@ -76,27 +84,56 @@ tipo = "string"
 descricao = "Idade. A composição da variável obedece o seguinte critério: 1o."
 
 [[coluna]]
+nome = "idade_unidade"
+nome_na_fonte = ["IDADE_UNIDADE"]
+tipo = "string"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Unidade da idade (`minutos`, `horas`, `dias`, `meses` ou `anos`), derivada de `NU_IDADE_N`; nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_quantidade"
+nome_na_fonte = ["IDADE_QUANTIDADE"]
+tipo = "int32"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Quantidade da idade na unidade de `idade_unidade`, derivada de `NU_IDADE_N`; com o prefixo de 100 anos ou mais já vem somada (unidade `anos`). Nula se a idade é ignorada ou impossível."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["IDADE_ANOS"]
+tipo = "int32"
+unidade = "anos"
+derivada = true
+derivada_de = ["NU_IDADE_N"]
+descricao = "Anos completos, derivados de `NU_IDADE_N`: a quantidade quando a unidade é `anos`, 0 para unidades menores. Nulo se a idade é ignorada ou impossível."
+
+[[coluna]]
 nome = "sexo"
 nome_na_fonte = ["CS_SEXO"]
 tipo = "string"
+dominio = "dominio-sinan/sexo"
 descricao = "Sexo. M- Masculino F- Feminino I- Ignorado."
 
 [[coluna]]
 nome = "codigo_gestante"
 nome_na_fonte = ["CS_GESTANT"]
 tipo = "string"
+dominio = "dominio-sinan/gestante"
 descricao = "Gestante. Gestante 1. 1º Trimestre 2. 2º Trimestre 3. 3º Trimestre 4. Idade gestacional ignorada 5. Não 6. Não se aplica 9. Ignorado."
 
 [[coluna]]
 nome = "codigo_raca_cor"
 nome_na_fonte = ["CS_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/Cor. Considera-se cor ou raça declarada pela pessoa. 1. branca 2. preta 3. amarela (pessoa que se declarou de raça amarela) 4. parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça) 5. indígena (pessoa que se declarou indígena ou índia)."
 
 [[coluna]]
 nome = "codigo_escolaridade"
 nome_na_fonte = ["CS_ESCOL_N"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade. 43 Analfabeto 1. 1ª a 4ª série incompleta do EF 2. 4ª série completa do EF ( antigo 1° grau) 3. 5ª à 8ª série incompleta do EF (antigo ginásio ou 1° grau) 4. Ensino fundamental completo (antigo ginásio ou 1° grau) 5. Ensino médio incompleto (antigo colegial ou 2° grau) 6. Ensino médio completo (antigo colegial ou 2° grau) 7. Educação superior incompleta 8. Educação superior completa 9. Ignorado 10. N..."
 
 [[coluna]]
@@ -110,6 +147,7 @@ descricao = "UF. Sigla da Unidade Federada de residência do paciente por ocasi�
 nome = "codigo_municipio_residencia"
 nome_na_fonte = ["ID_MN_RESI"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 chave_cruzamento = true
 descricao = "Município de residência."
 
@@ -123,6 +161,7 @@ descricao = "(campo interno). Regional de saúde onde está localizado o municí
 nome = "codigo_pais_residencia"
 nome_na_fonte = ["ID_PAIS"]
 tipo = "string"
+dominio = "dominio-sinan/paisnet"
 descricao = "País (se residente fora do Brasil)."
 
 [[coluna]]
@@ -135,6 +174,7 @@ descricao = "Idade da mãe. Idade da mãe, por ocasião da notificação do caso
 nome = "ant_raca"
 nome_na_fonte = ["ANT_RACA"]
 tipo = "string"
+dominio = "dominio-sinan/raca"
 descricao = "Raça/cor da mãe. Considera-se na seleção das categorias a cor ou raça declarada pela mãe. 1- branca 2- preta 3- amarela ( pessoa que se declarou de raça amarela) 4- parda (pessoa que se declarou mulata, cabocla, cafuza, mameluca ou mestiça de preto com pessoa de outra cor ou raça)."
 
 [[coluna]]
@@ -148,12 +188,14 @@ descricao = "Ocupação/ Ramo de Atividade Econômica. e."
 nome = "escolmae"
 nome_na_fonte = ["ESCOLMAE"]
 tipo = "string"
+dominio = "dominio-sinan/escolarnet"
 descricao = "Escolaridade da Mãe."
 
 [[coluna]]
 nome = "ant_pre_na"
 nome_na_fonte = ["ANT_PRE_NA"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Realizou pré-natal na gestação. Informa se a mãe realizou pré-natal durante a gravidez do caso notificado."
 
 [[coluna]]
@@ -166,6 +208,7 @@ descricao = "UF do Local da realização do Pré-Natal. Informa a UF do local de
 nome = "mun_pre_na"
 nome_na_fonte = ["MUN_PRE_NA"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do Local da realização do Pré-Natal."
 
 [[coluna]]
@@ -178,6 +221,7 @@ descricao = "Diagnóstico de sífilis materna."
 nome = "lab_parto"
 nome_na_fonte = ["LAB_PARTO"]
 tipo = "string"
+dominio = "dominio-sinan/reage"
 descricao = "Teste não treponêmico no parto/cureta gem. Resultado qualitativo do VDRL materno recomendado na admissão de todas as gestantes para a realização do parto/curetagem."
 
 [[coluna]]
@@ -196,6 +240,7 @@ descricao = "Data da coleta teste não treponêmi co no parto/cure tagem. Data d
 nome = "lab_conf"
 nome_na_fonte = ["LAB_CONF"]
 tipo = "string"
+dominio = "dominio-sinan/reage"
 descricao = "Teste confirmatóri o treponêmico no parto /curetagem."
 
 [[coluna]]
@@ -214,6 +259,7 @@ descricao = "Data do início do tratamento."
 nome = "ant_tratad"
 nome_na_fonte = ["ANT_TRATAD"]
 tipo = "string"
+dominio = "dominio-sinan/sim_nao"
 descricao = "Parceiro (s) tratado(s) concomitant. o."
 
 [[coluna]]
@@ -226,12 +272,14 @@ descricao = "UF. UF de localização da ocorrência do nascimento, aborto ou ób
 nome = "ant_muni_c"
 nome_na_fonte = ["ANT_MUNI_C"]
 tipo = "string"
+dominio = "dominio-sinan/municbr"
 descricao = "Município do Nascimento/ Aborto/Nati morto."
 
 [[coluna]]
 nome = "labc_sangu"
 nome_na_fonte = ["LABC_SANGU"]
 tipo = "string"
+dominio = "dominio-sinan/reativo"
 descricao = "Teste não treponêmi co – Sangue Periférico."
 
 [[coluna]]
@@ -262,6 +310,7 @@ descricao = "Data."
 nome = "labc_liquo"
 nome_na_fonte = ["LABC_LIQUO"]
 tipo = "string"
+dominio = "dominio-sinan/reage"
 descricao = "Teste não treponemi co – Líquor. Resultado qualitativo do teste não treponêmico realizado em amostra de líquor do caso notificado."
 
 [[coluna]]
@@ -280,24 +329,28 @@ descricao = "Data. Data da coleta do Teste não treponêmico – Líquor."
 nome = "labc_titul"
 nome_na_fonte = ["LABC_TITUL"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naonre"
 descricao = "Titulação ascendent e. Titulação ascendente – Refere-se à comparação dos títulos da sorologia não treponêmica da criança após cada teste realizado durante o esquema de seguimento ( VDRL com 1mes, 3, 6 ,12 e 18 meses)."
 
 [[coluna]]
 nome = "labc_evide"
 nome_na_fonte = ["LABC_EVIDE"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naonre"
 descricao = "Evidência de T. pallidum."
 
 [[coluna]]
 nome = "labc_liq_1"
 nome_na_fonte = ["LABC_LIQ_1"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naonre"
 descricao = "Alteração liquórica."
 
 [[coluna]]
 nome = "tra_diag_t"
 nome_na_fonte = ["TRA_DIAG_T"]
 tipo = "string"
+dominio = "dominio-sinan/sim_naonre"
 descricao = "Diagnóstic o radiológic o da criança: Alteração no Exame dos Ossos Longos."
 
 [[coluna]]
@@ -323,12 +376,15 @@ nome = "data_obito"
 nome_na_fonte = ["DT_OBITO"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1975-01-01"
+data_maxima = "geracao"
 descricao = "Data do óbito. Data do óbito da criança."
 
 [[coluna]]
 nome = "evo_diag_n"
 nome_na_fonte = ["EVO_DIAG_N"]
 tipo = "string"
+dominio = "dominio-sinan/diagsifc"
 descricao = "Diagnóstic o Final Campo Interno. Diagnóstico definitivo do caso notificado, segundo o estadiamento do caso.  Sífilis congênita recente: diagnóstico em criança < de 2 anos de idade.  Sífilis congênita tardia: diagnóstico em criança > de 2 anos de idade.  Natimorto com sífilis: perda fetal com mais de 22 semanas de gestação ou >500g de peso;  Aborto por sífilis: perda fetal com <22 semanas de gestação;  Descar..."
 
 [[coluna]]
@@ -402,6 +458,8 @@ nome = "data_nascimento"
 nome_na_fonte = ["DT_NASC"]
 tipo = "date"
 formato = "ymd"
+data_minima = "1850-01-01"
+data_maxima = "geracao"
 descricao = "Campo DT_NASC do dataset sinan-sifc."
 
 [[coluna]]
