@@ -171,6 +171,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Motivo de cobrança `51` ("Encerramento administrativo"):** as linhas, cerca de 466 mil, vêm todas com o campo `obito` marcado. A suspeita é do campo da fonte: não conte óbitos por ele nessas linhas sem conferir.
+- **Motivo de cobrança `24` em SP, 2011, 2012 e 2014:** 12.646 linhas são de um só hospital. O CID mais frequente é o de catarata (H25, cerca de um quinto das linhas), o que não combina com o rótulo, de doação de órgãos.
 - (i) mistura internação e atendimento ambulatorial — distinga-os por `MODALIDADE` e pela presença de `DIAS_PERM`/`DT_SAIDA`; (ii) não há `N_AIH` nem valores financeiros; (iii) apenas 26 UFs com arquivos; a participação varia entre estados e muda ao longo do tempo (o envio é obrigatório para estabelecimentos fora do SIH/SIA, mas a adesão não é uniforme); (iv) não some `ciha` a `sih-rd` sem verificar se o estabelecimento (`CNES`) já fatura no SIH, para evitar dupla contagem. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

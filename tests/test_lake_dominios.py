@@ -993,7 +993,7 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
 
 #: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
 #: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (4, "5b6f3e2e7eb438f1")
+LISTAS_DA_REVISAO = (5, "aa694d625be88a58")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:

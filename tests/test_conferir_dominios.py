@@ -441,6 +441,18 @@ def test_aceite_de_sinal_por_ano_traz_numeros() -> None:
     assert not vagos, f"aceite sem evidência: {vagos[:10]}"
 
 
+def test_saidaperm_oficial_so_vale_de_2011() -> None:
+    """De 2008 a 2010 os códigos 24 e 25 ainda têm o sentido antigo."""
+    desde = {
+        (dataset, ligacao.desde)
+        for dataset in ("sih-rd", "sih-rj")
+        for ligacao, _ in conferir.ligacoes(dataset)
+        if ligacao.coluna == "codigo_cobranca"
+        and ligacao.dominio.endswith("/saidaperm")
+    }
+    assert desde == {("sih-rd", "2011"), ("sih-rj", "2011")}
+
+
 _SALTOS = _RAIZ / "scripts" / "mapa_dominios" / "saltos_aceitos.tsv"
 _CHAVE_DO_SALTO = ("dataset", "coluna", "dominio", "codigo")
 

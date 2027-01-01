@@ -1,5 +1,7 @@
 """Tabelas próprias (``quantilica_*``) e ``dominio-epocas``."""
 
+from datetime import date
+
 import pytest
 
 pytest.importorskip("polars")
@@ -77,6 +79,30 @@ def test_gestao_estadual_sobre_a_municbr_do_sia() -> None:
     # sem a municbr do pacote, ou noutro pacote, não há tabela
     assert _proprias("sia", "TAB_SIA", []) == {}
     assert _proprias("sia", "TAB_SIA_200308-200712", [municbr]) == {}
+
+
+def test_saida_de_2008_a_2010_e_a_oficial_sem_os_codigos_de_doacao() -> None:
+    oficial = _tabela(
+        "saidaperm",
+        [
+            ("23", "Permanência por impossibilidade sócio-familiar", 1, 0, False),
+            ("24", "Permanência proc doação órg, tec, cél-doador vivo", 2, 0, False),
+            ("25", "Permanência proc doação órg, tec, cél-doador morto", 3, 0, False),
+            ("26", "Permanência por mudança de procedimento", 4, 0, False),
+        ],
+    )
+    (propria,) = _proprias("sih", "TAB_SIH", [oficial]).values()
+    assert propria.tabela == "quantilica_saidaperm"
+    assert propria.linhas == [oficial.linhas[0], oficial.linhas[3]]
+    assert propria.origem.startswith("tabela própria Quantilica: ")
+    assert oficial.origem in propria.origem
+    pacote = ld.pacotes()["sih", "tab_sih"]
+    quadro = ld.frame_dominio([propria], pacote)
+    assert quadro["data_fim_vigencia"].unique().to_list() == [date(2010, 12, 31)]
+    assert ld.frame_dominio([oficial], pacote)["data_fim_vigencia"].is_null().all()
+    # sem a oficial no pacote, ou noutro pacote, não há tabela
+    assert _proprias("sih", "TAB_SIH", []) == {}
+    assert _proprias("sih", "TAB_SIH_199201-199712", [oficial]) == {}
 
 
 def test_proprias_vao_para_o_dominio_do_sistema() -> None:

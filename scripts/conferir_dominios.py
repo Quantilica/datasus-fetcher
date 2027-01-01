@@ -1016,6 +1016,12 @@ def _cruzamentos() -> tuple[Cruzamento, ...]:
             pl.col("obito") == pl.col(cobranca).is_in(mortes),
             desde=2008,
         ),
+        Cruzamento(
+            "sih-rj",
+            cobranca,
+            pl.col("obito") == pl.col(cobranca).is_in(mortes),
+            desde=2008,
+        ),
     ]
     for apac_de in ("ab", "abo", "acf", "ad", "am", "an", "aq", "ar", "atd"):
         confirma = (

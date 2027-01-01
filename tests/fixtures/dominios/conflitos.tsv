@@ -1340,6 +1340,7 @@ sih-rd	codigo_procedimento_realizado	dominio-comum/tb_sigtaw	anos/cobertura	2055
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobranca	84627338	1992-1997
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199201-199712/cobrdets	79136237	1992-1997
 sih-rd	codigo_cobranca	dominio-sih/cobrdet	tab_sih_199801-200307/cobrdets	67874050	1998-2003
+sih-rd	codigo_cobranca	dominio-sih/quantilica_saidaperm	tab_sih/saidapermc	7944239	2008-2010
 sih-rd	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	71902250	2011-2026
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/naturezc	91210175	1992-2015
 sih-rd	codigo_natureza	dominio-sih/natureza	tab_sih/regime	295864919	1992-2015
@@ -1947,8 +1948,8 @@ sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	tab_sih/cidx20e	41482	200
 sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	tab_sih/cidx20f	80246	2008-2014
 sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	tab_sih/cidx22	23	2011-2014
 sih-rj	cid_diagnostico_secundario	dominio-sih/cid10_3d	anos/cobertura	9600994	2015-2026
-sih-rj	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	6029105	2008-2026
-sih-rj	codigo_cobranca	dominio-sih/saidapermc	tab_sih/saidaperm	6029105	2008-2026
+sih-rj	codigo_cobranca	dominio-sih/quantilica_saidaperm	tab_sih/saidapermc	722144	2008-2010
+sih-rj	codigo_cobranca	dominio-comum/saidaperm	tab_sih/saidapermc	5305744	2011-2026
 sih-rj	codigo_natureza	dominio-sih/natureza	tab_sih/naturezc	1986969	2008-2015
 sih-rj	codigo_natureza	dominio-sih/natureza	tab_sih/regime	6689987	2008-2015
 sih-rj	codigo_natureza	dominio-sih/regime	tab_sih/natureza	6689987	2008-2015

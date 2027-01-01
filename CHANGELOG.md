@@ -5,6 +5,16 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Rótulo do motivo de saída do SIH de 2008 a 2010 (`codigo_cobranca` em `sih-rd` e `sih-rj`), pela tabela própria `dominio-sih/quantilica_saidaperm`: a oficial sem os códigos `24` e `25`. Os `dominio-*` são reconvertidos na próxima conversão.
+
+### Corrigido
+
+- `sih-rj` deixa de rotular os códigos `24` e `25` de 2008 a 2010 como doação de órgãos: ficam sem rótulo. A coluna passa a ser lida por `dominio-epocas` e o `rotular --agrupamentos` deixa de trazer `saidapermc` nela.
+
 ## [0.28.0] - 2027-01-01
 
 ### Adicionado

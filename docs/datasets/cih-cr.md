@@ -165,6 +165,8 @@ Descrições tiradas do informe técnico ou do dicionário de dados do DATASUS q
 
 ## Cuidados de uso
 
+- **Motivo de cobrança `24` e `25`, 2008 a 2011:** saem rotulados como doação de órgãos, mas nenhuma das 153 linhas tem CID de doador (Z52). Não leia como doação.
+- **Motivo de cobrança `51` ("Encerramento administrativo"):** as 37.817 linhas vêm todas com o campo `obito` marcado. A suspeita é do campo da fonte: não conte óbitos por ele nessas linhas sem conferir.
 - (i) é uma série **encerrada** e pequena; (ii) não substitui o SIH — não há identificador de AIH, portanto não é possível deduplicar contra o `sih-rd` pelo número; (iii) `CGC_HOSP` e `CNES` identificam o hospital, mas a cobertura varia por UF (24 UFs com arquivo); (iv) a CIH foi sucedida pelo `ciha` a partir de 2011-01 — há sobreposição em 2011-01 a 2011-04, cuja deduplicação deve ser feita por hospital+competência. (texto da versão anterior desta página; não reconferido nesta revisão.)
 - **Dado pessoal:** as colunas listadas em `dados_pessoais` no cabeçalho são o inventário por nome de coluna; atributos demográficos e territoriais (sexo, raça/cor, idade, município de residência) não entram na lista, mas combinados podem identificar uma pessoa.
 

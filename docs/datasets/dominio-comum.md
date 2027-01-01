@@ -67,7 +67,7 @@ Os mesmos pacotes de tabelas auxiliares dos demais `dominio-*`, baixados com `sy
 
 ## Conteúdo
 
-Reúne as tabelas que aparecem em mais de um sistema com conteúdo idêntico no pacote vigente de cada um (lista fechada em `dominios/comum.toml`). Tabela que difere entre sistemas fica no `dominio-<sistema>` de cada um. 66 colunas de 36 conjuntos apontam para este.
+Reúne as tabelas que aparecem em mais de um sistema com conteúdo idêntico no pacote vigente de cada um (lista fechada em `dominios/comum.toml`). Tabela que difere entre sistemas fica no `dominio-<sistema>` de cada um. 65 colunas de 36 conjuntos apontam para este.
 
 185 tabelas (42 de rótulo e 143 de agrupamento) e 376812 linhas, dos pacotes `OBITOS_CID10_TAB.zip`, `TAB_CNES.zip`, `TAB_SIA.zip`, `TAB_SIH.zip`, `TAB_SISCOLO4.zip` (medido em 2026-12-31).
 
