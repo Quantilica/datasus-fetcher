@@ -991,9 +991,11 @@ def test_comum_vale_desde_o_sistema_mais_antigo() -> None:
     assert proprio["data_inicio_vigencia"].to_list() == [sia.inicio]
 
 
-#: ``(revisão, hash das listas)``: mudou a lista, suba ``REVISAO_DOS_DOMINIOS`` em
-#: ``lake.py`` e atualize os dois aqui; sem isso o lake fica com a versão antiga.
-LISTAS_DA_REVISAO = (5, "aa694d625be88a58")
+#: ``(revisão, marcas por domínio, hash das listas)``: mudou a lista, suba
+#: ``REVISAO_DOS_DOMINIOS`` (ou a marca do ``dominio-*`` atingido, em
+#: ``REVISAO_POR_DOMINIO``) em ``lake.py`` e atualize aqui; sem isso o lake fica com
+#: a versão antiga.
+LISTAS_DA_REVISAO = (5, {"dominio-cih": 6}, "bae777dd120a92d3")
 
 
 def test_mudar_as_listas_pede_nova_revisao() -> None:
@@ -1008,10 +1010,14 @@ def test_mudar_as_listas_pede_nova_revisao() -> None:
     )
     for nome in (*nomes, "territorial.txt"):
         resumo.update((raiz / nome).read_bytes().replace(b"\r\n", b"\n"))
-    atual = (lake_module.REVISAO_DOS_DOMINIOS, resumo.hexdigest()[:16])
+    marcas = lake_module.REVISAO_POR_DOMINIO
+    atual = (lake_module.REVISAO_DOS_DOMINIOS, marcas, resumo.hexdigest()[:16])
     assert atual == LISTAS_DA_REVISAO
+    assert set(marcas) <= set(ld.DATASETS_DE_PACOTE)
+    assert all(r > lake_module.REVISAO_DOS_DOMINIOS for r in marcas.values())
     assert all(
-        lake_module.REVISAO_DO_CONVERSOR[d] == lake_module.REVISAO_DOS_DOMINIOS
+        lake_module.REVISAO_DO_CONVERSOR[d]
+        == marcas.get(d, lake_module.REVISAO_DOS_DOMINIOS)
         for d in ld.DATASETS_DE_PACOTE
     )
 

@@ -629,7 +629,8 @@ def tabelas_proprias(
             fonte = f"{base.origem}, {d['fonte']}"
             linhas = [x for x in base.linhas if x[0] not in d["excluir"]]
             fim = date.fromisoformat(d["fim"]) if "fim" in d else None
-            saida.append(replace(_propria(nome, fonte, []), linhas=linhas, fim=fim))
+            tabela = d.get("tabela", nome)
+            saida.append(replace(_propria(tabela, fonte, []), linhas=linhas, fim=fim))
         elif nome == "gestao":
             base = next((x for x in tabelas if x.tabela == d["base"]), None)
             if base is None:

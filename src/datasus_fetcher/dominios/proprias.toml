@@ -1,7 +1,8 @@
 # Tabelas NOSSAS (prefixo quantilica_): só onde o pacote oficial não tem tabela que
 # dê o rótulo certo. Cada uma entra no dominio-<sistema> junto do pacote vigente
 # indicado, com a fonte do rótulo em arquivo_origem ("tabela própria Quantilica").
-# Mudou aqui: subir REVISAO_DOS_DOMINIOS (lake.py).
+# Mudou aqui: subir REVISAO_DOS_DOMINIOS (lake.py), ou a marca do dominio-* atingido
+# em REVISAO_POR_DOMINIO.
 
 # Número de filhos vivos e mortos no SIM (CID-10). O NUMFILH.CNV do SIM junta 00 e
 # ignorado num rótulo só; no dado, 00 é nenhum filho.
@@ -90,3 +91,13 @@ base = "saidaperm"
 excluir = ["24", "25"]
 fim = "2010-12-31"
 fonte = "para 2008 a 2010, sem os códigos 24 e 25"
+
+# Motivo de saída do CIH (2008 a 2010): a SAIDAPERM.CNV do pacote sem os códigos 24
+# e 25, rotulados como doação de órgãos em linhas que não têm CID de doador (Z52).
+[saidaperm_cih]
+tabela = "saidaperm"
+sistema = "cih"
+pacote = "TAB_CIH"
+base = "saidaperm"
+excluir = ["24", "25"]
+fonte = "sem os códigos 24 e 25"
