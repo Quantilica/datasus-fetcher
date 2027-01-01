@@ -5,6 +5,12 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- A leitura de `.dbf` pelo dbfread funciona no Python 3.15, que deixou de normalizar o nome do codec: dava `unknown encoding: dbf-auto-latin1`.
+
 ## [0.27.0] - 2026-12-28
 
 ### Removido

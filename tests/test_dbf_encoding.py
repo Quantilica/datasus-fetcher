@@ -154,6 +154,15 @@ def test_so_a_codificacao_automatica_e_a_latin1_passam_pela_leitura_forcada(
     assert frame["CNS"].to_list() == ["São", "João"]
 
 
+@pytest.mark.parametrize("nome", ["dbf-auto-latin1", "dbf_auto_latin1"])
+def test_o_codec_automatico_e_achado_com_hifen_e_com_sublinhado(nome: str):
+    """O Python 3.15 passa o nome como foi pedido; os anteriores trocam "-" por "_"."""
+    achado = reader._search_auto_codec(nome)
+    assert achado is not None
+    assert achado.decode(b"\xc1gua")[0] == "Água"
+    assert reader._search_auto_codec("dbf-auto-outra") is None
+
+
 def test_a_tabela_de_paginas_so_traz_o_que_foi_conferido_no_bruto():
     assert reader.DBF_CODEPAGES == {0x02: "cp850"}
 
