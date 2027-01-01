@@ -13,7 +13,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Corrigido
 
-- `sih-rj` deixa de rotular os códigos `24` e `25` de 2008 a 2010 como doação de órgãos: ficam sem rótulo. A coluna passa a ser lida por `dominio-epocas` e perde o nível abreviado do `rotular --niveis`.
+- `sih-rj` deixa de rotular os códigos `24` e `25` de 2008 a 2010 como doação de órgãos: ficam sem rótulo. A coluna passa a ser lida por `dominio-epocas` e o `rotular --agrupamentos` deixa de trazer `saidapermc` nela.
 
 ## [0.28.0] - 2027-01-01
 

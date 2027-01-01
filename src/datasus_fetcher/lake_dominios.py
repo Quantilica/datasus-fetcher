@@ -359,6 +359,8 @@ class TabelaDominio:
     campo_descricao: str | None = None
     largura: int | None = None
     """Largura ``W`` do código (cabeçalho do ``.cnv``); ``None`` em ``.dbf``."""
+    fim: date | None = None
+    """Fim de vigência próprio, quando a tabela vale menos que o pacote."""
 
     def contagem(self) -> int:
         """Quantas linhas (códigos) a tabela tem."""
@@ -626,7 +628,8 @@ def tabelas_proprias(
                 continue
             fonte = f"{base.origem}, {d['fonte']}"
             linhas = [x for x in base.linhas if x[0] not in d["excluir"]]
-            saida.append(replace(_propria(nome, fonte, []), linhas=linhas))
+            fim = date.fromisoformat(d["fim"]) if "fim" in d else None
+            saida.append(replace(_propria(nome, fonte, []), linhas=linhas, fim=fim))
         elif nome == "gestao":
             base = next((x for x in tabelas if x.tabela == d["base"]), None)
             if base is None:
@@ -694,7 +697,7 @@ def frame_dominio(
             colunas["nivel"].append(nivel)
             colunas["ignorado"].append(ignorado)
             colunas["data_inicio_vigencia"].append(inicio)
-            colunas["data_fim_vigencia"].append(pacote.fim)
+            colunas["data_fim_vigencia"].append(t.fim or pacote.fim)
             colunas["arquivo_origem"].append(t.origem)
     return pl.DataFrame(colunas, schema=SCHEMA)
 
